@@ -1,0 +1,1104 @@
+# Lattice
+
+<!-- /index.html.md -->
+
+# Home
+
+# Two people edit. Both edits survive.
+
+Lattice is an open-source sync library for apps that work offline and are edited by more than one person. It keeps a full copy on every device and merges them without asking you to resolve anything.
+
+[Start with the quickstart](</examples/lattice-docs/start/quickstart>) [Read the API](</examples/lattice-docs/api/document>)
+
+## Merge is one line
+
+Change two copies in any order, on any device, for as long as you like. Merge them once or a hundred times. The result is the same.
+
+[See how the order is chosen](</examples/lattice-docs/guides/conflicts#w-gconflictsh2>)
+
+merge.ts
+
+```
+const a = createDoc(notes)
+const b = createDoc(notes)
+
+a.change(d => d.tags.add('draft'))
+b.change(d => d.tags.add('urgent'))
+
+a.merge(b)
+b.merge(a)
+
+a.read().tags // ['draft', 'urgent']
+b.read().tags // ['draft', 'urgent']
+```
+
+## Built for the bad connection
+
+### Edits never wait
+
+A change is written to memory and to the device first. The network carries it when it can.
+
+[Offline first](</examples/lattice-docs/guides/offline-first>)
+
+### Every replica agrees
+
+Merge is commutative, associative and idempotent, so late and repeated messages do no harm.
+
+[Core concepts](</examples/lattice-docs/start/concepts>)
+
+### You choose the collision
+
+Text keeps both edits. A register keeps the last. A counter adds. You pick one for each field.
+
+[Modelling data](</examples/lattice-docs/guides/modelling-data>)
+
+### Losing values stay readable
+
+When a register has to choose, the other value is kept and one call returns it.
+
+[Working with conflicts](</examples/lattice-docs/guides/conflicts>)
+
+### People can see each other
+
+Names, colours and cursors travel beside the document and are never stored in it.
+
+[Presence and cursors](</examples/lattice-docs/guides/presence>)
+
+### The relay decides who writes
+
+Authorize a whole document or single fields, in one function on your own server.
+
+[Access control](</examples/lattice-docs/guides/access-control>)
+
+14.2 kB
+
+min + gzip, with no dependencies
+
+0
+
+merge conflicts to resolve in code
+
+50 ms
+
+between presence updates
+
+MIT
+
+licensed, client and relay
+
+<!-- /start/installation/index.html.md -->
+
+# Installation
+
+Getting started
+
+Add Lattice to a browser app, a Node service or a mobile runtime, and check that two replicas converge.
+
+Lattice is one package with no runtime dependencies. It runs in current browsers, Node 20 and later, Deno, Bun and React Native with Hermes.
+
+## Install the package
+
+```
+npm install @lattice/core
+```
+
+The package ships ES modules with TypeScript declarations. There is no CommonJS build. If a tool in your project still needs one, load Lattice with a dynamic import().
+
+## Pick the entry points
+
+Import only what a page needs. Each entry point is separately tree-shaken.
+
+| Entry point | What it holds | Size, min + gzip |
+| --- | --- | --- |
+| @lattice/core | Documents, shapes, change and merge | 14.2 kB |
+| @lattice/core/sync | The client side of the sync protocol | 5.1 kB |
+| @lattice/core/storage | IndexedDB, SQLite and memory adapters | 2.8 kB |
+| @lattice/core/server | A relay for Node, Deno and Bun | 9.6 kB |
+
+## Check the install
+
+Create two replicas, change both, and merge them. The two reads must be equal.
+
+check.ts
+
+```
+import { createDoc, shape, set } from '@lattice/core'
+
+const tags = shape({ tags: set<string>() })
+const a = createDoc(tags, { actor: 'a' })
+const b = createDoc(tags, { actor: 'b' })
+
+a.change(d => d.tags.add('draft'))
+b.change(d => d.tags.add('urgent'))
+
+a.merge(b)
+b.merge(a)
+
+console.log(a.read(), b.read())
+// { tags: ['draft', 'urgent'] } twice
+```
+
+Actor ids are normally generated
+
+The example names its actors so the output is the same on every run. In an app, leave actor out. Two live replicas that share an actor id will corrupt each other's history.
+
+## Next step
+
+Follow the [quickstart](</examples/lattice-docs/start/quickstart>) to put a document on a page and sync it between two browser windows.
+
+[Next Quickstart](</examples/lattice-docs/start/quickstart>)
+
+On this page
+
+[Install the package](<#w-sinstallatih1>) [Pick the entry points](<#w-sinstallatih2>) [Check the install](<#w-sinstallatih3>) [Next step](<#w-sinstallatih4>)
+
+<!-- /start/quickstart/index.html.md -->
+
+# Quickstart
+
+Getting started
+
+Build a shared checklist that keeps working offline and catches up when the connection returns.
+
+You will build a checklist that two people can edit at once. It takes about ten minutes. You need Node 20 and an empty folder with the package [installed](</examples/lattice-docs/start/installation>).
+
+## Describe the document
+
+A shape names every field and the way concurrent edits to that field combine.
+
+src/checklist.ts
+
+```
+import { shape, list, map, register, text } from '@lattice/core'
+
+export const checklist = shape({
+  title: text(),
+  items: list(map({
+    label: text(),
+    done: register(false),
+  })),
+})
+```
+
+The title and labels are text, so two people typing in one line keep both edits. done is a register: the last write wins, which is what people expect of a checkbox.
+
+## Start a relay
+
+The relay stores changes and passes them on. It never resolves a conflict, because replicas do that themselves.
+
+relay.ts
+
+```
+import { createServer } from '@lattice/core/server'
+import { sqlite } from '@lattice/core/storage'
+
+const server = createServer({
+  storage: sqlite('./lattice.db'),
+  authorize: () => ({ read: true, write: true }),
+})
+
+server.listen(8787)
+```
+
+This relay lets anyone write
+
+authorize returns full access so the example is short. Read [Access control](</examples/lattice-docs/guides/access-control>) before you put a relay on a public address.
+
+## Connect the page
+
+src/main.ts
+
+```
+import { createDoc } from '@lattice/core'
+import { connect } from '@lattice/core/sync'
+import { indexedDb } from '@lattice/core/storage'
+import { checklist } from './checklist'
+
+const doc = createDoc(checklist, { id: 'groceries' })
+const session = connect(doc, {
+  url: 'ws://localhost:8787',
+  storage: indexedDb('checklists'),
+})
+
+doc.subscribe(render)
+await session.ready
+```
+
+session.ready resolves when the local copy has loaded. It does not wait for the network, so the page is useful on a train.
+
+## Make a change
+
+Every edit goes through change. The function gets a draft that you mutate as a plain object.
+
+TypeScript
+
+```
+doc.change(d => {
+  d.items.push({ label: 'Oat milk', done: false })
+})
+```
+
+## See it converge
+
+1. Open the page in two windows.
+1. Stop the relay.
+1. Add a different item in each window.
+1. Start the relay again.
+
+Both windows show both items, in the same order, within one round trip. Read [Core concepts](</examples/lattice-docs/start/concepts>) to learn why the order is the same.
+
+[Previous Installation](</examples/lattice-docs/start/installation>) [Next Core concepts](</examples/lattice-docs/start/concepts>)
+
+On this page
+
+[Describe the document](<#w-squickstarth1>) [Start a relay](<#w-squickstarth2>) [Connect the page](<#w-squickstarth3>) [Make a change](<#w-squickstarth4>) [See it converge](<#w-squickstarth5>)
+
+<!-- /start/concepts/index.html.md -->
+
+# Core concepts
+
+Getting started
+
+Replicas, changes, heads and merge. Four ideas explain everything Lattice does.
+
+Lattice is a library of conflict-free replicated data types. The name comes from the mathematics: the states of a document form a join semilattice, and merging two states always moves up to their least upper bound.
+
+## Replica
+
+A replica is one full copy of a document. Each browser tab, phone and server process holds its own. A replica can read and write at any time, with no permission from any other replica and no connection.
+
+## Change
+
+A change is a small, immutable set of operations made by one actor. It records the changes it was made on top of, so the history is a graph and not a list.
+
+one change
+
+```
+{
+  "actor": "7f3a",
+  "seq": 42,
+  "deps": ["7f3a:41", "c19e:17"],
+  "ops": [
+    { "set": "items/2/done", "value": true }
+  ]
+}
+```
+
+## Heads
+
+The heads of a document are the changes that nothing else depends on. One head means that everybody agrees on what came last. Two heads mean that two people worked at the same time.
+
+Heads make a cheap equality check
+
+Two replicas with the same heads hold the same document. Compare doc.heads() before you compare content.
+
+## Merge
+
+Merge takes the union of two histories and replays the operations in a fixed order. It has three properties, and the test suite checks each one on random histories:
+
+| Property | Meaning | What it gives you |
+| --- | --- | --- |
+| Commutative | a.merge(b) equals b.merge(a) | Messages may arrive in any order |
+| Associative | Grouping does not matter | Relays may batch changes |
+| Idempotent | Merging twice changes nothing | Messages may arrive twice |
+
+Because of these properties, the network only has to deliver every change at least once, at some time.
+
+## What Lattice does not do
+
+- It does not enforce rules across fields. "Stock never falls below zero" needs a server that says no.
+- It does not hide history. A deleted paragraph stays in the change log until you [compact](</examples/lattice-docs/guides/offline-first#w-gofflinefirh4>) it.
+- It does not elect a leader or lock anything.
+
+[Previous Quickstart](</examples/lattice-docs/start/quickstart>) [Next Modelling data](</examples/lattice-docs/guides/modelling-data>)
+
+On this page
+
+[Replica](<#w-sconceptsh1>) [Change](<#w-sconceptsh2>) [Heads](<#w-sconceptsh3>) [Merge](<#w-sconceptsh4>) [What Lattice does not do](<#w-sconceptsh5>)
+
+<!-- /guides/modelling-data/index.html.md -->
+
+# Modelling data
+
+Guide
+
+Choose a type for each field by asking what should happen when two people edit it at the same time.
+
+In a database you choose a type by what the value is. In Lattice you choose it by what a collision should do.
+
+## Choose by collision
+
+| When two people edit at once | Use | Example |
+| --- | --- | --- |
+| Keep both edits, character by character | text() | A note body |
+| Keep the latest value | register() | A status, a due date |
+| Keep every addition | set() | Labels, attendees |
+| Add the numbers | counter() | Votes, stock received |
+| Keep both items, in one order | list() | Tasks in a column |
+| Decide for each key apart | map() | Settings, records by id |
+
+## Prefer many small fields
+
+A register holds one value and replaces it whole. If you store an address as one object in one register, a new postcode and a new street made at the same time lose one of the two.
+
+address.ts
+
+```
+// One of the two edits is lost
+const contact = shape({ address: register<Address>() })
+
+// Both edits are kept
+const contact = shape({
+  address: map({
+    street: register(''),
+    city: register(''),
+    postcode: register(''),
+  }),
+})
+```
+
+## Key records by id
+
+Use a map keyed by id for records that people open one at a time, and keep the order in a separate list of ids. Moving a card then changes the list only, and never collides with an edit to the card.
+
+board.ts
+
+```
+const board = shape({
+  cards: map.of(map({ title: text(), assignee: register<string | null>(null) })),
+  order: list<string>(),
+})
+```
+
+A missing id is normal
+
+One person can delete a card while another moves it. Your view must skip an id in order that has no card.
+
+## Keep documents small enough to load
+
+A replica loads its whole document. Split a workspace into one document for each project or page. As a guide, stay under 50,000 changes for each document, or [compact](</examples/lattice-docs/guides/offline-first#w-gofflinefirh4>) on a schedule.
+
+[Previous Core concepts](</examples/lattice-docs/start/concepts>) [Next Offline first](</examples/lattice-docs/guides/offline-first>)
+
+On this page
+
+[Choose by collision](<#w-gmodellingdh1>) [Prefer many small fields](<#w-gmodellingdh2>) [Key records by id](<#w-gmodellingdh3>) [Keep documents small enough to load](<#w-gmodellingdh4>)
+
+<!-- /guides/offline-first/index.html.md -->
+
+# Offline first
+
+Guide
+
+Load from the device, write to the device, and let the network catch up in its own time.
+
+An offline-first app never waits for a server to show or save something. With Lattice this is the default: change writes to memory and to local storage, and sync runs beside it.
+
+## Choose a storage adapter
+
+| Adapter | Runs in | Survives a restart |
+| --- | --- | --- |
+| indexedDb(name) | Browsers | Yes |
+| sqlite(path) | Node, Bun, React Native | Yes |
+| memory() | Everywhere | No, for tests |
+
+## Show the sync state
+
+People forgive a slow network. They do not forgive losing work without a word. Show what is still only on this device.
+
+status.ts
+
+```
+session.on('status', ({ state, pending }) => {
+  if (state === 'offline' && pending > 0) {
+    banner.textContent = `${pending} changes saved on this device`
+  } else {
+    banner.textContent = ''
+  }
+})
+```
+
+The states are connecting, live, offline and refused. Only refused needs a person: the relay rejected the credentials.
+
+## Handle a long absence
+
+A device that returns after a month sends its heads, and the relay answers with the changes it lacks. Nothing special is needed. Two things are worth a check:
+
+1. The schema may have moved on. Run migrations before connect.
+1. The history may have been compacted. The session then receives a snapshot and replays local changes on top.
+
+Browsers can evict storage
+
+Safari clears script-written storage after seven days without a visit, unless the site is installed. Call navigator.storage.persist() and tell people when it returns false.
+
+## Compact old history
+
+Compaction replaces changes that every known replica has seen with one snapshot.
+
+TypeScript
+
+```
+await doc.compact({ keepSince: '30d' })
+```
+
+A replica that was away for longer than keepSince can still merge. It cannot see who wrote what before the snapshot.
+
+[Previous Modelling data](</examples/lattice-docs/guides/modelling-data>) [Next Presence and cursors](</examples/lattice-docs/guides/presence>)
+
+On this page
+
+[Choose a storage adapter](<#w-gofflinefirh1>) [Show the sync state](<#w-gofflinefirh2>) [Handle a long absence](<#w-gofflinefirh3>) [Compact old history](<#w-gofflinefirh4>)
+
+<!-- /guides/presence/index.html.md -->
+
+# Presence and cursors
+
+Guide
+
+Show who is here and where they are working, without writing any of it to the document.
+
+Presence is short-lived state that belongs to a connection: a name, a colour, a cursor. It is not part of the document and it is never stored.
+
+## Publish your state
+
+presence.ts
+
+```
+session.presence.set({
+  name: 'Ines',
+  colour: '#1d4ed8',
+  cursor: null,
+})
+
+editor.onSelectionChange(range => {
+  session.presence.set({ cursor: doc.anchor('body', range.start) })
+})
+```
+
+set merges into the state you published before. Lattice sends at most one update every 50 ms, and always sends the last one.
+
+## Anchor a cursor to the text
+
+An index such as 214 is wrong as soon as somebody types above it. doc.anchor returns a position that is tied to a character, so it moves with the text.
+
+TypeScript
+
+```
+const at = doc.anchor('body', 214)
+// later, after other people have typed
+doc.resolve(at) // 231
+```
+
+## Draw the others
+
+avatars.ts
+
+```
+session.presence.subscribe(others => {
+  avatars.replaceChildren(
+    ...others.map(p => avatar(p.state.name, p.state.colour)),
+  )
+})
+```
+
+A peer leaves the list when its connection closes, or 15 seconds after its last heartbeat.
+
+Do not animate every update
+
+Interpolate a remote cursor over 80 ms and it looks live. Redraw a whole avatar row on every cursor move and a large room will use a full core.
+
+[Previous Offline first](</examples/lattice-docs/guides/offline-first>) [Next Working with conflicts](</examples/lattice-docs/guides/conflicts>)
+
+On this page
+
+[Publish your state](<#w-gpresenceh1>) [Anchor a cursor to the text](<#w-gpresenceh2>) [Draw the others](<#w-gpresenceh3>)
+
+<!-- /guides/conflicts/index.html.md -->
+
+# Working with conflicts
+
+Guide
+
+Merge never fails, but it sometimes has to choose. Find those places and show them to people.
+
+Lattice always converges, so you never see a merge error. A register that two people wrote at the same time still had to choose one value. The other value is kept, and you can read it.
+
+## Read the values that lost
+
+conflicts.ts
+
+```
+const c = doc.conflicts('dueDate')
+
+if (c) {
+  c.winner // { value: '2026-03-02', actor: 'c19e' }
+  c.others // [{ value: '2026-02-27', actor: '7f3a' }]
+}
+```
+
+conflicts returns null when the field has one value. A later write to the field settles the conflict for every replica.
+
+## How the winner is chosen
+
+1. A change that depends on another change wins over it.
+1. Between concurrent changes, the higher Lamport time wins.
+1. If the times are equal, the higher actor id wins.
+
+The rule uses no wall clock. A laptop whose date is wrong cannot win every conflict.
+
+## Decide what people see
+
+| Field | A good default |
+| --- | --- |
+| Colour, sort order | Take the winner and say nothing |
+| Date, price, owner | Take the winner and show a small mark that opens both values |
+| Contract text | Show both versions and ask |
+
+Text rarely needs a prompt
+
+Concurrent typing in a text field keeps every character. Show authorship if two people rewrote the same sentence, and let them talk.
+
+## Undo without erasing others
+
+doc.undo() reverts your own last change and leaves later changes by other people alone. It is a new change, so it syncs and it can be undone.
+
+[Previous Presence and cursors](</examples/lattice-docs/guides/presence>) [Next Access control](</examples/lattice-docs/guides/access-control>)
+
+On this page
+
+[Read the values that lost](<#w-gconflictsh1>) [How the winner is chosen](<#w-gconflictsh2>) [Decide what people see](<#w-gconflictsh3>) [Undo without erasing others](<#w-gconflictsh4>)
+
+<!-- /guides/access-control/index.html.md -->
+
+# Access control
+
+Guide
+
+Decide on the relay who may read and write, and what to do when access is taken away.
+
+A replica on somebody's device cannot be trusted to police itself. Access is checked in one place: the relay.
+
+## Authorize a connection
+
+relay.ts
+
+```
+const server = createServer({
+  storage,
+  async authorize({ token, docId }) {
+    const user = await verify(token)
+    const role = await roleFor(user.id, docId)
+    return {
+      actor: user.id,
+      read: role !== 'none',
+      write: role === 'editor',
+    }
+  },
+})
+```
+
+The function runs when a session opens and again every time the client sends a new token. Return actor to bind the connection to a person. The relay then rejects changes that claim to come from somebody else.
+
+## Limit a write to some fields
+
+TypeScript
+
+```
+return {
+  read: true,
+  write: ['comments', 'votes'],
+}
+```
+
+A change that touches another field is rejected whole. The client gets LATTICE_FORBIDDEN and rolls the change back.
+
+## Take access away
+
+You cannot recall a copy
+
+A person who had access holds a full replica. Removing access stops new changes in both directions. It does not delete what they already have.
+
+For content that must become unreadable, encrypt each document with its own key and stop handing out the key. See [encryption](</examples/lattice-docs/api/storage#w-astorageh5>).
+
+## Audit
+
+Every change carries its actor, its time and an optional message. Write them to your own log from the onChange hook of the [server](</examples/lattice-docs/api/server#w-aserverh2>).
+
+[Previous Working with conflicts](</examples/lattice-docs/guides/conflicts>) [Next Document](</examples/lattice-docs/api/document>)
+
+On this page
+
+[Authorize a connection](<#w-gaccessconth1>) [Limit a write to some fields](<#w-gaccessconth2>) [Take access away](<#w-gaccessconth3>) [Audit](<#w-gaccessconth4>)
+
+<!-- /api/document/index.html.md -->
+
+# Document
+
+API reference
+
+Create a replica, change it, read it, and move through its history.
+
+TypeScript
+
+```
+import { createDoc } from '@lattice/core'
+```
+
+## createDoc
+
+Creates a replica of a shape. The replica is empty until you change it, merge into it or load it.
+
+TypeScript
+
+```
+function createDoc<S extends Shape>(shape: S, options?: DocOptions): Doc<S>
+```
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| id | string | random | Names the document for storage and sync |
+| actor | string | random | Names this replica. Never reuse one that is live |
+| from | Uint8Array | none | Bytes from save() to start from |
+| clock | () => number | Date.now | Time stamped on changes, for display only |
+
+## doc.change
+
+Runs a function on a draft and commits what it did as one change.
+
+TypeScript
+
+```
+doc.change(d => { d.title.insert(0, 'Draft: ') }, { message: 'Mark as draft' })
+```
+
+The function must be synchronous. If it throws, nothing is committed. An empty change is not recorded, and change returns null.
+
+Do not keep the draft
+
+A draft is dead after the function returns. Using it later throws LATTICE_STALE_DRAFT.
+
+## doc.read
+
+Returns the current value as frozen plain data. Unchanged parts keep their identity between reads, so === is a safe way to skip a render.
+
+## doc.subscribe
+
+TypeScript
+
+```
+const stop = doc.subscribe(d => d.items.length, n => {
+  counter.textContent = String(n)
+})
+```
+
+Calls the listener when the selected value changes, for local and remote changes alike. Returns a function that stops it.
+
+## doc.merge
+
+Merges another replica, or bytes from save(). Returns the number of changes that were new.
+
+## doc.heads
+
+Returns the ids of the latest changes as a sorted array.
+
+## doc.at
+
+Returns a read-only view of the document at earlier heads.
+
+TypeScript
+
+```
+const before = doc.at(lastSeen).read()
+const now = doc.read()
+```
+
+## doc.save
+
+Returns the whole document as a Uint8Array. The format is versioned, and every later release can read it.
+
+[Previous Access control](</examples/lattice-docs/guides/access-control>) [Next Types](</examples/lattice-docs/api/types>)
+
+On this page
+
+[createDoc](<#w-adocumenth1>) [doc.change](<#w-adocumenth2>) [doc.read](<#w-adocumenth3>) [doc.subscribe](<#w-adocumenth4>) [doc.merge](<#w-adocumenth5>) [doc.heads](<#w-adocumenth6>) [doc.at](<#w-adocumenth7>) [doc.save](<#w-adocumenth8>)
+
+<!-- /api/types/index.html.md -->
+
+# Types
+
+API reference
+
+Every replicated type, its operations and the rule it uses to combine concurrent edits.
+
+TypeScript
+
+```
+import { shape, text, register, counter, set, list, map } from '@lattice/core'
+```
+
+## register
+
+Holds one value of any JSON type. The last write wins. See [how the winner is chosen](</examples/lattice-docs/guides/conflicts#w-gconflictsh2>).
+
+| Operation | Result |
+| --- | --- |
+| d.field = value | Replaces the value |
+| delete d.field | Returns it to the default |
+
+## text
+
+A sequence of characters with optional marks.
+
+| Operation | Result |
+| --- | --- |
+| insert(index, string) | Inserts at an index |
+| delete(index, count) | Deletes a range |
+| mark(from, to, name, value) | Adds bold, a link or your own mark |
+| splice(index, count, string) | Deletes and inserts in one step |
+
+Two runs typed at one place are never interleaved. One comes whole before the other.
+
+## counter
+
+A number that only takes additions. Concurrent additions are summed.
+
+TypeScript
+
+```
+doc.change(d => d.votes.add(1))
+```
+
+## set
+
+Holds unique values. An add wins over a concurrent delete of the same value, because losing an addition surprises people more than keeping one.
+
+## list
+
+An ordered sequence of values or nested types.
+
+| Operation | Result |
+| --- | --- |
+| push(...items) | Appends |
+| insert(index, item) | Inserts at an index |
+| delete(index, count) | Deletes a range |
+| move(from, to) | Moves one item. A concurrent edit to the item is kept |
+
+## map
+
+A record with fixed keys, or map.of(type) for a record with any string key. Each key merges with the rule of its own type.
+
+[Previous Document](</examples/lattice-docs/api/document>) [Next Sync session](</examples/lattice-docs/api/sync>)
+
+On this page
+
+[register](<#w-atypesh1>) [text](<#w-atypesh2>) [counter](<#w-atypesh3>) [set](<#w-atypesh4>) [list](<#w-atypesh5>) [map](<#w-atypesh6>)
+
+<!-- /api/sync/index.html.md -->
+
+# Sync session
+
+API reference
+
+Connect a document to a relay and watch the state of the connection.
+
+TypeScript
+
+```
+import { connect } from '@lattice/core/sync'
+```
+
+## connect
+
+TypeScript
+
+```
+function connect(doc: Doc, options: ConnectOptions): Session
+```
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| url | string | required | A ws: or wss: address |
+| storage | Storage | memory() | Where changes wait while offline |
+| token | () => Promise\<string> | none | Called on connect and before a token expires |
+| retry | { min, max } | 250, 30000 | Backoff in milliseconds, with jitter |
+| batchMs | number | 20 | How long to gather changes before sending |
+
+## session.status
+
+One of connecting, live, offline or refused.
+
+## session.pending
+
+The number of local changes the relay has not confirmed.
+
+## session.ready
+
+A promise that resolves when local storage has loaded.
+
+## session.flush
+
+Sends pending changes now and resolves when the relay has confirmed them. It rejects with LATTICE_TIMEOUT after ten seconds.
+
+TypeScript
+
+```
+addEventListener('pagehide', () => { session.flush() })
+```
+
+## session.presence
+
+The [presence](</examples/lattice-docs/guides/presence>) of the people in this document: set, others and subscribe.
+
+## session.close
+
+Closes the connection. Pending changes stay in storage and are sent by the next session.
+
+[Previous Types](</examples/lattice-docs/api/types>) [Next Storage](</examples/lattice-docs/api/storage>)
+
+On this page
+
+[connect](<#w-asynch1>) [session.status](<#w-asynch2>) [session.pending](<#w-asynch3>) [session.ready](<#w-asynch4>) [session.flush](<#w-asynch5>) [session.presence](<#w-asynch6>) [session.close](<#w-asynch7>)
+
+<!-- /api/storage/index.html.md -->
+
+# Storage
+
+API reference
+
+The built-in adapters, and the five methods to write your own.
+
+TypeScript
+
+```
+import { indexedDb, sqlite, memory } from '@lattice/core/storage'
+```
+
+## Adapter interface
+
+storage.d.ts
+
+```
+interface Storage {
+  load(docId: string): Promise<Uint8Array[]>
+  append(docId: string, change: Uint8Array): Promise<void>
+  replace(docId: string, snapshot: Uint8Array): Promise<void>
+  remove(docId: string): Promise<void>
+  list(): Promise<string[]>
+}
+```
+
+append must be durable when its promise resolves. replace must be atomic: a crash leaves the old data or the new data, never a mix.
+
+## indexedDb
+
+Stores each document in its own object store. Several tabs may share one database. They tell each other about changes over a BroadcastChannel, with no trip to the relay.
+
+## sqlite
+
+Uses one table, changes(doc, seq, bytes), in WAL mode. It needs node:sqlite or bun:sqlite, and never a native add-on.
+
+## memory
+
+Keeps everything in a Map. Use it in tests.
+
+## Encrypt at rest
+
+Wrap any adapter with encrypted(adapter, key). It encrypts each change with AES-256-GCM before it reaches the adapter. Document ids stay readable.
+
+TypeScript
+
+```
+const storage = encrypted(indexedDb('notes'), await loadKey())
+```
+
+[Previous Sync session](</examples/lattice-docs/api/sync>) [Next Server and errors](</examples/lattice-docs/api/server>)
+
+On this page
+
+[Adapter interface](<#w-astorageh1>) [indexedDb](<#w-astorageh2>) [sqlite](<#w-astorageh3>) [memory](<#w-astorageh4>) [Encrypt at rest](<#w-astorageh5>)
+
+<!-- /api/server/index.html.md -->
+
+# Server and errors
+
+API reference
+
+Run a relay, hook into it, and look up every error code, limit and close code.
+
+TypeScript
+
+```
+import { createServer } from '@lattice/core/server'
+```
+
+## createServer
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| storage | Storage | required | Where the relay keeps changes |
+| authorize | function | required | Returns what a connection may do |
+| maxDocBytes | number | 52428800 | Refuses a larger document |
+| maxChangeBytes | number | 1048576 | Refuses a larger change |
+| heartbeatMs | number | 15000 | Drops a silent connection after two |
+| onChange | function | none | Called after a change is stored |
+| onError | function | console.error | Called with every error below |
+
+## Hooks
+
+hooks.ts
+
+```
+createServer({
+  storage,
+  authorize,
+  onChange({ docId, actor, change }) {
+    audit.write({ docId, actor, at: change.time, message: change.message })
+  },
+})
+```
+
+Hooks run after the change is durable. They cannot reject it.
+
+## Client errors
+
+| Code | When it is thrown | What to do |
+| --- | --- | --- |
+| LATTICE_STALE_DRAFT | A draft was used after change returned | Read the value you need inside the function |
+| LATTICE_ASYNC_CHANGE | The function given to change returned a promise | Await first, then change |
+| LATTICE_SHAPE_MISMATCH | Two replicas with different shapes were merged | Migrate the older one |
+| LATTICE_UNKNOWN_FIELD | A field that the shape does not name was set | Add it to the shape |
+| LATTICE_BAD_VALUE | A value is not JSON, such as a Date or a function | Store a string or a number |
+| LATTICE_INDEX_RANGE | A list or text index is outside the value | Clamp the index, or use doc.anchor |
+| LATTICE_BAD_BYTES | Bytes given to from or merge are not a Lattice document | Check that you did not decode them as text |
+| LATTICE_FUTURE_FORMAT | The bytes were written by a later major version | Upgrade this replica |
+| LATTICE_MISSING_DEPS | A change arrived before the changes it depends on | Nothing. It is held until they arrive |
+| LATTICE_UNKNOWN_HEADS | doc.at was given heads this replica has not seen | Merge first |
+| LATTICE_COMPACTED | doc.at was given heads older than the snapshot | Keep a longer keepSince |
+| LATTICE_ACTOR_REUSED | Two live replicas share an actor id | Remove the actor option |
+| LATTICE_STORAGE_FULL | The device refused a write | Ask the person to free space |
+| LATTICE_STORAGE_LOCKED | Another process holds the database | Retry, or open it in one process |
+| LATTICE_TIMEOUT | flush waited ten seconds | Keep working. The changes are stored |
+| LATTICE_CLOSED | A closed session was used | Call connect again |
+
+## Relay errors
+
+| Code | When it is sent | What to do |
+| --- | --- | --- |
+| LATTICE_UNAUTHENTICATED | authorize threw or returned nothing | Send a fresh token |
+| LATTICE_FORBIDDEN | The change touches a field this person may not write | Hide the control that made it |
+| LATTICE_WRONG_ACTOR | A change claims another actor | Let the relay set actor |
+| LATTICE_DOC_TOO_LARGE | The document is over maxDocBytes | Compact it, or split it |
+| LATTICE_CHANGE_TOO_LARGE | One change is over maxChangeBytes | Store files elsewhere and keep a link |
+| LATTICE_RATE_LIMITED | More than 100 messages in one second | Raise batchMs |
+| LATTICE_BAD_MESSAGE | A frame does not follow the protocol | Check for a proxy that rewrites frames |
+| LATTICE_PROTOCOL_VERSION | The client speaks an older protocol | Reload the page to get the new build |
+| LATTICE_BAD_SIGNATURE | A signed change does not verify | Treat the replica as compromised |
+| LATTICE_UNKNOWN_DOC | The document does not exist and may not be created | Create it on the server first |
+| LATTICE_DOC_DELETED | The document was removed | Delete the local copy |
+| LATTICE_STORAGE_DOWN | The storage adapter rejected | Nothing. The client retries |
+| LATTICE_SHUTTING_DOWN | The relay is restarting | Nothing. The client reconnects |
+
+## Close codes
+
+| Code | Name | Does the client retry? |
+| --- | --- | --- |
+| 1000 | Normal | No |
+| 1001 | Relay going away | Yes, at once |
+| 1006 | Connection lost | Yes, with backoff |
+| 1009 | Message too large | No |
+| 4401 | Not authenticated | Yes, after a new token |
+| 4403 | Not allowed | No |
+| 4404 | No such document | No |
+| 4408 | Heartbeat missed | Yes, with backoff |
+| 4409 | Actor in use | Yes, with a new actor |
+| 4426 | Upgrade needed | No |
+| 4429 | Too many messages | Yes, after 10 seconds |
+| 4503 | Storage down | Yes, with backoff |
+
+## Limits
+
+| Limit | Default | Can you change it? |
+| --- | --- | --- |
+| Document size | 50 MB | Yes, maxDocBytes |
+| Change size | 1 MB | Yes, maxChangeBytes |
+| Fields in one shape | 1,024 | No |
+| Nesting of types | 16 levels | No |
+| Key length in map.of | 512 bytes | No |
+| Connections to one document | 2,000 | No |
+| Presence state | 4 kB for each person | No |
+| Messages from one client | 100 each second | No |
+| Actor id | 64 characters | No |
+| Change message | 1,000 characters | No |
+
+[Previous Storage](</examples/lattice-docs/api/storage>)
+
+On this page
+
+[createServer](<#w-aserverh1>) [Hooks](<#w-aserverh2>) [Client errors](<#w-aserverh3>) [Relay errors](<#w-aserverh4>) [Close codes](<#w-aserverh5>) [Limits](<#w-aserverh6>)
+
+<!-- /changelog/index.html.md -->
+
+# Changelog
+
+Releases
+
+What changed in each release. Lattice follows semantic versioning from 2.0.
+
+## 3.2.0
+
+18 February 2026
+
+- Added doc.conflicts() reports concurrent writes to counters and sets, not only registers.
+- Added sqlite() runs on Bun with no extra package.
+- Changed Presence sends at most one update every 50 ms. It was 16 ms.
+- Fixed A move in a list no longer duplicates an item that was moved three times while offline.
+
+## 3.1.2
+
+9 January 2026
+
+- Fixed session.flush() resolves when there is nothing to send.
+- Fixed A snapshot written by 2.x loads again. It failed when the document had no text field.
+
+## 3.1.0
+
+2 December 2025
+
+- Added Field-level write rules in authorize.
+- Added encrypted() wraps any storage adapter.
+- Changed The save format is 31% smaller for documents with long text.
+
+## 3.0.0
+
+14 October 2025
+
+This release has breaking changes
+
+doc.set() and doc.get() are gone. Use change and read. The save format is new. 3.x reads files from 2.x, and 2.x cannot read files from 3.x.
+
+- Changed Shapes are required. A document without a shape no longer opens.
+- Removed The CommonJS build.
+- Removed connect({ autoRetry }). Use retry.
+
+## 2.4.0
+
+30 June 2025
+
+- Added doc.anchor() and doc.resolve() for cursors that follow the text.
+- Deprecated doc.set() and doc.get().
+
+On this page
+
+[3.2.0](<#w-changelogh1>) [3.1.2](<#w-changelogh2>) [3.1.0](<#w-changelogh3>) [3.0.0](<#w-changelogh4>) [2.4.0](<#w-changelogh5>)
+
+<!-- /404/index.html.md -->
+
+# Page not found
+
+404
+
+# No page at this address
+
+The page may have moved between versions. Search the docs from the bar above, or start from one of these.
+
+[Quickstart](</examples/lattice-docs/start/quickstart>) [API reference](</examples/lattice-docs/api/document>) [Changelog](</examples/lattice-docs/changelog>)

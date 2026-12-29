@@ -1,0 +1,436 @@
+# Tidewire
+
+<!-- /index.html.md -->
+
+# Home
+
+# Your endpoint went down. The webhooks waited.
+
+Tidewire takes every webhook your providers send, holds it while you are offline, and replays it in order when you are back.
+
+[Start free](</examples/tidewire-saas/pricing>) [See how it holds](</examples/tidewire-saas/product>)
+
+## Four deliveries are waiting. Bring them in.
+
+Every payload is kept with its headers, signature and order. When your service is back, replay one event, one customer or the whole outage.
+
+/hooks/payments
+
+endpoint down
+
+02:49:31
+
+invoice.paid
+
+200 delivered
+
+02:50:02
+
+charge.refunded
+
+503 waiting
+
+02:50:18
+
+order.updated
+
+503 waiting
+
+02:50:40
+
+invoice.paid
+
+503 waiting
+
+02:51:07
+
+customer.created
+
+503 waiting
+
+## An outage, start to finish
+
+━ delivered per minute
+
+━ held
+
+02:13
+
+### Everything lands
+
+Tidewire forwards each event in about 40 ms and signs it again for you.
+
+02:14
+
+### Your endpoint stops answering
+
+Three failures in a row and we stop knocking. New events are held in order, so nothing arrives half way through a deploy.
+
+02:51
+
+### You are back
+
+One healthy reply and the queue drains at the speed you set.
+
+02:58
+
+### Slack water
+
+All 4,112 delivered. None twice.
+
+```
+# before
+https://api.yours.example/hooks/payments
+
+# after
+https://in.tidewire.example/e/payments
+```
+
+Listening for your first event
+
+## Change one address. Nothing else moves.
+
+Point your provider at Tidewire and tell Tidewire where you live. The original signature stays on the request, so your existing checks keep passing.
+
+## 41,208
+
+parcel events held for Lodebox in one night. Lost: 0.
+
+“I found out about the outage from the replay summary, at breakfast.”
+
+Ines Okafor-Lund, platform lead at Lodebox
+
+[Read the story](</examples/tidewire-saas/lodebox>)
+
+<!-- /product/index.html.md -->
+
+# Product
+
+# Kept, ordered, replayable.
+
+Tidewire sits between the services that call you and the code that answers. It never drops an event, and it never guesses the order.
+
+[Start free](</examples/tidewire-saas/pricing>)
+
+## Four jobs, done in this order
+
+The names are ours. The guarantees are in your contract.
+
+Receive
+
+### One address for every provider
+
+We answer in under 40 ms with a 200, so your providers stop retrying and never switch you off.
+
+Hold
+
+### A queue that remembers the order
+
+When your endpoint fails three times we pause it. New events line up behind the first one that failed, for each customer.
+
+Replay
+
+### One event or the whole night
+
+Pick a window, a type or a customer. Set a rate your database can live with. Each replay carries a header so you can tell.
+
+```
+tide replay \
+  --endpoint payments \
+  --from 02:14 --to 02:51 \
+  --rate 200/s
+```
+
+Draining 4,112 events
+
+Prove
+
+### Every attempt, on the record
+
+Who paused it, who replayed it, what your service said back. Export it for the postmortem.
+
+Replay by Mika
+
+02:51
+
+Endpoint healthy
+
+02:51
+
+Held 4,112
+
+02:14
+
+Paused, 3 failures
+
+02:14
+
+## Open any delivery and read the whole story
+
+Body, headers and attempts sit side by side, for as long as your plan keeps them.
+
+```
+{
+  "id": "evt_9QmA41",
+  "type": "charge.refunded",
+  "amount": 4200,
+  "currency": "dkk",
+  "held_for": "36m 58s"
+}
+```
+
+<!-- /pricing/index.html.md -->
+
+# Pricing
+
+# Pay for what arrives.
+
+Replays are free. So is anything we had to hold because you were down.
+
+Yearly gives you two months free
+
+## Harbour
+
+50k events
+
+$0
+
+for as long as you like
+
+3 endpoints
+
+7 days kept
+
+Replay at 20 a second
+
+Start free
+
+## Coast
+
+2M events
+
+$49
+
+a month, billed monthly
+
+40 endpoints
+
+30 days kept
+
+Order kept for each customer
+
+A person replies in 4 hours
+
+Start on Coast
+
+## Ocean
+
+25M events
+
+$390
+
+a month, billed monthly
+
+Endpoints without a cap
+
+90 days kept, audit export
+
+A person replies in 30 minutes
+
+Talk to us
+
+## Side by side
+
+| What you get | Harbour | Coast | Ocean |
+| --- | --- | --- | --- |
+| Price a month | $0 | $49 | $390 |
+| Events a month | 50,000 | 2 million | 25 million |
+| Kept for | 7 days | 30 days | 90 days |
+| Replay rate | 20/s | 500/s | No cap |
+| Endpoints | 3 | 40 | No cap |
+| Order kept per customer | Yes | Yes | Yes |
+| Audit export | No | CSV | CSV, S3, syslog |
+| Sign-in with SSO | No | No | Yes |
+| Reply time from a person | 2 days | 4 hours | 30 minutes |
+
+Price a month
+
+$49
+
+Events a month
+
+2 million
+
+Kept for
+
+30 days
+
+Replay rate
+
+500/s
+
+Endpoints
+
+40
+
+Order kept per customer
+
+Yes
+
+Audit export
+
+CSV
+
+Sign-in with SSO
+
+No
+
+Reply time from a person
+
+4 hours
+
+## Asked before signing
+
+What counts as an event?
+
+One webhook we accept from a provider. Retries, replays and health checks are not counted.
+
+What happens if I go over?
+
+We keep receiving. You get a note at 80 percent and at 100 percent, and we ask you to move up within two weeks.
+
+Can I leave with my data?
+
+Yes. Export every held event as newline-delimited JSON at any time, on every plan.
+
+Do you have a region in Europe?
+
+Yes, Frankfurt and Stockholm. You choose it when you create a workspace and events never leave it.
+
+<!-- /changelog/index.html.md -->
+
+# Changelog
+
+# What changed, and why.
+
+4.2
+
+9 December 2026
+
+Added
+
+## Replay by customer
+
+Pick one customer and replay only what they missed. Everyone else stays where they are.
+
+\+
+
+The CLI takes --customer
+
+\+
+
+Replays now show who asked for them
+
+4.1.3
+
+27 November 2026
+
+Fixed
+
+## Stale signatures on long holds
+
+Events held for more than five minutes kept their first timestamp, and strict checks refused them. We now sign again at replay and keep the original beside it.
+
+4.1
+
+12 November 2026
+
+Changed
+
+## Three failures, not five
+
+An endpoint pauses after three failures in a row. In our own data the fourth and fifth never succeeded, and they cost you a minute.
+
+\+
+
+You can still set your own number, from 1 to 20
+
+4.0
+
+20 October 2026
+
+Added
+
+## Stockholm
+
+A second region in the EU. Workspaces can move between Frankfurt and Stockholm without a new address.
+
+\+
+
+Moves take about four minutes
+
+\+
+
+Nothing is dropped during a move
+
+3.9.2
+
+2 October 2026
+
+Fixed
+
+## Two rows for one timeout
+
+A timeout followed by a reset was listed as two attempts. It is one, and old records are corrected.
+
+3.9
+
+15 September 2026
+
+Changed
+
+## Quieter alerts
+
+One message when an endpoint pauses, one when it drains. The messages in between are gone.
+
+<!-- /lodebox/index.html.md -->
+
+# How Lodebox kept 41,000 parcels moving
+
+# How Lodebox kept 41,000 parcels moving with its own servers dark
+
+Lodebox runs 2,300 parcel lockers in Denmark and Sweden. On a Friday in November its message broker stopped for four hours. Every door still opened on Saturday.
+
+41,208
+
+events held between 23:04 and 03:12
+
+11 min
+
+to replay all of them, in order
+
+0
+
+parcels handed out twice
+
+A locker door opens because of a webhook. The carrier scans a parcel, Lodebox hears about it, and the customer gets a code. Lose the first message and the parcel sits behind a door nobody can open.
+
+At 23:04 the broker behind that first message ran out of disk. The on-call engineer was asleep, and the phone that should have woken them was the one thing in the building on silent.
+
+## Nobody was there, and nothing was lost
+
+Tidewire saw three failures and paused the endpoint. For the next four hours it answered every carrier with a 200 and wrote the events down in the order they came.
+
+Deliveries an hour, in thousands. Magenta is the hold and the replay.
+
+“I found out about the outage from the replay summary, at breakfast. I had to read it twice, because it said there was nothing to do.”
+
+Ines Okafor-Lund, platform lead
+
+## The slow way back
+
+A full replay at top speed would have knocked the broker over again. Lodebox had set 60 events a second in the spring, after a smaller incident, and forgotten about it. The queue drained in eleven minutes.
+
+They have changed one thing since. The phone is no longer on silent.
+
+[Start free](</examples/tidewire-saas/pricing>) [See how a hold works](</examples/tidewire-saas/product>)

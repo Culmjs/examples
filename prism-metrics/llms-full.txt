@@ -1,0 +1,520 @@
+# Prism
+
+<!-- /index.html.md -->
+
+# Edge Telemetry & Trace Observatory
+
+EDGE TELEMETRY · v2.8 · ZERO-SAMPLING
+
+# Sub-millisecond trace visibility across every edge node
+
+Prism ingests 100% of OpenTelemetry spans across 42 sovereign edge PoPs with 0.74 ms global p99 latency, instant TraceQL queries, and a 4.2 MB Rust eBPF collector.
+
+[Start free workspace](</examples/prism-metrics/pricing>) [Inspect live PoPs](</examples/prism-metrics/status>)
+
+```
+npx @prism-metrics/agent init --edge
+```
+
+TRACE 7f9c·a204 · FRA-02 → IAD-01
+
+200 OK · 0.74 ms
+
+edge.tls.handshake
+
+0.14 ms
+
+ebpf.uprobe.grpc_dispatch
+
+0.21 ms
+
+otlp.io_uring.ring_flush
+
+0.39 ms
+
+GLOBAL INGEST RATE
+
+4.82M/s
+
+Unfiltered OTLP spans
+
+GLOBAL EDGE P99
+
+0.74 ms
+
+Wire to queryable index
+
+CONCURRENT STREAMS
+
+184.2k
+
+Active gRPC & eBPF sessions
+
+90-DAY SLA UPTIME
+
+99.998%
+
+Zero multi-region outages
+
+LIVE EDGE LATENCY EXPLORER
+
+## Inspect real-time regional latency curves
+
+Switch edge PoPs and percentile bands below. Powered by a self-hosted JSON telemetry snapshot under strict connect-src self CSP.
+
+Static SVG telemetry snapshot shown without JavaScript. Enable scripts to switch regions and scrub hourly buckets.
+
+OBSERVATORY ARCHITECTURE
+
+## Three stages from wire to root cause
+
+### Zero-copy io_uring OTLP ingestion at the nearest PoP
+
+Spans terminate over HTTP/3 or gRPC within 12 ms of your workloads, land in kernel ring buffers with zero heap allocation, and become queryable before the downstream response finishes.
+
+ENGINEERED FOR INFRASTRUCTURE TEAMS
+
+## Built to survive burst telemetry without blind spots
+
+EBPF AGENT
+
+4.2 MB
+
+### Static Rust daemon footprint
+
+Zero GC pauses and sub-1% CPU overhead on busy Kubernetes nodes, with automatic HTTP/2 and TLS 1.3 uprobes.
+
+TAIL CAPTURE
+
+100%
+
+### Zero head-based sampling
+
+Every slow checkout, failed auth handshake, and LLM timeout stays intact—never dropped before an incident starts.
+
+SOVEREIGNTY
+
+42 PoPs
+
+### EU and US trace residency
+
+Pin spans strictly to Frankfurt, Amsterdam, or Ashburn clusters with SOC 2 Type II and ISO 27001 controls.
+
+PRODUCTION BENCHMARKS
+
+## Trusted by latency-obsessed platform teams
+
+KESTREL PAY · -62% MTTR
+
+"We cut payment gateway incident triage from 18 minutes to under 6 minutes after moving off 5% sampled APM traces."
+
+Hannah Lindqvist · VP Infrastructure
+
+HELIOS INFERENCE · 1.8B SPANS/DAY
+
+"Native TTFT and token-stream spans let us isolate a regional GPU router stall in Tokyo before customers filed a single ticket."
+
+Kenji Takahashi · Principal SRE
+
+NORDIC FREIGHT · 41% LOWER BILL
+
+"Predictable per-span pricing with zero cardinality surcharges saved us 41% while retaining 100% of our EU customs telemetry."
+
+Tomasz Kowalski · Head of Platform
+
+PREDICTABLE PER-SPAN PRICING · STARTS AT $0
+
+## Start free with 25M spans/month or scale to dedicated PoP clusters
+
+No per-seat fees, no high-cardinality tag taxes, and instant OpenTelemetry drop-in compatibility.
+
+[Explore pricing & SLA](</examples/prism-metrics/pricing>)
+
+<!-- /pricing/index.html.md -->
+
+# Pricing & Enterprise SLAs
+
+TRANSPARENT TELEMETRY PRICING
+
+# Pay for ingested spans, never for cardinality
+
+Unlimited seats, unlimited custom attributes, and automatic burst protection across every plan.
+
+Save 20% with annual commitment
+
+DEVELOPER
+
+### Starter
+
+For early edge workloads and staging clusters.
+
+$0
+
+/ month forever
+
+25M OTLP spans / month
+
+14-day hot trace retention
+
+12 global edge PoPs
+
+Community Slack & GitHub support
+
+[Deploy free agent](</examples/prism-metrics/changelog>)
+
+MOST POPULAR · ZERO-SAMPLING
+
+### Pro
+
+For production SaaS, APIs, and AI inference fleets.
+
+$232
+
+/ month · 250M spans
+
+250M spans included ($0.80 / M extra)
+
+30-day hot + 180-day Parquet archive
+
+All 42 global edge PoPs & anomaly alerts
+
+SAML SSO, Terraform & Slack routing
+
+[Start 14-day Pro trial](</examples/prism-metrics/status>)
+
+SOVEREIGN DEDICATED
+
+### Enterprise
+
+Hardware-isolated PoP clusters and custom retention SLAs.
+
+Custom
+
+1B+ spans / mo
+
+Dedicated single-tenant PoP rings
+
+EU/US strict data residency & BYOK
+
+99.995% contractual uptime SLA
+
+24/7 dedicated SRE Slack channel
+
+## Plan capability matrix
+
+| Capability | Starter | Pro | Enterprise |
+| --- | --- | --- | --- |
+| OTLP spans | 25M / mo | 250M / mo | 1B+ custom |
+| Hot retention | 14 days | 30 days | 90-365 days |
+| Edge PoPs | 12 PoPs | 42 PoPs | Dedicated |
+| Residency | Nearest PoP | EU / US pin | Isolated + BYOK |
+| Uptime SLA | Best effort | 99.95% | 99.995% SLA |
+
+## Engineering & billing FAQ
+
+How does zero-sampling pricing stay predictable during traffic spikes?
+
+Every Pro and Enterprise workspace includes a configurable monthly soft cap and automatic edge rate-guard. You never pay surprise overages for DDoS events or runaway retry loops.
+
+Do we have to rewrite instrumentation to migrate from Datadog or Honeycomb?
+
+No. Point your existing OpenTelemetry Collector OTLP/gRPC exporter at ingest.prism.example:4317 with your API token, or deploy our drop-in Rust eBPF agent for uninstrumented services.
+
+Are custom high-cardinality tags like tenant_id or user_id billed extra?
+
+Never. Prism indexes span attributes in columnar bloom blocks rather than legacy inverted metric indexes, so arbitrary cardinality incurs zero surcharge.
+
+Can trace payloads remain strictly inside the European Union?
+
+Yes. Enabling EU residency pins both OTLP ingestion and long-term Parquet object storage solely to our Frankfurt (FRA-02) and Amsterdam (AMS-01) clusters.
+
+<!-- /status/index.html.md -->
+
+# Global Edge Status & PoP Regions
+
+ALL 42 EDGE POPS OPERATIONAL
+
+# Global edge PoP health & latency
+
+Continuous synthetic probes verify OTLP ingest availability, p99 tail latency, and zero-drop replication across four continental rings.
+
+90-DAY AVAILABILITY
+
+99.998%
+
+### Zero regional outages
+
+Measured over 2.6M synthetic OTLP probes.
+
+MEDIAN EDGE P99
+
+0.74 ms
+
+### Sub-millisecond ingest
+
+Weighted across Americas, EU, APAC, and LATAM.
+
+## 24-hour regional latency telemetry
+
+Interactive 24-hour regional latency chart (fetches /assets/telemetry.json). Enable JavaScript to inspect per-PoP curves.
+
+EDGE POP DIRECTORY (14 PRIMARY CLUSTERS)
+
+## Filter edge PoPs by continent
+
+- IAD-01
+
+  Ashburn, Virginia
+
+  Americas
+
+  p99 0.61 ms
+
+  1.14M /s
+
+  99.999% OK
+- FRA-02
+
+  Frankfurt, Germany
+
+  Europe
+
+  p99 0.67 ms
+
+  980k /s
+
+  99.999% OK
+- NRT-01
+
+  Tokyo, Japan
+
+  APAC
+
+  p99 0.88 ms
+
+  860k /s
+
+  99.997% OK
+- SJC-01
+
+  San Jose, California
+
+  Americas
+
+  p99 0.69 ms
+
+  740k /s
+
+  99.999% OK
+- LHR-03
+
+  London, United Kingdom
+
+  Europe
+
+  p99 0.71 ms
+
+  695k /s
+
+  99.998% OK
+- SIN-03
+
+  Singapore
+
+  APAC
+
+  p99 0.83 ms
+
+  620k /s
+
+  99.998% OK
+- ORD-02
+
+  Chicago, Illinois
+
+  Americas
+
+  p99 0.74 ms
+
+  510k /s
+
+  99.998% OK
+- AMS-01
+
+  Amsterdam, Netherlands
+
+  Europe
+
+  p99 0.68 ms
+
+  585k /s
+
+  99.999% OK
+- SYD-02
+
+  Sydney, Australia
+
+  APAC
+
+  p99 0.94 ms
+
+  390k /s
+
+  99.996% OK
+- GRU-01
+
+  Sao Paulo, Brazil
+
+  LATAM
+
+  p99 0.99 ms
+
+  410k /s
+
+  99.995% OK
+- DFW-01
+
+  Dallas, Texas
+
+  Americas
+
+  p99 0.72 ms
+
+  460k /s
+
+  99.999% OK
+- CDG-02
+
+  Paris, France
+
+  Europe
+
+  p99 0.70 ms
+
+  490k /s
+
+  99.998% OK
+- ICN-01
+
+  Seoul, South Korea
+
+  APAC
+
+  p99 0.87 ms
+
+  430k /s
+
+  99.997% OK
+- SCL-01
+
+  Santiago, Chile
+
+  LATAM
+
+  p99 1.04 ms
+
+  240k /s
+
+  99.994% OK
+
+PROACTIVE INCIDENT NOTIFICATIONS
+
+## Subscribe to real-time PoP alerts
+
+### Zero-noise SLA threshold alerts
+
+Receive immediate webhook or email notices whenever synthetic probe p99 exceeds SLA thresholds or a regional maintenance window opens.
+
+On-call email or PagerDuty address
+
+Notification scope
+
+Major outages only
+
+Degraded latency & outages
+
+All incidents + maintenance windows
+
+Include weekly regional p99 latency digest
+
+<!-- /changelog/index.html.md -->
+
+# SDK Quickstart & Release Changelog
+
+SDK QUICKSTART & RELEASE TIMELINE
+
+# Deploy the collector and track every release
+
+Copy verified install commands below or read the machine-readable Markdown twins emitted via llms.txt.
+
+```
+curl -fsSL https://get.prism.example/agent.sh | sh
+```
+
+```
+npm i @prism-metrics/otel-edge
+```
+
+```
+prism trace tail --pop fra-02 --p99-over 2ms
+```
+
+## Recent platform releases
+
+- v2.8.0 · Collector · 2026-12-04
+
+  -34% ingest p99 latency
+
+  ### Zero-copy io_uring OTLP ingest ring buffer
+
+  Replaced per-batch protobuf allocation with pre-registered kernel ring buffers across all 42 edge PoPs, cutting ingest p99 tail spikes under burst traffic.
+- v2.7.4 · SDK · 2026-11-21
+
+  \< 18 us per span export
+
+  ### W3C Trace Context v2 baggage propagation in Edge SDK
+
+  Added deterministic baggage redaction rules and zero-allocation header parsing for Cloudflare Workers, Deno Deploy, and Fastly Compute runtimes.
+- v2.7.0 · Query · 2026-11-08
+
+  11x faster tag lookups
+
+  ### TraceQL columnar bloom filters for high-cardinality tags
+
+  Indexed tenant_id, request_id, and build_sha attributes in bloom blocks so needle-in-a-haystack trace lookups return in sub-second time across 30-day windows.
+- v2.6.2 · Agent · 2026-10-25
+
+  4.2 MB static RSS
+
+  ### eBPF TLS 1.3 uprobes for Rust and Go HTTP/2 clients
+
+  Automatic outbound span synthesis without code instrumentation on Linux 5.15+ kernels, preserving 4.2 MB resident memory footprint.
+- v2.6.0 · Collector · 2026-10-10
+
+  100% regional isolation
+
+  ### Sovereign EU-only trace pinning for Frankfurt and Amsterdam
+
+  Workspaces with EU residency enabled now enforce hardware-isolated ingestion and Parquet cold storage solely inside FRA-02 and AMS-01.
+- v2.5.1 · Query · 2026-09-28
+
+  -71% alert noise
+
+  ### Adaptive anomaly baselines with seasonal drift detection
+
+  Replaced static p99 alert thresholds with rolling 14-day quantile envelopes that ignore weekday deploy cycles while firing within 15 seconds on real regressions.
+- v2.5.0 · SDK · 2026-09-12
+
+  Native AI gateway spans
+
+  ### Streaming LLM token latency spans for inference gateways
+
+  First-class TTFT (time-to-first-token) and inter-token latency histograms built directly into @prism-metrics/otel-edge with automatic model attribution.
+
+AI-NATIVE DOCUMENTATION · LLMS.TXT ENABLED
+
+## Every Prism docs page ships with a clean Markdown twin
+
+Point coding agents directly at /llms.txt or /changelog/index.html.md for deterministic, zero-JavaScript ingestion of SDK flags and release notes.
+
+[Inspect live PoP status](</examples/prism-metrics/status>)

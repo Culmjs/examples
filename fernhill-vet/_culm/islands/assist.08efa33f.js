@@ -1,0 +1,1 @@
+function n(t){t.addEventListener("culm-act",e=>{e.detail.name==="bookVisit"&&(document.dispatchEvent(new CustomEvent("fernhill-book",{cancelable:!0,detail:e.detail}))||e.preventDefault())})}export{n as default};

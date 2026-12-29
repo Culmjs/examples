@@ -1,0 +1,281 @@
+# Systems Summit '27
+
+<!-- /index.html.md -->
+
+# Distributed Systems & Compilers, Amsterdam (May 19–21)
+
+AMSTERDAM · MAY 19–21, 2027 · BEURS VAN BERLAGE
+
+# Consensus at Scale. Compilers Without Compromise.
+
+Three days of peer-reviewed engineering talks and bare-metal workshops for teams building consensus engines, optimizing compilers, NVMe storage, and runtimes.
+
+[Register Summit Pass](</examples/forum-summit/register>) [Explore 14 Talks](</examples/forum-summit/schedule>) [Workshop Matrix](</examples/forum-summit/workshops>)
+
+14
+
+PEER TALKS
+
+04
+
+HANDS-ON LABS
+
+420
+
+ATTENDEE CAP
+
+03
+
+AMSTERDAM DAYS
+
+KEYNOTE SPEC // QUORUM + SSA LOWERING
+
+EPOCH 27 · AMSTERDAM
+
+```
+pass @quorum(%ep: i64, %log: !ring) {
+  %s = egraph.sat %log { smt=alive2 }
+  return %s : commit_fence(seq_cst)
+}
+```
+
+TECHNICAL ARCHITECTURE // VERIFIED COMPILER & QUORUM PIPELINE
+
+## From Frontend AST to Replicated Machine Code
+
+Every Summit track connects formal verification, intermediate representations, and fault-tolerant systems engineering across one end-to-end compilation and replication pipeline.
+
+LIVE DESK TELEMETRY // WEBMCP READ TOOL
+
+## Live Workshop Seats
+
+Pull real-time Amsterdam lab seat counts directly from the registration desk. Agents can invoke check_workshop_seats to read the live availability text.
+
+Live content: workshopseats
+
+FOUR ENGINEERING TRACKS
+
+## Production Internals Only
+
+TRACK 01 // CONSENSUS & FORMAL SPECS
+
+### Replication, Quorums & TLA+
+
+Deterministic fault-injection harnesses, leaderless witness reads, and executable state machines extracted directly from verified specs.
+
+TRACK 02 // OPTIMIZING COMPILERS
+
+### E-Graphs, MLIR & SSA Backends
+
+Equality saturation under register pressure, linear-time SSA allocation, polyhedral tiling, and SMT translation validation.
+
+TRACK 03 // STORAGE ENGINES
+
+### ZNS NVMe, io_uring & Disaggregated LSM
+
+Bypassing kernel page-cache jitter with polled rings, stateless object-store compaction, and serializable MVCC snapshots.
+
+TRACK 04 // KERNELS & RUNTIMES
+
+### Wasm Components, NUMA & eBPF
+
+Zero-copy WebAssembly canonical ABI boundaries, cache-aware work stealing, and abstract interpretation in the Linux eBPF verifier.
+
+<!-- /schedule/index.html.md -->
+
+# Technical Program & Track Schedule
+
+MAY 19–21, 2027 · 14 PEER-REVIEWED SESSIONS · BEURS VAN BERLAGE
+
+Filter talks by systems track, step through 4-talk schedule windows, or load additional sessions. Every control is exposed as a WebMCP page tool.
+
+- T-01 CONSENSUS Day 1 · 09:30 CET Main Hall A
+
+  ## Deterministic Simulation Testing for Multi-Region Raft Clusters
+
+  Dr. Anke Lindeman · TU Delft
+
+  How fault-injected event loops find split-brain election bugs in minutes instead of years of production telemetry.
+- T-02 COMPILERS Day 1 · 10:30 CET Main Hall A
+
+  ## E-Graphs Beyond Rewrite Rules: Extraction Under Register Pressure
+
+  Prof. Henrik Voss · ETH Zurich
+
+  Joint instruction selection and live-range cost modelling inside equality saturation for SIMD and GPU backends.
+- T-03 STORAGE Day 1 · 11:45 CET Hall B · Exchange
+
+  ## Sub-Millisecond Tail Latency on ZNS NVMe with io_uring Polling
+
+  Maren Koster · Amsterdam Systems Lab
+
+  Eliminating kernel page-cache jitter and write amplification using zone-append queues and lockless ring buffers.
+- T-04 RUNTIME Day 1 · 13:30 CET Main Hall A
+
+  ## Zero-Copy IPC Across Sandboxed WebAssembly Component Boundaries
+
+  Tariq Al-Mansoor · Bytecode Foundry
+
+  Designing linear-memory canonical ABI fast paths that avoid marshalling overhead in multi-tenant edge workers.
+- T-05 CONSENSUS Day 1 · 15:00 CET Main Hall A
+
+  ## Leaderless Quorum Reads Without Synchronized Atomic Clocks
+
+  Nadia Benali · INRIA Paris
+
+  Hybrid logical clocks and witness quorums that cut cross-Atlantic read latency in half while keeping linearizability.
+- T-06 COMPILERS Day 1 · 16:15 CET Hall B · Exchange
+
+  ## Linear-Time SSA Register Allocation with Rematerialization
+
+  Soren Dalgaard · Aarhus Compilers
+
+  Why baseline JITs can match 96% of graph-coloring throughput at one-tenth the compile time using SSA tree scans.
+- T-07 STORAGE Day 2 · 09:30 CET Hall B · Exchange
+
+  ## Disaggregated LSM Compaction on Object Storage Without Coordinator Locks
+
+  Kenji Takahashi · Kyoto Data Systems
+
+  Stateless compaction workers coordinated purely via conditional PUT manifests and epoch-fenced SSTable leases.
+- T-08 RUNTIME Day 2 · 10:45 CET Main Hall A
+
+  ## Work-Stealing Schedulers Aware of NUMA Caches and Tail-Latency SLOs
+
+  Claire Okafor · Imperial Systems Group
+
+  Replacing blind LIFO stealing with cache-topology budgets that keep p99 RPC latency flat under bursty load.
+- T-09 CONSENSUS Day 2 · 13:30 CET Main Hall A
+
+  ## Formal TLA+ Proofs That Compile Directly to Production State Machines
+
+  Lukas Novak · Prague Distributed
+
+  Bridging specification drift by extracting Rust transition tables and invariant assertions from verified specs.
+- T-10 COMPILERS Day 2 · 15:00 CET Hall B · Exchange
+
+  ## Progressive MLIR Dialects for Verified Polyhedral Loop Transformations
+
+  Elena Petrova · Munich Compiler Lab
+
+  Composable affine tiling, vectorization, and translation validation with automated SMT equivalence checks.
+- T-11 STORAGE Day 2 · 16:30 CET Hall B · Exchange
+
+  ## Serializable MVCC Snapshots Across Sharded Write-Ahead Logs
+
+  David Lindholm · Stockholm DB
+
+  Tracking causal commit watermarks across 128 shards without blocking concurrent point-in-time analytical scans.
+- T-12 RUNTIME Day 3 · 09:30 CET Main Hall A
+
+  ## Abstract Interpretation Inside the Linux eBPF Kernel Verifier
+
+  Priya Nair · Kernel Tooling Collective
+
+  Taming path explosion and proving pointer-arithmetic bounds for complex XDP packet-steering programs.
+- T-13 COMPILERS Day 3 · 11:00 CET Main Hall A
+
+  ## Deoptimization Metadata Compression for Tiered Dynamic Language JITs
+
+  Mateo Rios · Barcelona VM Lab
+
+  Cutting on-stack-replacement frame tables by 68% while preserving exact source-level debugging and profiling.
+- T-14 CONSENSUS Day 3 · 14:00 CET Main Hall A
+
+  ## Closing Keynote: Reconfiguring Byzantine Quorums Under Network Partitions
+
+  Prof. Willem van der Berg · Vrije Universiteit Amsterdam
+
+  Safe membership change protocols that preserve liveness and finality across asynchronous WAN heal events.
+
+<!-- /workshops/index.html.md -->
+
+# Hands-On Systems Workshops
+
+BARE-METAL LABS · 24–36 SEATS PER ROOM · BEURS VAN BERLAGE
+
+# Interactive Track Seat Matrix & Labs
+
+Inspect live seat occupancy per track in the kept Track Seat Matrix island, or launch the Prerequisite Check modal to verify your local compiler and kernel environment.
+
+[Register Lab Seat](</examples/forum-summit/register>)
+
+## Track Seat Matrix (Live Island · fetch: self)
+
+WEBMCP ACTS // selectWorkshop · queryWorkshopMatrix
+
+LAB-01: Deterministic Raft & Paxos Simulation (1 seat)
+
+EUR 290 lab total (EUR 290/seat · 7 of 32 seats open)
+
+Prerequisites: Rust 1.85+ or Go 1.24+; familiarity with replicated state machines
+
+May 19 · 14:00–17:30 CET · Lab 2.04 · Beurs van Berlage · Dr. Anke Lindeman (TU Delft)
+
+LAB-01 // CONSENSUS · MAY 19
+
+### Deterministic Raft & Paxos Simulation
+
+Build a seeded network simulator that injects asymmetric partitions, disk fsync drops, and clock skew to catch election safety violations in milliseconds.
+
+LAB-02 // COMPILERS · MAY 20
+
+### Equality Saturation & E-Graph Compilers
+
+Implement an egglog optimizer for vector arithmetic, encode register-pressure cost functions, and verify rewrites with automated SMT checks.
+
+LAB-03 // STORAGE · MAY 20
+
+### Zero-Copy io_uring NVMe Storage Engine
+
+Write an append-only key-value store using registered buffers, SQPOLL submission rings, and direct block-aligned reads on NVMe loaner hardware.
+
+LAB-04 // RUNTIME · MAY 21
+
+### Cranelift & WebAssembly Component JITs
+
+Lower Wasm IR into Cranelift CLIF, inspect generated x86-64/ARM64 machine code, and benchmark zero-copy host-guest component calls.
+
+<!-- /register/index.html.md -->
+
+# Pass Registration & Dietary Preferences
+
+AMSTERDAM PASS DESK · MAY 19–21, 2027 · VISITOR-CONFIRMED WEBMCP
+
+# Register Your Summit Pass
+
+Reserve individual or team conference passes with optional workshop seating. Agent registrations validate every field and pause for explicit visitor confirmation before submitting.
+
+## Conference & Workshop Pass
+
+All passes include three days of technical sessions, proceedings access, and Amsterdam evening reception. Group bookings support 1 to 10 seats.
+
+Conference Pass Tier
+
+Hands-On Workshop Add-On (Optional)
+
+Arrival Date (May 19–21)
+
+Group Seats (1–10)
+
+Lead Attendee Name
+
+Work or Academic Email
+
+## Dietary & Catering Preferences
+
+Submitted directly by visitors via radio and checkbox controls. By design, this static preference form is excluded from WebMCP agent tools.
+
+Beurs van Berlage Catering Preference
+
+Standard Seasonal Dutch Lunch
+
+Vegetarian Menu
+
+Plant-Based / Vegan Menu
+
+Halal / Kosher Sealed Meal
+
+Reserve bound printed proceedings & quiet-room lanyard
+
+Registered Attendee Email

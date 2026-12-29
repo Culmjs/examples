@@ -1,0 +1,1 @@
+function r(n){for(const t of n.querySelectorAll("input[type=range]")){const o=t.closest("div").querySelector("p"),e=()=>o.textContent=t.value+"%";t.addEventListener("input",e),e()}}export{r as default};

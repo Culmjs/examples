@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voya — Curated Coastal Itineraries &amp; Stay Planner</title>
+    <link rel="icon" type="image/svg+xml" href="/examples/atelier-concierge/favicon.svg" />
+    <link rel="stylesheet" href="/examples/atelier-concierge/styles.css" />
+    <script type="module" src="/examples/atelier-concierge/app.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10.25" stroke="currentColor" stroke-width="1.5" />
+              <path d="M12 4.5L14.4 10.6L12 19.5L9.6 10.6L12 4.5Z" fill="#C66B3D" />
+              <circle cx="12" cy="12" r="1.6" fill="#FBF8F2" />
+            </svg>
+          </span>
+          <div class="brand-copy">
+            <span class="brand-name">Voya</span>
+            <span class="brand-sub">Mediterranean Coastal Concierge</span>
+          </div>
+        </div>
+
+        <nav class="profile-switcher" aria-label="Culm Surface layout profile">
+          <button type="button" class="profile-btn is-active" data-layout="desktop" aria-pressed="true">
+            <span class="profile-label">Desktop</span>
+            <span class="profile-px">1200px</span>
+          </button>
+          <button type="button" class="profile-btn" data-layout="tablet" aria-pressed="false">
+            <span class="profile-label">Tablet</span>
+            <span class="profile-px">800px</span>
+          </button>
+          <button type="button" class="profile-btn" data-layout="phone" aria-pressed="false">
+            <span class="profile-label">Phone</span>
+            <span class="profile-px">390px</span>
+          </button>
+        </nav>
+
+        <div class="runtime-strip" aria-label="Client surface status">
+          <span class="status-pill" id="pill-engine">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="engine-state">Loading client.js…</span>
+          </span>
+          <span class="status-pill status-pill-quiet" id="pill-csp">CSP: style-src 'self'</span>
+          <button type="button" class="ghost-btn" id="btn-jump-lab">Surface Lab</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="composer" aria-label="Itinerary composer">
+        <section class="composer-block">
+          <h2 class="composer-heading">Compose your voyage</h2>
+          <p class="composer-lead">
+            Choose a coastline and pace. Your itinerary streams live into a sandboxed Culm Surface right in your browser.
+          </p>
+
+          <div class="control-group">
+            <span class="control-label">Coastline</span>
+            <div class="dest-list" id="dest-picker" role="radiogroup" aria-label="Coastline destination">
+              <button type="button" class="dest-card is-selected" data-dest="cyclades" role="radio" aria-checked="true">
+                <span class="dest-title">Cyclades</span>
+                <span class="dest-region">Sifnos &amp; Santorini</span>
+              </button>
+              <button type="button" class="dest-card" data-dest="italia" role="radio" aria-checked="false">
+                <span class="dest-title">Italian Riviera</span>
+                <span class="dest-region">Liguria &amp; Venetian Lagoon</span>
+              </button>
+              <button type="button" class="dest-card" data-dest="catalonia" role="radio" aria-checked="false">
+                <span class="dest-title">Catalan Coast</span>
+                <span class="dest-region">Barcelona &amp; Costa Brava</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Curatorial pace</span>
+            <div class="vibe-list" id="vibe-picker" role="radiogroup" aria-label="Travel pace">
+              <button type="button" class="vibe-pill is-selected" data-vibe="slow" role="radio" aria-checked="true">Slow Coastal</button>
+              <button type="button" class="vibe-pill" data-vibe="culinary" role="radio" aria-checked="false">Culinary &amp; Wine</button>
+              <button type="button" class="vibe-pill" data-vibe="craft" role="radio" aria-checked="false">Architecture &amp; Craft</button>
+            </div>
+          </div>
+
+          <div class="stepper-row">
+            <div class="stepper">
+              <span class="control-label">Nights</span>
+              <div class="stepper-controls">
+                <button type="button" class="step-btn" id="nights-dec" aria-label="Decrease nights">−</button>
+                <span class="step-val" id="nights-val">6</span>
+                <button type="button" class="step-btn" id="nights-inc" aria-label="Increase nights">+</button>
+              </div>
+            </div>
+            <div class="stepper">
+              <span class="control-label">Guests</span>
+              <div class="stepper-controls">
+                <button type="button" class="step-btn" id="guests-dec" aria-label="Decrease guests">−</button>
+                <span class="step-val" id="guests-val">2</span>
+                <button type="button" class="step-btn" id="guests-inc" aria-label="Increase guests">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="primary-btn" id="btn-compose">
+            Stream Fresh Itinerary
+          </button>
+        </section>
+
+        <section class="composer-block dossier-card" aria-label="Live concierge shortlist">
+          <div class="dossier-head">
+            <h3 class="dossier-title">Guest Dossier</h3>
+            <span class="dossier-badge" id="dossier-rev">rev 0 · v1</span>
+          </div>
+          <dl class="dossier-list">
+            <div class="dossier-row">
+              <dt>Shortlisted stay</dt>
+              <dd id="dossier-stay">Kyanthi Steps Suites</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Confirmed stops</dt>
+              <dd id="dossier-stops">2 of 4 stops</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Pinned moments</dt>
+              <dd id="dossier-moments">1 pinned</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Inquiry status</dt>
+              <dd id="dossier-booking">Awaiting request</dd>
+            </div>
+          </dl>
+          <div class="toast-slot" id="action-banner" hidden></div>
+        </section>
+      </aside>
+
+      <main class="stage-column">
+        <section class="stage-chrome" aria-label="Generated Culm Surface preview">
+          <div class="stage-bar">
+            <div class="stage-meta">
+              <span class="stage-title" id="stage-label">Active Surface · Desktop Profile (1200px)</span>
+              <span class="stage-metric" id="stage-vw">12vw → 144px</span>
+              <span class="stage-metric" id="stage-budget">0 / 160 els · depth 0 / 8</span>
+            </div>
+          </div>
+
+          <div class="stage-viewport-wrap" data-layout="desktop" id="stage-wrap">
+            <div class="surface-frame" id="surface-frame">
+              <div id="surface-host" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="lab-panel" id="surface-lab" aria-label="Culm Surface client-mode telemetry">
+          <div class="lab-header">
+            <div>
+              <h2 class="lab-heading">Client-Mode Surface Inspector</h2>
+              <p class="lab-sub">
+                Live telemetry from <code>@culmjs/surface/client</code> + <code>@culmjs/surface/mount</code> under strict CSP.
+              </p>
+            </div>
+            <div class="lab-tabs" role="tablist">
+              <button type="button" class="lab-tab is-active" role="tab" aria-selected="true" data-tab="telemetry">
+                Stream, Bundles &amp; vw→px
+              </button>
+              <button type="button" class="lab-tab" role="tab" aria-selected="false" data-tab="events">
+                onAction &amp; CSP Log <span class="tab-count" id="event-count">0</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lab-pane" id="pane-telemetry" role="tabpanel">
+            <div class="telemetry-grid" id="telemetry-cards"></div>
+            <div class="vw-compare" id="vw-compare"></div>
+          </div>
+
+          <div class="lab-pane" id="pane-events" role="tabpanel" hidden>
+            <div class="csp-banner" id="csp-report"></div>
+            <ol class="event-log" id="event-log"></ol>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,442 @@
+# Beacon Cloud
+
+<!-- /index.html.md -->
+
+# Beacon Cloud — Support Desk & Incident Portal
+
+ALL CORE REGIONS OPERATIONAL · 99.994% 30D
+
+# Beacon Cloud Support Desk & Incident Portal
+
+Query live regional control-plane telemetry, filter 14 runnable CLI runbooks, inspect latency waterfalls, and file priority engineering tickets — built for SREs and WebMCP agents.
+
+[Open Trace Inspector](</examples/beacon-support/inspect>) [Submit Incident Ticket](</examples/beacon-support/tickets>) [Browse 14 Runbooks](</examples/beacon-support/guides>)
+
+CONTROL PLANE SNAPSHOT
+
+WebMCP v1
+
+30D UPTIME
+
+99.99%
+
+GLOBAL P95
+
+24 ms
+
+EDGE POPS
+
+42 PoPs
+
+AGENT TOOLS
+
+19 Live
+
+Advisory: eu-west-1 Postgres pooler monitoring (trc_9f4a21)
+
+LIVE TELEMETRY · GET /API/STATUS
+
+## Regional Control-Plane Probe
+
+Run an on-demand status sweep across all four Beacon Cloud regions. Exposed to WebMCP agents as check_region_status (returns: text).
+
+Live content: statusApi
+
+CORE CONTROL PLANE & DATA SERVICES
+
+## Service Health Matrix
+
+Rolling 30-day availability · 60s probe cadence
+
+- svc-edge-gw Operational
+
+  ### Edge Gateway & Anycast TLS
+
+  HTTP/3 QUIC and mTLS termination healthy across all edge PoPs.
+
+  99.998% uptime P95 19 ms
+- svc-pg-pool Operational
+
+  ### Managed Postgres Clusters
+
+  PgBouncer transaction poolers running at 41% peak headroom.
+
+  99.992% uptime P95 31 ms
+- svc-obj-store Operational
+
+  ### Object Storage & Presigned CDN
+
+  S3-compatible PUT/GET replication lag below 120 ms.
+
+  99.999% uptime P95 44 ms
+- svc-workers Operational
+
+  ### Worker Isolate Runtime
+
+  Median cold start 3.8 ms; isolate memory reclamation nominal.
+
+  99.995% uptime P95 14 ms
+- svc-iam-oidc Operational
+
+  ### Auth, OIDC & Workload IAM
+
+  JWKS signing keys rotated on schedule with zero validation errors.
+
+  99.997% uptime P95 22 ms
+- svc-otel-ingest Operational
+
+  ### Observability & Trace Ingest
+
+  OTLP gRPC pipeline ingesting 2.1M spans/sec with zero backpressure.
+
+  99.984% uptime P95 58 ms
+
+QUICK DIAGNOSTIC LAUNCHER
+
+### Latency & Error Trace Analyzer
+
+Filter live /api/incidents spans by region, latency threshold, and 5xx state via our kept diagnostic island.
+
+[Launch Trace Inspector](</examples/beacon-support/inspect>)
+
+### CLI Runbooks & Knowledge Base
+
+14 tagged troubleshooting guides across Networking, Database, Auth & Workers with copyable Beacon CLI snippets.
+
+[Open Knowledge Base](</examples/beacon-support/guides>)
+
+### Priority Incident Ticket Desk
+
+File a SEV-1 through SEV-4 support ticket with validated account ID, region, severity, and visitor confirmation.
+
+[File Incident Ticket](</examples/beacon-support/tickets>)
+
+ON-CALL ESCALATION & MODAL ISOLATION
+
+On-Call P1 Escalation Drawer & Live SRE Bridge
+
+Opening this drawer dynamically registers the toggle_oncall_paging WebMCP tool without requiring a viewport resize. Use it during confirmed SEV-1 outages to arm the live SRE war-room banner.
+
+Bridge ID: warroom-eu-us-01 · Target response \<= 15m
+
+<!-- /guides/index.html.md -->
+
+# Knowledge Base & CLI Runbooks — Beacon Cloud
+
+KNOWLEDGE BASE · 14 RUNBOOKS · LLMS.TXT TWIN
+
+# Troubleshooting Guides & CLI Runbooks
+
+Filter 14 operational runbooks by cloud domain, step through pinned incident playbooks, or copy verified Beacon CLI diagnostics directly to your terminal.
+
+PINNED INCIDENT PLAYBOOKS
+
+## Rapid Response Deck
+
+- PB-01 · database · eu-west-1 3 min execution
+
+  ### EU-West Postgres Pooler Failover Runbook
+
+  Shift read traffic to warm standby poolers and drain long-running queries when slot utilization crosses 85%.
+
+  ```
+  beacon db failover --cluster pg-prod-eu1 --mode graceful
+  ```
+- PB-02 · networking · global 2 min execution
+
+  ### Edge Gateway 502/504 Origin Circuit-Breaker Reset
+
+  Inspect unhealthy origin health-check probes and flush stale edge retry timers across affected Anycast PoPs.
+
+  ```
+  beacon edge origins reset --pool api-origin-v2 --verify
+  ```
+- PB-03 · auth · global 1 min execution
+
+  ### Emergency API Token Mass Revocation
+
+  Invalidate compromised service credentials globally and emit a signed audit transcript for security compliance.
+
+  ```
+  beacon iam token revoke-scope --env production --confirm
+  ```
+- PB-04 · workers · us-east-1 4 min execution
+
+  ### Worker Isolate Cold-Start & Queue Backpressure Relief
+
+  Pre-warm edge isolate pools and throttle DLQ redelivery while downstream database connections recover.
+
+  ```
+  beacon workers scale --service webhook-ingest --min-warm 24
+  ```
+
+## Knowledge Base Runbooks
+
+- KB-101 · Networking SEV-1 / SEV-2 · 4 min
+
+  ### Diagnose TLS 1.3 handshake timeouts on Edge Gateway
+
+  Verify SNI certificate chain ordering, OCSP stapling freshness, and regional PoP fallback when clients report TLS alert 40 or 525.
+
+  ```
+  beacon net tls-probe --host api.example.dev --region eu-west-1 --trace
+  ```
+
+  Verified 2026-12-09
+- KB-102 · Networking SEV-2 · 5 min
+
+  ### Verify BGP Anycast failover and route convergence
+
+  Inspect prefix withdrawal timing and traceroute paths across Beacon edge PoPs during scheduled carrier drains.
+
+  ```
+  beacon net anycast-status --prefix 198.51.100.0/24 --verbose
+  ```
+
+  Verified 2026-12-08
+- KB-103 · Networking SEV-3 · 3 min
+
+  ### Tune WebSocket idle keepalive timeouts behind Edge Proxy
+
+  Prevent unexpected code 1006 disconnects by aligning application ping frames with the 90-second edge idle window.
+
+  ```
+  beacon edge config set --ws-ping-interval 30s --ws-idle-timeout 120s
+  ```
+
+  Verified 2026-12-06
+- KB-104 · Networking SEV-2 · 6 min
+
+  ### Debug PrivateLink VPC peering DNS split-horizon resolution
+
+  Confirm internal .beacon.internal CNAME forwarding rules and security-group egress on TCP/UDP port 53.
+
+  ```
+  beacon net dns-check --vpc vpc-09ab4f --record db.prod.beacon.internal
+  ```
+
+  Verified 2026-12-04
+- KB-201 · Database SEV-1 · 5 min
+
+  ### Resolve Managed Postgres connection pool saturation (53300)
+
+  Identify idle-in-transaction sessions exhausting PgBouncer slots and switch serverless workers to transaction pooling mode.
+
+  ```
+  beacon db pool-stats --cluster pg-prod-eu1 --top-waiters 10
+  ```
+
+  Verified 2026-12-10
+- KB-202 · Database SEV-2 · 6 min
+
+  ### Investigate read-replica WAL replication lag spikes
+
+  Correlate bulk VACUUM or large analytical joins with WAL replay delay and configure max_standby_streaming_delay safely.
+
+  ```
+  beacon db repl-lag --cluster pg-prod-us1 --window 30m
+  ```
+
+  Verified 2026-12-09
+- KB-203 · Database SEV-3 · 7 min
+
+  ### Run zero-downtime schema migrations without lock queues
+
+  Use lock_timeout guards, CONCURRENTLY index builds, and two-phase column drops to avoid blocking live traffic.
+
+  ```
+  beacon db migrate --cluster pg-prod-us1 --lock-timeout 2s --dry-run
+  ```
+
+  Verified 2026-12-07
+- KB-204 · Database SEV-1 · 4 min
+
+  ### Execute point-in-time recovery (PITR) to an isolated branch
+
+  Clone a production Postgres cluster to an exact UTC second before destructive DML to extract or verify table rows.
+
+  ```
+  beacon db restore --source pg-prod-eu1 --target pg-pitr-verify --at 2026-12-10T11:42:00Z
+  ```
+
+  Verified 2026-12-05
+- KB-301 · Auth & IAM SEV-2 · 4 min
+
+  ### Fix OIDC JWT clock-skew and nbf validation rejections
+
+  Inspect token iat/nbf claims against Beacon NTP drift thresholds and allow a bounded 30-second leeway on custom verifiers.
+
+  ```
+  beacon iam verify-jwt --issuer https://auth.beacon.example --leeway 30s
+  ```
+
+  Verified 2026-12-09
+- KB-302 · Auth & IAM SEV-3 · 5 min
+
+  ### Rotate short-lived workload identity credentials zero-downtime
+
+  Configure dual-key JWKS overlap windows so Kubernetes and Worker workloads refresh OIDC tokens without 401 bursts.
+
+  ```
+  beacon iam keys rotate --pool prod-workers --overlap 15m
+  ```
+
+  Verified 2026-12-06
+- KB-303 · Auth & IAM SEV-1 · 3 min
+
+  ### Audit and revoke compromised scoped API tokens immediately
+
+  Query recent edge authorization logs by token prefix, revoke globally across all PoPs within 500 ms, and export an audit bundle.
+
+  ```
+  beacon iam token revoke --prefix bcn_live_9f --export-audit ./revoke-log.json
+  ```
+
+  Verified 2026-12-08
+- KB-401 · Workers SEV-2 · 5 min
+
+  ### Diagnose Worker isolate memory ceiling exceeded (ERR_MEM_128)
+
+  Stream large response payloads instead of buffering entire blobs in heap memory, and inspect isolate V8 heap snapshots.
+
+  ```
+  beacon workers heap-profile --service billing-hook --region us-east-1
+  ```
+
+  Verified 2026-12-10
+- KB-402 · Workers SEV-2 · 4 min
+
+  ### Replay durable queue dead-letter batches safely with idempotency
+
+  Filter poison messages out of a DLQ by error code, rate-limit replay throughput, and verify consumer idempotency keys.
+
+  ```
+  beacon queues dlq replay --queue webhook-dispatch --rate 50/s --dry-run
+  ```
+
+  Verified 2026-12-07
+- KB-403 · Workers SEV-3 · 4 min
+
+  ### Pin outbound mTLS client certificates for upstream partner APIs
+
+  Bind an encrypted client certificate bundle to a Worker egress policy and test mutual TLS handshake negotiation.
+
+  ```
+  beacon workers mtls test --service settlements-egress --cert-id cert_44b2
+  ```
+
+  Verified 2026-12-03
+
+BEACON CLI · COPYABLE DIAGNOSTIC BUNDLES
+
+## Diagnostic CLI Bundles
+
+### Capture Regional Trace & TLS Bundle
+
+```
+# Export live 5xx traces and TLS handshake logs
+beacon login --sso --org prod-core
+beacon trace export \
+  --region eu-west-1 \
+  --min-latency 250ms \
+  --status 5xx \
+  --out ./beacon-diag-bundle.json
+```
+
+### Inspect Postgres Pooler & Lock Tree
+
+````
+# Inspect PgBouncer waiters & blocking PIDs (use ```json output)
+beacon db pool-stats --cluster pg-prod-eu1 --format json
+beacon db locks --cluster pg-prod-eu1 \
+  --min-age 5s \
+  --terminate-idle-tx=false
+````
+
+<!-- /inspect/index.html.md -->
+
+# Live Trace & Log Inspector — Beacon Cloud
+
+DIAGNOSTIC ISLAND
+
+# Live Log & Latency Trace Inspector
+
+Hydrates over preserved Culm fallback markup (#w-\* hooks), fetches live telemetry from /api/incidents under connect-src 'self', and exposes typed analyze_traces and inspect_trace_id WebMCP acts.
+
+READY TO HYDRATE · /API/INCIDENTS TRACE STREAM
+
+Region: all · Threshold: >= 0 ms
+
+Interactive region, latency, and error-only filters mount here.
+
+P50 LATENCY
+
+42 ms
+
+P95 LATENCY
+
+388 ms
+
+5XX ERROR RATE
+
+25.0%
+
+MATCHED SPANS
+
+8
+
+Enable JavaScript to stream live request waterfall spans from /api/incidents.
+
+```
+Select any trace row or invoke inspect_trace_id to view span breakdown.
+```
+
+## Trace API Query
+
+```
+curl -sS 'http://localhost:4310/api/incidents?region=eu-west-1&minLatencyMs=200' | jq '.traces[] | {id, service, latencyMs, status}'
+```
+
+<!-- /tickets/index.html.md -->
+
+# Submit an Incident Ticket — Beacon Cloud
+
+INCIDENT DESK · POST /API/TICKETS · CONFIRM: VISITOR
+
+# Submit an Engineering Incident Ticket
+
+Structured intake routed directly to regional Beacon Cloud SREs. When invoked by a WebMCP agent, inputs are validated upfront and queued for explicit visitor confirmation before dispatch.
+
+## Incident Details
+
+Beacon Account ID
+
+On-Call Engineer Email
+
+Affected Cloud Region
+
+Incident Severity & SLA Tier
+
+Incident Start Date (UTC)
+
+Incident Summary
+
+Trace IDs & Reproduction Notes (Optional)
+
+ENTERPRISE RESPONSE COMMITMENTS
+
+## Target Initial Engineering Response
+
+SEV-1 · Critical Outage \<= 15 min · 24x7
+
+SEV-2 · Major Degradation \<= 1 hour · 24x7
+
+SEV-3 · Partial Impact \<= 4 business hrs
+
+SEV-4 · Technical Guidance \<= 24 business hrs
+
+## Live Ticket Queue
+
+Queries GET /api/tickets live (WebMCP tool: list_recent_tickets).
+
+Live content: ticketsListApi

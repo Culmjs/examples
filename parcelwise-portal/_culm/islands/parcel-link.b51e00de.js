@@ -1,0 +1,1 @@
+function o(i,a,e){const t=new URLSearchParams(location.search).get("n");/^PW-\d{4}-\d{4}$/.test(t)&&e.set("parcel",t);const n=t||e.get("parcel");n&&(i.firstElementChild.textContent=`Link to this parcel: ${location.origin}/track/?n=${n}`)}export{o as default};
