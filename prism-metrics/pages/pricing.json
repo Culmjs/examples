@@ -1,0 +1,457 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "pricing",
+  "title": "Pricing & Enterprise SLAs",
+  "navLabel": "Pricing",
+  "slug": "/pricing",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "priceroot",
+    "kind": "column",
+    "name": "Pricing page",
+    "state": [{ "name": "billing", "values": ["monthly", "annual"], "initial": "annual" }],
+    "style": {
+      "base": {
+        "padding": [48, 24, 64, 24],
+        "align": "center",
+        "gap": 48,
+        "bg": { "style": "canvas" }
+      },
+      "phone": { "padding": [28, 16, 48, 16], "gap": 36 }
+    },
+    "children": [
+      {
+        "id": "prhero",
+        "kind": "grid",
+        "name": "Pricing hero",
+        "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1120, "unit": "px" }, "gap": 24 } },
+        "children": [
+          {
+            "id": "prhcopy",
+            "kind": "column",
+            "name": "Pricing intro",
+            "style": { "base": { "gap": 12 } },
+            "children": [
+              { "id": "prey", "kind": "text", "name": "Pricing eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "TRANSPARENT TELEMETRY PRICING" }] } },
+              { "id": "prh1", "kind": "text", "name": "Pricing H1", "required": true, "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Pay for ingested spans, never for cardinality" }] }, "style": { "base": { "balance": true }, "phone": { "size": 34 } } },
+              { "id": "prlead", "kind": "text", "name": "Pricing lead", "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Unlimited seats, unlimited custom attributes, and automatic burst protection across every plan." }] } }
+            ]
+          },
+          {
+            "id": "billwrap",
+            "kind": "column",
+            "name": "Billing cadence selector",
+            "style": { "base": { "gap": 10, "align": "end", "justify": "end" }, "phone": { "align": "start" } },
+            "children": [
+              { "id": "billnote", "kind": "text", "name": "Annual discount label", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Save 20% with annual commitment" }] }, "style": { "base": { "color": { "style": "emerald" } } } },
+              {
+                "id": "billbar",
+                "kind": "row",
+                "name": "Billing toggle group",
+                "style": { "base": { "padding": 4, "gap": 4, "radius": 10, "bg": { "style": "track" } } },
+                "children": [
+                  {
+                    "id": "btnmo",
+                    "kind": "button",
+                    "name": "Monthly billing button",
+                    "props": { "label": "Monthly" },
+                    "on": [{ "on": "click", "do": { "set": "billing", "to": "monthly" } }],
+                    "style": {
+                      "base": { "padding": [10, 18, 10, 18], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "size": 14, "weight": 600, "bg": { "style": "track" }, "color": "ink", "cursor": "pointer" },
+                      "when": [{ "state": "billing", "is": "monthly", "decl": { "bg": { "style": "brand-btn" }, "color": "#ffffff" } }]
+                    }
+                  },
+                  {
+                    "id": "btnan",
+                    "kind": "button",
+                    "name": "Annual billing button",
+                    "props": { "label": "Annual (-20%)" },
+                    "on": [{ "on": "click", "do": { "set": "billing", "to": "annual" } }],
+                    "style": {
+                      "base": { "padding": [10, 18, 10, 18], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "size": 14, "weight": 600, "bg": { "style": "track" }, "color": "ink", "cursor": "pointer" },
+                      "when": [{ "state": "billing", "is": "annual", "decl": { "bg": { "style": "brand-btn" }, "color": "#ffffff" } }]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tiersgrid",
+        "kind": "grid",
+        "name": "Pricing tiers",
+        "props": { "cols": 3, "tabletCols": 1, "phoneCols": 1 },
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1120, "unit": "px" }, "gap": 20 } },
+        "children": [
+          {
+            "use": "../pieces/plan-card.json",
+            "id": "tierstarter",
+            "badge": "DEVELOPER",
+            "tier": "Starter",
+            "tagline": "For early edge workloads and staging clusters.",
+            "feat1": "25M OTLP spans / month",
+            "feat2": "14-day hot trace retention",
+            "feat3": "12 global edge PoPs",
+            "feat4": "Community Slack & GitHub support",
+            "ctalabel": "Deploy free agent",
+            "ctalink": { "page": "/changelog" },
+            "children": [
+              { "id": "stprval", "kind": "text", "name": "Starter price", "props": { "level": "p", "textStyle": "metric", "runs": [{ "text": "$0" }] } },
+              { "id": "stprunit", "kind": "text", "name": "Starter billing unit", "props": { "level": "p", "textStyle": "caption", "runs": [{ "text": "/ month forever" }] } }
+            ]
+          },
+          {
+            "use": "../pieces/plan-card.json",
+            "id": "tierpro",
+            "badge": "MOST POPULAR · ZERO-SAMPLING",
+            "tier": "Pro",
+            "tagline": "For production SaaS, APIs, and AI inference fleets.",
+            "feat1": "250M spans included ($0.80 / M extra)",
+            "feat2": "30-day hot + 180-day Parquet archive",
+            "feat3": "All 42 global edge PoPs & anomaly alerts",
+            "feat4": "SAML SSO, Terraform & Slack routing",
+            "ctalabel": "Start 14-day Pro trial",
+            "ctalink": { "page": "/status" },
+            "children": [
+              {
+                "id": "propmo",
+                "kind": "text",
+                "name": "Pro monthly price",
+                "props": { "level": "p", "textStyle": "metric", "runs": [{ "text": "$290" }] },
+                "style": { "base": { "hidden": true }, "when": [{ "state": "billing", "is": "monthly", "decl": { "hidden": false } }] }
+              },
+              {
+                "id": "propan",
+                "kind": "text",
+                "name": "Pro annual price",
+                "props": { "level": "p", "textStyle": "metric", "runs": [{ "text": "$232" }] },
+                "style": { "base": { "hidden": true }, "when": [{ "state": "billing", "is": "annual", "decl": { "hidden": false } }] }
+              },
+              { "id": "prounit", "kind": "text", "name": "Pro billing unit", "props": { "level": "p", "textStyle": "caption", "runs": [{ "text": "/ month · 250M spans" }] } }
+            ],
+            "overrides": {
+              "proot": { "style": { "base": { "border": { "width": 2, "color": "brand" } } } },
+              "pcta": { "style": { "base": { "bg": { "style": "brand-btn" }, "color": "#ffffff" }, "hover": { "bg": { "style": "brand-hover" } } } }
+            }
+          },
+          {
+            "id": "tierent",
+            "kind": "column",
+            "name": "Enterprise plan card",
+            "style": { "base": { "padding": 28, "gap": 16, "radius": 14, "bg": { "style": "panel" }, "border": { "width": 1, "color": { "style": "panel-border" } }, "shadow": { "style": "card" } } },
+            "children": [
+              {
+                "id": "enthead",
+                "kind": "column",
+                "name": "Enterprise heading",
+                "style": { "base": { "gap": 6 } },
+                "children": [
+                  { "id": "entbadge", "kind": "text", "name": "Enterprise badge", "props": { "level": "p", "runs": [{ "text": "SOVEREIGN DEDICATED" }] }, "style": { "base": { "font": "sys:mono", "size": 12, "weight": 600, "letterSpacing": 0.08, "color": "#60a5fa" } } },
+                  { "id": "enttier", "kind": "text", "name": "Enterprise title", "props": { "level": "h3", "runs": [{ "text": "Enterprise" }] }, "style": { "base": { "size": 19, "weight": 600, "color": "#f8fafc" } } },
+                  { "id": "enttag", "kind": "text", "name": "Enterprise tagline", "props": { "level": "p", "runs": [{ "text": "Hardware-isolated PoP clusters and custom retention SLAs." }] }, "style": { "base": { "size": 13, "color": "#cbd5e1", "lineHeight": 1.45 } } }
+                ]
+              },
+              {
+                "id": "entprice",
+                "kind": "row",
+                "name": "Enterprise price",
+                "style": { "base": { "align": "baseline", "gap": 8 } },
+                "children": [
+                  { "id": "entval", "kind": "text", "name": "Custom label", "props": { "level": "p", "runs": [{ "text": "Custom" }] }, "style": { "base": { "font": "sys:mono", "size": 30, "weight": 700, "color": "#f8fafc" } } },
+                  { "id": "entunit", "kind": "text", "name": "Volume unit", "props": { "level": "p", "runs": [{ "text": "1B+ spans / mo" }] }, "style": { "base": { "size": 13, "color": "#94a3b8" } } }
+                ]
+              },
+              {
+                "id": "entfeats",
+                "kind": "column",
+                "name": "Enterprise features",
+                "style": { "base": { "gap": 8, "padding": [14, 0, 14, 0], "borderTop": { "width": 1, "color": "#1e293b" }, "borderBottom": { "width": 1, "color": "#1e293b" } } },
+                "children": [
+                  { "id": "ef1", "kind": "text", "name": "EF1", "props": { "level": "p", "runs": [{ "text": "Dedicated single-tenant PoP rings" }] }, "style": { "base": { "size": 15, "color": "#e2e8f0" } } },
+                  { "id": "ef2", "kind": "text", "name": "EF2", "props": { "level": "p", "runs": [{ "text": "EU/US strict data residency & BYOK" }] }, "style": { "base": { "size": 15, "color": "#e2e8f0" } } },
+                  { "id": "ef3", "kind": "text", "name": "EF3", "props": { "level": "p", "runs": [{ "text": "99.995% contractual uptime SLA" }] }, "style": { "base": { "size": 15, "color": "#e2e8f0" } } },
+                  { "id": "ef4", "kind": "text", "name": "EF4", "props": { "level": "p", "runs": [{ "text": "24/7 dedicated SRE Slack channel" }] }, "style": { "base": { "size": 15, "color": "#e2e8f0" } } }
+                ]
+              },
+              {
+                "id": "entbtn",
+                "kind": "button",
+                "name": "Open enterprise demo modal",
+                "slot": { "align": "start" },
+                "props": { "label": "Book architecture review", "opens": "demodlg", "command": "show-modal", "icon": "calendar" },
+                "style": {
+                  "base": { "padding": [11, 18, 11, 18], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "size": 14, "weight": 600, "bg": { "style": "brand-btn" }, "color": "#ffffff", "cursor": "pointer" },
+                  "hover": { "bg": { "style": "brand-hover" } }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "demodlg",
+        "kind": "column",
+        "name": "Enterprise demo dialog",
+        "props": { "layer": "dialog", "labelledBy": "dlgh2" },
+        "style": {
+          "base": {
+            "width": { "n": 540, "unit": "px" },
+            "maxWidth": { "n": 92, "unit": "vw" },
+            "padding": 28,
+            "gap": 18,
+            "radius": 14,
+            "bg": { "style": "surface-hero" },
+            "border": { "width": 1, "color": { "style": "line-strong" } },
+            "shadow": "strong"
+          }
+        },
+        "children": [
+          {
+            "id": "dlghdr",
+            "kind": "row",
+            "name": "Dialog header",
+            "style": { "base": { "width": "fill", "justify": "between", "align": "center", "gap": 12 } },
+            "children": [
+              { "id": "dlgh2", "kind": "text", "name": "Dialog title", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Book an Enterprise Architecture Review" }] } },
+              {
+                "id": "dlgclose",
+                "kind": "button",
+                "name": "Close dialog",
+                "props": { "label": "Close", "icon": "close", "iconOnly": true, "opens": "demodlg", "command": "close" },
+                "style": { "base": { "minWidth": { "n": 44, "unit": "px" }, "minHeight": { "n": 44, "unit": "px" }, "padding": 10, "radius": 8, "bg": { "style": "subtle" }, "color": "ink", "cursor": "pointer" } }
+              }
+            ]
+          },
+          { "id": "dlgdesc", "kind": "text", "name": "Dialog description", "props": { "level": "p", "textStyle": "caption", "runs": [{ "text": "Speak directly with a Prism telemetry engineer about dedicated PoP sizing, EU/US data residency, and custom ingestion volume discounts." }] } },
+          {
+            "id": "demoform",
+            "kind": "form",
+            "name": "Enterprise demo form",
+            "required": false,
+            "props": { "formId": "enterprise-demo" },
+            "style": { "base": { "width": "fill", "direction": "column", "gap": 14 } },
+            "children": [
+              {
+                "id": "dfname",
+                "kind": "field",
+                "name": "Full name field",
+                "required": false,
+                "props": { "name": "name", "input": "text", "label": "Engineering lead name", "placeholder": "Alex Rivera", "required": true },
+                "style": {
+                  "base": { "input": { "bg": { "style": "canvas" }, "color": "ink", "border": { "style": "line-strong" }, "radius": 8 } },
+                  "invalid": { "color": { "style": "danger" }, "input": { "border": { "style": "danger" } } }
+                }
+              },
+              {
+                "id": "dfemail",
+                "kind": "field",
+                "name": "Work email field",
+                "required": false,
+                "props": { "name": "email", "input": "email", "label": "Work email", "placeholder": "alex@example.com", "required": true },
+                "style": {
+                  "base": { "input": { "bg": { "style": "canvas" }, "color": "ink", "border": { "style": "line-strong" }, "radius": 8 } },
+                  "invalid": { "color": { "style": "danger" }, "input": { "border": { "style": "danger" } } }
+                }
+              },
+              {
+                "id": "dfres",
+                "kind": "field",
+                "name": "Residency select field",
+                "required": false,
+                "props": {
+                  "name": "subject",
+                  "input": "select",
+                  "label": "Trace data residency requirement",
+                  "placeholder": "Select data residency ring...",
+                  "required": true,
+                  "options": [
+                    { "value": "global", "label": "Global Multi-Region Mesh (42 PoPs)" },
+                    { "value": "eu", "label": "Strict EU Sovereign (FRA-02 & AMS-01)" },
+                    { "value": "us", "label": "US Dedicated Ring (IAD-01 & SJC-01)" }
+                  ]
+                },
+                "style": {
+                  "base": { "input": { "bg": { "style": "canvas" }, "color": "ink", "border": { "style": "line-strong" }, "radius": 8 } },
+                  "invalid": { "color": { "style": "danger" }, "input": { "border": { "style": "danger" } } }
+                }
+              },
+              {
+                "id": "dfdate",
+                "kind": "field",
+                "name": "Preferred review date",
+                "required": false,
+                "props": { "name": "message", "input": "date", "label": "Preferred review date", "min": "2026-12-10", "max": "2027-06-30", "step": 1 },
+                "style": {
+                  "base": { "input": { "bg": { "style": "canvas" }, "color": "ink", "border": { "style": "line-strong" }, "radius": 8 } },
+                  "invalid": { "color": { "style": "danger" }, "input": { "border": { "style": "danger" } } }
+                }
+              },
+              {
+                "id": "dlgacts",
+                "kind": "row",
+                "name": "Dialog actions",
+                "style": { "base": { "width": "fill", "justify": "end", "gap": 10 } },
+                "children": [
+                  {
+                    "id": "dlgcancel",
+                    "kind": "button",
+                    "name": "Cancel button",
+                    "props": { "label": "Cancel", "opens": "demodlg", "command": "close" },
+                    "style": { "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "size": 14, "weight": 600, "bg": { "style": "subtle" }, "color": "ink", "cursor": "pointer" } }
+                  },
+                  {
+                    "id": "dlgsub",
+                    "kind": "button",
+                    "name": "Request review button",
+                    "props": { "label": "Request review", "icon": "arrow-right", "iconAfter": true },
+                    "style": { "base": { "padding": [10, 18, 10, 18], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "size": 14, "weight": 600, "bg": { "style": "brand-btn" }, "color": "#ffffff", "cursor": "pointer" } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "compsec",
+        "kind": "column",
+        "name": "Feature comparison section",
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1120, "unit": "px" }, "gap": 16 } },
+        "children": [
+          { "id": "comph2", "kind": "text", "name": "Comparison heading", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Plan capability matrix" }] }, "style": { "base": { "balance": true } } },
+          {
+            "id": "compwrap",
+            "kind": "box",
+            "name": "Table scroll container",
+            "style": { "base": { "width": "fill", "overflow": "scroll-x", "radius": 12, "bg": { "style": "surface" }, "border": { "width": 1, "color": { "style": "line" } } } },
+            "children": [
+              {
+                "id": "comptbl",
+                "kind": "table",
+                "name": "Feature comparison table",
+                "props": { "header": true },
+                "style": { "base": { "width": "fill", "size": 14 }, "phone": { "size": 12 } },
+                "children": [
+                  {
+                    "id": "tr0",
+                    "kind": "table-row",
+                    "name": "Header row",
+                    "style": { "base": { "bg": { "style": "subtle" } } },
+                    "children": [
+                      { "id": "th1", "kind": "table-cell", "name": "H1", "style": { "base": { "padding": 12, "weight": 600, "textAlign": "start" }, "phone": { "padding": 6 } }, "children": [{ "id": "th1t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "Capability" }] } }] },
+                      { "id": "th2", "kind": "table-cell", "name": "H2", "style": { "base": { "padding": 12, "weight": 600, "textAlign": "start" }, "phone": { "padding": 6 } }, "children": [{ "id": "th2t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "Starter" }] } }] },
+                      { "id": "th3", "kind": "table-cell", "name": "H3", "style": { "base": { "padding": 12, "weight": 600, "color": "brand", "textAlign": "start" }, "phone": { "padding": 6 } }, "children": [{ "id": "th3t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "Pro" }] } }] },
+                      { "id": "th4", "kind": "table-cell", "name": "H4", "style": { "base": { "padding": 12, "weight": 600, "textAlign": "start" }, "phone": { "padding": 6 } }, "children": [{ "id": "th4t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "Enterprise" }] } }] }
+                    ]
+                  },
+                  {
+                    "id": "tr1",
+                    "kind": "table-row",
+                    "name": "Ingest row",
+                    "children": [
+                      { "id": "c11", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "weight": 600 }, "phone": { "padding": 6 } }, "children": [{ "id": "c11t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "OTLP spans" }] } }] },
+                      { "id": "c12", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "font": "sys:mono" }, "phone": { "padding": 6 } }, "children": [{ "id": "c12t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "25M / mo" }] } }] },
+                      { "id": "c13", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "font": "sys:mono" }, "phone": { "padding": 6 } }, "children": [{ "id": "c13t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "250M / mo" }] } }] },
+                      { "id": "c14", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "font": "sys:mono" }, "phone": { "padding": 6 } }, "children": [{ "id": "c14t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "1B+ custom" }] } }] }
+                    ]
+                  },
+                  {
+                    "id": "tr2",
+                    "kind": "table-row",
+                    "name": "Retention row",
+                    "children": [
+                      { "id": "c21", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "weight": 600 }, "phone": { "padding": 6 } }, "children": [{ "id": "c21t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "Hot retention" }] } }] },
+                      { "id": "c22", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "font": "sys:mono" }, "phone": { "padding": 6 } }, "children": [{ "id": "c22t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "14 days" }] } }] },
+                      { "id": "c23", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "font": "sys:mono" }, "phone": { "padding": 6 } }, "children": [{ "id": "c23t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "30 days" }] } }] },
+                      { "id": "c24", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "font": "sys:mono" }, "phone": { "padding": 6 } }, "children": [{ "id": "c24t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "90-365 days" }] } }] }
+                    ]
+                  },
+                  {
+                    "id": "tr3",
+                    "kind": "table-row",
+                    "name": "PoPs row",
+                    "children": [
+                      { "id": "c31", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "weight": 600 }, "phone": { "padding": 6 } }, "children": [{ "id": "c31t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "Edge PoPs" }] } }] },
+                      { "id": "c32", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "font": "sys:mono" }, "phone": { "padding": 6 } }, "children": [{ "id": "c32t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "12 PoPs" }] } }] },
+                      { "id": "c33", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "font": "sys:mono" }, "phone": { "padding": 6 } }, "children": [{ "id": "c33t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "42 PoPs" }] } }] },
+                      { "id": "c34", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "font": "sys:mono" }, "phone": { "padding": 6 } }, "children": [{ "id": "c34t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "Dedicated" }] } }] }
+                    ]
+                  },
+                  {
+                    "id": "tr4",
+                    "kind": "table-row",
+                    "name": "Residency row",
+                    "children": [
+                      { "id": "c41", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "weight": 600 }, "phone": { "padding": 6 } }, "children": [{ "id": "c41t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "Residency" }] } }] },
+                      { "id": "c42", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12 }, "phone": { "padding": 6 } }, "children": [{ "id": "c42t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "Nearest PoP" }] } }] },
+                      { "id": "c43", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12 }, "phone": { "padding": 6 } }, "children": [{ "id": "c43t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "EU / US pin" }] } }] },
+                      { "id": "c44", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12 }, "phone": { "padding": 6 } }, "children": [{ "id": "c44t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "Isolated + BYOK" }] } }] }
+                    ]
+                  },
+                  {
+                    "id": "tr5",
+                    "kind": "table-row",
+                    "name": "SLA row",
+                    "children": [
+                      { "id": "c51", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "weight": 600 }, "phone": { "padding": 6 } }, "children": [{ "id": "c51t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "Uptime SLA" }] } }] },
+                      { "id": "c52", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "font": "sys:mono" }, "phone": { "padding": 6 } }, "children": [{ "id": "c52t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "Best effort" }] } }] },
+                      { "id": "c53", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "font": "sys:mono" }, "phone": { "padding": 6 } }, "children": [{ "id": "c53t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "99.95%" }] } }] },
+                      { "id": "c54", "kind": "table-cell", "name": "C", "style": { "base": { "padding": 12, "font": "sys:mono", "color": { "style": "emerald" } }, "phone": { "padding": 6 } }, "children": [{ "id": "c54t", "kind": "text", "name": "T", "props": { "level": "p", "runs": [{ "text": "99.995% SLA" }] } }] }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "faqsec",
+        "kind": "column",
+        "name": "FAQ accordion section",
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1120, "unit": "px" }, "gap": 14 } },
+        "children": [
+          { "id": "faqh2", "kind": "text", "name": "FAQ heading", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Engineering & billing FAQ" }] }, "style": { "base": { "balance": true } } },
+          {
+            "id": "faq1",
+            "kind": "details",
+            "name": "FAQ 1",
+            "props": { "name": "faq", "open": true, "marker": "plus", "summary": "How does zero-sampling pricing stay predictable during traffic spikes?" },
+            "style": { "base": { "width": "fill", "padding": 20, "radius": 10, "bg": { "style": "surface" }, "border": { "width": 1, "color": { "style": "line" } } } },
+            "children": [{ "id": "faq1a", "kind": "text", "name": "FAQ 1 answer", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Every Pro and Enterprise workspace includes a configurable monthly soft cap and automatic edge rate-guard. You never pay surprise overages for DDoS events or runaway retry loops." }] }, "style": { "base": { "margin": [10, 0, 0, 0], "color": "muted" } } }]
+          },
+          {
+            "id": "faq2",
+            "kind": "details",
+            "name": "FAQ 2",
+            "props": { "name": "faq", "marker": "plus", "summary": "Do we have to rewrite instrumentation to migrate from Datadog or Honeycomb?" },
+            "style": { "base": { "width": "fill", "padding": 20, "radius": 10, "bg": { "style": "surface" }, "border": { "width": 1, "color": { "style": "line" } } } },
+            "children": [{ "id": "faq2a", "kind": "text", "name": "FAQ 2 answer", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "No. Point your existing OpenTelemetry Collector OTLP/gRPC exporter at ingest.prism.example:4317 with your API token, or deploy our drop-in Rust eBPF agent for uninstrumented services." }] }, "style": { "base": { "margin": [10, 0, 0, 0], "color": "muted" } } }]
+          },
+          {
+            "id": "faq3",
+            "kind": "details",
+            "name": "FAQ 3",
+            "props": { "name": "faq", "marker": "plus", "summary": "Are custom high-cardinality tags like tenant_id or user_id billed extra?" },
+            "style": { "base": { "width": "fill", "padding": 20, "radius": 10, "bg": { "style": "surface" }, "border": { "width": 1, "color": { "style": "line" } } } },
+            "children": [{ "id": "faq3a", "kind": "text", "name": "FAQ 3 answer", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Never. Prism indexes span attributes in columnar bloom blocks rather than legacy inverted metric indexes, so arbitrary cardinality incurs zero surcharge." }] }, "style": { "base": { "margin": [10, 0, 0, 0], "color": "muted" } } }]
+          },
+          {
+            "id": "faq4",
+            "kind": "details",
+            "name": "FAQ 4",
+            "props": { "name": "faq", "marker": "plus", "summary": "Can trace payloads remain strictly inside the European Union?" },
+            "style": { "base": { "width": "fill", "padding": 20, "radius": 10, "bg": { "style": "surface" }, "border": { "width": 1, "color": { "style": "line" } } } },
+            "children": [{ "id": "faq4a", "kind": "text", "name": "FAQ 4 answer", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Yes. Enabling EU residency pins both OTLP ingestion and long-term Parquet object storage solely to our Frankfurt (FRA-02) and Amsterdam (AMS-01) clusters." }] }, "style": { "base": { "margin": [10, 0, 0, 0], "color": "muted" } } }]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "fields": {
+    "code": "text",
+    "title": "text",
+    "scope": "text",
+    "eta": "text",
+    "summary": "text",
+    "command": "text"
+  },
+  "rows": [
+    {
+      "code": "PB-01",
+      "title": "EU-West Postgres Pooler Failover Runbook",
+      "scope": "database · eu-west-1",
+      "eta": "3 min execution",
+      "summary": "Shift read traffic to warm standby poolers and drain long-running queries when slot utilization crosses 85%.",
+      "command": "beacon db failover --cluster pg-prod-eu1 --mode graceful"
+    },
+    {
+      "code": "PB-02",
+      "title": "Edge Gateway 502/504 Origin Circuit-Breaker Reset",
+      "scope": "networking · global",
+      "eta": "2 min execution",
+      "summary": "Inspect unhealthy origin health-check probes and flush stale edge retry timers across affected Anycast PoPs.",
+      "command": "beacon edge origins reset --pool api-origin-v2 --verify"
+    },
+    {
+      "code": "PB-03",
+      "title": "Emergency API Token Mass Revocation",
+      "scope": "auth · global",
+      "eta": "1 min execution",
+      "summary": "Invalidate compromised service credentials globally and emit a signed audit transcript for security compliance.",
+      "command": "beacon iam token revoke-scope --env production --confirm"
+    },
+    {
+      "code": "PB-04",
+      "title": "Worker Isolate Cold-Start & Queue Backpressure Relief",
+      "scope": "workers · us-east-1",
+      "eta": "4 min execution",
+      "summary": "Pre-warm edge isolate pools and throttle DLQ redelivery while downstream database connections recover.",
+      "command": "beacon workers scale --service webhook-ingest --min-warm 24"
+    }
+  ]
+}

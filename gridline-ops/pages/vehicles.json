@@ -1,0 +1,1628 @@
+// The Vehicles page.
+{
+ "$schema": "../culm.schema.json",
+ "id": "vehicles",
+ "title": "Vehicles",
+ "slug": "/vehicles",
+ "on": true,
+ "inMenu": true,
+ "inFooter": false,
+ "icon": "",
+ "root": {
+  "id": "vehiclesroot",
+  "kind": "row",
+  "style": {"base": {"align": "stretch", "gap": 0, "minHeight": {"n": 100, "unit": "vh"}}, "phone": {"direction": "row"}},
+  "children": [
+   {
+    "id": "vehiclesgap",
+    "kind": "box",
+    "style": {
+     "base": {"width": {"n": 216, "unit": "px"}},
+     "tablet": {"width": {"n": 64, "unit": "px"}},
+     "phone": {"hidden": true},
+     "when": [{"state": "site.nav", "is": "rail", "decl": {"width": {"n": 64, "unit": "px"}}}]
+    }
+   },
+   {
+    "id": "vehiclesmain",
+    "kind": "column",
+    "style": {"base": {"padding": [22, 28, 48, 28]}, "tablet": {"padding": [20, 20, 40, 20]}, "phone": {"padding": [68, 16, 88, 16]}},
+    "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}},
+    "children": [
+     {
+      "id": "vehiclesq",
+      "kind": "column",
+      "style": {"base": {"queryWidth": true, "width": "fill", "gap": 20, "maxWidth": {"n": 1480, "unit": "px"}}},
+      "children": [
+       {
+        "id": "vehhead",
+        "kind": "row",
+        "style": {"base": {"align": "end", "gap": 16, "wrap": true}, "phone": {"direction": "row"}},
+        "children": [
+         {
+          "id": "vehht",
+          "kind": "column",
+          "style": {"base": {"gap": 4}},
+          "slot": {"grow": 1, "basis": {"n": 280, "unit": "px"}},
+          "children": [
+           {"id": "vehh1", "kind": "text", "props": {"level": "h1", "runs": [{"text": "Vehicles"}], "textStyle": "h1"}},
+           {
+            "id": "vehsub",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "36 buses at three depots. Two need a decision before the evening peak."}], "textStyle": "body"},
+            "style": {"base": {"color": {"style": "muted"}, "maxWidth": {"n": 72, "unit": "ch"}}}
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "fleetgrid",
+        "kind": "island",
+        "props": {"island": "fleet"},
+        "style": {"base": {"width": "fill"}},
+        "children": [
+         {
+          "id": "vwrap",
+          "kind": "column",
+          "style": {"base": {"gap": 14}},
+          "state": [
+           {"name": "fs", "values": ["all", "road", "charge", "shop", "issue"], "initial": "all"},
+           {"name": "rows", "values": ["some", "none"], "initial": "some"},
+           {"name": "toast", "values": ["off", "on"], "initial": "off"}
+          ],
+          "children": [
+           {
+            "id": "vtools",
+            "kind": "row",
+            "style": {"base": {"align": "center", "gap": 12, "justify": "between", "wrap": true}, "phone": {"direction": "row"}},
+            "children": [
+             {
+              "id": "seg",
+              "kind": "row",
+              "props": {"keys": "arrows"},
+              "style": {
+               "base": {"align": "center", "gap": 2, "padding": 2, "bg": {"style": "sunk"}, "radius": 7},
+               "phone": {"overflow": "scroll-x", "scrollbar": "none", "width": "fill", "edgeFade": true, "direction": "row"}
+              },
+              "children": [
+               {
+                "id": "sgall",
+                "kind": "button",
+                "props": {"label": "All 36"},
+                "style": {
+                 "base": {
+                  "height": {"n": 28, "unit": "px"},
+                  "padding": [0, 10, 0, 10],
+                  "radius": 5,
+                  "size": 13,
+                  "weight": 500,
+                  "gap": 7,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "color": {"style": "muted"}
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "sunk"}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                 "when": [
+                  {
+                   "state": "fs",
+                   "is": "all",
+                   "decl": {"bg": {"style": "panel"}, "color": {"style": "ink"}, "shadow": {"x": 0, "y": 1, "blur": 2, "spread": 0, "color": "#0a141126"}}
+                  }
+                 ]
+                },
+                "on": [{"on": "click", "do": {"set": "fs", "to": "all"}}]
+               },
+               {
+                "id": "sgroad",
+                "kind": "button",
+                "props": {"label": "On the road 29"},
+                "style": {
+                 "base": {
+                  "height": {"n": 28, "unit": "px"},
+                  "padding": [0, 10, 0, 10],
+                  "radius": 5,
+                  "size": 13,
+                  "weight": 500,
+                  "gap": 7,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "color": {"style": "muted"}
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "sunk"}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                 "when": [
+                  {
+                   "state": "fs",
+                   "is": "road",
+                   "decl": {"bg": {"style": "panel"}, "color": {"style": "ink"}, "shadow": {"x": 0, "y": 1, "blur": 2, "spread": 0, "color": "#0a141126"}}
+                  }
+                 ]
+                },
+                "on": [{"on": "click", "do": {"set": "fs", "to": "road"}}]
+               },
+               {
+                "id": "sgcharge",
+                "kind": "button",
+                "props": {"label": "Charging 2"},
+                "style": {
+                 "base": {
+                  "height": {"n": 28, "unit": "px"},
+                  "padding": [0, 10, 0, 10],
+                  "radius": 5,
+                  "size": 13,
+                  "weight": 500,
+                  "gap": 7,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "color": {"style": "muted"}
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "sunk"}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                 "when": [
+                  {
+                   "state": "fs",
+                   "is": "charge",
+                   "decl": {"bg": {"style": "panel"}, "color": {"style": "ink"}, "shadow": {"x": 0, "y": 1, "blur": 2, "spread": 0, "color": "#0a141126"}}
+                  }
+                 ]
+                },
+                "on": [{"on": "click", "do": {"set": "fs", "to": "charge"}}]
+               },
+               {
+                "id": "sgshop",
+                "kind": "button",
+                "props": {"label": "Workshop 3"},
+                "style": {
+                 "base": {
+                  "height": {"n": 28, "unit": "px"},
+                  "padding": [0, 10, 0, 10],
+                  "radius": 5,
+                  "size": 13,
+                  "weight": 500,
+                  "gap": 7,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "color": {"style": "muted"}
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "sunk"}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                 "when": [
+                  {
+                   "state": "fs",
+                   "is": "shop",
+                   "decl": {"bg": {"style": "panel"}, "color": {"style": "ink"}, "shadow": {"x": 0, "y": 1, "blur": 2, "spread": 0, "color": "#0a141126"}}
+                  }
+                 ]
+                },
+                "on": [{"on": "click", "do": {"set": "fs", "to": "shop"}}]
+               },
+               {
+                "id": "sgissue",
+                "kind": "button",
+                "props": {"label": "Faults 2"},
+                "style": {
+                 "base": {
+                  "height": {"n": 28, "unit": "px"},
+                  "padding": [0, 10, 0, 10],
+                  "radius": 5,
+                  "size": 13,
+                  "weight": 500,
+                  "gap": 7,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "color": {"style": "muted"}
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "sunk"}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                 "when": [
+                  {
+                   "state": "fs",
+                   "is": "issue",
+                   "decl": {"bg": {"style": "panel"}, "color": {"style": "ink"}, "shadow": {"x": 0, "y": 1, "blur": 2, "spread": 0, "color": "#0a141126"}}
+                  }
+                 ]
+                },
+                "on": [{"on": "click", "do": {"set": "fs", "to": "issue"}}]
+               }
+              ]
+             },
+             {
+              "id": "vright",
+              "kind": "form",
+              "style": {"base": {"direction": "row", "align": "center", "gap": 8}, "phone": {"width": "fill", "direction": "row"}},
+              "required": false,
+              "children": [
+               {
+                "id": "vq",
+                "kind": "field",
+                "props": {"input": "search", "key": "vq", "placeholder": "Bus, route or model", "description": "Search"},
+                "style": {
+                 "base": {
+                  "width": {"n": 210, "unit": "px"},
+                  "padding": [0, 10, 0, 10],
+                  "placeholder": {"style": "muted"},
+                  "height": {"n": 32, "unit": "px"},
+                  "input": {"size": 13.5, "bg": {"style": "panel"}, "color": {"style": "ink"}, "border": {"style": "field"}, "radius": 6}
+                 },
+                 "phone": {"width": "fill"},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 0}}
+                },
+                "slot": {"grow": 1, "basis": {"n": 120, "unit": "px"}},
+                "required": false
+               },
+               {
+                "id": "vdep",
+                "kind": "field",
+                "props": {
+                 "input": "select",
+                 "key": "vdep",
+                 "placeholder": "All depots",
+                 "icon": "chevron-down",
+                 "options": [
+                  {"value": "Northgate", "label": "Northgate"},
+                  {"value": "Harbour", "label": "Harbour"},
+                  {"value": "Millfield", "label": "Millfield"}
+                 ]
+                },
+                "style": {
+                 "base": {
+                  "appearance": "none",
+                  "width": {"n": 140, "unit": "px"},
+                  "height": {"n": 32, "unit": "px"},
+                  "padding": [0, 10, 0, 10],
+                  "input": {"size": 13.5, "bg": {"style": "panel"}, "color": {"style": "ink"}, "border": {"style": "field"}, "radius": 6},
+                  "mark": {"color": {"style": "muted"}, "size": 14}
+                 },
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 0}}
+                },
+                "required": false
+               },
+               {
+                "id": "vcols",
+                "kind": "button",
+                "props": {"label": "Columns", "icon": "lucide:columns-3", "opens": "colpop", "command": "toggle-popover"},
+                "style": {
+                 "base": {
+                  "height": {"n": 32, "unit": "px"},
+                  "padding": [0, 12, 0, 12],
+                  "radius": 6,
+                  "size": 13.5,
+                  "weight": 600,
+                  "gap": 7,
+                  "iconSize": 15,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "bg": {"style": "panel"},
+                  "color": {"style": "ink"},
+                  "border": {"width": 1, "color": {"style": "line"}}
+                 },
+                 "phone": {"hidden": true},
+                 "hover": {"bg": {"style": "sunk"}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                }
+               }
+              ]
+             },
+             {
+              "id": "colpop",
+              "kind": "column",
+              "props": {"layer": "popover-auto"},
+              "style": {
+               "base": {
+                "padding": [6, 4, 6, 4],
+                "gap": 1,
+                "bg": {"style": "panel"},
+                "radius": 8,
+                "border": {"width": 1, "color": {"style": "line"}},
+                "shadow": {"style": "pop"},
+                "opacity": 0,
+                "scale": 0.97,
+                "transition": {"what": "all", "ms": 120, "ease": "out", "opening": true},
+                "width": {"n": 180, "unit": "px"},
+                "anchor": {"side": "bottom", "align": "end", "gap": 6}
+               },
+               "open": {"opacity": 1, "scale": 1}
+              },
+              "children": [
+               {
+                "id": "colform",
+                "kind": "form",
+                "style": {"base": {"direction": "column", "gap": 0}},
+                "required": false,
+                "children": [
+                 {
+                  "id": "cdepot",
+                  "kind": "field",
+                  "props": {"input": "checkbox", "label": "Depot", "checked": true, "key": "cdepot", "post": "cdepot", "required": false},
+                  "style": {
+                   "base": {
+                    "appearance": "none",
+                    "input": {"width": 16, "height": 16},
+                    "border": {"width": 1, "color": {"style": "field"}},
+                    "radius": 4,
+                    "bg": {"style": "panel"},
+                    "mark": {"color": {"style": "onprimary"}, "size": 12},
+                    "gap": 9,
+                    "size": 13.5,
+                    "padding": [5, 8, 5, 8]
+                   },
+                   "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                   "checked": {"bg": {"style": "primary"}, "borderColor": {"style": "primary"}}
+                  },
+                  "required": false
+                 },
+                 {
+                  "id": "croute",
+                  "kind": "field",
+                  "props": {"input": "checkbox", "label": "Route", "checked": true, "key": "croute", "post": "croute", "required": false},
+                  "style": {
+                   "base": {
+                    "appearance": "none",
+                    "input": {"width": 16, "height": 16},
+                    "border": {"width": 1, "color": {"style": "field"}},
+                    "radius": 4,
+                    "bg": {"style": "panel"},
+                    "mark": {"color": {"style": "onprimary"}, "size": 12},
+                    "gap": 9,
+                    "size": 13.5,
+                    "padding": [5, 8, 5, 8]
+                   },
+                   "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                   "checked": {"bg": {"style": "primary"}, "borderColor": {"style": "primary"}}
+                  },
+                  "required": false
+                 },
+                 {
+                  "id": "crange",
+                  "kind": "field",
+                  "props": {"input": "checkbox", "label": "Range", "checked": true, "key": "crange", "post": "crange", "required": false},
+                  "style": {
+                   "base": {
+                    "appearance": "none",
+                    "input": {"width": 16, "height": 16},
+                    "border": {"width": 1, "color": {"style": "field"}},
+                    "radius": 4,
+                    "bg": {"style": "panel"},
+                    "mark": {"color": {"style": "onprimary"}, "size": 12},
+                    "gap": 9,
+                    "size": 13.5,
+                    "padding": [5, 8, 5, 8]
+                   },
+                   "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                   "checked": {"bg": {"style": "primary"}, "borderColor": {"style": "primary"}}
+                  },
+                  "required": false
+                 },
+                 {
+                  "id": "cout",
+                  "kind": "field",
+                  "props": {"input": "checkbox", "label": "Next out", "checked": true, "key": "cout", "post": "cout", "required": false},
+                  "style": {
+                   "base": {
+                    "appearance": "none",
+                    "input": {"width": 16, "height": 16},
+                    "border": {"width": 1, "color": {"style": "field"}},
+                    "radius": 4,
+                    "bg": {"style": "panel"},
+                    "mark": {"color": {"style": "onprimary"}, "size": 12},
+                    "gap": 9,
+                    "size": 13.5,
+                    "padding": [5, 8, 5, 8]
+                   },
+                   "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                   "checked": {"bg": {"style": "primary"}, "borderColor": {"style": "primary"}}
+                  },
+                  "required": false
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "id": "vpan",
+            "kind": "column",
+            "style": {"base": {"bg": {"style": "panel"}, "radius": 8, "border": {"width": 1, "color": {"style": "line"}}, "gap": 0}},
+            "children": [
+             {
+              "id": "vscr",
+              "kind": "box",
+              "style": {"base": {"overflow": "scroll-x", "scrollbar": "thin", "radius": 8}},
+              "children": [
+               {
+                "id": "vt",
+                "kind": "table",
+                "props": {"header": true},
+                "style": {"base": {"width": "fill"}},
+                "children": [
+                 {
+                  "id": "vhr",
+                  "kind": "table-row",
+                  "children": [
+                   {
+                    "id": "h1",
+                    "kind": "table-cell",
+                    "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 38, "unit": "px"}, "textAlign": "start", "bg": {"style": "panel"}}},
+                    "children": [
+                     {
+                      "id": "sbus",
+                      "kind": "button",
+                      "props": {"label": "Bus", "icon": "lucide:arrow-up-down", "iconAfter": true},
+                      "style": {
+                       "base": {
+                        "height": {"n": 28, "unit": "px"},
+                        "padding": [0, 6, 0, 6],
+                        "radius": 6,
+                        "size": 13,
+                        "weight": 500,
+                        "gap": 5,
+                        "iconSize": 12,
+                        "nowrap": true,
+                        "justify": "center",
+                        "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                        "color": {"style": "muted"},
+                        "margin": [0, -6, 0, -6]
+                       },
+                       "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                       "hover": {"bg": {"style": "sunk"}},
+                       "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "id": "h2",
+                    "kind": "table-cell",
+                    "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 38, "unit": "px"}, "textAlign": "start", "bg": {"style": "panel"}}},
+                    "children": [
+                     {
+                      "id": "ssta",
+                      "kind": "button",
+                      "props": {"label": "Status", "icon": "lucide:arrow-up-down", "iconAfter": true},
+                      "style": {
+                       "base": {
+                        "height": {"n": 28, "unit": "px"},
+                        "padding": [0, 6, 0, 6],
+                        "radius": 6,
+                        "size": 13,
+                        "weight": 500,
+                        "gap": 5,
+                        "iconSize": 12,
+                        "nowrap": true,
+                        "justify": "center",
+                        "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                        "color": {"style": "muted"},
+                        "margin": [0, -6, 0, -6]
+                       },
+                       "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                       "hover": {"bg": {"style": "sunk"}},
+                       "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "id": "h3",
+                    "kind": "table-cell",
+                    "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 38, "unit": "px"}, "textAlign": "start", "bg": {"style": "panel"}}},
+                    "children": [
+                     {
+                      "id": "ssoc",
+                      "kind": "button",
+                      "props": {"label": "Charge", "icon": "lucide:arrow-up-down", "iconAfter": true},
+                      "style": {
+                       "base": {
+                        "height": {"n": 28, "unit": "px"},
+                        "padding": [0, 6, 0, 6],
+                        "radius": 6,
+                        "size": 13,
+                        "weight": 500,
+                        "gap": 5,
+                        "iconSize": 12,
+                        "nowrap": true,
+                        "justify": "center",
+                        "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                        "color": {"style": "muted"},
+                        "margin": [0, -6, 0, -6]
+                       },
+                       "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                       "hover": {"bg": {"style": "sunk"}},
+                       "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "id": "h4",
+                    "kind": "table-cell",
+                    "style": {
+                     "base": {"padding": [0, 12, 0, 12], "height": {"n": 38, "unit": "px"}, "textAlign": "start", "bg": {"style": "panel"}},
+                     "phone": {"hidden": true}
+                    },
+                    "children": [
+                     {
+                      "id": "sdep",
+                      "kind": "button",
+                      "props": {"label": "Depot", "icon": "lucide:arrow-up-down", "iconAfter": true},
+                      "style": {
+                       "base": {
+                        "height": {"n": 28, "unit": "px"},
+                        "padding": [0, 6, 0, 6],
+                        "radius": 6,
+                        "size": 13,
+                        "weight": 500,
+                        "gap": 5,
+                        "iconSize": 12,
+                        "nowrap": true,
+                        "justify": "center",
+                        "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                        "color": {"style": "muted"},
+                        "margin": [0, -6, 0, -6]
+                       },
+                       "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                       "hover": {"bg": {"style": "sunk"}},
+                       "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "id": "h5",
+                    "kind": "table-cell",
+                    "style": {
+                     "base": {"padding": [0, 12, 0, 12], "height": {"n": 38, "unit": "px"}, "textAlign": "start", "bg": {"style": "panel"}},
+                     "phone": {"hidden": true}
+                    },
+                    "children": [
+                     {
+                      "id": "srou",
+                      "kind": "button",
+                      "props": {"label": "Route", "icon": "lucide:arrow-up-down", "iconAfter": true},
+                      "style": {
+                       "base": {
+                        "height": {"n": 28, "unit": "px"},
+                        "padding": [0, 6, 0, 6],
+                        "radius": 6,
+                        "size": 13,
+                        "weight": 500,
+                        "gap": 5,
+                        "iconSize": 12,
+                        "nowrap": true,
+                        "justify": "center",
+                        "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                        "color": {"style": "muted"},
+                        "margin": [0, -6, 0, -6]
+                       },
+                       "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                       "hover": {"bg": {"style": "sunk"}},
+                       "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "id": "h6",
+                    "kind": "table-cell",
+                    "style": {
+                     "base": {"padding": [0, 12, 0, 12], "height": {"n": 38, "unit": "px"}, "textAlign": "end", "bg": {"style": "panel"}},
+                     "phone": {"hidden": true}
+                    },
+                    "children": [
+                     {
+                      "id": "srng",
+                      "kind": "button",
+                      "props": {"label": "Range", "icon": "lucide:arrow-up-down", "iconAfter": true},
+                      "style": {
+                       "base": {
+                        "height": {"n": 28, "unit": "px"},
+                        "padding": [0, 6, 0, 6],
+                        "radius": 6,
+                        "size": 13,
+                        "weight": 500,
+                        "gap": 5,
+                        "iconSize": 12,
+                        "nowrap": true,
+                        "justify": "center",
+                        "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                        "color": {"style": "muted"},
+                        "margin": [0, -6, 0, -6]
+                       },
+                       "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                       "hover": {"bg": {"style": "sunk"}},
+                       "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "id": "h7",
+                    "kind": "table-cell",
+                    "style": {
+                     "base": {"padding": [0, 12, 0, 12], "height": {"n": 38, "unit": "px"}, "textAlign": "end", "bg": {"style": "panel"}},
+                     "phone": {"hidden": true}
+                    },
+                    "children": [
+                     {
+                      "id": "sout",
+                      "kind": "button",
+                      "props": {"label": "Next out", "icon": "lucide:arrow-up-down", "iconAfter": true},
+                      "style": {
+                       "base": {
+                        "height": {"n": 28, "unit": "px"},
+                        "padding": [0, 6, 0, 6],
+                        "radius": 6,
+                        "size": 13,
+                        "weight": 500,
+                        "gap": 5,
+                        "iconSize": 12,
+                        "nowrap": true,
+                        "justify": "center",
+                        "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                        "color": {"style": "muted"},
+                        "margin": [0, -6, 0, -6]
+                       },
+                       "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                       "hover": {"bg": {"style": "sunk"}},
+                       "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                      }
+                     }
+                    ]
+                   },
+                   {
+                    "id": "h8",
+                    "kind": "table-cell",
+                    "style": {"base": {"padding": [0, 12, 0, 0], "height": {"n": 38, "unit": "px"}, "textAlign": "end", "bg": {"style": "panel"}}},
+                    "children": [
+                     {
+                      "id": "h8t",
+                      "kind": "text",
+                      "props": {"level": "p", "runs": [{"text": "Actions"}], "textStyle": "label"},
+                      "style": {"base": {"color": {"style": "muted"}, "weight": 500}}
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b101",
+                  "bus": "101",
+                  "model": "Volta 18",
+                  "depot": "Northgate",
+                  "route": "21 Airport",
+                  "soc": "57%",
+                  "range": "148 km",
+                  "out": "15:00",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 57, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b102",
+                  "bus": "102",
+                  "model": "Volta 12",
+                  "depot": "Northgate",
+                  "route": "28 University",
+                  "soc": "52%",
+                  "range": "161 km",
+                  "out": "16:07",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 52, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b103",
+                  "bus": "103",
+                  "model": "Volta 12",
+                  "depot": "Northgate",
+                  "route": "21 Airport",
+                  "soc": "51%",
+                  "range": "158 km",
+                  "out": "17:14",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 51, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b104",
+                  "bus": "104",
+                  "model": "Volta 18",
+                  "depot": "Northgate",
+                  "route": "44 Millfield",
+                  "soc": "52%",
+                  "range": "135 km",
+                  "out": "16:13",
+                  "status": "charge",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 52, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b105",
+                  "bus": "105",
+                  "model": "Volta 18",
+                  "depot": "Northgate",
+                  "route": "44 Millfield",
+                  "soc": "53%",
+                  "range": "138 km",
+                  "out": "19:28",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 53, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b106",
+                  "bus": "106",
+                  "model": "Volta 12",
+                  "depot": "Northgate",
+                  "route": "None",
+                  "soc": "63%",
+                  "range": "195 km",
+                  "out": "Not today",
+                  "status": "shop",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 63, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b107",
+                  "bus": "107",
+                  "model": "Volta 12",
+                  "depot": "Northgate",
+                  "route": "3 Hill Road",
+                  "soc": "88%",
+                  "range": "273 km",
+                  "out": "16:42",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 88, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b108",
+                  "bus": "108",
+                  "model": "Volta 12",
+                  "depot": "Northgate",
+                  "route": "44 Millfield",
+                  "soc": "73%",
+                  "range": "226 km",
+                  "out": "17:49",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 73, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b109",
+                  "bus": "109",
+                  "model": "Volta 12",
+                  "depot": "Northgate",
+                  "route": "7 Riverside",
+                  "soc": "83%",
+                  "range": "257 km",
+                  "out": "14:33",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 83, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b110",
+                  "bus": "110",
+                  "model": "Volta 12",
+                  "depot": "Northgate",
+                  "route": "21 Airport",
+                  "soc": "57%",
+                  "range": "177 km",
+                  "out": "19:03",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 57, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b111",
+                  "bus": "111",
+                  "model": "Volta 12",
+                  "depot": "Northgate",
+                  "route": "7 Riverside",
+                  "soc": "83%",
+                  "range": "257 km",
+                  "out": "15:10",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 83, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b112",
+                  "bus": "112",
+                  "model": "Volta 12",
+                  "depot": "Northgate",
+                  "route": "7 Riverside",
+                  "soc": "88%",
+                  "range": "273 km",
+                  "out": "14:18",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 88, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b113",
+                  "bus": "113",
+                  "model": "Volta 12",
+                  "depot": "Northgate",
+                  "route": "21 Airport",
+                  "soc": "83%",
+                  "range": "257 km",
+                  "out": "17:24",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 83, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b114",
+                  "bus": "114",
+                  "model": "Volta 12",
+                  "depot": "Northgate",
+                  "route": "44 Millfield",
+                  "soc": "87%",
+                  "range": "270 km",
+                  "out": "18:31",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 87, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b115",
+                  "bus": "115",
+                  "model": "Volta 18",
+                  "depot": "Northgate",
+                  "route": "28 University",
+                  "soc": "82%",
+                  "range": "213 km",
+                  "out": "19:38",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 82, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b116",
+                  "bus": "116",
+                  "model": "Volta 18",
+                  "depot": "Northgate",
+                  "route": "28 University",
+                  "soc": "77%",
+                  "range": "200 km",
+                  "out": "15:45",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 77, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b117",
+                  "bus": "117",
+                  "model": "Volta 18",
+                  "depot": "Northgate",
+                  "route": "3 Hill Road",
+                  "soc": "41%",
+                  "range": "107 km",
+                  "out": "14:25",
+                  "status": "issue",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 41, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b201",
+                  "bus": "201",
+                  "model": "Volta 12",
+                  "depot": "Harbour",
+                  "route": "12 Docklands",
+                  "soc": "63%",
+                  "range": "195 km",
+                  "out": "17:59",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 63, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b202",
+                  "bus": "202",
+                  "model": "Volta 12",
+                  "depot": "Harbour",
+                  "route": "12 Docklands",
+                  "soc": "63%",
+                  "range": "195 km",
+                  "out": "18:06",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 63, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b203",
+                  "bus": "203",
+                  "model": "Arden E10",
+                  "depot": "Harbour",
+                  "route": "44 Millfield",
+                  "soc": "95%",
+                  "range": "294 km",
+                  "out": "16:29",
+                  "status": "charge",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 95, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b204",
+                  "bus": "204",
+                  "model": "Arden E10",
+                  "depot": "Harbour",
+                  "route": "21 Airport",
+                  "soc": "76%",
+                  "range": "236 km",
+                  "out": "14:24",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 76, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b205",
+                  "bus": "205",
+                  "model": "Volta 12",
+                  "depot": "Harbour",
+                  "route": "21 Airport",
+                  "soc": "52%",
+                  "range": "161 km",
+                  "out": "16:27",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 52, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b206",
+                  "bus": "206",
+                  "model": "Arden E10",
+                  "depot": "Harbour",
+                  "route": "28 University",
+                  "soc": "58%",
+                  "range": "180 km",
+                  "out": "17:34",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 58, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b207",
+                  "bus": "207",
+                  "model": "Arden E10",
+                  "depot": "Harbour",
+                  "route": "None",
+                  "soc": "71%",
+                  "range": "220 km",
+                  "out": "Not today",
+                  "status": "shop",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 71, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b208",
+                  "bus": "208",
+                  "model": "Volta 12",
+                  "depot": "Harbour",
+                  "route": "28 University",
+                  "soc": "57%",
+                  "range": "177 km",
+                  "out": "19:48",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 57, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b209",
+                  "bus": "209",
+                  "model": "Arden E10",
+                  "depot": "Harbour",
+                  "route": "21 Airport",
+                  "soc": "84%",
+                  "range": "260 km",
+                  "out": "15:55",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 84, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b210",
+                  "bus": "210",
+                  "model": "Arden E10",
+                  "depot": "Harbour",
+                  "route": "12 Docklands",
+                  "soc": "22%",
+                  "range": "68 km",
+                  "out": "15:05",
+                  "status": "issue",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 22, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b211",
+                  "bus": "211",
+                  "model": "Volta 12",
+                  "depot": "Harbour",
+                  "route": "12 Docklands",
+                  "soc": "79%",
+                  "range": "245 km",
+                  "out": "14:40",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 79, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b301",
+                  "bus": "301",
+                  "model": "Arden E10",
+                  "depot": "Millfield",
+                  "route": "28 University",
+                  "soc": "65%",
+                  "range": "202 km",
+                  "out": "18:16",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 65, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b302",
+                  "bus": "302",
+                  "model": "Arden E10",
+                  "depot": "Millfield",
+                  "route": "7 Riverside",
+                  "soc": "52%",
+                  "range": "161 km",
+                  "out": "19:23",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 52, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b303",
+                  "bus": "303",
+                  "model": "Arden E10",
+                  "depot": "Millfield",
+                  "route": "None",
+                  "soc": "30%",
+                  "range": "93 km",
+                  "out": "Not today",
+                  "status": "shop",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 30, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b304",
+                  "bus": "304",
+                  "model": "Arden E10",
+                  "depot": "Millfield",
+                  "route": "3 Hill Road",
+                  "soc": "72%",
+                  "range": "223 km",
+                  "out": "16:37",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 72, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b305",
+                  "bus": "305",
+                  "model": "Arden E10",
+                  "depot": "Millfield",
+                  "route": "44 Millfield",
+                  "soc": "92%",
+                  "range": "285 km",
+                  "out": "14:32",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 92, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b306",
+                  "bus": "306",
+                  "model": "Arden E10",
+                  "depot": "Millfield",
+                  "route": "3 Hill Road",
+                  "soc": "55%",
+                  "range": "170 km",
+                  "out": "18:51",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 55, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b307",
+                  "bus": "307",
+                  "model": "Arden E10",
+                  "depot": "Millfield",
+                  "route": "12 Docklands",
+                  "soc": "66%",
+                  "range": "205 km",
+                  "out": "19:58",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 66, "unit": "%"}}}}}
+                 },
+                 {
+                  "use": "../pieces/bus-row.json",
+                  "id": "b308",
+                  "bus": "308",
+                  "model": "Arden E10",
+                  "depot": "Millfield",
+                  "route": "28 University",
+                  "soc": "73%",
+                  "range": "226 km",
+                  "out": "15:05",
+                  "status": "road",
+                  "overrides": {"socf": {"style": {"base": {"width": {"n": 73, "unit": "%"}}}}}
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "id": "vnone",
+              "kind": "column",
+              "style": {
+               "base": {"gap": 4, "hidden": true, "align": "center", "padding": [48, 16, 56, 16], "borderTop": {"width": 1, "color": {"style": "line"}}},
+               "when": [{"state": "rows", "is": "none", "decl": {"hidden": false}}]
+              },
+              "children": [
+               {"id": "vni", "kind": "icon", "props": {"name": "search"}, "style": {"base": {"size": 20, "color": {"style": "muted"}}}},
+               {"id": "vnt", "kind": "text", "props": {"level": "p", "runs": [{"text": "No bus matches these filters"}], "textStyle": "strong"}},
+               {
+                "id": "vns",
+                "kind": "text",
+                "props": {"level": "p", "runs": [{"text": "Clear the search, or look in another depot."}], "textStyle": "small"}
+               },
+               {
+                "id": "vclr",
+                "kind": "button",
+                "props": {"label": "Clear filters"},
+                "style": {
+                 "base": {
+                  "height": {"n": 32, "unit": "px"},
+                  "padding": [0, 12, 0, 12],
+                  "radius": 6,
+                  "size": 13.5,
+                  "weight": 600,
+                  "gap": 7,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "bg": {"style": "panel"},
+                  "color": {"style": "ink"},
+                  "border": {"width": 1, "color": {"style": "line"}},
+                  "margin": [8, 0, 0, 0]
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "sunk"}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "id": "vsheet",
+            "kind": "column",
+            "props": {"layer": "dialog", "labelledBy": "shh", "closedBy": "any"},
+            "style": {
+             "base": {
+              "width": {"n": 440, "unit": "px"},
+              "maxWidth": {"fillLess": 0},
+              "height": {"n": 100, "unit": "vh"},
+              "maxHeight": "none",
+              "place": "end",
+              "margin": [0, 0, 0, 0],
+              "padding": 0,
+              "gap": 0,
+              "bg": {"style": "panel"},
+              "color": {"style": "ink"},
+              "radius": 0,
+              "border": {"width": 0, "color": {"style": "line"}},
+              "borderLeft": {"width": 1, "color": {"style": "line"}},
+              "shadow": {"style": "dialog"},
+              "backdrop": {"style": "scrim", "alpha": 0.4},
+              "move": {"x": {"n": 100, "unit": "%"}, "y": {"n": 0, "unit": "px"}},
+              "transition": {"what": "all", "ms": 220, "ease": "out", "opening": true}
+             },
+             "phone": {"width": "fill"},
+             "open": {"move": {"x": {"n": 0, "unit": "px"}, "y": {"n": 0, "unit": "px"}}}
+            },
+            "children": [
+             {
+              "id": "shtop",
+              "kind": "row",
+              "style": {"base": {"align": "start", "gap": 8, "padding": [18, 16, 14, 20]}, "phone": {"direction": "row"}},
+              "children": [
+               {
+                "id": "sht",
+                "kind": "column",
+                "style": {"base": {"gap": 3}},
+                "slot": {"grow": 1},
+                "children": [
+                 {
+                  "id": "shh",
+                  "kind": "text",
+                  "props": {"level": "h2", "runs": [{"text": "Bus 112"}], "textStyle": "h1"},
+                  "style": {"base": {"size": 24}}
+                 },
+                 {"id": "shs", "kind": "text", "props": {"level": "p", "runs": [{"text": "Volta 12, Northgate"}], "textStyle": "small"}}
+                ]
+               },
+               {
+                "id": "shx",
+                "kind": "button",
+                "props": {"label": "Close details", "icon": "close", "iconOnly": true, "opens": "vsheet", "command": "close"},
+                "style": {
+                 "base": {
+                  "height": {"n": 32, "unit": "px"},
+                  "padding": 0,
+                  "radius": 6,
+                  "size": 13.5,
+                  "weight": 600,
+                  "gap": 7,
+                  "iconSize": 15,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "color": {"style": "ink"},
+                  "width": {"n": 32, "unit": "px"}
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "width": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "sunk"}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                }
+               }
+              ]
+             },
+             {
+              "id": "shbody",
+              "kind": "column",
+              "style": {"base": {"gap": 22, "padding": [4, 20, 24, 20], "overflow": "scroll-y"}},
+              "slot": {"grow": 1},
+              "children": [
+               {
+                "id": "shnote",
+                "kind": "text",
+                "props": {"level": "p", "runs": [{"text": "No open faults."}], "textStyle": "body"},
+                "style": {"base": {"padding": [10, 12, 10, 12], "bg": {"style": "sunk"}, "radius": 6}}
+               },
+               {
+                "id": "shch",
+                "kind": "column",
+                "style": {"base": {"gap": 8}},
+                "children": [
+                 {"id": "shcht", "kind": "text", "props": {"level": "h3", "runs": [{"text": "Charge, last 24 hours"}], "textStyle": "h3"}},
+                 {
+                  "id": "shsvg",
+                  "kind": "shape",
+                  "props": {
+                   "geometry": {"type": "path", "d": "M0 60 L240 60", "view": [240, 100]},
+                   "fill": "none",
+                   "stroke": {"color": {"style": "charge"}, "width": 2},
+                   "fit": "stretch",
+                   "label": "Charge over the last 24 hours"
+                  },
+                  "style": {"base": {"width": "fill", "height": {"n": 120, "unit": "px"}}}
+                 },
+                 {
+                  "id": "shax",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {"id": "sa1", "kind": "text", "props": {"level": "p", "runs": [{"text": "14:00 yesterday"}], "textStyle": "small"}},
+                   {"id": "sa2", "kind": "text", "props": {"level": "p", "runs": [{"text": "Now"}], "textStyle": "small"}}
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "shgrid",
+                "kind": "grid",
+                "style": {"base": {"columns": [{"fr": 1}, {"fr": 1}], "gap": 18}},
+                "children": [
+                 {
+                  "id": "fsoc",
+                  "kind": "column",
+                  "style": {"base": {"gap": 2}},
+                  "children": [
+                   {"id": "flsoc", "kind": "text", "props": {"level": "p", "runs": [{"text": "Charge"}], "textStyle": "small"}},
+                   {
+                    "id": "fvsoc",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "88%"}], "textStyle": "num"},
+                    "style": {"base": {"size": 18}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "frng",
+                  "kind": "column",
+                  "style": {"base": {"gap": 2}},
+                  "children": [
+                   {"id": "flrng", "kind": "text", "props": {"level": "p", "runs": [{"text": "Range left"}], "textStyle": "small"}},
+                   {
+                    "id": "fvrng",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "273 km"}], "textStyle": "num"},
+                    "style": {"base": {"size": 18}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "ftmp",
+                  "kind": "column",
+                  "style": {"base": {"gap": 2}},
+                  "children": [
+                   {"id": "fltmp", "kind": "text", "props": {"level": "p", "runs": [{"text": "Battery temperature"}], "textStyle": "small"}},
+                   {
+                    "id": "fvtmp",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "27°C"}], "textStyle": "num"},
+                    "style": {"base": {"size": 18}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "fhea",
+                  "kind": "column",
+                  "style": {"base": {"gap": 2}},
+                  "children": [
+                   {"id": "flhea", "kind": "text", "props": {"level": "p", "runs": [{"text": "Battery health"}], "textStyle": "small"}},
+                   {
+                    "id": "fvhea",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "96%"}], "textStyle": "num"},
+                    "style": {"base": {"size": 18}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "fodo",
+                  "kind": "column",
+                  "style": {"base": {"gap": 2}},
+                  "children": [
+                   {"id": "flodo", "kind": "text", "props": {"level": "p", "runs": [{"text": "Odometer"}], "textStyle": "small"}},
+                   {
+                    "id": "fvodo",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "48,210 km"}], "textStyle": "num"},
+                    "style": {"base": {"size": 18}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "fsee",
+                  "kind": "column",
+                  "style": {"base": {"gap": 2}},
+                  "children": [
+                   {"id": "flsee", "kind": "text", "props": {"level": "p", "runs": [{"text": "Last contact"}], "textStyle": "small"}},
+                   {
+                    "id": "fvsee",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "14:08"}], "textStyle": "num"},
+                    "style": {"base": {"size": 18}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "shform",
+                "kind": "form",
+                "style": {"base": {"direction": "column", "gap": 8}},
+                "required": false,
+                "children": [
+                 {"id": "shnt", "kind": "text", "props": {"level": "h3", "runs": [{"text": "Next departure"}], "textStyle": "h3"}},
+                 {"id": "shnp", "kind": "text", "props": {"level": "p", "runs": [{"text": "Route 7 Riverside at 14:18"}], "textStyle": "body"}},
+                 {
+                  "id": "shrt",
+                  "kind": "field",
+                  "props": {
+                   "input": "select",
+                   "key": "shrt",
+                   "label": "Move to route",
+                   "icon": "chevron-down",
+                   "options": [
+                    {"value": "3 Hill Road", "label": "3 Hill Road"},
+                    {"value": "7 Riverside", "label": "7 Riverside"},
+                    {"value": "12 Docklands", "label": "12 Docklands"},
+                    {"value": "21 Airport", "label": "21 Airport"},
+                    {"value": "28 University", "label": "28 University"},
+                    {"value": "44 Millfield", "label": "44 Millfield"}
+                   ]
+                  },
+                  "style": {
+                   "base": {
+                    "appearance": "none",
+                    "size": 13,
+                    "weight": 500,
+                    "gap": 6,
+                    "height": {"n": 34, "unit": "px"},
+                    "padding": [0, 10, 0, 10],
+                    "input": {"size": 14, "bg": {"style": "panel"}, "color": {"style": "ink"}, "border": {"style": "field"}, "radius": 6},
+                    "mark": {"color": {"style": "muted"}, "size": 14}
+                   },
+                   "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 0}}
+                  },
+                  "required": false
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "id": "shfoot",
+              "kind": "row",
+              "style": {
+               "base": {"align": "center", "gap": 8, "padding": [12, 20, 12, 20], "borderTop": {"width": 1, "color": {"style": "line"}}},
+               "phone": {"direction": "row"}
+              },
+              "children": [
+               {
+                "id": "shprev",
+                "kind": "button",
+                "props": {"label": "Previous", "icon": "chevron-left"},
+                "style": {
+                 "base": {
+                  "height": {"n": 32, "unit": "px"},
+                  "padding": [0, 12, 0, 12],
+                  "radius": 6,
+                  "size": 13.5,
+                  "weight": 600,
+                  "gap": 7,
+                  "iconSize": 15,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "bg": {"style": "panel"},
+                  "color": {"style": "ink"},
+                  "border": {"width": 1, "color": {"style": "line"}}
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "sunk"}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                }
+               },
+               {
+                "id": "shnextb",
+                "kind": "button",
+                "props": {"label": "Next", "icon": "chevron-right", "iconAfter": true},
+                "style": {
+                 "base": {
+                  "height": {"n": 32, "unit": "px"},
+                  "padding": [0, 12, 0, 12],
+                  "radius": 6,
+                  "size": 13.5,
+                  "weight": 600,
+                  "gap": 7,
+                  "iconSize": 15,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "bg": {"style": "panel"},
+                  "color": {"style": "ink"},
+                  "border": {"width": 1, "color": {"style": "line"}}
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "sunk"}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                }
+               },
+               {"id": "shsp", "kind": "box", "slot": {"grow": 1}, "children": []},
+               {
+                "id": "shch2",
+                "kind": "button",
+                "props": {"label": "Send to charge", "icon": "lucide:zap"},
+                "style": {
+                 "base": {
+                  "height": {"n": 32, "unit": "px"},
+                  "padding": [0, 12, 0, 12],
+                  "radius": 6,
+                  "size": 13.5,
+                  "weight": 600,
+                  "gap": 7,
+                  "iconSize": 15,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "bg": {"style": "primary"},
+                  "color": {"style": "onprimary"}
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "primary", "alpha": 0.88}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "id": "toast",
+            "kind": "row",
+            "style": {
+             "base": {
+              "align": "center",
+              "gap": 10,
+              "position": "fixed",
+              "inset": {"right": {"n": 24, "unit": "px"}, "bottom": {"n": 24, "unit": "px"}},
+              "z": 50,
+              "hidden": true,
+              "minWidth": {"n": 280, "unit": "px"},
+              "padding": [8, 8, 8, 14],
+              "radius": 8,
+              "bg": {"style": "ink"},
+              "shadow": {"style": "dialog"},
+              "opacity": 0,
+              "move": {"x": {"n": 0, "unit": "px"}, "y": {"n": 12, "unit": "px"}},
+              "transition": {"what": "all", "ms": 180, "ease": "out", "opening": true}
+             },
+             "phone": {"inset": {"left": {"n": 12, "unit": "px"}, "right": {"n": 12, "unit": "px"}, "bottom": {"n": 68, "unit": "px"}}, "direction": "row"},
+             "when": [
+              {
+               "state": "toast",
+               "is": "on",
+               "decl": {"hidden": false, "opacity": 1, "move": {"x": {"n": 0, "unit": "px"}, "y": {"n": 0, "unit": "px"}}}
+              }
+             ]
+            },
+            "children": [
+             {"id": "toi", "kind": "icon", "props": {"name": "lucide:circle-check"}, "style": {"base": {"size": 17, "color": {"style": "charge"}}}},
+             {
+              "id": "tot",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "Done"}], "textStyle": "body"},
+              "style": {"base": {"weight": 500, "color": {"style": "canvas"}}},
+              "slot": {"grow": 1}
+             },
+             {
+              "id": "tox",
+              "kind": "button",
+              "props": {"label": "Dismiss", "icon": "close", "iconOnly": true},
+              "style": {
+               "base": {
+                "height": {"n": 28, "unit": "px"},
+                "padding": 0,
+                "radius": 6,
+                "size": 13.5,
+                "weight": 600,
+                "gap": 7,
+                "iconSize": 15,
+                "nowrap": true,
+                "justify": "center",
+                "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                "color": {"style": "canvas"},
+                "width": {"n": 28, "unit": "px"}
+               },
+               "phone": {"height": {"n": 44, "unit": "px"}, "width": {"n": 44, "unit": "px"}},
+               "hover": {"bg": {"style": "muted"}},
+               "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+              },
+              "on": [{"on": "click", "do": {"set": "toast", "to": "off"}}]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

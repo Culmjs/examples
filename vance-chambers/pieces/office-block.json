@@ -1,0 +1,218 @@
+// Reusable piece: OfficeBlock — chambers clerks' room & location block with flagship/regional variants
+{
+  "$schema": "../culm.schema.json",
+  "id": "officeblock",
+  "name": "Office Block",
+  "settings": [
+    { "key": "eyebrow", "label": "Office Role", "type": "text", "part": "orole", "field": "text" },
+    { "key": "city", "label": "City & Precinct", "type": "text", "part": "ocity", "field": "text" },
+    { "key": "address", "label": "Street Address", "type": "text", "part": "oaddr", "field": "text" },
+    { "key": "clerks", "label": "Clerks Contact", "type": "text", "part": "oclerks", "field": "text" },
+    { "key": "phone", "label": "Telephone", "type": "text", "part": "ophone", "field": "text" },
+    { "key": "email", "label": "Clerks Email", "type": "text", "part": "oemail", "field": "text" },
+    { "key": "hours", "label": "Clerks Room Hours", "type": "text", "part": "ohours", "field": "text" },
+    {
+      "key": "role",
+      "label": "Office Variant",
+      "type": "choice",
+      "options": ["flagship", "regional"],
+      "default": "flagship"
+    }
+  ],
+  "variants": [
+    {
+      "when": { "role": "flagship" },
+      "patch": {
+        "ocard": {
+          "style": {
+            "base": {
+              "bg": { "style": "paper" },
+              "borderTop": { "width": 2, "color": "brand" }
+            }
+          }
+        },
+        "orole": {
+          "style": {
+            "base": {
+              "color": "brand"
+            }
+          }
+        }
+      }
+    },
+    {
+      "when": { "role": "regional" },
+      "patch": {
+        "ocard": {
+          "style": {
+            "base": {
+              "bg": "bg",
+              "borderTop": { "width": 1, "color": "ink" }
+            }
+          }
+        },
+        "orole": {
+          "style": {
+            "base": {
+              "color": { "style": "brass" }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "root": {
+    "id": "ocard",
+    "kind": "column",
+    "name": "Office Card",
+    "style": {
+      "base": {
+        "width": "fill",
+        "height": "fill",
+        "bg": { "style": "paper" },
+        "padding": [24, 24, 24, 24],
+        "gap": 12,
+        "border": {
+          "width": 1,
+          "color": "line"
+        },
+        "borderTop": {
+          "width": 2,
+          "color": "brand"
+        },
+        "radius": 2
+      }
+    },
+    "children": [
+      {
+        "id": "orole",
+        "kind": "text",
+        "name": "Office Eyebrow",
+        "props": {
+          "level": "p",
+          "runs": [{ "text": "PRINCIPAL CHAMBERS" }]
+        },
+        "style": {
+          "base": {
+            "label": true,
+            "size": 11,
+            "weight": 600,
+            "upper": true,
+            "letterSpacing": 0.13,
+            "color": "brand"
+          }
+        }
+      },
+      {
+        "id": "ocity",
+        "kind": "text",
+        "name": "City",
+        "props": {
+          "level": "h3",
+          "textStyle": "h3",
+          "runs": [{ "text": "London — Temple" }]
+        }
+      },
+      {
+        "id": "oaddr",
+        "kind": "text",
+        "name": "Address",
+        "props": {
+          "level": "p",
+          "runs": [{ "text": "4 King's Bench Walk, Temple, London EC4Y 7DL" }]
+        },
+        "style": {
+          "base": {
+            "size": 16,
+            "lineHeight": 1.5,
+            "color": "ink"
+          }
+        }
+      },
+      {
+        "id": "ometa",
+        "kind": "column",
+        "name": "Clerks Details",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [14, 0, 0, 0],
+            "margin": [4, 0, 0, 0],
+            "borderTop": {
+              "width": 1,
+              "color": "line"
+            },
+            "gap": 6
+          }
+        },
+        "children": [
+          {
+            "id": "oclerks",
+            "kind": "text",
+            "name": "Clerks",
+            "props": {
+              "level": "p",
+              "runs": [{ "text": "Senior Clerk: Alistair Finch" }]
+            },
+            "style": {
+              "base": {
+                "label": true,
+                "size": 13,
+                "weight": 600,
+                "color": "ink"
+              }
+            }
+          },
+          {
+            "id": "ophone",
+            "kind": "text",
+            "name": "Phone",
+            "props": {
+              "level": "p",
+              "runs": [{ "text": "+44 (0)20 7946 0418" }]
+            },
+            "style": {
+              "base": {
+                "label": true,
+                "size": 13,
+                "color": "muted"
+              }
+            }
+          },
+          {
+            "id": "oemail",
+            "kind": "text",
+            "name": "Email",
+            "props": {
+              "level": "p",
+              "runs": [{ "text": "clerks.london@vancechambers.example" }]
+            },
+            "style": {
+              "base": {
+                "label": true,
+                "size": 13,
+                "color": "brand"
+              }
+            }
+          },
+          {
+            "id": "ohours",
+            "kind": "text",
+            "name": "Hours",
+            "props": {
+              "level": "p",
+              "runs": [{ "text": "08:00–19:30 GMT · 24h Vessel Arrest Desk" }]
+            },
+            "style": {
+              "base": {
+                "label": true,
+                "size": 12,
+                "color": "muted"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

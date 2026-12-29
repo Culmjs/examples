@@ -1,0 +1,94 @@
+{
+  "id": "plancard",
+  "name": "Plan Card",
+  "settings": [
+    { "key": "badge", "label": "Tier badge", "type": "text", "part": "pbadge", "field": "text" },
+    { "key": "tier", "label": "Tier name", "type": "text", "part": "ptier", "field": "text" },
+    { "key": "tagline", "label": "Tagline", "type": "text", "part": "ptag", "field": "text" },
+    { "key": "priceslot", "label": "Price slot", "type": "slot", "part": "pprice" },
+    { "key": "feat1", "label": "Feature 1", "type": "text", "part": "pf1", "field": "text" },
+    { "key": "feat2", "label": "Feature 2", "type": "text", "part": "pf2", "field": "text" },
+    { "key": "feat3", "label": "Feature 3", "type": "text", "part": "pf3", "field": "text" },
+    { "key": "feat4", "label": "Feature 4", "type": "text", "part": "pf4", "field": "text" },
+    { "key": "ctalabel", "label": "CTA label", "type": "text", "part": "pcta", "field": "label" },
+    { "key": "ctalink", "label": "CTA link", "type": "link", "part": "pcta", "field": "link" }
+  ],
+  "root": {
+    "id": "proot",
+    "kind": "column",
+    "name": "Pricing card",
+    "style": {
+      "base": {
+        "padding": 28,
+        "gap": 16,
+        "radius": 14,
+        "bg": { "style": "surface" },
+        "border": { "width": 1, "color": { "style": "line" } },
+        "shadow": { "style": "card" }
+      }
+    },
+    "children": [
+      {
+        "id": "phead",
+        "kind": "column",
+        "name": "Plan heading",
+        "style": { "base": { "gap": 6 } },
+        "children": [
+          { "id": "pbadge", "kind": "text", "name": "Plan badge", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "PLAN" }] } },
+          { "id": "ptier", "kind": "text", "name": "Plan title", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Starter" }] } },
+          { "id": "ptag", "kind": "text", "name": "Plan tagline", "props": { "level": "p", "textStyle": "caption", "runs": [{ "text": "For independent teams shipping edge services." }] } }
+        ]
+      },
+      {
+        "id": "pprice",
+        "kind": "row",
+        "name": "Price row",
+        "style": { "base": { "align": "baseline", "gap": 8, "wrap": true } },
+        "children": []
+      },
+      {
+        "id": "pfeats",
+        "kind": "column",
+        "name": "Feature list",
+        "style": {
+          "base": {
+            "gap": 8,
+            "padding": [14, 0, 14, 0],
+            "borderTop": { "width": 1, "color": { "style": "line" } },
+            "borderBottom": { "width": 1, "color": { "style": "line" } }
+          }
+        },
+        "children": [
+          { "id": "pf1", "kind": "text", "name": "Feature 1", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "25M spans / month included" }] } },
+          { "id": "pf2", "kind": "text", "name": "Feature 2", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "14-day hot trace retention" }] } },
+          { "id": "pf3", "kind": "text", "name": "Feature 3", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "12 global edge PoPs" }] } },
+          { "id": "pf4", "kind": "text", "name": "Feature 4", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "OTLP/gRPC and Rust eBPF agent" }] } }
+        ]
+      },
+      {
+        "id": "pcta",
+        "kind": "button",
+        "name": "Plan CTA",
+        "slot": { "align": "start" },
+        "props": {
+          "label": "Start free workspace",
+          "link": { "page": "/changelog" },
+          "icon": "arrow-right",
+          "iconAfter": true
+        },
+        "style": {
+          "base": {
+            "padding": [11, 18, 11, 18],
+            "minHeight": { "n": 44, "unit": "px" },
+            "radius": 8,
+            "size": 14,
+            "weight": 600,
+            "bg": { "style": "cta-btn" },
+            "color": "#ffffff"
+          },
+          "hover": { "bg": { "style": "brand-hover" } }
+        }
+      }
+    ]
+  }
+}

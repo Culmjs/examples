@@ -1,0 +1,38 @@
+// Private dining: a static form that posts to this page's own address. The agent fills it; the visitor sends it.
+{
+  "$schema": "../culm.schema.json",
+  "id": "private", "title": "Private dining in the sail loft", "navLabel": "Private dining", "slug": "/private-dining", "on": true, "inMenu": true, "inFooter": true, "icon": "",
+  "root": { "id": "privroot", "kind": "column", "style": { "base": { "width": "fill", "align": "center", "gap": 0 } }, "children": [
+    { "id": "pwrap", "kind": "grid", "style": { "base": { "width": "fill", "maxWidth": { "n": 1244, "unit": "px" }, "columns": [{ "fr": 5 }, { "fr": 7 }], "gap": 88, "padding": [88, 32, 112, 32] }, "tablet": { "gap": 40 }, "md": { "columns": [{ "fr": 1 }] }, "phone": { "padding": [48, 20, 64, 20], "gap": 44 } }, "children": [
+      { "id": "pcopy", "kind": "column", "style": { "base": { "gap": 24, "width": "fill" } }, "children": [
+        { "kind": "text", "required": true, "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "One table, " }, { "text": "ten to thirty-two", "style": { "italic": true } }] }, "style": { "base": { "size": 76, "balance": true }, "tablet": { "size": 58 }, "phone": { "size": 52 } } },
+        { "kind": "text", "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "The sail loft runs the length of the building, with the creek at one end and the kitchen stairs at the other. It is yours from six until the candles go." }] }, "style": { "phone": { "size": 21 } } },
+        { "id": "loft", "kind": "shape", "style": { "base": { "width": "fill", "aspect": 1.35 } }, "props": { "label": "Plan of the sail loft: one long table, sixteen chairs a side, a window on the creek", "geometry": { "type": "scene", "view": [460, 340] }, "marks": [
+          { "rect": [10, 10, 440, 320, 2], "fill": { "style": "panel" }, "stroke": { "color": { "style": "rule" }, "width": 1.5 } },
+          { "rect": [440, 90, 10, 160], "fill": { "style": "water" } },
+          { "line": [445, 90, 445, 250], "stroke": { "color": "brand", "width": 1.5 } },
+          { "ellipse": [225, 170, 190, 66], "fill": { "stops": [{ "color": { "style": "glow" }, "at": 0, "alpha": 0.22 }, { "color": { "style": "glow" }, "at": 100, "alpha": 0 }] } },
+          { "rect": [58, 144, 336, 52, 2], "fill": { "style": "well" }, "stroke": { "color": "brand", "width": 1.5 } },
+          { "rect": [62, 122, 13, 13, 2], "fill": { "style": "rule" }, "repeat": { "count": 16, "step": [21, 0] } },
+          { "rect": [62, 205, 13, 13, 2], "fill": { "style": "rule" }, "repeat": { "count": 16, "step": [21, 0] } },
+          { "circle": [88, 170, 3.5], "fill": { "style": "glow" }, "repeat": { "count": 9, "step": [34, 0] } },
+          { "line": [30, 260, 30, 312], "stroke": { "color": { "style": "muted" }, "width": 1.5 }, "repeat": { "count": 7, "step": [9, 0] } }
+        ] } },
+        { "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "Thursdays only, so the other nights stay open to everyone. Menus start at £65 a head and we answer within a day." }] } }
+      ] },
+      { "id": "enquiry", "kind": "form", "props": { "formId": "Private dining" },
+        "tool": { "name": "enquirePrivateDining", "description": "Fill in the private dining enquiry for the sail loft, ten to thirty-two people on a Thursday. The visitor reads it and presses send; nothing is booked or paid by this form.", "confirm": "visitor" },
+        "style": { "base": { "width": "fill", "gap": 26, "padding": [40, 40, 44, 40], "bg": { "style": "panel" }, "borderTop": { "width": 1, "color": "brand" } }, "phone": { "padding": [28, 20, 32, 20] } }, "children": [
+          { "use": "../pieces/date-field.json", "overrides": { "f": { "props": { "post": "evening", "label": "Which Thursday", "description": "A Thursday evening", "input": "date", "min": "2027-01-07", "max": "2027-06-24", "step": 7, "value": "2027-01-21", "required": true } } } },
+          { "use": "../pieces/text-field.json", "overrides": { "f": { "props": { "post": "guests", "label": "Guests", "description": "How many people", "input": "number", "min": 10, "max": 32, "value": "16", "required": true } } } },
+          { "use": "../pieces/range-field.json", "overrides": { "f": { "props": { "post": "budget", "label": "Pounds a head, 65 to 195", "description": "Food budget for each guest in pounds, wine apart", "min": 65, "max": 195, "step": 5, "value": 95 } } } },
+          { "use": "../pieces/select-field.json", "overrides": { "f": { "props": { "post": "occasion", "label": "The occasion", "placeholder": "If there is one", "options": [
+            { "value": "birthday", "label": "A birthday", "group": "Family" }, { "value": "wedding", "label": "A wedding", "group": "Family" }, { "value": "wake", "label": "A wake", "group": "Family" },
+            { "value": "board", "label": "A board or a team", "group": "Work" }, { "value": "launch", "label": "A launch", "group": "Work" } ] } } } },
+          { "use": "../pieces/text-field.json", "overrides": { "f": { "props": { "name": "name", "label": "Your name", "placeholder": "Who should we ask for?", "required": true } } } },
+          { "use": "../pieces/text-field.json", "overrides": { "f": { "props": { "name": "email", "input": "email", "label": "Email", "placeholder": "you@example.com", "required": true } } } },
+          { "use": "../pieces/text-field.json", "overrides": { "f": { "props": { "name": "message", "label": "Tell us about the evening", "placeholder": "Who is coming, what they will not eat, whether there will be speeches", "rows": 5 }, "style": { "base": { "resize": "vertical" } } } } },
+          { "use": "../pieces/brass-button.json", "words": "Send the enquiry" }
+        ] }
+    ] } ] }
+}

@@ -1,0 +1,61 @@
+{
+  "budget": 10000,
+  "size": {
+    "h": 340
+  },
+  "load": "visible",
+  "keep": true,
+  "fetch": "self",
+  "settings": [
+    {
+      "key": "defaultCorridor",
+      "label": "Default FX Corridor",
+      "type": "select",
+      "options": [
+        { "value": "USD-EUR", "label": "USD -> EUR" },
+        { "value": "USD-GBP", "label": "USD -> GBP" },
+        { "value": "USD-CHF", "label": "USD -> CHF" },
+        { "value": "USD-SGD", "label": "USD -> SGD" },
+        { "value": "EUR-GBP", "label": "EUR -> GBP" },
+        { "value": "GBP-CHF", "label": "GBP -> CHF" }
+      ]
+    },
+    {
+      "key": "defaultNotional",
+      "label": "Default Notional Amount",
+      "type": "number",
+      "min": 100000,
+      "max": 250000000
+    }
+  ],
+  "acts": [
+    {
+      "name": "quoteCorridor",
+      "description": "Compute an institutional FX conversion and sovereign yield spread quote for a corridor and notional amount.",
+      "class": "read",
+      "input": [
+        {
+          "key": "corridor",
+          "label": "Currency corridor pair",
+          "type": "select",
+          "options": [
+            { "value": "USD-EUR", "label": "USD -> EUR" },
+            { "value": "USD-GBP", "label": "USD -> GBP" },
+            { "value": "USD-CHF", "label": "USD -> CHF" },
+            { "value": "USD-SGD", "label": "USD -> SGD" },
+            { "value": "EUR-GBP", "label": "EUR -> GBP" },
+            { "value": "GBP-CHF", "label": "GBP -> CHF" }
+          ]
+        },
+        {
+          "key": "notional",
+          "label": "Notional amount in base currency (100,000 to 250,000,000)",
+          "type": "number",
+          "min": 100000,
+          "max": 250000000
+        }
+      ]
+    }
+  ],
+  "guide": "In-page progressive FX and treasury spread calculator that enhances kept fallback markup via id=w-<node> hooks and fetches /assets/rates.json."
+}

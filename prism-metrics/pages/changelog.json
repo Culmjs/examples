@@ -1,0 +1,332 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "changelog",
+  "title": "SDK Quickstart & Release Changelog",
+  "navLabel": "Changelog",
+  "slug": "/changelog",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "clroot",
+    "kind": "column",
+    "name": "Changelog page",
+    "style": {
+      "base": {
+        "padding": [48, 24, 64, 24],
+        "align": "center",
+        "gap": 44,
+        "bg": { "style": "canvas" }
+      },
+      "phone": { "padding": [28, 16, 48, 16], "gap": 32 }
+    },
+    "children": [
+      {
+        "id": "clprog",
+        "kind": "box",
+        "name": "Reading progress bar",
+        "on": [{ "on": "scroll", "do": { "progress": "page" } }],
+        "style": {
+          "base": {
+            "width": { "n": 0, "unit": "%" },
+            "height": { "n": 3, "unit": "px" },
+            "bg": { "style": "brand-btn" },
+            "position": "fixed",
+            "inset": { "top": { "n": 0, "unit": "px" }, "left": { "n": 0, "unit": "px" } },
+            "z": 60
+          }
+        }
+      },
+      {
+        "id": "clhero",
+        "kind": "grid",
+        "name": "Docs hero split",
+        "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "gap": 28,
+            "padding": 28,
+            "radius": 16,
+            "bg": { "style": "surface" },
+            "border": { "width": 1, "color": { "style": "line" } },
+            "shadow": { "style": "card" }
+          },
+          "phone": { "padding": 16, "gap": 18 }
+        },
+        "children": [
+          {
+            "id": "clhcopy",
+            "kind": "column",
+            "name": "Docs intro",
+            "style": { "base": { "gap": 12 } },
+            "children": [
+              { "id": "cley", "kind": "text", "name": "Docs eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SDK QUICKSTART & RELEASE TIMELINE" }] } },
+              { "id": "clh1", "kind": "text", "name": "Docs H1", "required": true, "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Deploy the collector and track every release" }] }, "style": { "base": { "balance": true }, "phone": { "size": 34 } } },
+              { "id": "cllead", "kind": "text", "name": "Docs lead", "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Copy verified install commands below or read the machine-readable Markdown twins emitted via llms.txt." }] } },
+              {
+                "id": "clshare",
+                "kind": "button",
+                "name": "Copy page URL",
+                "slot": { "align": "start" },
+                "props": { "label": "Copy docs link", "done": "URL copied!", "icon": "link" },
+                "on": [{ "on": "click", "do": { "copy": "address" } }],
+                "style": { "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "font": "sys:mono", "size": 13, "weight": 600, "bg": { "style": "subtle" }, "color": "ink", "border": { "width": 1, "color": { "style": "line-strong" } }, "cursor": "pointer" } }
+              }
+            ]
+          },
+          {
+            "id": "clisnip",
+            "kind": "column",
+            "name": "CLI quickstart box",
+            "style": {
+              "base": {
+                "width": "fill",
+                "padding": 20,
+                "gap": 12,
+                "radius": 12,
+                "bg": { "style": "terminal" },
+                "border": { "width": 1, "color": "#1e293b" }
+              },
+              "phone": { "padding": 14 }
+            },
+            "children": [
+              {
+                "id": "cli1row",
+                "kind": "row",
+                "name": "Agent install row",
+                "style": { "base": { "width": "fill", "justify": "between", "align": "center", "gap": 10 } },
+                "children": [
+                  {
+                    "id": "cmd1",
+                    "kind": "text",
+                    "name": "Agent install command",
+                    "slot": { "grow": 1 },
+                    "props": { "level": "code", "runs": [{ "text": "curl -fsSL https://get.prism.example/agent.sh | sh" }] },
+                    "style": { "base": { "font": "sys:mono", "size": 12, "color": "#e2e8f0", "margin": 0, "padding": [6, 0, 6, 0], "width": { "n": 0, "unit": "px" }, "minWidth": { "n": 0, "unit": "px" }, "overflow": "scroll-x" } }
+                  },
+                  {
+                    "id": "cp1",
+                    "kind": "button",
+                    "name": "Copy agent install",
+                    "props": { "label": "Copy", "done": "Copied!", "icon": "copy" },
+                    "on": [{ "on": "click", "do": { "copy": "cmd1" } }],
+                    "style": {
+                      "base": { "padding": [8, 12, 8, 12], "minHeight": { "n": 44, "unit": "px" }, "radius": 6, "font": "sys:mono", "size": 12, "weight": 600, "bg": "#1e293b", "color": "#f8fafc", "cursor": "pointer" },
+                      "hover": { "bg": { "style": "brand-btn" } }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "cli2row",
+                "kind": "row",
+                "name": "SDK install row",
+                "style": { "base": { "width": "fill", "justify": "between", "align": "center", "gap": 10, "padding": [10, 0, 0, 0], "borderTop": { "width": 1, "color": "#1e293b" } } },
+                "children": [
+                  {
+                    "id": "cmd2",
+                    "kind": "text",
+                    "name": "SDK install command",
+                    "slot": { "grow": 1 },
+                    "props": { "level": "code", "runs": [{ "text": "npm i @prism-metrics/otel-edge" }] },
+                    "style": { "base": { "font": "sys:mono", "size": 12, "color": "#e2e8f0", "margin": 0, "padding": [6, 0, 6, 0], "width": { "n": 0, "unit": "px" }, "minWidth": { "n": 0, "unit": "px" }, "overflow": "scroll-x" } }
+                  },
+                  {
+                    "id": "cp2",
+                    "kind": "button",
+                    "name": "Copy SDK install",
+                    "props": { "label": "Copy", "done": "Copied!", "icon": "copy" },
+                    "on": [{ "on": "click", "do": { "copy": "cmd2" } }],
+                    "style": {
+                      "base": { "padding": [8, 12, 8, 12], "minHeight": { "n": 44, "unit": "px" }, "radius": 6, "font": "sys:mono", "size": 12, "weight": 600, "bg": "#1e293b", "color": "#f8fafc", "cursor": "pointer" },
+                      "hover": { "bg": { "style": "brand-btn" } }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "cli3row",
+                "kind": "row",
+                "name": "Tail trace row",
+                "style": { "base": { "width": "fill", "justify": "between", "align": "center", "gap": 10, "padding": [10, 0, 0, 0], "borderTop": { "width": 1, "color": "#1e293b" } } },
+                "children": [
+                  {
+                    "id": "cmd3",
+                    "kind": "text",
+                    "name": "Trace tail command",
+                    "slot": { "grow": 1 },
+                    "props": { "level": "code", "runs": [{ "text": "prism trace tail --pop fra-02 --p99-over 2ms" }] },
+                    "style": { "base": { "font": "sys:mono", "size": 12, "color": "#34d399", "margin": 0, "padding": [6, 0, 6, 0], "width": { "n": 0, "unit": "px" }, "minWidth": { "n": 0, "unit": "px" }, "overflow": "scroll-x" } }
+                  },
+                  {
+                    "id": "cp3",
+                    "kind": "button",
+                    "name": "Copy tail command",
+                    "props": { "label": "Copy", "done": "Copied!", "icon": "copy" },
+                    "on": [{ "on": "click", "do": { "copy": "cmd3" } }],
+                    "style": {
+                      "base": { "padding": [8, 12, 8, 12], "minHeight": { "n": 44, "unit": "px" }, "radius": 6, "font": "sys:mono", "size": 12, "weight": 600, "bg": "#1e293b", "color": "#f8fafc", "cursor": "pointer" },
+                      "hover": { "bg": { "style": "brand-btn" } }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "relsec",
+        "kind": "column",
+        "name": "Release timeline section",
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1120, "unit": "px" }, "gap": 18 } },
+        "children": [
+          {
+            "id": "relhdr",
+            "kind": "row",
+            "name": "Release header",
+            "style": { "base": { "width": "fill", "justify": "between", "align": "end", "wrap": true, "gap": 16 } },
+            "children": [
+              { "id": "relh2", "kind": "text", "name": "Release timeline H2", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Recent platform releases" }] }, "style": { "base": { "balance": true } } },
+              {
+                "id": "relfilters",
+                "kind": "row",
+                "name": "Release category filters",
+                "style": { "base": { "gap": 8, "wrap": true } },
+                "children": [
+                  {
+                    "id": "rf0",
+                    "kind": "button",
+                    "name": "All releases",
+                    "props": { "label": "All" },
+                    "on": [{ "on": "click", "do": { "filter": "rellist" } }],
+                    "style": {
+                      "base": { "padding": [10, 14, 10, 14], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "font": "sys:mono", "size": 12, "weight": 600, "bg": { "style": "surface" }, "color": "ink", "border": { "width": 1, "color": { "style": "line-strong" } }, "cursor": "pointer" },
+                      "current": { "bg": { "style": "brand-btn" }, "color": "#ffffff", "border": { "width": 1, "color": { "style": "brand-btn" } } }
+                    }
+                  },
+                  {
+                    "id": "rf1",
+                    "kind": "button",
+                    "name": "Collector releases",
+                    "props": { "label": "Collector", "tag": "collector" },
+                    "on": [{ "on": "click", "do": { "filter": "rellist" } }],
+                    "style": {
+                      "base": { "padding": [10, 14, 10, 14], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "font": "sys:mono", "size": 12, "weight": 600, "bg": { "style": "surface" }, "color": "ink", "border": { "width": 1, "color": { "style": "line-strong" } }, "cursor": "pointer" },
+                      "current": { "bg": { "style": "brand-btn" }, "color": "#ffffff", "border": { "width": 1, "color": { "style": "brand-btn" } } }
+                    }
+                  },
+                  {
+                    "id": "rf2",
+                    "kind": "button",
+                    "name": "SDK releases",
+                    "props": { "label": "SDK", "tag": "sdk" },
+                    "on": [{ "on": "click", "do": { "filter": "rellist" } }],
+                    "style": {
+                      "base": { "padding": [10, 14, 10, 14], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "font": "sys:mono", "size": 12, "weight": 600, "bg": { "style": "surface" }, "color": "ink", "border": { "width": 1, "color": { "style": "line-strong" } }, "cursor": "pointer" },
+                      "current": { "bg": { "style": "brand-btn" }, "color": "#ffffff", "border": { "width": 1, "color": { "style": "brand-btn" } } }
+                    }
+                  },
+                  {
+                    "id": "rf3",
+                    "kind": "button",
+                    "name": "Query releases",
+                    "props": { "label": "Query", "tag": "query" },
+                    "on": [{ "on": "click", "do": { "filter": "rellist" } }],
+                    "style": {
+                      "base": { "padding": [10, 14, 10, 14], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "font": "sys:mono", "size": 12, "weight": 600, "bg": { "style": "surface" }, "color": "ink", "border": { "width": 1, "color": { "style": "line-strong" } }, "cursor": "pointer" },
+                      "current": { "bg": { "style": "brand-btn" }, "color": "#ffffff", "border": { "width": 1, "color": { "style": "brand-btn" } } }
+                    }
+                  },
+                  {
+                    "id": "rf4",
+                    "kind": "button",
+                    "name": "Agent releases",
+                    "props": { "label": "Agent", "tag": "agent" },
+                    "on": [{ "on": "click", "do": { "filter": "rellist" } }],
+                    "style": {
+                      "base": { "padding": [10, 14, 10, 14], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "font": "sys:mono", "size": 12, "weight": 600, "bg": { "style": "surface" }, "color": "ink", "border": { "width": 1, "color": { "style": "line-strong" } }, "cursor": "pointer" },
+                      "current": { "bg": { "style": "brand-btn" }, "color": "#ffffff", "border": { "width": 1, "color": { "style": "brand-btn" } } }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rellist",
+            "kind": "list",
+            "name": "Release items",
+            "repeat": { "source": "releases" },
+            "props": { "marker": "none" },
+            "style": { "base": { "width": "fill", "direction": "column", "gap": 14 } },
+            "children": [
+              {
+                "id": "relcard",
+                "kind": "column",
+                "name": "Release card",
+                "bind": { "tag": { "from": "item", "field": "tag" } },
+                "style": { "base": { "width": "fill", "padding": 24, "gap": 10, "radius": 12, "bg": { "style": "surface" }, "border": { "width": 1, "color": { "style": "line" } } } },
+                "children": [
+                  {
+                    "id": "relmeta",
+                    "kind": "row",
+                    "name": "Release metadata",
+                    "style": { "base": { "width": "fill", "justify": "between", "align": "center", "wrap": true, "gap": 10 } },
+                    "children": [
+                      {
+                        "id": "relver",
+                        "kind": "text",
+                        "name": "Release version",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            { "text": "", "bind": { "from": "item", "field": "version" }, "style": { "weight": 700, "color": "brand" } },
+                            { "text": "  ·  " },
+                            { "text": "", "bind": { "from": "item", "field": "category" } },
+                            { "text": "  ·  " },
+                            { "text": "", "bind": { "from": "item", "field": "date" } }
+                          ]
+                        },
+                        "style": { "base": { "font": "sys:mono", "size": 12, "color": "muted" } }
+                      },
+                      {
+                        "id": "relimp",
+                        "kind": "text",
+                        "name": "Release impact",
+                        "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "impact" } }] },
+                        "style": { "base": { "font": "sys:mono", "size": 12, "weight": 700, "color": { "style": "emerald-ink" }, "bg": { "style": "emerald-bg" }, "padding": [4, 10, 4, 10], "radius": 999 } }
+                      }
+                    ]
+                  },
+                  { "id": "relttl", "kind": "text", "name": "Release title", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "title" } }] } },
+                  { "id": "relsum", "kind": "text", "name": "Release summary", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "", "bind": { "from": "item", "field": "summary" } }] }, "style": { "base": { "color": "muted", "maxWidth": { "n": 78, "unit": "ch" } } } }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "llmscallout",
+        "kind": "column",
+        "name": "LLMs markdown twin callout",
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1120, "unit": "px" } } },
+        "children": [
+          {
+            "use": "../pieces/cta-banner.json",
+            "id": "clcta",
+            "eyebrow": "AI-NATIVE DOCUMENTATION · LLMS.TXT ENABLED",
+            "heading": "Every Prism docs page ships with a clean Markdown twin",
+            "body": "Point coding agents directly at /llms.txt or /changelog/index.html.md for deterministic, zero-JavaScript ingestion of SDK flags and release notes.",
+            "ctalabel": "Inspect live PoP status",
+            "ctalink": { "page": "/status" }
+          }
+        ]
+      }
+    ]
+  }
+}

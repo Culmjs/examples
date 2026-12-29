@@ -1,0 +1,293 @@
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "Fjordline — Architectural Cabins in Western Norway",
+  "centreMaxWidth": true,
+  "agents": { "tools": true },
+  "look": {
+    "id": "fjordline",
+    "name": "Fjordline Nordic",
+    "family": "Minimal",
+    "brand": "#2F5D50",
+    "ink": "#13221D",
+    "bg": "#FAF8F4",
+    "accent": "#2F5D50",
+    "headingFont": "sys:serif",
+    "bodyFont": "sys:sans",
+    "labelFont": "sys:mono",
+    "corners": 6,
+    "dark": "auto",
+    "darkBg": "#0F1916",
+    "darkInk": "#EDF2F0",
+    "darkBrand": "#7CB9A6"
+  },
+  "styles": {
+    "colors": [
+      { "id": "lichen", "name": "Muted Lichen", "value": "#31463F", "darkValue": "#A6BCB4" },
+      { "id": "mist", "name": "Fjord Mist", "value": "#EEF2F3", "darkValue": "#162520" }
+    ],
+    "text": [
+      {
+        "id": "eyebrow",
+        "name": "Eyebrow",
+        "decl": {
+          "font": "sys:mono",
+          "size": 12,
+          "color": "brand",
+          "weight": 500,
+          "upper": true,
+          "letterSpacing": 0.14
+        }
+      },
+      {
+        "id": "mono",
+        "name": "Monospace Spec",
+        "decl": {
+          "font": "sys:mono",
+          "size": 13,
+          "color": { "style": "lichen" },
+          "weight": 400,
+          "lineHeight": 1.5
+        }
+      },
+      {
+        "id": "body",
+        "name": "Body",
+        "decl": {
+          "font": "sys:sans",
+          "size": 16,
+          "color": "ink",
+          "weight": 400,
+          "lineHeight": 1.65
+        }
+      },
+      {
+        "id": "lead",
+        "name": "Lead",
+        "decl": {
+          "font": "sys:sans",
+          "size": 19,
+          "color": { "style": "lichen" },
+          "weight": 400,
+          "lineHeight": 1.55
+        }
+      },
+      {
+        "id": "h3",
+        "name": "H3",
+        "decl": {
+          "font": "sys:serif",
+          "size": 24,
+          "color": "ink",
+          "weight": 400,
+          "lineHeight": 1.25
+        }
+      },
+      {
+        "id": "h2",
+        "name": "H2",
+        "decl": {
+          "font": "sys:serif",
+          "size": 34,
+          "color": "ink",
+          "weight": 400,
+          "lineHeight": 1.18
+        }
+      },
+      {
+        "id": "h1",
+        "name": "H1",
+        "decl": {
+          "font": "sys:serif",
+          "size": 52,
+          "color": "ink",
+          "weight": 400,
+          "lineHeight": 1.08
+        }
+      }
+    ],
+    "space": { "xs": 4, "s": 8, "m": 16, "l": 24, "xl": 40, "2xl": 64 },
+    "shadows": [{ "id": "card", "name": "Card", "value": "soft" }],
+    "textRange": { "min": 11, "max": 96, "displayMax": 240 }
+  },
+  "fonts": ["sys:serif", "sys:sans", "sys:mono"],
+  "languages": [{ "code": "en" }],
+  "backends": [{ "name": "fjordline", "url": "http://localhost:4173" }],
+  "values": [
+    { "name": "season", "type": "text", "initial": "summer", "keep": "view" },
+    { "name": "lastRef", "type": "text", "initial": "Not yet confirmed", "keep": "tab" }
+  ],
+  "liveSources": [
+    { "name": "availability", "backend": "fjordline", "path": "/api/availability", "method": "GET" },
+    { "name": "weather", "backend": "fjordline", "path": "/api/weather", "method": "GET" },
+    { "name": "reserve", "backend": "fjordline", "path": "/api/reserve", "method": "POST" }
+  ],
+  "pages": ["home.json", "cabins.json", "reserve.json", "seasons.json"],
+  "header": {
+    "id": "header",
+    "kind": "column",
+    "name": "Header",
+    "style": {
+      "base": {
+        "padding": [14, 24, 14, 24],
+        "align": "center",
+        "bg": "bg",
+        "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+      },
+      "phone": { "padding": [12, 16, 12, 16] }
+    },
+    "children": [
+      {
+        "id": "hrow",
+        "kind": "row",
+        "name": "Header Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "align": "center",
+            "justify": "between",
+            "wrap": true,
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "brandgrp",
+            "kind": "row",
+            "name": "Brand Lockup",
+            "style": { "base": { "align": "center", "gap": 10 } },
+            "children": [
+              {
+                "id": "brandmark",
+                "kind": "shape",
+                "name": "Fjordline Emblem",
+                "props": {
+                  "geometry": { "type": "path", "d": "M2 22 L12 6 L22 22 M6 17 L18 17 M2 26 L22 26", "view": [24, 28] },
+                  "fill": "none",
+                  "stroke": { "color": "brand", "width": 2 }
+                },
+                "style": { "base": { "width": { "n": 20, "unit": "px" }, "height": { "n": 24, "unit": "px" } } }
+              },
+              {
+                "id": "brandtext",
+                "kind": "column",
+                "name": "Brand Title",
+                "style": { "base": { "gap": 1 } },
+                "children": [
+                  {
+                    "id": "brandname",
+                    "kind": "text",
+                    "name": "Brand Name",
+                    "props": { "level": "p", "runs": [{ "text": "FJORDLINE", "link": { "page": "/" } }] },
+                    "style": { "base": { "font": "sys:serif", "size": 18, "letterSpacing": 0.16, "color": "ink" } }
+                  },
+                  {
+                    "id": "brandsub",
+                    "kind": "text",
+                    "name": "Brand Subtitle",
+                    "props": { "level": "p", "runs": [{ "text": "Western Norway · 61° N" }] },
+                    "style": { "base": { "font": "sys:mono", "size": 11, "color": { "style": "lichen" } } }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "hright",
+            "kind": "row",
+            "name": "Navigation and Actions",
+            "style": { "base": { "align": "center", "gap": 14, "wrap": true } },
+            "children": [
+              {
+                "id": "hnav",
+                "kind": "menu",
+                "name": "Primary Menu",
+                "props": { "which": "menu", "currentMark": "dot", "foldOn": "phone", "toggle": "outline" },
+                "style": { "base": { "gap": 24, "size": 14, "color": "ink" } }
+              },
+              {
+                "id": "schemebtn",
+                "kind": "button",
+                "name": "Twilight Mode Toggle",
+                "props": { "label": "Theme", "icon": "moon" },
+                "tool": { "name": "toggle_theme", "description": "Toggle the Fjordline site appearance between daylight birch and fjord twilight dark theme." },
+                "on": [{ "on": "click", "do": { "scheme": "toggle" } }],
+                "style": {
+                  "base": { "surface": "button", "font": "sys:mono", "size": 12, "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 14, 10, 14], "bg": "accentSoft", "color": "ink", "cursor": "pointer" }
+                }
+              },
+              {
+                "id": "hreserve",
+                "kind": "button",
+                "name": "Reserve CTA",
+                "props": { "label": "Reserve", "link": { "page": "/reserve" } },
+                "style": {
+                  "base": { "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 18, 10, 18], "radius": 6, "bg": "brand", "color": "bg", "size": 14, "weight": 500 }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer",
+    "kind": "column",
+    "name": "Footer",
+    "style": {
+      "base": {
+        "padding": [44, 24, 44, 24],
+        "align": "center",
+        "bg": { "style": "mist" },
+        "border": { "width": 1, "color": "line", "sides": ["top"] }
+      }
+    },
+    "children": [
+      {
+        "id": "frow",
+        "kind": "row",
+        "name": "Footer Content",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "align": "start",
+            "justify": "between",
+            "wrap": true,
+            "gap": 28
+          }
+        },
+        "children": [
+          {
+            "id": "fbrand",
+            "kind": "column",
+            "name": "Footer Brand",
+            "style": { "base": { "gap": 8, "maxWidth": { "n": 440, "unit": "px" } } },
+            "children": [
+              { "id": "ftitle", "kind": "text", "name": "Footer Name", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "FJORDLINE · WESTERN NORWAY" }] } },
+              {
+                "id": "fcopy",
+                "kind": "text",
+                "name": "Footer Copy",
+                "props": { "level": "p", "runs": [{ "text": "Six off-grid timber and stone cabins along Sognefjord, Aurland, Hardanger, and Geiranger. Solar-powered, wood-heated, reachable by electric ferry." }] },
+                "style": { "base": { "size": 14, "color": { "style": "lichen" } } }
+              }
+            ]
+          },
+          {
+            "id": "fright",
+            "kind": "column",
+            "name": "Footer Links",
+            "style": { "base": { "gap": 10, "align": "end" }, "phone": { "align": "start" } },
+            "children": [
+              { "id": "fnav", "kind": "menu", "name": "Footer Menu", "props": { "which": "footer" }, "style": { "base": { "gap": 18, "size": 14, "color": "ink" } } },
+              { "id": "fcoords", "kind": "text", "name": "Footer Coords", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "61°04'27\"N 6°35'04\"E · Flåm Private Pier · stay@fjordline.example" }] } }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

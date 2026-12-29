@@ -1,0 +1,162 @@
+// The site: look, text styles, languages, header and footer. Persian, right to left.
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "خانه",
+  "centreMaxWidth": true,
+  "look": {
+    "id": "khesht", "name": "Khesht", "family": "Organic",
+    "brand": "#0a4e52", "ink": "#2a1b12", "bg": "#d8b48a",
+    "headingFont": "up:markazi-text", "bodyFont": "up:vazirmatn",
+    "corners": 3, "dark": "light"
+  },
+  "styles": {
+    "colors": [
+      { "id": "clay", "name": "Sun-baked clay", "value": "#d8b48a" },
+      { "id": "plaster", "name": "Straw plaster", "value": "#f1e3c9" },
+      { "id": "brick", "name": "Fired brick", "value": "#8e5f38" },
+      { "id": "umber", "name": "Umber", "value": "#3a2215" },
+      { "id": "ink", "name": "Ink", "value": "#2a1b12" },
+      { "id": "soft", "name": "Soft ink", "value": "#553823" },
+      { "id": "tile", "name": "Turquoise glaze", "value": "#168c8a" },
+      { "id": "deep", "name": "Deep glaze", "value": "#0a4e52" },
+      { "id": "line", "name": "Joint", "value": "#a97d51" },
+      { "id": "foam", "name": "Foam", "value": "#bfe8e2" },
+      { "id": "pom", "name": "Pomegranate", "value": "#8f2a20" }
+    ],
+    "text": [
+      { "id": "display", "name": "Display", "decl": { "font": "up:markazi-text", "size": 96, "color": { "style": "ink" }, "weight": 600, "lineHeight": 0.92 } },
+      { "id": "h1", "name": "H1", "decl": { "font": "up:markazi-text", "size": 88, "color": { "style": "ink" }, "weight": 600, "lineHeight": 1 } },
+      { "id": "h2", "name": "H2", "decl": { "font": "up:markazi-text", "size": 60, "color": { "style": "ink" }, "weight": 600, "lineHeight": 1.05 } },
+      { "id": "h3", "name": "H3", "decl": { "font": "up:markazi-text", "size": 34, "color": { "style": "ink" }, "weight": 600, "lineHeight": 1.2 } },
+      { "id": "lead", "name": "Lead", "decl": { "font": "up:vazirmatn", "size": 20, "color": { "style": "ink" }, "weight": 400, "lineHeight": 1.9 } },
+      { "id": "body", "name": "Body", "decl": { "font": "up:vazirmatn", "size": 17, "color": { "style": "ink" }, "weight": 400, "lineHeight": 2 } },
+      { "id": "small", "name": "Small", "decl": { "font": "up:vazirmatn", "size": 14, "color": { "style": "soft" }, "weight": 400, "lineHeight": 1.8 } }
+    ],
+    "space": { "xs": 4, "s": 8, "m": 16, "l": 24, "xl": 48, "2xl": 104 },
+    "textRange": { "min": 13, "max": 96, "displayMax": 200 }
+  },
+  "fonts": ["up:markazi-text", "up:vazirmatn"],
+  "languages": [
+    { "code": "fa", "dir": "rtl", "labels": { "siteMenu": "فهرست سایت", "footerMenu": "فهرست پایین صفحه", "menu": "فهرست", "languages": "زبان‌ها", "breadcrumb": "مسیر صفحه", "skip": "پرش به متن اصلی", "trap": "این خانه را خالی بگذارید" } }
+  ],
+  "pages": ["home.json", "rooms.json", "panjdari.json", "kitchen.json", "visit.json", "booking.json"],
+  "header": {
+    "id": "header", "kind": "column", "name": "Header",
+    "style": { "base": { "bg": { "style": "clay" }, "padding": [14, 32, 14, 32], "z": 20 }, "phone": { "padding": [10, 18, 10, 18] } },
+    "children": [
+      {
+        "id": "hbar", "kind": "row", "name": "Bar",
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1360, "unit": "px" }, "align": "center", "justify": "between", "gap": 24 }, "phone": { "direction": "row" } },
+        "children": [
+          { "id": "brand", "kind": "text", "name": "Brand", "props": { "level": "p", "runs": [{ "text": "خانه", "link": { "page": "/" }, "style": { "underline": false, "color": { "style": "ink" } } }] }, "style": { "base": { "font": "up:markazi-text", "size": 40, "weight": 700, "lineHeight": 1.1, "color": { "style": "ink" } }, "phone": { "size": 34 } } },
+          {
+            "id": "hnavrow", "kind": "row", "name": "Links", "hide": { "phone": true },
+            "style": { "base": { "align": "center", "gap": 28 } },
+            "children": [
+              {
+                "id": "roomsbtn", "kind": "button", "name": "Rooms menu",
+                "props": { "label": "اتاق‌ها", "opens": "mrooms", "command": "toggle-popover", "icon": "chevron-down", "iconAfter": true },
+                "style": { "base": { "bg": "#d8b48a00", "color": { "style": "ink" }, "size": 17, "weight": 500, "padding": [8, 0, 8, 0], "gap": 6 }, "hover": { "color": { "style": "deep" } }, "expanded": { "color": { "style": "deep" } } }
+              },
+              { "id": "hnav", "kind": "menu", "name": "Menu", "props": { "which": "menu", "currentMark": "dot" }, "style": { "base": { "gap": 28, "size": 17, "weight": 500, "color": { "style": "ink" } } } }
+            ]
+          },
+          {
+            "id": "hend", "kind": "row", "name": "Language and booking",
+            "style": { "base": { "align": "center", "gap": 20 }, "phone": { "direction": "row", "gap": 8 } },
+            "children": [
+              { "id": "lang", "kind": "button", "name": "Language", "props": { "label": "English", "link": { "url": "/en" } }, "style": { "base": { "bg": "#d8b48a00", "color": { "style": "ink" }, "size": 15, "weight": 500, "padding": [10, 8, 10, 8] }, "hover": { "color": { "style": "deep" } } } },
+              { "id": "hbook", "kind": "button", "name": "Book", "hide": { "phone": true }, "props": { "label": "درخواست اتاق", "link": { "page": "/booking" } }, "style": { "base": { "bg": { "style": "deep" }, "color": { "style": "plaster" }, "size": 16, "weight": 500, "padding": [11, 20, 11, 20] }, "hover": { "bg": { "style": "umber" } } } },
+              { "id": "mopen", "kind": "button", "name": "Open menu", "hide": { "desktop": true, "tablet": true }, "props": { "label": "باز کردن فهرست", "icon": "menu", "iconOnly": true, "opens": "msheet", "command": "show-modal" }, "style": { "base": { "bg": { "style": "umber" }, "color": { "style": "plaster" }, "padding": 12, "iconSize": 22 } } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mrooms", "kind": "column", "name": "Rooms menu panel",
+        "props": { "layer": "popover-auto", "keys": "arrows" },
+        "style": { "base": { "anchor": { "side": "bottom", "align": "start", "gap": 10 }, "width": { "n": 280, "unit": "px" }, "bg": { "style": "plaster" }, "padding": 8, "border": { "width": 2, "color": { "style": "umber" } }, "radius": 3, "opacity": 0, "transition": { "what": "opacity", "ms": 160, "ease": "out", "opening": true } }, "open": { "opacity": 1 } },
+        "children": [
+          { "use": "pieces/menu-item.json", "id": "miall", "label": "همهٔ اتاق‌ها", "link": { "page": "/rooms" } },
+          { "use": "pieces/menu-item.json", "id": "mipanj", "label": "پنج‌دری", "link": { "page": "/rooms/panjdari" } },
+          {
+            "id": "miseason", "kind": "button", "name": "By season",
+            "props": { "label": "برای کدام فصل؟", "opens": "mseason", "command": "toggle-popover", "openOn": "hover", "icon": "chevron-left", "iconAfter": true },
+            "style": { "base": { "bg": "#f1e3c900", "color": { "style": "ink" }, "size": 16, "weight": 500, "width": "fill", "justify": "between", "padding": [11, 12, 11, 12], "gap": 8 }, "hover": { "bg": { "style": "clay" } }, "focus": { "bg": { "style": "clay" } }, "expanded": { "bg": { "style": "clay" } } }
+          },
+          { "use": "pieces/menu-item.json", "id": "mibook", "label": "درخواست اتاق", "link": { "page": "/booking" } }
+        ]
+      },
+      {
+        "id": "mseason", "kind": "column", "name": "Season submenu",
+        "props": { "layer": "popover-auto", "keys": "arrows" },
+        "style": { "base": { "anchor": { "side": "end", "align": "start", "gap": 6 }, "width": { "n": 240, "unit": "px" }, "bg": { "style": "plaster" }, "padding": 8, "border": { "width": 2, "color": { "style": "umber" } }, "radius": 3 } },
+        "children": [
+          { "use": "pieces/menu-item.json", "id": "mswin", "label": "پاییز و زمستان، رو به آفتاب", "link": { "page": "/rooms" } },
+          { "use": "pieces/menu-item.json", "id": "mssum", "label": "بهار و تابستان، پشت به آفتاب", "link": { "page": "/rooms" } }
+        ]
+      },
+      {
+        "id": "msheet", "kind": "column", "name": "Phone menu",
+        "props": { "layer": "dialog", "closedBy": "any" },
+        "style": {
+          "base": { "place": "end",
+              "margin": 0, "width": { "n": 82, "unit": "%" }, "maxWidth": { "n": 360, "unit": "px" }, "height": { "n": 100, "unit": "vh" }, "maxHeight": { "n": 100, "unit": "vh" }, "bg": { "style": "deep" }, "padding": [18, 22, 28, 22], "gap": 6, "backdrop": "#2a1b12b3", "radius": 0, "move": { "x": { "n": -100, "unit": "%" }, "y": { "n": 0, "unit": "px" } }, "transition": { "what": "transform", "ms": 280, "ease": "out", "opening": true } },
+          "open": { "move": { "x": { "n": 0, "unit": "px" }, "y": { "n": 0, "unit": "px" } } }
+        },
+        "children": [
+          {
+            "id": "mtop", "kind": "row", "name": "Sheet head",
+            "style": { "base": { "width": "fill", "justify": "between", "align": "center" }, "phone": { "direction": "row" } },
+            "children": [
+              { "id": "mtitle", "kind": "text", "props": { "level": "h2", "runs": [{ "text": "فهرست" }] }, "style": { "base": { "color": { "style": "foam" }, "size": 17, "weight": 500 } } },
+              { "id": "mclose", "kind": "button", "name": "Close", "props": { "label": "بستن فهرست", "icon": "close", "iconOnly": true, "opens": "msheet", "command": "close" }, "style": { "base": { "bg": { "style": "deep" }, "color": { "style": "plaster" }, "padding": 11, "iconSize": 24 } } }
+            ]
+          },
+          { "use": "pieces/sheet-link.json", "id": "ms1", "label": "خانه در یک نگاه", "link": { "page": "/" } },
+          { "use": "pieces/sheet-link.json", "id": "ms2", "label": "اتاق‌ها", "link": { "page": "/rooms" } },
+          { "use": "pieces/sheet-link.json", "id": "ms3", "label": "پنج‌دری", "link": { "page": "/rooms/panjdari" } },
+          { "use": "pieces/sheet-link.json", "id": "ms4", "label": "آشپزخانه", "link": { "page": "/kitchen" } },
+          { "use": "pieces/sheet-link.json", "id": "ms5", "label": "راه رسیدن", "link": { "page": "/visit" } },
+          { "id": "msbook", "kind": "button", "name": "Book", "props": { "label": "درخواست اتاق", "link": { "page": "/booking" } }, "style": { "base": { "bg": { "style": "plaster" }, "color": { "style": "ink" }, "size": 18, "weight": 600, "padding": [15, 20, 15, 20], "margin": [22, 0, 0, 0], "width": "fill", "justify": "center" } } }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer", "kind": "column", "name": "Footer",
+    "style": { "base": { "bg": { "style": "deep" } } },
+    "children": [
+      { "id": "fband", "kind": "image", "name": "Glazed brick band", "props": { "assetId": "bannai.svg", "alt": "", "fit": "cover" }, "style": { "base": { "width": "fill", "height": { "n": 48, "unit": "px" } } } },
+      {
+        "id": "fgrid", "kind": "grid", "name": "Columns",
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1424, "unit": "px" }, "padding": [64, 32, 56, 32], "gap": 40, "columns": [{ "fr": 1.6 }, { "fr": 1 }, { "fr": 1 }] }, "phone": { "columns": [{ "fr": 1 }], "padding": [44, 18, 40, 18], "gap": 32 } },
+        "children": [
+          {
+            "id": "fbrand", "kind": "column", "name": "Brand", "style": { "base": { "gap": 10 } },
+            "children": [
+              { "id": "fname", "kind": "text", "props": { "level": "p", "textStyle": "h2", "runs": [{ "text": "خانه" }] }, "style": { "base": { "color": { "style": "plaster" } } } },
+              { "id": "fline", "kind": "text", "props": { "level": "p", "textStyle": "small", "runs": [{ "text": "هتلی با نُه اتاق در بافت قدیم یزد، محلهٔ فهادان. خانه‌ای خیالی با عکس‌هایی از خانه‌های واقعی یزد و کاشان." }] }, "style": { "base": { "color": { "style": "foam" }, "maxWidth": { "n": 44, "unit": "ch" } } } }
+            ]
+          },
+          {
+            "id": "fcontact", "kind": "column", "name": "Contact", "style": { "base": { "gap": 8 } },
+            "children": [
+              { "id": "fch", "kind": "text", "props": { "level": "p", "runs": [{ "text": "تماس" }] }, "style": { "base": { "color": { "style": "plaster" }, "weight": 600 } } },
+              { "id": "ftel", "kind": "text", "props": { "level": "p", "dir": "ltr", "runs": [{ "text": "+98 35 0000 0000" }] }, "style": { "base": { "color": { "style": "foam" }, "size": 16, "textAlign": "end" } } },
+              { "id": "fmail", "kind": "text", "props": { "level": "p", "dir": "ltr", "runs": [{ "text": "salam@khaneh.example", "link": { "email": "salam@khaneh.example" }, "style": { "color": { "style": "foam" } } }] }, "style": { "base": { "color": { "style": "foam" }, "size": 16, "textAlign": "end" } } }
+            ]
+          },
+          {
+            "id": "flinks", "kind": "column", "name": "Pages", "style": { "base": { "gap": 8 } },
+            "children": [
+              { "id": "flh", "kind": "text", "props": { "level": "p", "runs": [{ "text": "صفحه‌ها" }] }, "style": { "base": { "color": { "style": "plaster" }, "weight": 600 } } },
+              { "id": "fnav", "kind": "menu", "name": "Footer menu", "props": { "which": "footer" }, "style": { "base": { "direction": "column", "gap": 8, "color": { "style": "foam" }, "size": 16 } } }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

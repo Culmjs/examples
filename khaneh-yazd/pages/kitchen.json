@@ -1,0 +1,1252 @@
+// Kitchen: the week as tabs, and the afternoon list.
+{
+  "$schema": "../culm.schema.json",
+  "id": "kitchen",
+  "title": "آشپزخانه",
+  "navLabel": "آشپزخانه",
+  "slug": "/kitchen",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "kitchenroot",
+    "kind": "column",
+    "children": [
+      {
+        "id": "ktop",
+        "kind": "grid",
+        "style": {
+          "base": {
+            "columns": [
+              {
+                "fr": 1.25
+              },
+              {
+                "fr": 1
+              }
+            ],
+            "width": "fill",
+            "gap": 0,
+            "bg": {
+              "style": "plaster"
+            }
+          },
+          "phone": {
+            "columns": [
+              {
+                "fr": 1
+              }
+            ]
+          }
+        },
+        "children": [
+          {
+            "id": "kph",
+            "kind": "image",
+            "props": {
+              "assetId": "fesenjan.webp",
+              "alt": "قابلمهٔ چدنی فسنجان کنار برنج ته‌دیگ‌دار",
+              "fit": "cover",
+              "width": 1300,
+              "height": 863
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "height": {
+                  "n": 620,
+                  "unit": "px"
+                }
+              },
+              "phone": {
+                "height": {
+                  "n": 300,
+                  "unit": "px"
+                }
+              }
+            }
+          },
+          {
+            "id": "ktx",
+            "kind": "column",
+            "style": {
+              "base": {
+                "gap": 20,
+                "justify": "center",
+                "padding": [
+                  48,
+                  40,
+                  48,
+                  56
+                ]
+              },
+              "phone": {
+                "padding": [
+                  24,
+                  18,
+                  32,
+                  18
+                ]
+              }
+            },
+            "children": [
+              {
+                "id": "kh",
+                "kind": "text",
+                "props": {
+                  "level": "h1",
+                  "textStyle": "display",
+                  "runs": [
+                    {
+                      "text": "ساعت هشت، سر سفره"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "fluidSize": {
+                      "min": 54,
+                      "max": 116,
+                      "vw": 7.8
+                    }
+                  }
+                }
+              },
+              {
+                "id": "kp",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    {
+                      "text": "منو نداریم. هر شب یک آش و یک غذا می‌پزیم و همه از همان می‌خوریم. برای گیاه‌خواران همان دیگ، پیش از گوشت، جدا می‌شود."
+                    }
+                  ]
+                },
+                "style": {
+                  "phone": {
+                    "size": 17
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "week",
+        "kind": "column",
+        "props": {
+          "as": "section"
+        },
+        "state": [
+          {
+            "name": "day",
+            "values": [
+              "sat",
+              "mon",
+              "wed",
+              "thu"
+            ],
+            "initial": "sat"
+          }
+        ],
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1424,
+              "unit": "px"
+            },
+            "padding": [
+              88,
+              32,
+              88,
+              32
+            ],
+            "gap": 26
+          },
+          "phone": {
+            "padding": [
+              48,
+              18,
+              48,
+              18
+            ]
+          }
+        },
+        "children": [
+          {
+            "id": "weekh",
+            "kind": "text",
+            "props": {
+              "level": "h2",
+              "textStyle": "h2",
+              "runs": [
+                {
+                  "text": "سفرهٔ این هفته"
+                }
+              ]
+            }
+          },
+          {
+            "id": "daytabs",
+            "kind": "row",
+            "props": {
+              "tabs": "list"
+            },
+            "style": {
+              "base": {
+                "gap": 0,
+                "width": "fill",
+                "border": {
+                  "width": 2,
+                  "color": {
+                    "style": "umber"
+                  },
+                  "sides": [
+                    "bottom"
+                  ]
+                }
+              },
+              "phone": {
+                "direction": "row",
+                "overflow": "scroll-x",
+                "scrollbar": "none",
+                "edgeFade": true
+              }
+            },
+            "children": [
+              {
+                "id": "dtsat",
+                "kind": "button",
+                "props": {
+                  "label": "شنبه",
+                  "tabs": "tab"
+                },
+                "on": [
+                  {
+                    "on": "click",
+                    "do": {
+                      "set": "day",
+                      "to": "sat"
+                    }
+                  }
+                ],
+                "style": {
+                  "base": {
+                    "bg": "#d8b48a00",
+                    "color": {
+                      "style": "ink"
+                    },
+                    "size": 18,
+                    "weight": 500,
+                    "padding": [
+                      13,
+                      26,
+                      13,
+                      26
+                    ],
+                    "radius": 0
+                  },
+                  "hover": {
+                    "bg": {
+                      "style": "plaster"
+                    }
+                  },
+                  "phone": {
+                    "padding": [
+                      12,
+                      16,
+                      12,
+                      16
+                    ],
+                    "size": 16
+                  },
+                  "when": [
+                    {
+                      "state": "day",
+                      "is": "sat",
+                      "decl": {
+                        "bg": {
+                          "style": "umber"
+                        },
+                        "color": {
+                          "style": "plaster"
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "umber"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "dtmon",
+                "kind": "button",
+                "props": {
+                  "label": "دوشنبه",
+                  "tabs": "tab"
+                },
+                "on": [
+                  {
+                    "on": "click",
+                    "do": {
+                      "set": "day",
+                      "to": "mon"
+                    }
+                  }
+                ],
+                "style": {
+                  "base": {
+                    "bg": "#d8b48a00",
+                    "color": {
+                      "style": "ink"
+                    },
+                    "size": 18,
+                    "weight": 500,
+                    "padding": [
+                      13,
+                      26,
+                      13,
+                      26
+                    ],
+                    "radius": 0
+                  },
+                  "hover": {
+                    "bg": {
+                      "style": "plaster"
+                    }
+                  },
+                  "phone": {
+                    "padding": [
+                      12,
+                      16,
+                      12,
+                      16
+                    ],
+                    "size": 16
+                  },
+                  "when": [
+                    {
+                      "state": "day",
+                      "is": "mon",
+                      "decl": {
+                        "bg": {
+                          "style": "umber"
+                        },
+                        "color": {
+                          "style": "plaster"
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "umber"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "dtwed",
+                "kind": "button",
+                "props": {
+                  "label": "چهارشنبه",
+                  "tabs": "tab"
+                },
+                "on": [
+                  {
+                    "on": "click",
+                    "do": {
+                      "set": "day",
+                      "to": "wed"
+                    }
+                  }
+                ],
+                "style": {
+                  "base": {
+                    "bg": "#d8b48a00",
+                    "color": {
+                      "style": "ink"
+                    },
+                    "size": 18,
+                    "weight": 500,
+                    "padding": [
+                      13,
+                      26,
+                      13,
+                      26
+                    ],
+                    "radius": 0
+                  },
+                  "hover": {
+                    "bg": {
+                      "style": "plaster"
+                    }
+                  },
+                  "phone": {
+                    "padding": [
+                      12,
+                      16,
+                      12,
+                      16
+                    ],
+                    "size": 16
+                  },
+                  "when": [
+                    {
+                      "state": "day",
+                      "is": "wed",
+                      "decl": {
+                        "bg": {
+                          "style": "umber"
+                        },
+                        "color": {
+                          "style": "plaster"
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "umber"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "dtthu",
+                "kind": "button",
+                "props": {
+                  "label": "پنجشنبه",
+                  "tabs": "tab"
+                },
+                "on": [
+                  {
+                    "on": "click",
+                    "do": {
+                      "set": "day",
+                      "to": "thu"
+                    }
+                  }
+                ],
+                "style": {
+                  "base": {
+                    "bg": "#d8b48a00",
+                    "color": {
+                      "style": "ink"
+                    },
+                    "size": 18,
+                    "weight": 500,
+                    "padding": [
+                      13,
+                      26,
+                      13,
+                      26
+                    ],
+                    "radius": 0
+                  },
+                  "hover": {
+                    "bg": {
+                      "style": "plaster"
+                    }
+                  },
+                  "phone": {
+                    "padding": [
+                      12,
+                      16,
+                      12,
+                      16
+                    ],
+                    "size": 16
+                  },
+                  "when": [
+                    {
+                      "state": "day",
+                      "is": "thu",
+                      "decl": {
+                        "bg": {
+                          "style": "umber"
+                        },
+                        "color": {
+                          "style": "plaster"
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "umber"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "dpsat",
+            "kind": "column",
+            "props": {
+              "tabs": "panel"
+            },
+            "style": {
+              "base": {
+                "hidden": true,
+                "width": "fill"
+              },
+              "when": [
+                {
+                  "state": "day",
+                  "is": "sat",
+                  "decl": {
+                    "hidden": false
+                  }
+                }
+              ]
+            },
+            "children": [
+              {
+                "id": "dgsat",
+                "kind": "grid",
+                "style": {
+                  "base": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      },
+                      {
+                        "fr": 1.6
+                      }
+                    ],
+                    "width": "fill",
+                    "gap": 56,
+                    "padding": [
+                      16,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "phone": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      }
+                    ],
+                    "gap": 28
+                  }
+                },
+                "children": [
+                  {
+                    "id": "dasat",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "gap": 6
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "dahsat",
+                        "kind": "text",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h2",
+                          "runs": [
+                            {
+                              "text": "شولی یزدی"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 52
+                          }
+                        }
+                      },
+                      {
+                        "id": "dapsat",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "آش چغندر و سرکه، با نان خشک و سیر داغ."
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "dcsat",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "gap": 6
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "dchsat",
+                        "kind": "text",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h2",
+                          "runs": [
+                            {
+                              "text": "قیمهٔ یزدی"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "fluidSize": {
+                              "min": 52,
+                              "max": 96,
+                              "vw": 7
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "dcpsat",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "lead",
+                          "runs": [
+                            {
+                              "text": "نخود، گوشت کوبیده و دارچین؛ همان که در عروسی‌ها می‌پزند."
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "dpmon",
+            "kind": "column",
+            "props": {
+              "tabs": "panel"
+            },
+            "style": {
+              "base": {
+                "hidden": true,
+                "width": "fill"
+              },
+              "when": [
+                {
+                  "state": "day",
+                  "is": "mon",
+                  "decl": {
+                    "hidden": false
+                  }
+                }
+              ]
+            },
+            "children": [
+              {
+                "id": "dgmon",
+                "kind": "grid",
+                "style": {
+                  "base": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      },
+                      {
+                        "fr": 1.6
+                      }
+                    ],
+                    "width": "fill",
+                    "gap": 56,
+                    "padding": [
+                      16,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "phone": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      }
+                    ],
+                    "gap": 28
+                  }
+                },
+                "children": [
+                  {
+                    "id": "damon",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "gap": 6
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "dahmon",
+                        "kind": "text",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h2",
+                          "runs": [
+                            {
+                              "text": "آش جو"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 52
+                          }
+                        }
+                      },
+                      {
+                        "id": "dapmon",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "با کشک و نعناداغ."
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "dcmon",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "gap": 6
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "dchmon",
+                        "kind": "text",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h2",
+                          "runs": [
+                            {
+                              "text": "کوفتهٔ برنجی"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "fluidSize": {
+                              "min": 52,
+                              "max": 96,
+                              "vw": 7
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "dcpmon",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "lead",
+                          "runs": [
+                            {
+                              "text": "دلش آلو و گردو دارد."
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "dpwed",
+            "kind": "column",
+            "props": {
+              "tabs": "panel"
+            },
+            "style": {
+              "base": {
+                "hidden": true,
+                "width": "fill"
+              },
+              "when": [
+                {
+                  "state": "day",
+                  "is": "wed",
+                  "decl": {
+                    "hidden": false
+                  }
+                }
+              ]
+            },
+            "children": [
+              {
+                "id": "dgwed",
+                "kind": "grid",
+                "style": {
+                  "base": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      },
+                      {
+                        "fr": 1.6
+                      }
+                    ],
+                    "width": "fill",
+                    "gap": 56,
+                    "padding": [
+                      16,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "phone": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      }
+                    ],
+                    "gap": 28
+                  }
+                },
+                "children": [
+                  {
+                    "id": "dawed",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "gap": 6
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "dahwed",
+                        "kind": "text",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h2",
+                          "runs": [
+                            {
+                              "text": "اشکنه"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 52
+                          }
+                        }
+                      },
+                      {
+                        "id": "dapwed",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "پیاز، شنبلیله و یک تخم‌مرغ برای هر نفر."
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "dcwed",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "gap": 6
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "dchwed",
+                        "kind": "text",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h2",
+                          "runs": [
+                            {
+                              "text": "خورش به"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "fluidSize": {
+                              "min": 52,
+                              "max": 96,
+                              "vw": 7
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "dcpwed",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "lead",
+                          "runs": [
+                            {
+                              "text": "به باغ‌های مهریز، با لپه."
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "dpthu",
+            "kind": "column",
+            "props": {
+              "tabs": "panel"
+            },
+            "style": {
+              "base": {
+                "hidden": true,
+                "width": "fill"
+              },
+              "when": [
+                {
+                  "state": "day",
+                  "is": "thu",
+                  "decl": {
+                    "hidden": false
+                  }
+                }
+              ]
+            },
+            "children": [
+              {
+                "id": "dgthu",
+                "kind": "grid",
+                "style": {
+                  "base": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      },
+                      {
+                        "fr": 1.6
+                      }
+                    ],
+                    "width": "fill",
+                    "gap": 56,
+                    "padding": [
+                      16,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  "phone": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      }
+                    ],
+                    "gap": 28
+                  }
+                },
+                "children": [
+                  {
+                    "id": "dathu",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "gap": 6
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "dahthu",
+                        "kind": "text",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h2",
+                          "runs": [
+                            {
+                              "text": "سوپ عدس"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 52
+                          }
+                        }
+                      },
+                      {
+                        "id": "dapthu",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "سبک، چون بعدش سنگین است."
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "dcthu",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "gap": 6
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "dchthu",
+                        "kind": "text",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h2",
+                          "runs": [
+                            {
+                              "text": "فسنجان"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "fluidSize": {
+                              "min": 52,
+                              "max": 96,
+                              "vw": 7
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "dcpthu",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "lead",
+                          "runs": [
+                            {
+                              "text": "گردوی تفت و رب انار؛ شش ساعت روی آتش کم."
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cafe",
+        "kind": "column",
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": {
+              "style": "deep"
+            },
+            "align": "center",
+            "padding": [
+              80,
+              32,
+              96,
+              32
+            ]
+          },
+          "phone": {
+            "padding": [
+              48,
+              18,
+              56,
+              18
+            ]
+          }
+        },
+        "children": [
+          {
+            "id": "cafeg",
+            "kind": "grid",
+            "style": {
+              "base": {
+                "columns": [
+                  {
+                    "fr": 1
+                  },
+                  {
+                    "fr": 1.4
+                  }
+                ],
+                "width": "fill",
+                "maxWidth": {
+                  "n": 1360,
+                  "unit": "px"
+                },
+                "gap": 56
+              },
+              "phone": {
+                "columns": [
+                  {
+                    "fr": 1
+                  }
+                ],
+                "gap": 26
+              }
+            },
+            "children": [
+              {
+                "id": "cafetx",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "cafeh",
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [
+                        {
+                          "text": "عصرانه در حیاط"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "plaster"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "cafep",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "از ساعت ۱۶ تا ۱۹، برای مهمان و رهگذر. شیرینی از کارگاه همسایه می‌آید، نه از یخچال."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "plaster"
+                        },
+                        "maxWidth": {
+                          "n": 44,
+                          "unit": "ch"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "dishes",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 0,
+                    "bg": {
+                      "style": "plaster"
+                    },
+                    "padding": [
+                      14,
+                      32,
+                      20,
+                      32
+                    ]
+                  },
+                  "phone": {
+                    "padding": [
+                      6,
+                      18,
+                      12,
+                      18
+                    ]
+                  }
+                },
+                "children": [
+                  {
+                    "use": "../pieces/dish.json",
+                    "id": "ds0",
+                    "dish": "قهوهٔ یزدی",
+                    "note": "با هل و نبات و گلاب، در فنجان کوچک",
+                    "price": "۹۵٬۰۰۰"
+                  },
+                  {
+                    "use": "../pieces/dish.json",
+                    "id": "ds1",
+                    "dish": "قطاب",
+                    "note": "مغز بادام و هل، غلتیده در خاکه‌قند",
+                    "price": "۱۲۰٬۰۰۰"
+                  },
+                  {
+                    "use": "../pieces/dish.json",
+                    "id": "ds2",
+                    "dish": "باقلوای یزدی",
+                    "note": "ریز و لوزی؛ چهار تکه",
+                    "price": "۱۴۰٬۰۰۰"
+                  },
+                  {
+                    "use": "../pieces/dish.json",
+                    "id": "ds3",
+                    "dish": "فالودهٔ یزدی",
+                    "note": "با عرق بیدمشک و تخم شربتی",
+                    "price": "۱۱۰٬۰۰۰"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

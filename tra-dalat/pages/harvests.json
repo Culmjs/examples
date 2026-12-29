@@ -1,0 +1,1021 @@
+// Harvests page: Mùa Trà — 10-Lot Filterable Single-Garden Tea Archive (filter / more / turn)
+{
+  "$schema": "../culm.schema.json",
+  "id": "harvests",
+  "title": "Bộ Sưu Tập Mùa Trà — 10 Lô Ô Long Đơn Vườn",
+  "navLabel": "Mùa Trà",
+  "slug": "/mua-tra",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "hvroot",
+    "kind": "column",
+    "name": "Page",
+    "style": {
+      "base": {
+        "padding": [
+          48,
+          24,
+          72,
+          24
+        ],
+        "align": "center",
+        "gap": 44
+      },
+      "phone": {
+        "padding": [
+          28,
+          16,
+          48,
+          16
+        ],
+        "gap": 32
+      }
+    },
+    "children": [
+      {
+        "id": "hvhero",
+        "kind": "grid",
+        "name": "Archive header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1100,
+              "unit": "px"
+            },
+            "columns": [
+              {
+                "fr": 7
+              },
+              {
+                "fr": 5
+              }
+            ],
+            "gap": 36
+          },
+          "phone": {
+            "columns": [
+              {
+                "fr": 1
+              }
+            ],
+            "gap": 20
+          }
+        },
+        "children": [
+          {
+            "id": "hvherocopy",
+            "kind": "column",
+            "name": "Archive intro copy",
+            "style": {
+              "base": {
+                "gap": 14
+              }
+            },
+            "children": [
+              {
+                "id": "hveyebrow",
+                "kind": "text",
+                "name": "Archive eyebrow",
+                "props": {
+                  "level": "p",
+                  "textStyle": "eyebrow",
+                  "runs": [
+                    {
+                      "text": "Bộ Sưu Tập Đơn Vườn · 10 Lô Thu Hoạch 2026"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "hvheading",
+                "kind": "text",
+                "name": "Archive heading",
+                "required": true,
+                "style": {
+                  "base": {
+                    "balance": true,
+                    "size": 46,
+                    "lineHeight": 1.15
+                  },
+                  "phone": {
+                    "size": 32
+                  }
+                },
+                "props": {
+                  "level": "h1",
+                  "textStyle": "h1",
+                  "runs": [
+                    {
+                      "text": "Mùa Trà Cao Nguyên — Từ Cầu Đất Đến Chiang Rai"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "hvlead",
+                "kind": "text",
+                "name": "Archive lead",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    {
+                      "text": "Mười lô trà thu hái từng thửa đồi riêng biệt: Ô Long xanh hương hoa, Ô Long rang than củi nhãn và ba lô vụ đông từ vườn chị em "
+                    },
+                    {
+                      "text": "ดอยแม่สลอง เชียงราย",
+                      "style": {
+                        "font": "up:sarabun",
+                        "color": {
+                          "style": "amber"
+                        },
+                        "weight": 600
+                      }
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "hvtopocard",
+            "kind": "column",
+            "name": "Topographic elevation graphic",
+            "style": {
+              "base": {
+                "bg": {
+                  "style": "parchment"
+                },
+                "border": {
+                  "width": 1,
+                  "color": "line"
+                },
+                "radius": 14,
+                "padding": [
+                  20,
+                  20,
+                  16,
+                  20
+                ],
+                "gap": 10
+              }
+            },
+            "children": [
+              {
+                "id": "hvcontours",
+                "kind": "shape",
+                "name": "Highland elevation contours",
+                "props": {
+                  "label": "Đường đồng mức địa hình đồi trà Cầu Đất và Doi Mae Salong",
+                  "geometry": {
+                    "type": "contours",
+                    "seed": 14,
+                    "bands": 9,
+                    "scale": 1.1,
+                    "view": [
+                      400,
+                      180
+                    ]
+                  },
+                  "fill": "none",
+                  "stroke": {
+                    "color": "brand",
+                    "width": 1.4
+                  },
+                  "opacity": 0.72
+                },
+                "style": {
+                  "base": {
+                    "width": "fill"
+                  }
+                }
+              },
+              {
+                "id": "hvtopocap",
+                "kind": "text",
+                "name": "Topography caption",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Độ cao 1,320 m – 1,710 m · Thu hái thủ công theo lô nhỏ 15–40 kg."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "size": 13,
+                    "color": "muted"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hvarchive",
+        "kind": "column",
+        "name": "Filterable lot archive",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1100,
+              "unit": "px"
+            },
+            "gap": 24
+          }
+        },
+        "children": [
+          {
+            "id": "hvfilterbar",
+            "kind": "row",
+            "name": "Filter buttons",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 12
+              },
+              "phone": {
+                "direction": "column",
+                "align": "start",
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "hvfilterbtns",
+                "kind": "row",
+                "name": "Category filter group",
+                "style": {
+                  "base": {
+                    "wrap": true,
+                    "gap": 10
+                  }
+                },
+                "children": [
+                  {
+                    "id": "hvfall",
+                    "kind": "button",
+                    "name": "Filter all lots",
+                    "props": {
+                      "label": "Tất cả (10)"
+                    },
+                    "on": [
+                      {
+                        "on": "click",
+                        "do": {
+                          "filter": "lotlist"
+                        }
+                      }
+                    ],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "padding": [
+                          10,
+                          18,
+                          10,
+                          18
+                        ],
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "bg": {
+                          "style": "mist"
+                        },
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 600,
+                        "radius": 999,
+                        "border": {
+                          "width": 1,
+                          "color": "line"
+                        }
+                      },
+                      "hover": {
+                        "border": {
+                          "width": 1,
+                          "color": "brand"
+                        },
+                        "color": "brand"
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "border": {
+                          "width": 1,
+                          "color": "brand"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "hvfxanh",
+                    "kind": "button",
+                    "name": "Filter green oolong",
+                    "props": {
+                      "label": "Ô Long Xanh",
+                      "tag": "xanh"
+                    },
+                    "on": [
+                      {
+                        "on": "click",
+                        "do": {
+                          "filter": "lotlist"
+                        }
+                      }
+                    ],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "padding": [
+                          10,
+                          18,
+                          10,
+                          18
+                        ],
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "bg": {
+                          "style": "mist"
+                        },
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 600,
+                        "radius": 999,
+                        "border": {
+                          "width": 1,
+                          "color": "line"
+                        }
+                      },
+                      "hover": {
+                        "border": {
+                          "width": 1,
+                          "color": "brand"
+                        },
+                        "color": "brand"
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "border": {
+                          "width": 1,
+                          "color": "brand"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "hvfrang",
+                    "kind": "button",
+                    "name": "Filter roasted oolong",
+                    "props": {
+                      "label": "Ô Long Rang",
+                      "tag": "rang"
+                    },
+                    "on": [
+                      {
+                        "on": "click",
+                        "do": {
+                          "filter": "lotlist"
+                        }
+                      }
+                    ],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "padding": [
+                          10,
+                          18,
+                          10,
+                          18
+                        ],
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "bg": {
+                          "style": "mist"
+                        },
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 600,
+                        "radius": 999,
+                        "border": {
+                          "width": 1,
+                          "color": "line"
+                        }
+                      },
+                      "hover": {
+                        "border": {
+                          "width": 1,
+                          "color": "brand"
+                        },
+                        "color": "brand"
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "border": {
+                          "width": 1,
+                          "color": "brand"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "hvfthai",
+                    "kind": "button",
+                    "name": "Filter Chiang Rai lots",
+                    "props": {
+                      "label": "Chiang Rai (Thái)",
+                      "tag": "thai"
+                    },
+                    "on": [
+                      {
+                        "on": "click",
+                        "do": {
+                          "filter": "lotlist"
+                        }
+                      }
+                    ],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "padding": [
+                          10,
+                          18,
+                          10,
+                          18
+                        ],
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "bg": {
+                          "style": "mist"
+                        },
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 600,
+                        "radius": 999,
+                        "border": {
+                          "width": 1,
+                          "color": "line"
+                        }
+                      },
+                      "hover": {
+                        "border": {
+                          "width": 1,
+                          "color": "brand"
+                        },
+                        "color": "brand"
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "border": {
+                          "width": 1,
+                          "color": "brand"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "hvturnbtns",
+                "kind": "row",
+                "name": "Turn controls",
+                "style": {
+                  "base": {
+                    "gap": 8
+                  }
+                },
+                "children": [
+                  {
+                    "id": "hvprev",
+                    "kind": "button",
+                    "name": "Previous lot window",
+                    "props": {
+                      "label": "← Lô trước"
+                    },
+                    "on": [
+                      {
+                        "on": "click",
+                        "do": {
+                          "turn": "lotlist",
+                          "by": -1
+                        }
+                      }
+                    ],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "padding": [
+                          10,
+                          14,
+                          10,
+                          14
+                        ],
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "bg": {
+                          "style": "parchment"
+                        },
+                        "color": "ink",
+                        "size": 13,
+                        "weight": 600,
+                        "radius": 8,
+                        "border": {
+                          "width": 1,
+                          "color": "line"
+                        }
+                      },
+                      "hover": {
+                        "border": {
+                          "width": 1,
+                          "color": "brand"
+                        },
+                        "color": "brand"
+                      }
+                    }
+                  },
+                  {
+                    "id": "hvnext",
+                    "kind": "button",
+                    "name": "Next lot window",
+                    "props": {
+                      "label": "Lô tiếp →"
+                    },
+                    "on": [
+                      {
+                        "on": "click",
+                        "do": {
+                          "turn": "lotlist",
+                          "by": 1
+                        }
+                      }
+                    ],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "padding": [
+                          10,
+                          14,
+                          10,
+                          14
+                        ],
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "bg": {
+                          "style": "parchment"
+                        },
+                        "color": "ink",
+                        "size": 13,
+                        "weight": 600,
+                        "radius": 8,
+                        "border": {
+                          "width": 1,
+                          "color": "line"
+                        }
+                      },
+                      "hover": {
+                        "border": {
+                          "width": 1,
+                          "color": "brand"
+                        },
+                        "color": "brand"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "lotlist",
+            "kind": "list",
+            "name": "Ten-lot harvest list",
+            "repeat": {
+              "source": "harvests"
+            },
+            "props": {
+              "marker": "none",
+              "chunk": 4,
+              "showFirst": true
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "direction": "row",
+                "wrap": true,
+                "gap": 20,
+                "padding": 0
+              },
+              "phone": {
+                "direction": "column",
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "hvcard",
+                "kind": "column",
+                "name": "Tea lot card",
+                "bind": {
+                  "tag": {
+                    "from": "item",
+                    "field": "tags"
+                  }
+                },
+                "slot": {
+                  "grow": 1,
+                  "basis": {
+                    "n": 480,
+                    "unit": "px"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "mist"
+                    },
+                    "border": {
+                      "width": 1,
+                      "color": "line"
+                    },
+                    "radius": 12,
+                    "padding": [
+                      22,
+                      22,
+                      22,
+                      22
+                    ],
+                    "gap": 10
+                  }
+                },
+                "children": [
+                  {
+                    "id": "hvcardtop",
+                    "kind": "row",
+                    "name": "Lot code and altitude",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "align": "center",
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hvcode",
+                        "kind": "text",
+                        "name": "Lot code",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": {
+                                "from": "item",
+                                "field": "code"
+                              }
+                            },
+                            {
+                              "text": " · "
+                            },
+                            {
+                              "text": "",
+                              "bind": {
+                                "from": "item",
+                                "field": "category"
+                              }
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:sarabun",
+                            "size": 12,
+                            "weight": 700,
+                            "color": "brand",
+                            "upper": true,
+                            "letterSpacing": 0.08
+                          }
+                        }
+                      },
+                      {
+                        "id": "hvalt",
+                        "kind": "text",
+                        "name": "Lot altitude",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": {
+                                "from": "item",
+                                "field": "altitude"
+                              }
+                            },
+                            {
+                              "text": " · "
+                            },
+                            {
+                              "text": "",
+                              "bind": {
+                                "from": "item",
+                                "field": "oxidation"
+                              }
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:sarabun",
+                            "size": 13,
+                            "color": "muted",
+                            "weight": 600
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hvname",
+                    "kind": "text",
+                    "name": "Lot title",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h3",
+                      "runs": [
+                        {
+                          "text": "",
+                          "bind": {
+                            "from": "item",
+                            "field": "name"
+                          }
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "balance": true
+                      }
+                    }
+                  },
+                  {
+                    "id": "hvthai",
+                    "kind": "text",
+                    "name": "Garden provenance subtitle",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "",
+                          "bind": {
+                            "from": "item",
+                            "field": "thaiNote"
+                          }
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:sarabun",
+                        "size": 14,
+                        "color": {
+                          "style": "amber"
+                        },
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "id": "hvnotes",
+                    "kind": "text",
+                    "name": "Tasting notes",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "",
+                          "bind": {
+                            "from": "item",
+                            "field": "notes"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "hvcardbot",
+                    "kind": "row",
+                    "name": "Harvest month and price",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "align": "center",
+                        "padding": [
+                          10,
+                          0,
+                          0,
+                          0
+                        ],
+                        "border": {
+                          "width": 1,
+                          "color": "line",
+                          "sides": [
+                            "top"
+                          ]
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hvharv",
+                        "kind": "text",
+                        "name": "Harvest date",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": {
+                                "from": "item",
+                                "field": "harvest"
+                              }
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 13,
+                            "color": "muted"
+                          }
+                        }
+                      },
+                      {
+                        "id": "hvprice",
+                        "kind": "text",
+                        "name": "Tin price",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": {
+                                "from": "item",
+                                "field": "price"
+                              }
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 15,
+                            "weight": 700,
+                            "color": "brand"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "hvmorebar",
+            "kind": "row",
+            "name": "More lots action bar",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 16
+              },
+              "phone": {
+                "direction": "column",
+                "align": "start",
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "hvmorebtn",
+                "kind": "button",
+                "name": "Load more lots",
+                "props": {
+                  "label": "Xem thêm lô trà",
+                  "busy": "Đang mở khay trà...",
+                  "done": "Đã hiển thị trọn bộ mùa trà"
+                },
+                "on": [
+                  {
+                    "on": "click",
+                    "do": {
+                      "more": "lotlist"
+                    }
+                  }
+                ],
+                "style": {
+                  "base": {
+                    "width": "fit",
+                    "padding": [
+                      13,
+                      24,
+                      13,
+                      24
+                    ],
+                    "minHeight": {
+                      "n": 46,
+                      "unit": "px"
+                    },
+                    "bg": "brand",
+                    "color": "bg",
+                    "size": 15,
+                    "weight": 600,
+                    "radius": 8
+                  },
+                  "hover": {
+                    "opacity": 0.9
+                  }
+                }
+              },
+              {
+                "id": "hvordercta",
+                "kind": "button",
+                "name": "Order selected lots",
+                "props": {
+                  "label": "Đặt mua hoặc nhận mẫu sỉ",
+                  "link": {
+                    "page": "/dat-tra"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "width": "fit",
+                    "padding": [
+                      13,
+                      22,
+                      13,
+                      22
+                    ],
+                    "minHeight": {
+                      "n": 46,
+                      "unit": "px"
+                    },
+                    "bg": {
+                      "style": "parchment"
+                    },
+                    "color": "ink",
+                    "size": 14,
+                    "weight": 600,
+                    "radius": 8,
+                    "border": {
+                      "width": 1,
+                      "color": "line"
+                    }
+                  },
+                  "hover": {
+                    "border": {
+                      "width": 1,
+                      "color": "brand"
+                    },
+                    "color": "brand"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

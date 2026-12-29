@@ -1,0 +1,97 @@
+// Saltmarsh: look, text styles, page order, header and footer.
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "Saltmarsh",
+  "centreMaxWidth": true,
+  "cache": true,
+  "look": {
+    "id": "saltpaper", "name": "Salt paper", "family": "Broadsheet",
+    "brand": "#a11d33", "ink": "#15211f", "bg": "#e9ede6", "accent": "#e2b93b",
+    "darkBg": "#0f1716", "darkInk": "#e3e9e1", "darkBrand": "#f2929b",
+    "headingFont": "up:besley", "bodyFont": "up:literata", "labelFont": "up:barlow-condensed",
+    "headingWeight": 800, "corners": 0, "dark": "auto"
+  },
+  "styles": {
+    "colors": [
+      { "id": "ink", "name": "Ink", "value": "#15211f", "darkValue": "#e3e9e1" },
+      { "id": "brand", "name": "Autumn samphire", "value": "#a11d33", "darkValue": "#f2929b" },
+      { "id": "muted", "name": "Silt", "value": "#4c5a55", "darkValue": "#a3b0aa" },
+      { "id": "line", "name": "Tide line", "value": "#b9c3ba", "darkValue": "#33423f" },
+      { "id": "lichen", "name": "Lichen", "value": "#e2b93b", "darkValue": "#e2b93b" },
+      { "id": "flat", "name": "Mudflat", "value": "#d8dfd6", "darkValue": "#182321" },
+      { "id": "deep", "name": "Deep water", "value": "#12302f", "darkValue": "#0a2423" },
+      { "id": "foam", "name": "Foam", "value": "#e9ede6", "darkValue": "#e9ede6" },
+      { "id": "haze", "name": "Haze", "value": "#a9bdb6", "darkValue": "#a9bdb6" }
+    ],
+    "text": [
+      { "id": "label", "name": "Label", "decl": { "font": "up:barlow-condensed", "size": 18, "weight": 600, "lineHeight": 1.2, "color": "brand" } },
+      { "id": "meta", "name": "Meta", "decl": { "font": "up:barlow-condensed", "size": 18, "weight": 500, "lineHeight": 1.3 } },
+      { "id": "body", "name": "Body", "decl": { "font": "up:literata", "size": 19, "weight": 400, "lineHeight": 1.62 } },
+      { "id": "dek", "name": "Standfirst", "decl": { "font": "up:literata", "size": 24, "weight": 400, "lineHeight": 1.4 } },
+      { "id": "h3", "name": "H3", "decl": { "font": "up:besley", "size": 24, "weight": 800, "lineHeight": 1.15, "letterSpacing": -0.01 } },
+      { "id": "h2", "name": "H2", "decl": { "font": "up:besley", "size": 30, "weight": 800, "lineHeight": 1.12, "letterSpacing": -0.015 } },
+      { "id": "h1", "name": "H1", "decl": { "font": "up:besley", "size": 88, "weight": 800, "lineHeight": 0.98, "letterSpacing": -0.03 } }
+    ],
+    "space": { "xs": 4, "s": 8, "m": 16, "l": 28, "xl": 56, "2xl": 104 },
+    "shadows": [],
+    "textRange": { "min": 14, "max": 96, "displayMax": 240 }
+  },
+  "fonts": ["up:besley", "up:literata", "up:barlow-condensed"],
+  "languages": [{ "code": "en-GB" }],
+  "pages": [
+    "home.json",
+    "ground.json",
+    "voices.json",
+    "plates.json",
+    "tidewater.json",
+    "archive.json",
+    "isla-thorne.json",
+    "tomasz-rudd.json",
+    "bea-lyle-okoro.json",
+    "wyn-pascoe.json",
+    "not-found.json",
+    "sea-wall.json",
+    "night-count.json",
+    "eleven-years.json",
+    "by-hand.json",
+    "mud-reader.json",
+    "oyster-time.json",
+    "boat-lane.json",
+    "low-water.json",
+    "huts-shut.json",
+    "tide-causeway.json",
+    "lifeboat-shed.json",
+    "eelgrass.json",
+    "seals.json"
+  ],
+  "header": {
+    "id": "header", "kind": "column", "name": "Header",
+    "style": { "base": { "padding": [12, 40, 12, 40], "bg": "bg", "border": { "width": 1, "color": { "style": "ink" }, "sides": ["bottom"] } }, "phone": { "padding": [10, 20, 10, 20] } },
+    "children": [
+      {
+        "id": "hrow", "kind": "row", "name": "Bar",
+        "style": { "base": { "width": "fill", "align": "center", "justify": "between", "gap": 24 } },
+        "children": [
+          { "id": "hname", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Saltmarsh", "link": { "page": "/" }, "style": { "color": "ink", "underline": false } }] }, "style": { "base": { "font": "up:besley", "size": 24, "weight": 800, "letterSpacing": -0.02, "color": "ink" } } },
+          { "id": "hnav", "kind": "menu", "props": { "which": "menu", "foldOn": "phone" }, "style": { "base": { "gap": 26, "font": "up:barlow-condensed", "size": 19, "weight": 600 } } }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer", "kind": "column", "name": "Footer",
+    "style": { "base": { "padding": [56, 40, 40, 40], "bg": { "style": "deep" }, "color": { "style": "foam" }, "gap": 40 }, "phone": { "padding": [40, 20, 32, 20] } },
+    "children": [
+      {
+        "id": "frow", "kind": "row", "name": "Colophon",
+        "style": { "base": { "justify": "between", "align": "start", "gap": 40, "wrap": true } },
+        "children": [
+          { "id": "fnote", "kind": "text", "props": { "level": "p", "textStyle": "meta", "runs": [{ "text": "Saltmarsh is made every week in a room above the chandler's at Harrow Sound. It is printed on paper that floats for about four minutes." }] }, "style": { "base": { "maxWidth": { "n": 420, "unit": "px" } } } },
+          { "id": "fnav", "kind": "menu", "props": { "which": "footer", "links": "inherit" }, "style": { "base": { "gap": 24, "font": "up:barlow-condensed", "size": 18, "weight": 600 } } }
+        ]
+      },
+      { "id": "fcredit", "kind": "text", "props": { "level": "p", "textStyle": "meta", "runs": [{ "text": "The people, places and figures in these pages are invented. The photographs are real and openly licensed; each is credited where it appears." }] }, "style": { "base": { "color": { "style": "haze" }, "maxWidth": { "n": 620, "unit": "px" } } } }
+    ]
+  }
+}

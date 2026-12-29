@@ -1,0 +1,2216 @@
+{
+  "$schema": "../culm.schema.json",
+  "on": true,
+  "inFooter": false,
+  "icon": "",
+  "inMenu": true,
+  "id": "adocument",
+  "title": "Document",
+  "slug": "/api/document",
+  "navLabel": "API",
+  "root": {
+    "kind": "column",
+    "style": {
+      "base": {
+        "align": "center"
+      }
+    },
+    "children": [
+      {
+        "kind": "row",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1240,
+              "unit": "px"
+            },
+            "padding": [
+              0,
+              24,
+              0,
+              24
+            ],
+            "gap": 48,
+            "align": "start"
+          },
+          "tablet": {
+            "gap": 36
+          },
+          "md": {
+            "gap": 24,
+            "padding": [
+              0,
+              16,
+              0,
+              16
+            ]
+          },
+          "phone": {
+            "direction": "column",
+            "gap": 0
+          }
+        },
+        "children": [
+          {
+            "use": "../pieces/sidebar.json",
+            "slot": {},
+            "overrides": {
+              "iadocument.t": {
+                "props": {
+                  "current": true
+                }
+              },
+              "gapi": {
+                "props": {
+                  "open": true
+                }
+              }
+            }
+          },
+          {
+            "kind": "column",
+            "slot": {
+              "grow": 1,
+              "basis": {
+                "n": 0,
+                "unit": "px"
+              }
+            },
+            "style": {
+              "base": {
+                "gap": 40,
+                "padding": [
+                  40,
+                  0,
+                  72,
+                  0
+                ],
+                "maxWidth": {
+                  "n": 720,
+                  "unit": "px"
+                },
+                "minWidth": {
+                  "n": 0,
+                  "unit": "px"
+                }
+              },
+              "tablet": {
+                "maxWidth": "none"
+              },
+              "phone": {
+                "padding": [
+                  20,
+                  0,
+                  56,
+                  0
+                ],
+                "width": "fill"
+              }
+            },
+            "children": [
+              {
+                "use": "../pieces/page-head.json",
+                "kicker": "API reference",
+                "title": "Document",
+                "summary": "Create a replica, change it, read it, and move through its history."
+              },
+              {
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 18
+                  }
+                },
+                "children": [
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "TypeScript",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "import",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " { createDoc } "
+                            },
+                            {
+                              "text": "from",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " "
+                            },
+                            {
+                              "text": "'@lattice/core'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "createDoc"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "adocumenth1"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Creates a replica of a shape. The replica is empty until you change it, merge into it or load it."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "TypeScript",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "function",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " createDoc<S "
+                            },
+                            {
+                              "text": "extends",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " Shape>(shape: S, options?: DocOptions): Doc<S>"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "overflow": "scroll-x",
+                        "width": "fill"
+                      }
+                    },
+                    "children": [
+                      {
+                        "kind": "table",
+                        "props": {
+                          "header": true
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "minWidth": {
+                              "n": 620,
+                              "unit": "px"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Option"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 13,
+                                        "weight": 600,
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "textAlign": "start"
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Type"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 13,
+                                        "weight": 600,
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "textAlign": "start"
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Default"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 13,
+                                        "weight": 600,
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "textAlign": "start"
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Description"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 13,
+                                        "weight": 600,
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "textAlign": "start"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "id",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "string",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "random"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Names the document for storage and sync"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "actor",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "string",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "random"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Names this replica. Never reuse one that is live"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "from",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Uint8Array",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "none"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Bytes from "
+                                        },
+                                        {
+                                          "text": "save()",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        },
+                                        {
+                                          "text": " to start from"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "clock",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "() => number",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Date.now",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Time stamped on changes, for display only"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "doc.change"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "adocumenth2"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Runs a function on a draft and commits what it did as one change."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "TypeScript",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "doc.change(d => { d.title.insert("
+                            },
+                            {
+                              "text": "0",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": ", "
+                            },
+                            {
+                              "text": "'Draft: '",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": ") }, { message: "
+                            },
+                            {
+                              "text": "'Mark as draft'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": " })"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "The function must be synchronous. If it throws, nothing is committed. An empty change is not recorded, and "
+                        },
+                        {
+                          "text": "change",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " returns "
+                        },
+                        {
+                          "text": "null",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": "."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "use": "../pieces/callout.json",
+                    "tone": "warning",
+                    "title": "Do not keep the draft",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "A draft is dead after the function returns. Using it later throws "
+                            },
+                            {
+                              "text": "LATTICE_STALE_DRAFT",
+                              "style": {
+                                "font": "up:ibm-plex-mono",
+                                "size": 14,
+                                "bg": {
+                                  "style": "soft"
+                                },
+                                "radius": 4
+                              }
+                            },
+                            {
+                              "text": "."
+                            }
+                          ],
+                          "textStyle": "body"
+                        },
+                        "style": {
+                          "base": {}
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "doc.read"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "adocumenth3"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Returns the current value as frozen plain data. Unchanged parts keep their identity between reads, so "
+                        },
+                        {
+                          "text": "===",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " is a safe way to skip a render."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "doc.subscribe"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "adocumenth4"
+                  },
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "TypeScript",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "const",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " stop = doc.subscribe(d => d.items.length, n => {\n  counter.textContent = String(n)\n})"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Calls the listener when the selected value changes, for local and remote changes alike. Returns a function that stops it."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "doc.merge"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "adocumenth5"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Merges another replica, or bytes from "
+                        },
+                        {
+                          "text": "save()",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": ". Returns the number of changes that were new."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "doc.heads"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "adocumenth6"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Returns the ids of the latest changes as a sorted array."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "doc.at"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "adocumenth7"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Returns a read-only view of the document at earlier heads."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "TypeScript",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "const",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " before = doc.at(lastSeen).read()\n"
+                            },
+                            {
+                              "text": "const",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " now = doc.read()"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "doc.save"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "adocumenth8"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Returns the whole document as a "
+                        },
+                        {
+                          "text": "Uint8Array",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": ". The format is versioned, and every later release can read it."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  }
+                ]
+              },
+              {
+                "use": "../pieces/pager.json",
+                "ends": "both",
+                "prevlabel": "Access control",
+                "prevto": {
+                  "page": "/guides/access-control"
+                },
+                "nextlabel": "Types",
+                "nextto": {
+                  "page": "/api/types"
+                }
+              }
+            ]
+          },
+          {
+            "use": "../pieces/toc.json",
+            "overrides": {
+              "t": {
+                "hide": {
+                  "tablet": true,
+                  "phone": true
+                }
+              }
+            },
+            "children": [
+              {
+                "kind": "button",
+                "props": {
+                  "label": "createDoc",
+                  "link": {
+                    "url": "#adocumenth1"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "doc.change",
+                  "link": {
+                    "url": "#adocumenth2"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "doc.read",
+                  "link": {
+                    "url": "#adocumenth3"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "doc.subscribe",
+                  "link": {
+                    "url": "#adocumenth4"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "doc.merge",
+                  "link": {
+                    "url": "#adocumenth5"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "doc.heads",
+                  "link": {
+                    "url": "#adocumenth6"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "doc.at",
+                  "link": {
+                    "url": "#adocumenth7"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "doc.save",
+                  "link": {
+                    "url": "#adocumenth8"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

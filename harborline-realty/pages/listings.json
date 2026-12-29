@@ -1,0 +1,469 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "listings",
+  "title": "Curated Architectural Portfolio",
+  "navLabel": "Listings",
+  "slug": "/listings",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "listroot",
+    "kind": "column",
+    "name": "Listings Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "padding": [48, 24, 68, 24],
+        "gap": 28
+      },
+      "phone": {
+        "padding": [32, 16, 48, 16]
+      }
+    },
+    "children": [
+      {
+        "id": "listhdr",
+        "kind": "column",
+        "name": "Listings Header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 10,
+            "padding": [0, 0, 22, 0],
+            "borderBottom": { "width": 1, "color": { "style": "line" } }
+          }
+        },
+        "children": [
+          {
+            "id": "listeye",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "textStyle": "eyebrow",
+              "runs": [{ "text": "Seattle · Bainbridge · Mercer Island · San Juan Islands · 12 Residences" }]
+            }
+          },
+          {
+            "id": "listh1",
+            "kind": "text",
+            "required": true,
+            "props": {
+              "level": "h1",
+              "textStyle": "h1",
+              "runs": [{ "text": "Architectural Portfolio" }]
+            },
+            "style": {
+              "base": { "balance": true },
+              "phone": { "size": 38 }
+            }
+          },
+          {
+            "id": "listlead",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "textStyle": "lead",
+              "runs": [
+                {
+                  "text": "Filter residences by site typology, step through the active portfolio window, or expand all twelve commissions. Every filter, pagination, and window control is declared as a WebMCP page tool."
+                }
+              ]
+            },
+            "style": { "base": { "maxWidth": { "n": 780, "unit": "px" } } }
+          }
+        ]
+      },
+      {
+        "id": "filterbar",
+        "kind": "row",
+        "name": "Typology Filter Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 10,
+            "wrap": true,
+            "align": "center"
+          }
+        },
+        "children": [
+          {
+            "id": "fallbtn",
+            "kind": "button",
+            "name": "All 12 Homes",
+            "props": { "label": "All 12 Homes" },
+            "on": [{ "on": "click", "do": { "filter": "listingslist" } }],
+            "tool": {
+              "name": "filter_all_homes",
+              "description": "Clear any architectural category filter and show all 12 Harborline residences."
+            },
+            "style": {
+              "base": {
+                "bg": { "style": "surface" },
+                "color": "ink",
+                "border": { "width": 1, "color": { "style": "line" } },
+                "radius": 4,
+                "padding": [11, 16, 11, 16],
+                "minHeight": { "n": 44, "unit": "px" },
+                "size": 14,
+                "weight": 600,
+                "cursor": "pointer"
+              },
+              "current": {
+                "bg": "brand",
+                "color": "bg",
+                "border": { "width": 1, "color": "brand" }
+              }
+            }
+          },
+          {
+            "id": "fwaterbtn",
+            "kind": "button",
+            "name": "Waterfront Filter",
+            "props": { "label": "Waterfront (5)", "tag": "waterfront" },
+            "on": [{ "on": "click", "do": { "filter": "listingslist" } }],
+            "tool": {
+              "name": "filter_waterfront_homes",
+              "description": "Filter the Harborline portfolio to waterfront homes with private shoreline or moorage."
+            },
+            "style": {
+              "base": {
+                "bg": { "style": "surface" },
+                "color": "ink",
+                "border": { "width": 1, "color": { "style": "line" } },
+                "radius": 4,
+                "padding": [11, 16, 11, 16],
+                "minHeight": { "n": 44, "unit": "px" },
+                "size": 14,
+                "weight": 600,
+                "cursor": "pointer"
+              },
+              "current": {
+                "bg": "brand",
+                "color": "bg",
+                "border": { "width": 1, "color": "brand" }
+              }
+            }
+          },
+          {
+            "id": "fforestbtn",
+            "kind": "button",
+            "name": "Forest Canopy Filter",
+            "props": { "label": "Forest Canopy (3)", "tag": "forest" },
+            "on": [{ "on": "click", "do": { "filter": "listingslist" } }],
+            "tool": {
+              "name": "filter_forest_homes",
+              "description": "Filter the Harborline portfolio to wooded ravine and old-growth forest canopy residences."
+            },
+            "style": {
+              "base": {
+                "bg": { "style": "surface" },
+                "color": "ink",
+                "border": { "width": 1, "color": { "style": "line" } },
+                "radius": 4,
+                "padding": [11, 16, 11, 16],
+                "minHeight": { "n": 44, "unit": "px" },
+                "size": 14,
+                "weight": 600,
+                "cursor": "pointer"
+              },
+              "current": {
+                "bg": "brand",
+                "color": "bg",
+                "border": { "width": 1, "color": "brand" }
+              }
+            }
+          },
+          {
+            "id": "fmodbtn",
+            "kind": "button",
+            "name": "Mid-Century and Modern Filter",
+            "props": { "label": "Mid-Century & Modern (2)", "tag": "modernist" },
+            "on": [{ "on": "click", "do": { "filter": "listingslist" } }],
+            "tool": {
+              "name": "filter_modernist_homes",
+              "description": "Filter the Harborline portfolio to restored mid-century Northwest regionalist and urban modernist homes."
+            },
+            "style": {
+              "base": {
+                "bg": { "style": "surface" },
+                "color": "ink",
+                "border": { "width": 1, "color": { "style": "line" } },
+                "radius": 4,
+                "padding": [11, 16, 11, 16],
+                "minHeight": { "n": 44, "unit": "px" },
+                "size": 14,
+                "weight": 600,
+                "cursor": "pointer"
+              },
+              "current": {
+                "bg": "brand",
+                "color": "bg",
+                "border": { "width": 1, "color": "brand" }
+              }
+            }
+          },
+          {
+            "id": "fislandbtn",
+            "kind": "button",
+            "name": "Island Retreats Filter",
+            "props": { "label": "Island Retreats (2)", "tag": "island" },
+            "on": [{ "on": "click", "do": { "filter": "listingslist" } }],
+            "tool": {
+              "name": "filter_island_homes",
+              "description": "Filter the Harborline portfolio to Bainbridge and San Juan archipelago island retreats."
+            },
+            "style": {
+              "base": {
+                "bg": { "style": "surface" },
+                "color": "ink",
+                "border": { "width": 1, "color": { "style": "line" } },
+                "radius": 4,
+                "padding": [11, 16, 11, 16],
+                "minHeight": { "n": 44, "unit": "px" },
+                "size": 14,
+                "weight": 600,
+                "cursor": "pointer"
+              },
+              "current": {
+                "bg": "brand",
+                "color": "bg",
+                "border": { "width": 1, "color": "brand" }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "listingslist",
+        "kind": "list",
+        "name": "Architectural Listings Archive",
+        "props": {
+          "marker": "none",
+          "chunk": 4,
+          "showFirst": true
+        },
+        "repeat": { "source": "listings" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "direction": "column",
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "lcard",
+            "kind": "row",
+            "name": "Residence Card",
+            "bind": {
+              "tag": { "from": "item", "field": "category" }
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": { "style": "line" } },
+                "borderLeft": { "width": 4, "color": "brand" },
+                "radius": 6,
+                "padding": [22, 24, 22, 24],
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "linfo",
+                "kind": "column",
+                "slot": { "grow": 1, "basis": { "n": 460, "unit": "px" } },
+                "style": { "base": { "gap": 6 } },
+                "children": [
+                  {
+                    "id": "lmeta",
+                    "kind": "row",
+                    "style": { "base": { "gap": 12, "wrap": true, "align": "center" } },
+                    "children": [
+                      { "id": "lcat", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "", "bind": { "from": "item", "field": "categoryLabel" } }] } },
+                      { "id": "lhood", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "neighborhood" } }] }, "style": { "base": { "color": "brand", "weight": 600 } } },
+                      { "id": "lcoords", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "coords" } }] } }
+                    ]
+                  },
+                  { "id": "ltitle", "kind": "text", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "title" } }] } },
+                  { "id": "larch", "kind": "text", "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "architect" } }] }, "style": { "base": { "size": 14, "weight": 600, "color": "ink" } } },
+                  { "id": "lspecs", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "specs" } }] } },
+                  { "id": "lsum", "kind": "text", "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "summary" } }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } }
+                ]
+              },
+              {
+                "id": "lcta",
+                "kind": "column",
+                "style": {
+                  "base": { "gap": 10, "align": "end" },
+                  "phone": { "align": "start" }
+                },
+                "children": [
+                  {
+                    "id": "lprice",
+                    "kind": "text",
+                    "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "price" } }] },
+                    "style": { "base": { "font": "up:newsreader", "size": 28, "weight": 600, "color": "ink" } }
+                  },
+                  {
+                    "id": "lbtns",
+                    "kind": "row",
+                    "style": { "base": { "gap": 8, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "ltourbtn",
+                        "kind": "button",
+                        "props": { "label": "Book Tour", "link": { "page": "/tour" } },
+                        "style": {
+                          "base": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "radius": 4,
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "size": 13,
+                            "weight": 600
+                          },
+                          "hover": { "bg": { "style": "copper" }, "color": { "style": "limestone" } }
+                        }
+                      },
+                      {
+                        "id": "lcalcbtn",
+                        "kind": "button",
+                        "props": { "label": "Estimate", "link": { "page": "/calculator" } },
+                        "style": {
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "radius": 4,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "size": 13,
+                            "weight": 600
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pagerbar",
+        "kind": "row",
+        "name": "Window Step and Load More Controls",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "justify": "between",
+            "align": "center",
+            "wrap": true,
+            "gap": 14,
+            "padding": [8, 0, 0, 0]
+          }
+        },
+        "children": [
+          {
+            "id": "turngroup",
+            "kind": "row",
+            "style": { "base": { "gap": 10, "wrap": true } },
+            "children": [
+              {
+                "id": "prevbtn",
+                "kind": "button",
+                "name": "Previous Residence Window",
+                "props": { "label": "← Previous Window" },
+                "on": [{ "on": "click", "do": { "turn": "listingslist", "by": -1 } }],
+                "tool": {
+                  "name": "prev_listing_window",
+                  "description": "Rotate the displayed architectural residence list backward by one home."
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 4,
+                    "padding": [11, 16, 11, 16],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 14,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  },
+                  "hover": { "border": { "width": 1, "color": "brand" }, "color": "brand" }
+                }
+              },
+              {
+                "id": "nextbtn",
+                "kind": "button",
+                "name": "Next Residence Window",
+                "props": { "label": "Next Window →" },
+                "on": [{ "on": "click", "do": { "turn": "listingslist", "by": 1 } }],
+                "tool": {
+                  "name": "next_listing_window",
+                  "description": "Advance the displayed architectural residence list forward by one home."
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 4,
+                    "padding": [11, 16, 11, 16],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 14,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  },
+                  "hover": { "border": { "width": 1, "color": "brand" }, "color": "brand" }
+                }
+              }
+            ]
+          },
+          {
+            "id": "morebtn",
+            "kind": "button",
+            "name": "Show More Residences",
+            "props": {
+              "label": "Show More Residences",
+              "busy": "Loading residences…",
+              "done": "All 12 residences displayed"
+            },
+            "on": [{ "on": "click", "do": { "more": "listingslist" } }],
+            "tool": {
+              "name": "show_more_listings",
+              "description": "Reveal the next batch of 4 Pacific Northwest architectural residences in the portfolio."
+            },
+            "style": {
+              "base": {
+                "bg": "brand",
+                "color": "bg",
+                "radius": 4,
+                "padding": [12, 22, 12, 22],
+                "minHeight": { "n": 44, "unit": "px" },
+                "size": 14,
+                "weight": 600,
+                "cursor": "pointer"
+              },
+              "hover": { "bg": { "style": "copper" }, "color": { "style": "limestone" } }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

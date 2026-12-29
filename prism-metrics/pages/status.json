@@ -1,0 +1,392 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "status",
+  "title": "Global Edge Status & PoP Regions",
+  "navLabel": "Status",
+  "slug": "/status",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "statusroot",
+    "kind": "column",
+    "name": "Status page",
+    "style": {
+      "base": {
+        "padding": [48, 24, 64, 24],
+        "align": "center",
+        "gap": 44,
+        "bg": { "style": "canvas" }
+      },
+      "phone": { "padding": [28, 16, 48, 16], "gap": 32 }
+    },
+    "children": [
+      {
+        "id": "sthero",
+        "kind": "grid",
+        "name": "Status hero split",
+        "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "gap": 28,
+            "padding": 28,
+            "radius": 16,
+            "bg": { "style": "surface" },
+            "border": { "width": 1, "color": { "style": "line" } },
+            "shadow": { "style": "card" }
+          }
+        },
+        "children": [
+          {
+            "id": "sthcopy",
+            "kind": "column",
+            "name": "Status summary",
+            "style": { "base": { "gap": 12 } },
+            "children": [
+              {
+                "id": "stbadge",
+                "kind": "row",
+                "name": "Live status banner",
+                "style": {
+                  "base": {
+                    "width": "fit",
+                    "align": "center",
+                    "gap": 10,
+                    "padding": [6, 12, 6, 12],
+                    "radius": 999,
+                    "bg": { "style": "emerald-bg" },
+                    "border": { "width": 1, "color": { "style": "emerald-line" } }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "stdot",
+                    "kind": "box",
+                    "name": "Green pulse dot",
+                    "style": {
+                      "base": {
+                        "width": { "n": 8, "unit": "px" },
+                        "height": { "n": 8, "unit": "px" },
+                        "radius": 999,
+                        "bg": { "style": "emerald" },
+                        "color": { "style": "emerald" },
+                        "pulse": { "kind": "ping", "ms": 2000 }
+                      }
+                    }
+                  },
+                  { "id": "stbadgetxt", "kind": "text", "name": "Operational label", "props": { "level": "p", "runs": [{ "text": "ALL 42 EDGE POPS OPERATIONAL" }] }, "style": { "base": { "font": "sys:mono", "size": 12, "weight": 700, "color": { "style": "emerald-ink" } } } }
+                ]
+              },
+              { "id": "sth1", "kind": "text", "name": "Status H1", "required": true, "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Global edge PoP health & latency" }] }, "style": { "base": { "balance": true }, "phone": { "size": 34 } } },
+              { "id": "stlead", "kind": "text", "name": "Status lead", "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Continuous synthetic probes verify OTLP ingest availability, p99 tail latency, and zero-drop replication across four continental rings." }] } }
+            ]
+          },
+          {
+            "id": "ststats",
+            "kind": "grid",
+            "name": "Global SLA metrics",
+            "props": { "cols": 2, "phoneCols": 1 },
+            "style": { "base": { "width": "fill", "gap": 14 } },
+            "children": [
+              { "use": "../pieces/metric-card.json", "id": "stmc1", "eyebrow": "90-DAY AVAILABILITY", "value": "99.998%", "title": "Zero regional outages", "detail": "Measured over 2.6M synthetic OTLP probes." },
+              { "use": "../pieces/metric-card.json", "id": "stmc2", "eyebrow": "MEDIAN EDGE P99", "value": "0.74 ms", "title": "Sub-millisecond ingest", "detail": "Weighted across Americas, EU, APAC, and LATAM." }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stchartsec",
+        "kind": "column",
+        "name": "Regional telemetry island section",
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1120, "unit": "px" }, "gap": 14 } },
+        "children": [
+          { "id": "stcharth2", "kind": "text", "name": "Regional chart heading", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "24-hour regional latency telemetry" }] }, "style": { "base": { "balance": true } } },
+          {
+            "id": "stchartbox",
+            "kind": "box",
+            "name": "Status chart container",
+            "style": { "base": { "width": "fill", "padding": 24, "radius": 14, "bg": { "style": "surface" }, "border": { "width": 1, "color": { "style": "line" } } } },
+            "children": [
+              {
+                "id": "stisland",
+                "kind": "island",
+                "name": "Status Latency Chart",
+                "props": { "island": "latency-chart", "settings": { "url": "/assets/telemetry.json", "defaultRegion": "fra-02" } },
+                "children": [{ "id": "stchartfb", "kind": "text", "name": "Chart fallback text", "props": { "level": "p", "textStyle": "caption", "runs": [{ "text": "Interactive 24-hour regional latency chart (fetches /assets/telemetry.json). Enable JavaScript to inspect per-PoP curves." }] } }]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "popsec",
+        "kind": "column",
+        "name": "Edge PoP directory section",
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1120, "unit": "px" }, "gap": 18 } },
+        "children": [
+          {
+            "id": "pophdr",
+            "kind": "row",
+            "name": "Directory header",
+            "style": { "base": { "width": "fill", "justify": "between", "align": "end", "wrap": true, "gap": 16 } },
+            "children": [
+              {
+                "id": "poptitle",
+                "kind": "column",
+                "name": "Directory title",
+                "style": { "base": { "gap": 4 } },
+                "children": [
+                  { "id": "popey", "kind": "text", "name": "Directory eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "EDGE POP DIRECTORY (14 PRIMARY CLUSTERS)" }] } },
+                  { "id": "poph2", "kind": "text", "name": "Directory H2", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Filter edge PoPs by continent" }] }, "style": { "base": { "balance": true } } }
+                ]
+              },
+              {
+                "id": "popfilters",
+                "kind": "row",
+                "name": "Region filter bar",
+                "style": { "base": { "gap": 8, "wrap": true } },
+                "children": [
+                  {
+                    "id": "fltall",
+                    "kind": "button",
+                    "name": "Filter All",
+                    "props": { "label": "All PoPs" },
+                    "on": [{ "on": "click", "do": { "filter": "poplist" } }],
+                    "style": {
+                      "base": { "padding": [10, 14, 10, 14], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "font": "sys:mono", "size": 12, "weight": 600, "bg": { "style": "surface" }, "color": "ink", "border": { "width": 1, "color": { "style": "line-strong" } }, "cursor": "pointer" },
+                      "current": { "bg": { "style": "brand-btn" }, "color": "#ffffff", "border": { "width": 1, "color": { "style": "brand-btn" } } }
+                    }
+                  },
+                  {
+                    "id": "fltam",
+                    "kind": "button",
+                    "name": "Filter Americas",
+                    "props": { "label": "Americas", "tag": "americas" },
+                    "on": [{ "on": "click", "do": { "filter": "poplist" } }],
+                    "style": {
+                      "base": { "padding": [10, 14, 10, 14], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "font": "sys:mono", "size": 12, "weight": 600, "bg": { "style": "surface" }, "color": "ink", "border": { "width": 1, "color": { "style": "line-strong" } }, "cursor": "pointer" },
+                      "current": { "bg": { "style": "brand-btn" }, "color": "#ffffff", "border": { "width": 1, "color": { "style": "brand-btn" } } }
+                    }
+                  },
+                  {
+                    "id": "flteu",
+                    "kind": "button",
+                    "name": "Filter Europe",
+                    "props": { "label": "Europe", "tag": "europe" },
+                    "on": [{ "on": "click", "do": { "filter": "poplist" } }],
+                    "style": {
+                      "base": { "padding": [10, 14, 10, 14], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "font": "sys:mono", "size": 12, "weight": 600, "bg": { "style": "surface" }, "color": "ink", "border": { "width": 1, "color": { "style": "line-strong" } }, "cursor": "pointer" },
+                      "current": { "bg": { "style": "brand-btn" }, "color": "#ffffff", "border": { "width": 1, "color": { "style": "brand-btn" } } }
+                    }
+                  },
+                  {
+                    "id": "fltap",
+                    "kind": "button",
+                    "name": "Filter APAC",
+                    "props": { "label": "APAC", "tag": "apac" },
+                    "on": [{ "on": "click", "do": { "filter": "poplist" } }],
+                    "style": {
+                      "base": { "padding": [10, 14, 10, 14], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "font": "sys:mono", "size": 12, "weight": 600, "bg": { "style": "surface" }, "color": "ink", "border": { "width": 1, "color": { "style": "line-strong" } }, "cursor": "pointer" },
+                      "current": { "bg": { "style": "brand-btn" }, "color": "#ffffff", "border": { "width": 1, "color": { "style": "brand-btn" } } }
+                    }
+                  },
+                  {
+                    "id": "fltla",
+                    "kind": "button",
+                    "name": "Filter LATAM",
+                    "props": { "label": "LATAM", "tag": "latam" },
+                    "on": [{ "on": "click", "do": { "filter": "poplist" } }],
+                    "style": {
+                      "base": { "padding": [10, 14, 10, 14], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "font": "sys:mono", "size": 12, "weight": 600, "bg": { "style": "surface" }, "color": "ink", "border": { "width": 1, "color": { "style": "line-strong" } }, "cursor": "pointer" },
+                      "current": { "bg": { "style": "brand-btn" }, "color": "#ffffff", "border": { "width": 1, "color": { "style": "brand-btn" } } }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "poplist",
+            "kind": "list",
+            "name": "Edge PoP repeating list",
+            "repeat": { "source": "pops" },
+            "props": { "marker": "none", "chunk": 5, "showFirst": true },
+            "style": { "base": { "width": "fill", "direction": "column", "gap": 10 } },
+            "children": [
+              {
+                "id": "poprow",
+                "kind": "grid",
+                "name": "PoP row",
+                "props": { "cols": 6, "tabletCols": 3, "phoneCols": 2 },
+                "bind": { "tag": { "from": "item", "field": "tag" } },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "padding": [14, 18, 14, 18],
+                    "gap": 12,
+                    "radius": 10,
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } }
+                  }
+                },
+                "children": [
+                  { "id": "popcode", "kind": "text", "name": "PoP code", "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "code" } }] }, "style": { "base": { "font": "sys:mono", "size": 14, "weight": 700, "color": "brand" } } },
+                  { "id": "popcity", "kind": "text", "name": "PoP city", "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "city" } }] }, "style": { "base": { "size": 14, "weight": 600, "color": "ink" } } },
+                  { "id": "popreg", "kind": "text", "name": "PoP region", "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "regionLabel" } }] }, "style": { "base": { "font": "sys:mono", "size": 12, "color": "muted" } } },
+                  { "id": "popp99", "kind": "text", "name": "PoP p99", "props": { "level": "p", "runs": [{ "text": "p99 " }, { "text": "", "bind": { "from": "item", "field": "p99" } }] }, "style": { "base": { "font": "sys:mono", "size": 13, "weight": 600, "color": "ink" } } },
+                  { "id": "popthru", "kind": "text", "name": "PoP throughput", "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "throughput" } }] }, "style": { "base": { "font": "sys:mono", "size": 13, "color": "muted" } } },
+                  { "id": "popst", "kind": "text", "name": "PoP uptime", "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "uptime" } }, { "text": " OK" }] }, "style": { "base": { "font": "sys:mono", "size": 13, "weight": 700, "color": { "style": "emerald" } } } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "popmore",
+            "kind": "button",
+            "name": "Load more edge PoPs",
+            "slot": { "align": "start" },
+            "props": {
+              "label": "Show next 5 edge PoPs",
+              "busy": "Loading edge PoPs...",
+              "done": "All 14 primary PoPs shown",
+              "icon": "chevron-down",
+              "iconAfter": true
+            },
+            "on": [{ "on": "click", "do": { "more": "poplist" } }],
+            "style": {
+              "base": {
+                "padding": [11, 18, 11, 18],
+                "minHeight": { "n": 44, "unit": "px" },
+                "radius": 8,
+                "font": "sys:mono",
+                "size": 13,
+                "weight": 600,
+                "bg": { "style": "brand-btn" },
+                "color": "#ffffff",
+                "cursor": "pointer"
+              },
+              "hover": { "bg": { "style": "brand-hover" } }
+            }
+          }
+        ]
+      },
+      {
+        "id": "alertsec",
+        "kind": "column",
+        "name": "Incident alert subscription section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "gap": 14
+          }
+        },
+        "children": [
+          { "id": "alertey", "kind": "text", "name": "Alert eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "PROACTIVE INCIDENT NOTIFICATIONS" }] } },
+          { "id": "alerth2", "kind": "text", "name": "Alert heading", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Subscribe to real-time PoP alerts" }] }, "style": { "base": { "balance": true } } },
+          {
+            "id": "alertcard",
+            "kind": "grid",
+            "name": "Incident alert subscription card",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "gap": 28,
+                "padding": 28,
+                "radius": 14,
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": { "style": "line" } }
+              }
+            },
+            "children": [
+              {
+                "id": "alertcopy",
+                "kind": "column",
+                "name": "Alert copy",
+                "style": { "base": { "gap": 10 } },
+                "children": [
+                  { "id": "alertsub", "kind": "text", "name": "Alert subheading", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Zero-noise SLA threshold alerts" }] } },
+                  { "id": "alertdesc", "kind": "text", "name": "Alert description", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Receive immediate webhook or email notices whenever synthetic probe p99 exceeds SLA thresholds or a regional maintenance window opens." }] }, "style": { "base": { "color": "muted" } } }
+                ]
+              },
+              {
+                "id": "alertform",
+                "kind": "form",
+                "name": "Status alerts form",
+                "props": { "formId": "status-alerts" },
+                "style": { "base": { "width": "fill", "direction": "column", "gap": 14 } },
+                "children": [
+                  {
+                    "id": "afemail",
+                    "kind": "field",
+                    "name": "Alert email",
+                    "props": { "name": "email", "input": "email", "label": "On-call email or PagerDuty address", "placeholder": "sre-alerts@example.com", "required": true },
+                    "style": {
+                      "base": { "input": { "bg": { "style": "canvas" }, "color": "ink", "border": { "style": "line-strong" }, "radius": 8 } },
+                      "invalid": { "color": { "style": "danger" }, "input": { "border": { "style": "danger" } } }
+                    }
+                  },
+                  {
+                    "id": "afsev",
+                    "kind": "field",
+                    "name": "Alert severity radio",
+                    "props": {
+                      "name": "subject",
+                      "input": "radio",
+                      "label": "Notification scope",
+                      "options": [
+                        { "value": "outages", "label": "Major outages only" },
+                        { "value": "degraded", "label": "Degraded latency & outages" },
+                        { "value": "all", "label": "All incidents + maintenance windows" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "canvas" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 10,
+                        "padding": 14,
+                        "input": { "color": "brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "afdig",
+                    "kind": "field",
+                    "name": "Weekly digest checkbox",
+                    "props": { "name": "message", "input": "checkbox", "label": "Include weekly regional p99 latency digest" },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "canvas" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 10,
+                        "padding": [10, 14, 10, 14],
+                        "input": { "color": "brand" }
+                      },
+                      "checked": { "border": { "width": 1, "color": "brand" } }
+                    }
+                  },
+                  {
+                    "id": "afsub",
+                    "kind": "button",
+                    "name": "Subscribe to status alerts",
+                    "slot": { "align": "start" },
+                    "props": { "label": "Subscribe to alerts", "icon": "bell" },
+                    "style": {
+                      "base": { "padding": [11, 18, 11, 18], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "size": 14, "weight": 600, "bg": { "style": "brand-btn" }, "color": "#ffffff", "cursor": "pointer" },
+                      "hover": { "bg": { "style": "brand-hover" } }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

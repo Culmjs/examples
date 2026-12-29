@@ -1,0 +1,67 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "voices",
+  "title": "Voices",
+  "slug": "/voices",
+  "on": true,
+  "inMenu": true,
+  "inFooter": false,
+  "root": {
+    "id": "voicesroot",
+    "kind": "column",
+    "children": [
+      {
+        "id": "voicesh",
+        "kind": "column",
+        "style": { "base": {"padding": [48, 40, 40, 40], "gap": 14}, "phone": {"padding": [28, 20, 40, 20]} },
+        "children": [
+          {
+            "id": "voicest",
+            "kind": "text",
+            "props": { "level": "h1", "textStyle": "h1", "runs": [{"text": "Voices"}] },
+            "style": { "base": {"fluidSize": {"min": 56, "max": 168}, "letterSpacing": -0.045, "color": "brand"} }
+          },
+          {
+            "id": "voicesd",
+            "kind": "text",
+            "props": { "level": "p", "textStyle": "dek", "runs": [{"text": "Conversations, mostly outdoors, with people who were busy at the time."}] },
+            "style": { "base": {"maxWidth": {"n": 620, "unit": "px"}}, "phone": {"size": 20} }
+          }
+        ]
+      },
+      {
+        "id": "voicesl",
+        "kind": "list",
+        "style": {
+          "base": { "direction": "row", "wrap": true, "padding": [8, 40, 88, 40], "gap": 36 },
+          "phone": { "direction": "column", "padding": [8, 20, 56, 20], "gap": 40 }
+        },
+        "repeat": { "source": "articles", "filter": {"field": "section", "is": "Voices"}, "sort": {"field": "date", "dir": "desc"} },
+        "children": [
+          {
+            "id": "voicesi",
+            "kind": "box",
+            "style": { "base": {"width": {"n": 31, "unit": "%"}}, "tablet": {"width": {"n": 47, "unit": "%"}}, "phone": {"width": {"n": 100, "unit": "%"}} },
+            "children": [
+              {
+                "use": "../pieces/card.json",
+                "id": "voicesc",
+                "size": "tall",
+                "bind": {
+                  "src": { "from": "item", "field": "img" },
+                  "alt": { "from": "item", "field": "alt" },
+                  "section": { "from": "item", "field": "section" },
+                  "title": { "from": "item", "field": "title" },
+                  "link": { "from": "item", "field": "href" },
+                  "dek": { "from": "item", "field": "dek" },
+                  "author": { "from": "item", "field": "author" },
+                  "day": { "from": "item", "field": "day" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

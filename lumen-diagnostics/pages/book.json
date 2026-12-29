@@ -1,0 +1,877 @@
+// Patient Intake page — Comprehensive form controls (select, radio, checkbox, date, number, message+date, message+bound, light & deep panels)
+{
+  "$schema": "../culm.schema.json",
+  "id": "book",
+  "title": "Patient Intake & Diagnostic Booking — Lumen Health",
+  "navLabel": "Book",
+  "slug": "/book",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "bookroot",
+    "kind": "column",
+    "name": "Patient Intake page",
+    "style": { "base": { "align": "stretch", "gap": 0 } },
+    "children": [
+      {
+        "id": "bintroband",
+        "kind": "column",
+        "name": "Intake header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [52, 24, 36, 24],
+            "bg": { "style": "surface" },
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+          },
+          "phone": { "padding": [32, 16, 28, 16] }
+        },
+        "children": [
+          {
+            "id": "bintrocol",
+            "kind": "row",
+            "name": "Intake intro split",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "justify": "between",
+                "align": "end",
+                "gap": 32
+              },
+              "tablet": { "direction": "column", "align": "start", "gap": 20 },
+              "phone": { "direction": "column", "align": "start", "gap": 20 }
+            },
+            "children": [
+              {
+                "id": "bintroleft",
+                "kind": "column",
+                "slot": { "grow": 1 },
+                "style": { "base": { "gap": 12, "align": "start" } },
+                "children": [
+                  {
+                    "id": "beye",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "PATIENT INTAKE & APPOINTMENT SCHEDULING" }] }
+                  },
+                  {
+                    "id": "bh1",
+                    "kind": "text",
+                    "required": true,
+                    "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Schedule your preventive blood draw" }] },
+                    "style": { "base": { "balance": true, "maxWidth": { "n": 680, "unit": "px" } }, "phone": { "size": 34 } }
+                  },
+                  {
+                    "id": "blead",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [{ "text": "Select your biomarker panel, preferred morning date, and Copenhagen clinic location. Our clinical nurse confirms fasting instructions by email within two business hours." }]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 640, "unit": "px" } }, "phone": { "size": 16 } }
+                  }
+                ]
+              },
+              {
+                "id": "bintrocard",
+                "kind": "column",
+                "name": "Booking hours card",
+                "style": {
+                  "base": {
+                    "bg": { "style": "card" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 14,
+                    "padding": [20, 22, 20, 22],
+                    "gap": 8,
+                    "minWidth": { "n": 270, "unit": "px" }
+                  },
+                  "phone": { "width": "fill" }
+                },
+                "children": [
+                  {
+                    "id": "bcap",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "MORNING DRAW WINDOWS" }] },
+                    "style": { "base": { "size": 11, "color": "brand", "weight": 500 } }
+                  },
+                  {
+                    "id": "bv1",
+                    "kind": "text",
+                    "props": { "level": "p", "runs": [{ "text": "Indre By · Mon–Sat from 07:15" }] },
+                    "style": { "base": { "size": 14, "weight": 500 } }
+                  },
+                  {
+                    "id": "bv2",
+                    "kind": "text",
+                    "props": { "level": "p", "runs": [{ "text": "Hellerup · Mon–Fri from 07:30" }] },
+                    "style": { "base": { "size": 14, "weight": 500 } }
+                  },
+                  {
+                    "id": "bv3",
+                    "kind": "text",
+                    "props": { "level": "p", "runs": [{ "text": "Free reschedule up to 24h prior" }] },
+                    "style": { "base": { "size": 14, "weight": 500 } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "intakeband",
+        "kind": "column",
+        "name": "Main light-surface intake section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 24, 64, 24],
+            "bg": "bg"
+          },
+          "phone": { "padding": [32, 16, 44, 16] }
+        },
+        "children": [
+          {
+            "id": "intakegrid",
+            "kind": "row",
+            "name": "Intake form and visit summary split",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 36,
+                "align": "start"
+              },
+              "tablet": { "direction": "column" },
+              "phone": { "direction": "column", "gap": 28 }
+            },
+            "children": [
+              {
+                "id": "formcard",
+                "kind": "column",
+                "name": "Intake form container",
+                "slot": { "grow": 2, "basis": { "n": 620, "unit": "px" } },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "card" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 16,
+                    "padding": [32, 32, 32, 32],
+                    "gap": 20
+                  },
+                  "phone": { "padding": [22, 18, 22, 18] }
+                },
+                "children": [
+                  {
+                    "id": "formtitle",
+                    "kind": "text",
+                    "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Diagnostic Intake Form" }] },
+                    "style": { "base": { "balance": true } }
+                  },
+                  {
+                    "id": "intakeform",
+                    "kind": "form",
+                    "name": "Live Patient Intake Form",
+                    "props": { "formId": "Patient Diagnostic Intake" },
+                    "live": {
+                      "source": "submitIntake",
+                      "load": "submit",
+                      "send": {
+                        "fullName": { "field": "fullName" },
+                        "email": { "field": "email" },
+                        "panel": { "field": "panel" },
+                        "preferredDate": { "field": "preferredDate" },
+                        "age": { "field": "age" },
+                        "fastingHours": { "field": "fastingHours" },
+                        "clinic": { "field": "clinic" },
+                        "fastingAck": { "field": "fastingAck" },
+                        "gdprConsent": { "field": "gdprConsent" },
+                        "notes": { "field": "notes" }
+                      }
+                    },
+                    "style": { "base": { "width": "fill", "gap": 18 } },
+                    "children": [
+                      {
+                        "id": "rowidentity",
+                        "kind": "grid",
+                        "name": "Name and email row",
+                        "props": { "cols": 2, "phoneCols": 1 },
+                        "style": { "base": { "width": "fill", "gap": 16 } },
+                        "children": [
+                          {
+                            "id": "fldname",
+                            "kind": "field",
+                            "name": "Patient full name",
+                            "props": {
+                              "name": "name",
+                              "key": "fullName",
+                              "input": "text",
+                              "label": "Full Name",
+                              "placeholder": "e.g. Maren Lindholm",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "size": 14,
+                                "weight": 600,
+                                "color": "ink",
+                                "input": { "bg": "bg", "color": "ink", "border": { "style": "line" }, "radius": 8 }
+                              },
+                              "focus": { "input": { "border": "brand" } },
+                              "invalid": { "color": { "style": "danger" }, "input": { "bg": { "style": "danger-tint" }, "border": { "style": "danger" } } }
+                            }
+                          },
+                          {
+                            "id": "fldemail",
+                            "kind": "field",
+                            "name": "Patient email",
+                            "props": {
+                              "name": "email",
+                              "key": "email",
+                              "input": "email",
+                              "label": "Email Address",
+                              "placeholder": "maren@example.com",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "size": 14,
+                                "weight": 600,
+                                "color": "ink",
+                                "input": { "bg": "bg", "color": "ink", "border": { "style": "line" }, "radius": 8 }
+                              },
+                              "focus": { "input": { "border": "brand" } },
+                              "invalid": { "color": { "style": "danger" }, "input": { "bg": { "style": "danger-tint" }, "border": { "style": "danger" } } }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rowpaneldate",
+                        "kind": "grid",
+                        "name": "Panel select and date row",
+                        "props": { "cols": 2, "phoneCols": 1 },
+                        "style": { "base": { "width": "fill", "gap": 16 } },
+                        "children": [
+                          {
+                            "id": "fldpanel",
+                            "kind": "field",
+                            "name": "Diagnostic panel select",
+                            "props": {
+                              "name": "subject",
+                              "key": "panel",
+                              "input": "select",
+                              "label": "Diagnostic Panel",
+                              "placeholder": "Select a biomarker panel...",
+                              "required": true,
+                              "options": [
+                                { "value": "lh-01", "label": "LH-01 · Nordic Baseline 85 (3,450 DKK)" },
+                                { "value": "lh-02", "label": "LH-02 · Advanced Lipid & ApoB (2,150 DKK)" },
+                                { "value": "lh-04", "label": "LH-04 · Thyroid & Adrenal Panel (2,290 DKK)" },
+                                { "value": "lh-05", "label": "LH-05 · Women's Endocrine Map (2,850 DKK)" },
+                                { "value": "lh-07", "label": "LH-07 · Executive Longevity 125 (6,900 DKK)" },
+                                { "value": "lh-09", "label": "LH-09 · Cellular & Omega-3 Index (2,450 DKK)" }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 14,
+                                "weight": 600,
+                                "color": "ink",
+                                "input": { "bg": "bg", "color": "ink", "border": { "style": "line" }, "radius": 8 }
+                              },
+                              "focus": { "input": { "border": "brand" } },
+                              "invalid": { "color": { "style": "danger" }, "input": { "bg": { "style": "danger-tint" }, "border": { "style": "danger" } } }
+                            }
+                          },
+                          {
+                            "id": "flddate",
+                            "kind": "field",
+                            "name": "Preferred date (named message with date step)",
+                            "props": {
+                              "name": "message",
+                              "key": "preferredDate",
+                              "input": "date",
+                              "label": "Preferred Draw Date (Weekly Mon)",
+                              "min": "2026-04-06",
+                              "max": "2027-03-29",
+                              "step": 7,
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "size": 14,
+                                "weight": 600,
+                                "color": "ink",
+                                "input": { "bg": "bg", "color": "ink", "border": { "style": "line" }, "radius": 8 }
+                              },
+                              "focus": { "input": { "border": "brand" } },
+                              "invalid": { "color": { "style": "danger" }, "input": { "bg": { "style": "danger-tint" }, "border": { "style": "danger" } } }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rownums",
+                        "kind": "grid",
+                        "name": "Age and fasting bounds row",
+                        "props": { "cols": 2, "phoneCols": 1 },
+                        "style": { "base": { "width": "fill", "gap": 16 } },
+                        "children": [
+                          {
+                            "id": "fldage",
+                            "kind": "field",
+                            "name": "Patient age",
+                            "props": {
+                              "key": "age",
+                              "input": "number",
+                              "label": "Age (years)",
+                              "placeholder": "18–110",
+                              "min": 18,
+                              "max": 110,
+                              "step": 1,
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "size": 14,
+                                "weight": 600,
+                                "color": "ink",
+                                "input": { "bg": "bg", "color": "ink", "border": { "style": "line" }, "radius": 8 }
+                              },
+                              "focus": { "input": { "border": "brand" } },
+                              "invalid": { "color": { "style": "danger" }, "input": { "bg": { "style": "danger-tint" }, "border": { "style": "danger" } } }
+                            }
+                          },
+                          {
+                            "id": "fldfast",
+                            "kind": "field",
+                            "name": "Planned fasting hours",
+                            "props": {
+                              "key": "fastingHours",
+                              "input": "number",
+                              "label": "Planned Fasting Window (hours)",
+                              "placeholder": "e.g. 11.5",
+                              "min": 0,
+                              "max": 24,
+                              "step": 0.5
+                            },
+                            "style": {
+                              "base": {
+                                "size": 14,
+                                "weight": 600,
+                                "color": "ink",
+                                "input": { "bg": "bg", "color": "ink", "border": { "style": "line" }, "radius": 8 }
+                              },
+                              "focus": { "input": { "border": "brand" } },
+                              "invalid": { "color": { "style": "danger" }, "input": { "bg": { "style": "danger-tint" }, "border": { "style": "danger" } } }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "fldclinic",
+                        "kind": "field",
+                        "name": "Clinic location radio group",
+                        "props": {
+                          "key": "clinic",
+                          "input": "radio",
+                          "label": "Preferred Phlebotomy Location",
+                          "required": true,
+                          "options": [
+                            { "value": "bredgade", "label": "Indre By — Bredgade 45 (from 07:15)" },
+                            { "value": "hellerup", "label": "Hellerup — Tuborg Havnevej 19 (from 07:30)" },
+                            { "value": "home", "label": "Home Phlebotomy Nurse — Greater Copenhagen (+450 DKK)" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "radius": 10,
+                            "padding": [16, 18, 16, 18],
+                            "size": 15,
+                            "weight": 500,
+                            "color": "ink",
+                            "input": { "color": "brand" }
+                          },
+                          "checked": {
+                            "bg": { "style": "sage-tint" },
+                            "borderColor": "brand",
+                            "color": "brand",
+                            "weight": 600
+                          },
+                          "invalid": {
+                            "bg": { "style": "danger-tint" },
+                            "borderColor": { "style": "danger" },
+                            "color": { "style": "danger" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fldpathway",
+                        "kind": "field",
+                        "name": "Referral pathway radio (no key)",
+                        "props": {
+                          "input": "radio",
+                          "label": "Consultation Pathway",
+                          "options": [
+                            { "value": "self", "label": "Self-referred annual preventive assessment" },
+                            { "value": "gp", "label": "Follow-up coordinated with Danish GP (egen læge)" },
+                            { "value": "corporate", "label": "Nordic employer preventive benefit" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "radius": 10,
+                            "padding": [16, 18, 16, 18],
+                            "size": 15,
+                            "weight": 500,
+                            "color": "ink",
+                            "input": { "color": "brand" }
+                          },
+                          "checked": {
+                            "bg": { "style": "sage-tint" },
+                            "borderColor": "brand",
+                            "color": "brand",
+                            "weight": 600
+                          }
+                        }
+                      },
+                      {
+                        "id": "fldnotes",
+                        "kind": "field",
+                        "name": "Clinical notes textarea",
+                        "props": {
+                          "name": "message",
+                          "key": "notes",
+                          "label": "Current Medications, Supplements & Clinical Goals",
+                          "placeholder": "Current medications, supplements, or questions for your physician..."
+                        },
+                        "style": {
+                          "base": {
+                            "size": 14,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": { "bg": "bg", "color": "ink", "border": { "style": "line" }, "radius": 8 }
+                          },
+                          "focus": { "input": { "border": "brand" } }
+                        }
+                      },
+                      {
+                        "id": "chkwrap",
+                        "kind": "column",
+                        "name": "Clinical consent checkboxes",
+                        "style": { "base": { "width": "fill", "gap": 12 } },
+                        "children": [
+                          {
+                            "id": "fldfastack",
+                            "kind": "field",
+                            "name": "Fasting protocol checkbox",
+                            "props": {
+                              "key": "fastingAck",
+                              "input": "checkbox",
+                              "label": "I understand morning blood panels require 10–12h of water-only fasting.",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "bg": { "style": "surface" },
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "radius": 10,
+                                "padding": [12, 14, 12, 14],
+                                "size": 14,
+                                "color": "ink",
+                                "input": { "color": "brand" }
+                              },
+                              "checked": {
+                                "bg": { "style": "sage-tint" },
+                                "borderColor": "brand",
+                                "color": "brand",
+                                "weight": 600
+                              },
+                              "invalid": {
+                                "bg": { "style": "danger-tint" },
+                                "borderColor": { "style": "danger" },
+                                "color": { "style": "danger" }
+                              }
+                            }
+                          },
+                          {
+                            "id": "fldgdpr",
+                            "kind": "field",
+                            "name": "GDPR consent checkbox",
+                            "props": {
+                              "key": "gdprConsent",
+                              "input": "checkbox",
+                              "label": "I consent to clinical intake processing under GDPR and Danish Health Act.",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "bg": { "style": "surface" },
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "radius": 10,
+                                "padding": [12, 14, 12, 14],
+                                "size": 14,
+                                "color": "ink",
+                                "input": { "color": "brand" }
+                              },
+                              "checked": {
+                                "bg": { "style": "sage-tint" },
+                                "borderColor": "brand",
+                                "color": "brand",
+                                "weight": 600
+                              },
+                              "invalid": {
+                                "bg": { "style": "danger-tint" },
+                                "borderColor": { "style": "danger" },
+                                "color": { "style": "danger" }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "intakesubmit",
+                        "kind": "button",
+                        "name": "Submit patient intake",
+                        "props": {
+                          "label": "Request diagnostic appointment",
+                          "icon": "lucide:calendar"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": "brand",
+                            "color": { "style": "on-brand" },
+                            "border": { "width": 1, "color": "brand" },
+                            "padding": [14, 24, 14, 24],
+                            "minHeight": { "n": 48, "unit": "px" },
+                            "radius": 999,
+                            "size": 15,
+                            "weight": 600,
+                            "width": "fit"
+                          },
+                          "hover": { "opacity": 0.9 }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "sidecol",
+                "kind": "column",
+                "name": "Clinical preparation sidebar",
+                "slot": { "grow": 1, "basis": { "n": 320, "unit": "px" } },
+                "style": { "base": { "width": "fill", "gap": 20 } },
+                "children": [
+                  {
+                    "id": "prepcard",
+                    "kind": "column",
+                    "name": "What to expect card",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "bg": { "style": "mist" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 14,
+                        "padding": [24, 24, 24, 24],
+                        "gap": 14
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "prepeye",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "BEFORE YOUR VISIT" }] }
+                      },
+                      {
+                        "id": "preph",
+                        "kind": "text",
+                        "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "What to expect at Lumen" }] },
+                        "style": { "base": { "balance": true } }
+                      },
+                      {
+                        "id": "prep1",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "01 · Confirmation: ", "style": { "weight": 600, "color": "brand" } },
+                            { "text": "A clinical nurse confirms your slot and sends tailored fasting notes." }
+                          ]
+                        },
+                        "style": { "base": { "size": 14 } }
+                      },
+                      {
+                        "id": "prep2",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "02 · 15-min Draw: ", "style": { "weight": 600, "color": "brand" } },
+                            { "text": "Quiet private phlebotomy room with zero waiting room noise." }
+                          ]
+                        },
+                        "style": { "base": { "size": 14 } }
+                      },
+                      {
+                        "id": "prep3",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "03 · Physician Synthesis: ", "style": { "weight": 600, "color": "brand" } },
+                            { "text": "Written MD commentary and structured follow-up plan in 48 hours." }
+                          ]
+                        },
+                        "style": { "base": { "size": 14 } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "assurecard",
+                    "kind": "column",
+                    "name": "Clinical standards card",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "bg": { "style": "card" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 14,
+                        "padding": [24, 24, 24, 24],
+                        "gap": 10
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "assureic",
+                        "kind": "icon",
+                        "props": { "name": "lucide:shield-check" },
+                        "style": { "base": { "width": { "n": 24, "unit": "px" }, "height": { "n": 24, "unit": "px" }, "color": "brand" } }
+                      },
+                      {
+                        "id": "assureh",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Private & ISO 15189 Accredited" }] },
+                        "style": { "base": { "size": 20 } }
+                      },
+                      {
+                        "id": "assurep",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [{ "text": "Registered with the Danish Patient Safety Authority (Styrelsen for Patientsikkerhed). Cancel or reschedule free of charge up to 24 hours before your draw." }]
+                        },
+                        "style": { "base": { "size": 14, "color": { "style": "muted" } } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "deepformband",
+        "kind": "column",
+        "name": "Deep panel static nurse triage form",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [60, 24, 72, 24],
+            "bg": "deep",
+            "color": "on-deep"
+          },
+          "phone": { "padding": [40, 16, 48, 16] }
+        },
+        "children": [
+          {
+            "id": "deepformgrid",
+            "kind": "grid",
+            "name": "Deep triage split",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 40
+              }
+            },
+            "children": [
+              {
+                "id": "deepfcopy",
+                "kind": "column",
+                "style": { "base": { "gap": 14 } },
+                "children": [
+                  {
+                    "id": "deepfeye",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CLINICAL TRIAGE & GROUP SCREENING" }] },
+                    "style": { "base": { "color": { "style": "deep-accent" } } }
+                  },
+                  {
+                    "id": "deepfh2",
+                    "kind": "text",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Unsure which panel fits your history?" }] },
+                    "style": { "base": { "color": "on-deep", "balance": true }, "phone": { "size": 28 } }
+                  },
+                  {
+                    "id": "deepfp",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [{ "text": "Speak with a Lumen preventive nurse before booking, or request a tailored corporate cohort quote for teams of 1 to 50 participants in Copenhagen." }]
+                    },
+                    "style": { "base": { "color": { "style": "deep-muted" } } }
+                  }
+                ]
+              },
+              {
+                "id": "triageform",
+                "kind": "form",
+                "name": "Static Nurse Triage Form in Deep Panel",
+                "props": { "formId": "Nurse Triage Inquiry" },
+                "style": { "base": { "width": "fill", "gap": 16 } },
+                "children": [
+                  {
+                    "id": "dfname",
+                    "kind": "field",
+                    "name": "Triage name (default control contrast in deep panel)",
+                    "props": {
+                      "name": "name",
+                      "input": "text",
+                      "label": "Your Name",
+                      "placeholder": "Anders Møller",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "size": 14,
+                        "weight": 600,
+                        "color": "on-deep"
+                      }
+                    }
+                  },
+                  {
+                    "id": "dfemail",
+                    "kind": "field",
+                    "name": "Triage email (styled input in deep panel)",
+                    "props": {
+                      "name": "email",
+                      "input": "email",
+                      "label": "Work or Personal Email",
+                      "placeholder": "anders@nordic.example",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "size": 14,
+                        "weight": 600,
+                        "color": "on-deep",
+                        "input": { "bg": { "style": "deep-field" }, "color": "ink", "border": { "style": "deep-border" }, "radius": 10 }
+                      },
+                      "focus": { "input": { "border": { "style": "deep-accent" } } },
+                      "invalid": { "input": { "border": { "style": "danger" } } }
+                    }
+                  },
+                  {
+                    "id": "dfsubj",
+                    "kind": "field",
+                    "name": "Triage topic select",
+                    "props": {
+                      "name": "subject",
+                      "input": "select",
+                      "label": "Clinical Question Topic",
+                      "placeholder": "Choose a topic...",
+                      "required": true,
+                      "options": [
+                        { "value": "panel-choice", "label": "Choosing between Baseline 85 and Longevity 125" },
+                        { "value": "meds", "label": "Fasting & medication interaction advice" },
+                        { "value": "corporate", "label": "Executive & corporate preventive screening" },
+                        { "value": "international", "label": "Transferring prior international lab records" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 14,
+                        "weight": 600,
+                        "color": "on-deep",
+                        "input": { "bg": { "style": "deep-field" }, "color": "ink", "border": { "style": "deep-border" }, "radius": 10 }
+                      },
+                      "focus": { "input": { "border": { "style": "deep-accent" } } }
+                    }
+                  },
+                  {
+                    "id": "dfcount",
+                    "kind": "field",
+                    "name": "Participants number (named message with bounds)",
+                    "props": {
+                      "name": "message",
+                      "input": "number",
+                      "label": "Number of Patients (1–50)",
+                      "placeholder": "1",
+                      "min": 1,
+                      "max": 50,
+                      "step": 1,
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "size": 14,
+                        "weight": 600,
+                        "color": "on-deep",
+                        "input": { "bg": { "style": "deep-field" }, "color": "ink", "border": { "style": "deep-border" }, "radius": 10 }
+                      },
+                      "focus": { "input": { "border": { "style": "deep-accent" } } },
+                      "invalid": { "input": { "border": { "style": "danger" } } }
+                    }
+                  },
+                  {
+                    "id": "dfsubmit",
+                    "kind": "button",
+                    "name": "Request nurse callback",
+                    "props": { "label": "Request nurse callback" },
+                    "style": {
+                      "base": {
+                        "bg": "on-deep",
+                        "color": "deep",
+                        "border": { "width": 1, "color": "on-deep" },
+                        "padding": [13, 22, 13, 22],
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "radius": 999,
+                        "size": 15,
+                        "weight": 600,
+                        "width": "fit"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

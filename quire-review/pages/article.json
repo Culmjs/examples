@@ -1,0 +1,112 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "article", "title": "What the Margin Knows", "navLabel": "Essay", "slug": "/articles/what-the-margin-knows", "on": true, "inMenu": true, "inFooter": true,
+  // an article does not change once it is printed
+  "cache": 86400,
+  "root": {
+    "id": "articleroot", "kind": "column",
+    "children": [
+      {
+        "id": "arthead", "kind": "column", "style": { "base": { "padding": [72, 40, 48, 40], "gap": 26 }, "phone": { "padding": [36, 20, 28, 20], "gap": 18 } },
+        "children": [
+          { "id": "arttitle", "kind": "text", "slot": { "align": "center" }, "props": { "level": "h1", "runs": [{ "text": "What the Margin Knows" }] },
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "font": "up:libre-caslon-display", "size": 128, "fluidSize": { "min": 54, "max": 128 }, "lineHeight": 0.98, "letterSpacing": -0.02, "weight": 400, "balance": true } },
+            "motion": { "trigger": "load", "steps": [{ "target": "lines", "from": { "opacity": 0, "yPx": 30 }, "to": { "opacity": 1, "yPx": 0 }, "durationMs": 900, "staggerMs": 140, "ease": "expo-out" }] } },
+          { "id": "artmeta", "kind": "row", "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "gap": 56, "align": "end", "justify": "between" }, "phone": { "direction": "column", "align": "start", "gap": 18 } }, "children": [
+            { "id": "artdeck", "kind": "text", "props": { "level": "p", "textStyle": "deck", "runs": [{ "text": "For a thousand years the most honest part of a book was the part nobody printed." }] }, "style": { "base": { "maxWidth": { "n": 36, "unit": "ch" } } } },
+            { "id": "artby", "kind": "column", "style": { "base": { "gap": 6, "align": "start" } }, "children": [
+              { "id": "artauthor", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Leila Moradi", "style": { "smallCaps": true, "letterSpacing": 0.04 } }, { "text": ", issue 14, page 6" }] }, "style": { "base": { "size": 18 } } },
+              { "id": "arttrbtn", "kind": "button", "props": { "label": "About the translation", "opens": "arttr", "command": "toggle-popover" }, "style": { "base": { "bg": "#00000000", "color": "brand", "size": 16, "weight": 400, "padding": [10, 0, 10, 0], "minHeight": { "n": 44, "unit": "px" }, "underline": true, "underlineOffset": 5 }, "hover": { "color": "ink" } } }
+            ] }
+          ] },
+          { "id": "arttr", "kind": "column", "slot": { "align": "start" }, "props": { "layer": "popover-auto", "keys": "arrows" },
+            "style": { "base": { "anchor": { "side": "start", "align": "start", "gap": 18 }, "border": { "width": 1, "color": { "style": "rule" } }, "width": { "n": 320, "unit": "px" }, "maxWidth": { "fillLess": 32 }, "bg": { "style": "panel" }, "color": "ink", "padding": 22, "gap": 14, "opacity": 0, "transition": { "what": "opacity", "ms": 160, "ease": "out", "opening": true } }, "open": { "opacity": 1 }, "phone": { "anchor": { "side": "bottom", "align": "start", "gap": 6 } } },
+            "children": [
+              { "id": "arttrp", "kind": "text", "props": { "level": "p", "runs": [{ "text": "The author wrote this essay twice, once in each language. The two do not agree about Fermat." }] }, "style": { "base": { "size": 16, "lineHeight": 1.55 } } },
+              { "id": "arttrgo", "kind": "button", "slot": { "align": "start" }, "props": { "label": "متن فارسی", "link": { "url": "/fa/hashieh" } }, "style": { "base": { "bg": "brand", "color": "bg", "font": "up:markazi-text", "size": 19, "weight": 400, "padding": [8, 20, 8, 20] } } }
+            ] }
+        ]
+      },
+      {
+        "id": "figsec", "kind": "column", "style": { "base": { "padding": [0, 40, 64, 40], "gap": 12 }, "phone": { "padding": [0, 0, 36, 0] } },
+        "children": [
+          { "id": "figpic", "kind": "image", "slot": { "align": "center" }, "props": { "assetId": "plate-spread.svg", "alt": "An open manuscript spread: a small ruled text block, and notes running diagonally through both wide margins", "width": 1200, "height": 900 }, "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" } } } },
+          { "id": "figcap", "kind": "text", "slot": { "align": "center" }, "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "Fig. 1", "style": { "smallCaps": true } }, { "text": "  The ruled block is the author’s. Everything outside it belongs to whoever held the book." }] }, "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" } }, "phone": { "padding": [0, 20, 0, 20] } } }
+        ]
+      },
+      {
+        "id": "essay", "kind": "column", "style": { "base": { "padding": [0, 40, 88, 40] }, "phone": { "padding": [0, 20, 56, 20] } },
+        "children": [
+          {
+            "id": "essayin", "kind": "column", "style": { "base": { "width": "fill", "maxWidth": { "n": 1000, "unit": "px" }, "gap": 40 }, "phone": { "gap": 30 } },
+            "children": [
+              { "use": "../pieces/passage.json", "id": "p1", "note": "1. Ibn al-Nadim, a tenth-century bookseller of Baghdad, catalogued every Arabic book he could find or hear of. Much of what he knew, he knew from dealers.", "children": [
+                { "id": "dropbox", "kind": "box", "children": [
+                  { "id": "dropcap", "kind": "text", "props": { "level": "span", "runs": [{ "text": "T" }] }, "style": { "base": { "float": "start", "font": "up:libre-caslon-display", "size": 126, "lineHeight": 0.8, "color": "brand", "padding": [4, 7, 0, 0] }, "phone": { "size": 104 } } },
+                  { "id": "drop1", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "he margin is where", "style": { "smallCaps": true, "letterSpacing": 0.03 } }, { "text": " a book keeps its second voice. The first belongs to the author and stays inside the ruled frame, where the scribe put it. The second belongs to everybody else. It is quicker, ruder and usually shorter of breath, and it runs wherever there is room for it: up the outer edge, along the foot, and, when a reader has a great deal to say, diagonally, so that you have to turn the whole volume to follow the quarrel." }, { "text": "1", "link": { "url": "#s1" }, "style": { "baseline": "super", "size": 14 } }] } }
+                ] },
+                { "id": "p1b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Persian has a word for this territory, " }, { "text": "hāshieh", "style": { "italic": true } }, { "text": ", which means the edge of a cloth as well as the edge of a page. To go into the " }, { "text": "hāshieh", "style": { "italic": true } }, { "text": " in ordinary talk is to digress. A person who lives in the " }, { "text": "hāshieh", "style": { "italic": true } }, { "text": " of a city lives where the buses stop. The word carries no insult until somebody at the centre uses it." }] } }
+              ] },
+              { "use": "../pieces/passage.json", "id": "p2", "note": "2. The catchword (in Persian rekābeh, a stirrup) repeats the first word of the next leaf at the foot of this one, so the binder can keep the quires in order.", "children": [
+                { "id": "p2h", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Made with room to spare" }] }, "style": { "base": { "font": "up:libre-caslon-display" } } },
+                { "id": "p2a", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "We think of white space as a modern taste. It was a medieval budget. Paper was dear, and a scribe who left four fingers of it bare on every side was not being elegant. He was leaving a seat for the commentator, who might arrive next week or in two hundred years. The printer leaves it empty. The reader never has." }] } },
+                { "id": "p2b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Look at the foot of the right-hand page and you will find a single word standing by itself, below the last line, looking lost. It is not lost. It is the first word of the page to come, set there so the binder could not put the gatherings in the wrong order." }, { "text": "2", "link": { "url": "#s2" }, "style": { "baseline": "super", "size": 14 } }, { "text": " A book, it turns out, has always known it might come apart." }] } }
+              ] },
+              {
+                "id": "pull", "kind": "text", "props": { "level": "p", "runs": [{ "text": "“A book, it turns out, has always known it might come apart.”" }] },
+                "style": { "base": { "font": "up:libre-caslon-display", "size": 58, "fluidSize": { "min": 36, "max": 58 }, "lineHeight": 1.1, "color": "brand", "padding": [30, 0, 34, 0], "margin": [0, 0, 0, -22], "balance": true }, "phone": { "margin": [0, 0, 0, -6] } },
+                "motion": { "trigger": "enter-view", "steps": [{ "target": "words", "from": { "opacity": 0.15 }, "to": { "opacity": 1 }, "durationMs": 500, "staggerMs": 45, "ease": "ease-out" }] }
+              },
+              { "use": "../pieces/passage.json", "id": "p3", "note": "3. Fermat’s own copy is lost. We have the note because his son Samuel printed it with the book in 1670. The proof, by Andrew Wiles, was published in 1995 and would not have fitted either.", "children": [
+                { "id": "p3a", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "The famous margin in the European story is Pierre de Fermat’s, about 1637, beside a problem in Diophantus: he had a marvellous proof, and the margin was too small to hold it." }, { "text": "3", "link": { "url": "#s3" }, "style": { "baseline": "super", "size": 14 } }, { "text": " Three and a half centuries of mathematicians have taken this as a boast. I have come to read it as a complaint about book design." }] } },
+                { "id": "p3b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Coleridge, who gave English the word " }, { "text": "marginalia", "style": { "italic": true } }, { "text": ", was so good at it that friends lent him books in the hope of getting them back spoiled. Charles Lamb said they came home with usury. Between them they describe the only kind of theft that leaves the owner richer." }] } }
+              ] },
+              { "id": "gather", "kind": "column", "style": { "base": { "gap": 12, "padding": [16, 0, 16, 0] } }, "children": [
+                { "id": "gatherpic", "kind": "image", "props": { "assetId": "plate-gathering.svg", "alt": "Four folded sheets nested into one another, seen from above, with a red thread through the fold", "width": 1200, "height": 760 }, "style": { "base": { "width": "fill" } } },
+                { "id": "gathercap", "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "Fig. 2", "style": { "smallCaps": true } }, { "text": "  One quire: four sheets, eight leaves, sixteen pages, a single thread." }] } }
+              ] },
+              { "use": "../pieces/passage.json", "id": "p4", "note": "4. The copy is in a public lending library and is still in circulation. The editors have agreed not to say which.", "children": [
+                { "id": "p4h", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Somebody’s telephone number" }] }, "style": { "base": { "font": "up:libre-caslon-display", "balance": true } } },
+                { "id": "p4a", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Last spring I borrowed a copy of " }, { "text": "Middlemarch", "style": { "italic": true } }, { "text": " in which three people had been arguing about Dorothea since the nineteen-seventies. One wrote in ballpoint and thought she was a fool. One, in soft pencil, did not. The third had only underlined, but with such feeling that you knew whose side she was on. On the last page there was a telephone number, and beneath it, in the soft pencil, " }, { "text": "I did ring.", "style": { "italic": true } }, { "text": "4", "link": { "url": "#s4" }, "style": { "baseline": "super", "size": 14 } }] } },
+                { "id": "p4b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "No screen has yet given us this. We can comment under a text, or beside it in a tidy balloon that folds away when it is not wanted. What we cannot do is lean on it: write on the thing itself, in our own hand, and then give it to someone else and lose control of who reads us. That is what the margin knows. It knows you will not be there when it is read, and that you wrote it anyway." }] } }
+              ] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "marginsec", "kind": "column", "style": { "base": { "bg": { "style": "panel" }, "padding": [64, 40, 72, 40], "gap": 24 }, "phone": { "padding": [44, 20, 48, 20] } },
+        "children": [
+          { "id": "mh", "kind": "text", "slot": { "align": "center" }, "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "A short glossary of the edge" }] }, "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "font": "up:libre-caslon-display", "balance": true } } },
+          { "id": "mcols", "kind": "box", "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "textColumns": 3 }, "tablet": { "textColumns": 2 }, "phone": { "textColumns": 1 } }, "children": [
+            { "id": "g1", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Catchword.", "style": { "weight": 700 } }, { "text": " The first word of the next page, printed at the foot of this one. It died in the eighteenth century, when printers learned to trust numbers." }] }, "style": { "base": { "size": 17, "lineHeight": 1.6, "padding": [0, 12, 14, 0] } } },
+            { "id": "g2", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Fore-edge.", "style": { "weight": 700 } }, { "text": " The side of the book that opens. Old libraries shelved it outward and wrote the title there, so the spine faced the dark." }] }, "style": { "base": { "size": 17, "lineHeight": 1.6, "padding": [0, 12, 14, 0] } } },
+            { "id": "g3", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Gloss.", "style": { "weight": 700 } }, { "text": " A word that explains another word, written above it or beside it. From the Greek for tongue. Glossy came by a different road." }] }, "style": { "base": { "size": 17, "lineHeight": 1.6, "padding": [0, 12, 14, 0] } } },
+            { "id": "g4", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Manicule.", "style": { "weight": 700 } }, { "text": " A small drawn hand with a pointing finger. Readers drew their own for four hundred years, and no two have the same cuff." }] }, "style": { "base": { "size": 17, "lineHeight": 1.6, "padding": [0, 12, 14, 0] } } },
+            { "id": "g5", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Quire.", "style": { "weight": 700 } }, { "text": " A gathering of folded sheets, by descent from the Latin for a set of four. Also twenty-four sheets of paper, and this magazine." }] }, "style": { "base": { "size": 17, "lineHeight": 1.6, "padding": [0, 12, 14, 0] } } },
+            { "id": "g6", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Stet.", "style": { "weight": 700 } }, { "text": " Let it stand. A proofreader’s way of admitting that the first thought was better, and the kindest word in the margin." }] }, "style": { "base": { "size": 17, "lineHeight": 1.6, "padding": [0, 12, 14, 0] } } }
+          ] }
+        ]
+      },
+      {
+        "id": "notesec", "kind": "column", "style": { "base": { "padding": [56, 40, 96, 40], "gap": 0 }, "phone": { "padding": [40, 20, 64, 20] } },
+        "children": [
+          { "id": "srcnotes", "kind": "details", "slot": { "align": "center" }, "props": { "summary": "Sources and further reading", "marker": "none", "summaryIcon": { "name": "chevron-down", "size": 20, "color": "brand", "turn": true }, "markerMs": 260 },
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1000, "unit": "px" }, "borderTop": { "width": 1, "color": "ink" }, "borderBottom": { "width": 1, "color": "ink" }, "summary": { "padding": [18, 0, 18, 0] }, "size": 20 }, "hover": { "summary": { "color": "brand" } } },
+            "children": [
+              { "id": "srclist", "kind": "list", "props": { "marker": "decimal" }, "style": { "base": { "gap": 10, "padding": [4, 0, 26, 24], "size": 16, "lineHeight": 1.6 } }, "children": [
+                { "id": "s1b", "kind": "box", "children": [{ "id": "s1", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Ibn al-Nadim, " }, { "text": "Kitāb al-Fihrist", "style": { "italic": true } }, { "text": ", completed 987." }] } }] },
+                { "id": "s2b", "kind": "box", "children": [{ "id": "s2", "kind": "text", "props": { "level": "p", "runs": [{ "text": "On catchwords and gatherings, any good handbook of codicology; the author learned from her grandfather, who bound books in Isfahan." }] } }] },
+                { "id": "s3b", "kind": "box", "children": [{ "id": "s3", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Diophantus, " }, { "text": "Arithmetica", "style": { "italic": true } }, { "text": ", with the observations of P. de Fermat, Toulouse, 1670." }] } }] },
+                { "id": "s4b", "kind": "box", "children": [{ "id": "s4", "kind": "text", "props": { "level": "p", "runs": [{ "text": "H. J. Jackson, " }, { "text": "Marginalia: Readers Writing in Books", "style": { "italic": true } }, { "text": ", Yale, 2001." }] } }] }
+              ] }
+            ] },
+          { "id": "nextrow", "kind": "row", "style": { "base": { "width": "fill", "maxWidth": { "n": 1000, "unit": "px" }, "padding": [48, 0, 0, 0], "gap": 32, "justify": "between", "align": "center" }, "phone": { "direction": "column", "align": "start", "gap": 18 } }, "children": [
+            { "id": "nextp", "kind": "text", "props": { "level": "p", "textStyle": "deck", "runs": [{ "text": "The rest of the Margins issue is on paper." }] } },
+            { "id": "nextgo", "kind": "button", "props": { "label": "Have it posted to you", "link": { "page": "/subscribe" } }, "style": { "base": { "bg": "brand", "color": "bg", "size": 18, "weight": 400, "padding": [15, 28, 15, 28] }, "hover": { "bg": "ink" } } }
+          ] }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,413 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "Front page",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": false,
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "children": [
+      {
+        "id": "mast",
+        "kind": "column",
+        "style": { "base": {"padding": [20, 40, 0, 40], "gap": 0}, "phone": {"padding": [14, 20, 0, 20]} },
+        "children": [
+          {
+            "id": "mname",
+            "kind": "text",
+            "props": { "level": "h1", "textStyle": "h1", "runs": [{"text": "Saltmarsh"}] },
+            "style": { "base": {"fluidSize": {"min": 66, "max": 240, "vw": 16.4}, "lineHeight": 0.92, "letterSpacing": -0.05, "color": "brand", "nowrap": true} }
+          },
+          {
+            "id": "mrow",
+            "kind": "row",
+            "style": {
+              "base": { "justify": "between", "gap": 24, "padding": [14, 0, 12, 0], "borderBottom": {"width": 4, "color": {"style": "ink"}} },
+              "phone": { "direction": "column", "gap": 2 }
+            },
+            "children": [
+              {
+                "id": "mwhat",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "meta", "runs": [{"text": "A weekly about coasts and the people who live on them"}] },
+                "style": { "base": {"size": 21, "weight": 600} }
+              },
+              {
+                "id": "miss",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "meta", "runs": [{"text": "No. 149, 25 December 2026"}] },
+                "style": { "base": {"size": 21} }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lead",
+        "kind": "list",
+        "style": { "base": {"padding": [28, 40, 56, 40]}, "phone": {"padding": [20, 20, 36, 20]} },
+        "repeat": { "source": "articles", "filter": {"field": "section", "is": "Ground"}, "sort": {"field": "date", "dir": "desc"}, "max": 1 },
+        "children": [
+          {
+            "use": "../pieces/lead.json",
+            "id": "leadc",
+            "bind": {
+              "src": { "from": "item", "field": "img" },
+              "alt": { "from": "item", "field": "alt" },
+              "section": { "from": "item", "field": "section" },
+              "title": { "from": "item", "field": "title" },
+              "link": { "from": "item", "field": "href" },
+              "dek": { "from": "item", "field": "dek" },
+              "author": { "from": "item", "field": "author" },
+              "day": { "from": "item", "field": "day" }
+            }
+          }
+        ]
+      },
+      {
+        "id": "tides",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": { "base": {"bg": {"style": "flat"}, "padding": [40, 40, 44, 40], "gap": 8}, "phone": {"padding": [32, 20, 36, 20]} },
+        "children": [
+          {
+            "id": "tidehead",
+            "kind": "row",
+            "style": { "base": {"gap": 32, "align": "baseline", "justify": "between"}, "phone": {"direction": "column", "gap": 8} },
+            "children": [
+              {
+                "id": "tideh",
+                "kind": "text",
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{"text": "This week by the tide"}] },
+                "style": { "base": {"size": 44}, "phone": {"size": 32} }
+              },
+              {
+                "id": "tidep",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "meta", "runs": [{"text": "Six stories, each set at a high water. Times are for Harrow Sound."}] },
+                "style": { "base": {"maxWidth": {"n": 420, "unit": "px"}} }
+              }
+            ]
+          },
+          {
+            "id": "tidel",
+            "kind": "list",
+            "style": { "base": {"direction": "row", "gap": 0, "margin": [20, 0, 0, 0]}, "tablet": {"wrap": true}, "phone": {"direction": "column", "gap": 0} },
+            "repeat": { "source": "articles", "sort": {"field": "date", "dir": "desc"}, "max": 6 },
+            "children": [
+              {
+                "id": "tidei",
+                "kind": "column",
+                "style": {
+                  "base": { "width": {"n": 16.6, "unit": "%"}, "gap": 0 },
+                  "tablet": { "width": {"n": 33.3, "unit": "%"} },
+                  "phone": { "width": {"n": 100, "unit": "%"} }
+                },
+                "children": [
+                  {
+                    "id": "tidew",
+                    "kind": "shape",
+                    "props": {
+                      "geometry": {
+                        "type": "path",
+                        "d": "M0 106.0 L10 103.8 L20 97.6 L30 87.9 L40 75.6 L50 62.0 L60 48.4 L70 36.1 L80 26.4 L90 20.2 L100 18.0 L110 20.2 L120 26.4 L130 36.1 L140 48.4 L150 62.0 L160 75.6 L170 87.9 L180 97.6 L190 103.8 L200 106.0",
+                        "view": [200, 112]
+                      },
+                      "fill": "none",
+                      "stroke": { "color": "brand", "width": 2.5 }
+                    },
+                    "style": { "base": {"width": "fill"}, "phone": {"hidden": true} }
+                  },
+                  {
+                    "id": "tidet",
+                    "kind": "column",
+                    "style": {
+                      "base": { "gap": 6, "padding": [14, 20, 16, 0], "borderTop": {"width": 1, "color": {"style": "ink"}} },
+                      "phone": { "padding": [12, 0, 16, 0] }
+                    },
+                    "children": [
+                      {
+                        "id": "tidem",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "label",
+                          "runs": [
+                            { "text": "", "bind": {"from": "item", "field": "tide"} },
+                            { "text": "  " },
+                            { "text": "", "bind": {"from": "item", "field": "height"}, "style": {"weight": 500} }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "tidett",
+                        "kind": "text",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "title" },
+                              "bindHref": { "from": "item", "field": "href" },
+                              "style": { "color": "ink", "underline": false }
+                            }
+                          ]
+                        },
+                        "style": { "base": {"size": 20, "lineHeight": 1.2}, "hover": {"underline": true} }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mid",
+        "kind": "row",
+        "style": {
+          "base": { "padding": [64, 40, 72, 40], "gap": 56, "align": "start" },
+          "tablet": { "direction": "column", "align": "stretch", "gap": 48 },
+          "phone": { "padding": [40, 20, 48, 20] }
+        },
+        "children": [
+          {
+            "id": "midn",
+            "kind": "column",
+            "props": { "as": "section" },
+            "style": { "base": {"width": {"n": 33, "unit": "%"}, "gap": 20}, "tablet": {"width": "fill"} },
+            "children": [
+              {
+                "id": "midnh",
+                "kind": "text",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h2",
+                  "runs": [{"text": "Tidewater", "link": {"page": "/tidewater"}, "style": {"color": "ink", "underline": false}}]
+                },
+                "style": { "base": {"size": 44}, "phone": {"size": 34} }
+              },
+              {
+                "id": "news",
+                "kind": "list",
+                "style": { "base": {"gap": 22} },
+                "repeat": { "source": "articles", "filter": {"field": "section", "is": "Tidewater"}, "sort": {"field": "date", "dir": "desc"}, "max": 4 },
+                "children": [
+                  {
+                    "id": "newsi",
+                    "kind": "column",
+                    "style": { "base": {"gap": 6, "padding": [16, 0, 0, 0], "borderTop": {"width": 1, "color": {"style": "ink"}}} },
+                    "children": [
+                      {
+                        "id": "newst",
+                        "kind": "text",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "title" },
+                              "bindHref": { "from": "item", "field": "href" },
+                              "style": { "color": "ink", "underline": false }
+                            }
+                          ]
+                        },
+                        "style": { "hover": {"underline": true} }
+                      },
+                      {
+                        "id": "newsd",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "body", "runs": [{"text": "", "bind": {"from": "item", "field": "dek"}}] },
+                        "style": { "base": {"size": 17, "lineHeight": 1.5} }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "use": "../pieces/fig.json",
+                "id": "midfig",
+                "src": "samphire.jpg",
+                "alt": "Bright red fingers of samphire, close up",
+                "caption": "Samphire, the week it turns. The whole marsh goes with it.",
+                "credit": " Photograph: Brian Gratwicke, CC BY 2.5.",
+                "overrides": { "fig": {"style": {"base": {"margin": 0}}}, "img": {"style": {"base": {"aspect": 1.35}}} }
+              }
+            ]
+          },
+          {
+            "id": "midv",
+            "kind": "column",
+            "props": { "as": "section" },
+            "slot": { "grow": 1, "basis": {"n": 0, "unit": "px"} },
+            "style": { "base": {"gap": 24} },
+            "children": [
+              {
+                "id": "midvh",
+                "kind": "text",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h2",
+                  "runs": [{"text": "Voices", "link": {"page": "/voices"}, "style": {"color": "ink", "underline": false}}]
+                },
+                "style": { "base": {"size": 44}, "phone": {"size": 34} }
+              },
+              {
+                "id": "voc",
+                "kind": "list",
+                "style": { "base": {"direction": "row", "gap": 36}, "phone": {"direction": "column", "gap": 32} },
+                "repeat": { "source": "articles", "filter": {"field": "section", "is": "Voices"}, "sort": {"field": "date", "dir": "desc"}, "max": 2 },
+                "children": [
+                  {
+                    "id": "voci",
+                    "kind": "box",
+                    "style": { "base": {"width": {"n": 50, "unit": "%"}}, "phone": {"width": {"n": 100, "unit": "%"}} },
+                    "children": [
+                      {
+                        "use": "../pieces/card.json",
+                        "id": "vocc",
+                        "size": "tall",
+                        "bind": {
+                          "src": { "from": "item", "field": "img" },
+                          "alt": { "from": "item", "field": "alt" },
+                          "section": { "from": "item", "field": "section" },
+                          "title": { "from": "item", "field": "title" },
+                          "link": { "from": "item", "field": "href" },
+                          "dek": { "from": "item", "field": "dek" },
+                          "author": { "from": "item", "field": "author" },
+                          "day": { "from": "item", "field": "day" }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plt",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": { "bg": {"style": "deep"}, "color": {"style": "foam"}, "padding": [56, 40, 72, 40], "gap": 28 },
+          "phone": { "padding": [36, 20, 48, 20] }
+        },
+        "children": [
+          {
+            "id": "plth",
+            "kind": "text",
+            "props": {
+              "level": "h2",
+              "textStyle": "h2",
+              "runs": [{"text": "Plates", "link": {"page": "/plates"}, "style": {"color": {"style": "foam"}, "underline": false}}]
+            },
+            "style": { "base": {"size": 44}, "phone": {"size": 34} }
+          },
+          {
+            "id": "pltl",
+            "kind": "list",
+            "style": { "base": {"direction": "row", "gap": 36, "align": "end"}, "phone": {"direction": "column", "align": "stretch", "gap": 32} },
+            "repeat": { "source": "articles", "filter": {"field": "section", "is": "Plates"}, "sort": {"field": "date", "dir": "desc"}, "max": 2 },
+            "children": [
+              {
+                "id": "plti",
+                "kind": "box",
+                "style": { "base": {"width": {"n": 50, "unit": "%"}}, "phone": {"width": {"n": 100, "unit": "%"}} },
+                "children": [
+                  {
+                    "use": "../pieces/card.json",
+                    "id": "pltc",
+                    "bind": {
+                      "src": { "from": "item", "field": "img" },
+                      "alt": { "from": "item", "field": "alt" },
+                      "section": { "from": "item", "field": "section" },
+                      "title": { "from": "item", "field": "title" },
+                      "link": { "from": "item", "field": "href" },
+                      "dek": { "from": "item", "field": "dek" },
+                      "author": { "from": "item", "field": "author" },
+                      "day": { "from": "item", "field": "day" }
+                    },
+                    "on": "deep",
+                    "overrides": { "cs": {"style": {"base": {"color": {"style": "lichen"}}}} }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "more",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": { "base": {"padding": [64, 40, 88, 40], "gap": 28}, "phone": {"padding": [28, 20, 40, 20]} },
+        "children": [
+          {
+            "id": "moreh",
+            "kind": "text",
+            "props": {
+              "level": "h2",
+              "textStyle": "h2",
+              "runs": [{"text": "Ground", "link": {"page": "/ground"}, "style": {"color": "ink", "underline": false}}]
+            },
+            "style": { "base": {"size": 44}, "phone": {"size": 34} }
+          },
+          {
+            "id": "morel",
+            "kind": "list",
+            "style": { "base": {"gap": 44} },
+            "repeat": { "source": "articles", "filter": {"field": "section", "is": "Ground"}, "sort": {"field": "date", "dir": "desc"}, "skip": 1, "max": 3 },
+            "children": [
+              {
+                "id": "morei",
+                "kind": "box",
+                "children": [
+                  {
+                    "use": "../pieces/card.json",
+                    "id": "morec",
+                    "size": "row",
+                    "bind": {
+                      "src": { "from": "item", "field": "img" },
+                      "alt": { "from": "item", "field": "alt" },
+                      "section": { "from": "item", "field": "section" },
+                      "title": { "from": "item", "field": "title" },
+                      "link": { "from": "item", "field": "href" },
+                      "dek": { "from": "item", "field": "dek" },
+                      "author": { "from": "item", "field": "author" },
+                      "day": { "from": "item", "field": "day" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "morea",
+            "kind": "button",
+            "props": { "label": "Every story, in the archive", "link": {"page": "/archive"} },
+            "style": {
+              "base": {
+                "place": "start",
+                "font": "up:barlow-condensed",
+                "size": 20,
+                "weight": 600,
+                "color": { "style": "ink" },
+                "border": { "width": 1, "color": {"style": "ink"} },
+                "padding": [11, 20, 11, 20]
+              },
+              "hover": { "bg": {"style": "flat"} }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,483 @@
+// Sign in. The password form carries no agent tool.
+{
+  "$schema": "../culm.schema.json",
+  "id": "signin",
+  "title": "Sign in",
+  "slug": "/sign-in",
+  "on": true,
+  "inMenu": false,
+  "inFooter": true,
+  "icon": "",
+  "cache": false,
+  "root": {
+    "id": "signinroot",
+    "kind": "column",
+    "name": "Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "bg": {
+          "style": "sun"
+        }
+      }
+    },
+    "children": [
+      {
+        "id": "ihead",
+        "kind": "column",
+        "props": {
+          "as": "section"
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": {
+              "style": "sun"
+            },
+            "padding": [
+              72,
+              56,
+              104,
+              56
+            ],
+            "align": "center",
+            "minHeight": {
+              "n": 70,
+              "unit": "vh"
+            }
+          },
+          "tablet": {
+            "padding": [
+              76,
+              32,
+              76,
+              32
+            ]
+          },
+          "phone": {
+            "padding": [
+              56,
+              20,
+              56,
+              20
+            ]
+          }
+        },
+        "children": [
+          {
+            "id": "iheadin",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": {
+                  "n": 1160,
+                  "unit": "px"
+                },
+                "gap": 40
+              },
+              "phone": {
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "igrid",
+                "kind": "grid",
+                "style": {
+                  "base": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      },
+                      {
+                        "fr": 1
+                      }
+                    ],
+                    "gap": 64
+                  },
+                  "tablet": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      }
+                    ],
+                    "gap": 36
+                  }
+                },
+                "children": [
+                  {
+                    "id": "icopy",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "gap": 20,
+                        "justify": "between"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "icopy2",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "gap": 20
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "ih",
+                            "kind": "text",
+                            "props": {
+                              "level": "h1",
+                              "textStyle": "h1",
+                              "runs": [
+                                {
+                                  "text": "Hello again."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "fluidSize": {
+                                  "min": 48,
+                                  "max": 96
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "il",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "lead",
+                              "runs": [
+                                {
+                                  "text": "Your animals, their jabs and what is booked. We remember you for twenty quiet minutes, then forget."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "maxWidth": {
+                                  "n": 440,
+                                  "unit": "px"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "iend",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "body",
+                              "runs": [
+                                {
+                                  "text": "You were signed out after a quiet spell. Nothing you did was lost."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "hidden": true,
+                                "bg": {
+                                  "style": "chalk"
+                                },
+                                "padding": [
+                                  14,
+                                  18,
+                                  14,
+                                  18
+                                ],
+                                "radius": 16,
+                                "width": "fit"
+                              },
+                              "when": [
+                                {
+                                  "state": "site.signed",
+                                  "is": "ended",
+                                  "decl": {
+                                    "hidden": false
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "itort",
+                        "kind": "image",
+                        "props": {
+                          "assetId": "tortoise.svg",
+                          "alt": "",
+                          "width": 260,
+                          "height": 160
+                        },
+                        "style": {
+                          "base": {
+                            "width": {
+                              "n": 300,
+                              "unit": "px"
+                            },
+                            "height": {
+                              "n": 185,
+                              "unit": "px"
+                            }
+                          },
+                          "tablet": {
+                            "hidden": true
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "icard",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "bg": {
+                          "style": "chalk"
+                        },
+                        "radius": 36,
+                        "padding": 40,
+                        "gap": 20
+                      },
+                      "phone": {
+                        "padding": 24,
+                        "radius": 28
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "signinform",
+                        "kind": "form",
+                        "style": {
+                          "base": {
+                            "gap": 20,
+                            "width": "fill"
+                          }
+                        },
+                        "state": [
+                          {
+                            "name": "failed",
+                            "values": "on-off",
+                            "initial": "off"
+                          }
+                        ],
+                        "live": {
+                          "source": "login",
+                          "load": "submit",
+                          "send": {
+                            "email": {
+                              "field": "email"
+                            },
+                            "password": {
+                              "field": "password"
+                            }
+                          },
+                          "then": [
+                            {
+                              "store": "signed",
+                              "field": "signed"
+                            },
+                            {
+                              "store": "who",
+                              "field": "name"
+                            },
+                            {
+                              "goTo": "mine"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "show": "failed",
+                              "is": "on"
+                            }
+                          ]
+                        },
+                        "children": [
+                          {
+                            "id": "emailf",
+                            "kind": "field",
+                            "props": {
+                              "key": "email",
+                              "label": "Email",
+                              "name": "email",
+                              "input": "email",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "size": 17,
+                                "weight": 700,
+                                "input": {
+                                  "bg": {
+                                    "style": "white"
+                                  },
+                                  "border": {
+                                    "style": "ink"
+                                  },
+                                  "radius": 14
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 2
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "passf",
+                            "kind": "field",
+                            "props": {
+                              "key": "password",
+                              "label": "Password",
+                              "input": "password",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "size": 17,
+                                "weight": 700,
+                                "input": {
+                                  "bg": {
+                                    "style": "white"
+                                  },
+                                  "border": {
+                                    "style": "ink"
+                                  },
+                                  "radius": 14
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 2
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "ibad",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "body",
+                              "runs": [
+                                {
+                                  "text": "That did not work. Check both, or ring us and we will reset it."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "hidden": true,
+                                "color": {
+                                  "style": "alarm"
+                                },
+                                "weight": 700
+                              },
+                              "when": [
+                                {
+                                  "state": "failed",
+                                  "is": "on",
+                                  "decl": {
+                                    "hidden": false
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "signinbtn",
+                            "kind": "button",
+                            "props": {
+                              "label": "Sign in"
+                            },
+                            "style": {
+                              "base": {
+                                "padding": [
+                                  14,
+                                  24,
+                                  14,
+                                  24
+                                ],
+                                "radius": 28,
+                                "size": 18,
+                                "weight": 700,
+                                "font": "up:gabarito",
+                                "transition": {
+                                  "what": "colour",
+                                  "ms": 160,
+                                  "ease": "out"
+                                },
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "chalk"
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "fern"
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "idemo",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "small",
+                          "runs": [
+                            {
+                              "text": "This is a demonstration. Use rowan@example.test and biscuit."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "color": {
+                              "style": "soft"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

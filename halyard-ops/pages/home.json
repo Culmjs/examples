@@ -1,0 +1,3012 @@
+// The Home page: a heading and one line under it.
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "Overview",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": false,
+  "icon": "",
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "name": "Page",
+    "style": {
+      "base": {
+        "padding": 0,
+        "align": "center",
+        "gap": 0
+      },
+      "phone": {
+        "padding": 0
+      }
+    },
+    "children": [
+      {
+        "id": "ov",
+        "kind": "column",
+        "style": {
+          "base": {
+            "gap": 16,
+            "padding": [
+              20,
+              24,
+              32,
+              24
+            ],
+            "width": "fill"
+          },
+          "phone": {
+            "padding": [
+              16,
+              14,
+              84,
+              14
+            ]
+          }
+        },
+        "slot": {
+          "grow": 0,
+          "align": "stretch"
+        },
+        "name": "Stack",
+        "children": [
+          {
+            "id": "ovhead",
+            "kind": "row",
+            "style": {
+              "base": {
+                "align": "end",
+                "gap": 12,
+                "justify": "between",
+                "width": "fill",
+                "wrap": true
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Side by side",
+            "children": [
+              {
+                "id": "ovtitles",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 2
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "heading",
+                    "kind": "text",
+                    "name": "Text",
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "required": true,
+                    "props": {
+                      "runs": [
+                        {
+                          "text": "Overview"
+                        }
+                      ],
+                      "level": "h1"
+                    },
+                    "style": {
+                      "base": {
+                        "lineHeight": 1.2,
+                        "size": 26,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "id": "ovsub",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Wednesday 23 December. 412 loads on the board, 38 need a decision before noon."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "muted"
+                        },
+                        "lineHeight": 1.45,
+                        "size": 13
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  }
+                ]
+              },
+              {
+                "id": "ovacts",
+                "kind": "row",
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "gap": 8,
+                    "wrap": true
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Side by side",
+                "children": [
+                  {
+                    "id": "ovrefresh",
+                    "kind": "button",
+                    "on": [
+                      {
+                        "do": {
+                          "load": "nowlist"
+                        },
+                        "on": "click"
+                      }
+                    ],
+                    "props": {
+                      "icon": "refresh-cw",
+                      "label": "Refresh feed"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "#00000000",
+                        "border": {
+                          "color": {
+                            "style": "line"
+                          },
+                          "width": 1
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "font": "up:barlow",
+                        "gap": 8,
+                        "minHeight": {
+                          "n": 36,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          9,
+                          12,
+                          9,
+                          12
+                        ],
+                        "radius": 5,
+                        "size": 13,
+                        "weight": 500
+                      },
+                      "disabled": {
+                        "opacity": 0.45
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": "brand",
+                          "offset": 2,
+                          "width": 2
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "color": "ink"
+                      },
+                      "phone": {
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Button"
+                  },
+                  {
+                    "id": "ovreport",
+                    "kind": "button",
+                    "props": {
+                      "icon": "plus",
+                      "label": "Log incident",
+                      "link": {
+                        "page": "/alerts"
+                      }
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "border": {
+                          "color": "brand",
+                          "width": 1
+                        },
+                        "color": {
+                          "style": "onbrand"
+                        },
+                        "font": "up:barlow",
+                        "gap": 8,
+                        "minHeight": {
+                          "n": 36,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          9,
+                          12,
+                          9,
+                          12
+                        ],
+                        "radius": 5,
+                        "size": 13,
+                        "weight": 600
+                      },
+                      "disabled": {
+                        "opacity": 0.45
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": "brand",
+                          "offset": 2,
+                          "width": 2
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "mix": [
+                            {
+                              "style": "ok"
+                            },
+                            {
+                              "style": "panel"
+                            },
+                            18
+                          ]
+                        }
+                      },
+                      "phone": {
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Button"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "kpis",
+            "kind": "grid",
+            "props": {
+              "cols": 4,
+              "phoneCols": 1,
+              "tabletCols": 2
+            },
+            "style": {
+              "base": {
+                "gap": 12,
+                "width": "fill"
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Grid",
+            "children": [
+              {
+                "id": "kpi1",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "panel"
+                    },
+                    "border": {
+                      "color": {
+                        "style": "line"
+                      },
+                      "width": 1
+                    },
+                    "gap": 8,
+                    "padding": 14,
+                    "radius": 6
+                  }
+                },
+                "slot": {
+                  "cols": 1,
+                  "rows": 1
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "kpil1",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "On-time arrival"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "muted"
+                        },
+                        "lineHeight": 1.3,
+                        "size": 13
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  },
+                  {
+                    "id": "kpir1",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "end",
+                        "gap": 12,
+                        "justify": "between"
+                      },
+                      "phone": {
+                        "direction": "row"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "kpiv1",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "91.4%"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "letterSpacing": -0.02,
+                            "lineHeight": 1.1,
+                            "size": 28,
+                            "weight": 600
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      },
+                      {
+                        "id": "kpis1",
+                        "kind": "shape",
+                        "props": {
+                          "geometry": {
+                            "chart": "spark",
+                            "series": [
+                              {
+                                "color": {
+                                  "style": "ok"
+                                },
+                                "name": "On-time arrival",
+                                "values": [
+                                  0,
+                                  2,
+                                  1,
+                                  4,
+                                  3,
+                                  6,
+                                  7
+                                ]
+                              }
+                            ],
+                            "type": "chart",
+                            "view": [
+                              180,
+                              60
+                            ]
+                          },
+                          "label": "On-time arrival over seven days, rising from 84 to 91 percent"
+                        },
+                        "style": {
+                          "base": {
+                            "height": {
+                              "n": 30,
+                              "unit": "px"
+                            },
+                            "width": {
+                              "n": 90,
+                              "unit": "px"
+                            }
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Shape"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "kpid1",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Up 2.1 points on last week"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "ok"
+                        },
+                        "lineHeight": 1.35,
+                        "size": 12
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  }
+                ]
+              },
+              {
+                "id": "kpi2",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "panel"
+                    },
+                    "border": {
+                      "color": {
+                        "style": "line"
+                      },
+                      "width": 1
+                    },
+                    "gap": 8,
+                    "padding": 14,
+                    "radius": 6
+                  }
+                },
+                "slot": {
+                  "cols": 1,
+                  "rows": 1
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "kpil2",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Loads in transit"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "muted"
+                        },
+                        "lineHeight": 1.3,
+                        "size": 13
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  },
+                  {
+                    "id": "kpir2",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "end",
+                        "gap": 12,
+                        "justify": "between"
+                      },
+                      "phone": {
+                        "direction": "row"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "kpiv2",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "412"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "letterSpacing": -0.02,
+                            "lineHeight": 1.1,
+                            "size": 28,
+                            "weight": 600
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      },
+                      {
+                        "id": "kpis2",
+                        "kind": "shape",
+                        "props": {
+                          "geometry": {
+                            "chart": "spark",
+                            "series": [
+                              {
+                                "color": {
+                                  "style": "ok"
+                                },
+                                "name": "Loads in transit",
+                                "values": [
+                                  0,
+                                  12,
+                                  21,
+                                  30,
+                                  38,
+                                  51,
+                                  62
+                                ]
+                              }
+                            ],
+                            "type": "chart",
+                            "view": [
+                              180,
+                              60
+                            ]
+                          },
+                          "label": "Loads in transit today, rising from 350 to 412"
+                        },
+                        "style": {
+                          "base": {
+                            "height": {
+                              "n": 30,
+                              "unit": "px"
+                            },
+                            "width": {
+                              "n": 90,
+                              "unit": "px"
+                            }
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Shape"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "kpid2",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Up 36 since 06:00"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "ok"
+                        },
+                        "lineHeight": 1.35,
+                        "size": 12
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  }
+                ]
+              },
+              {
+                "id": "kpi3",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "panel"
+                    },
+                    "border": {
+                      "color": {
+                        "style": "line"
+                      },
+                      "width": 1
+                    },
+                    "gap": 8,
+                    "padding": 14,
+                    "radius": 6
+                  }
+                },
+                "slot": {
+                  "cols": 1,
+                  "rows": 1
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "kpil3",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Average dwell"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "muted"
+                        },
+                        "lineHeight": 1.3,
+                        "size": 13
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  },
+                  {
+                    "id": "kpir3",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "end",
+                        "gap": 12,
+                        "justify": "between"
+                      },
+                      "phone": {
+                        "direction": "row"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "kpiv3",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "47 min"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "letterSpacing": -0.02,
+                            "lineHeight": 1.1,
+                            "size": 28,
+                            "weight": 600
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      },
+                      {
+                        "id": "kpis3",
+                        "kind": "shape",
+                        "props": {
+                          "geometry": {
+                            "chart": "spark",
+                            "series": [
+                              {
+                                "color": {
+                                  "style": "warn"
+                                },
+                                "name": "Average dwell",
+                                "values": [
+                                  0,
+                                  2,
+                                  1,
+                                  5,
+                                  8,
+                                  10,
+                                  11
+                                ]
+                              }
+                            ],
+                            "type": "chart",
+                            "view": [
+                              180,
+                              60
+                            ]
+                          },
+                          "label": "Average dwell in minutes, rising from 36 to 47"
+                        },
+                        "style": {
+                          "base": {
+                            "height": {
+                              "n": 30,
+                              "unit": "px"
+                            },
+                            "width": {
+                              "n": 90,
+                              "unit": "px"
+                            }
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Shape"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "kpid3",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "9 min over target at Hamburg"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "warn"
+                        },
+                        "lineHeight": 1.35,
+                        "size": 12
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  }
+                ]
+              },
+              {
+                "id": "kpi4",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "panel"
+                    },
+                    "border": {
+                      "color": {
+                        "style": "line"
+                      },
+                      "width": 1
+                    },
+                    "gap": 8,
+                    "padding": 14,
+                    "radius": 6
+                  }
+                },
+                "slot": {
+                  "cols": 1,
+                  "rows": 1
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "kpil4",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Open exceptions"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "muted"
+                        },
+                        "lineHeight": 1.3,
+                        "size": 13
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  },
+                  {
+                    "id": "kpir4",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "end",
+                        "gap": 12,
+                        "justify": "between"
+                      },
+                      "phone": {
+                        "direction": "row"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "kpiv4",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "38"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "letterSpacing": -0.02,
+                            "lineHeight": 1.1,
+                            "size": 28,
+                            "weight": 600
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      },
+                      {
+                        "id": "kpis4",
+                        "kind": "shape",
+                        "props": {
+                          "geometry": {
+                            "chart": "spark",
+                            "series": [
+                              {
+                                "color": {
+                                  "style": "bad"
+                                },
+                                "name": "Open exceptions",
+                                "values": [
+                                  0,
+                                  3,
+                                  1,
+                                  6,
+                                  12,
+                                  14,
+                                  17
+                                ]
+                              }
+                            ],
+                            "type": "chart",
+                            "view": [
+                              180,
+                              60
+                            ]
+                          },
+                          "label": "Open exceptions, rising from 21 to 38"
+                        },
+                        "style": {
+                          "base": {
+                            "height": {
+                              "n": 30,
+                              "unit": "px"
+                            },
+                            "width": {
+                              "n": 90,
+                              "unit": "px"
+                            }
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Shape"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "kpid4",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "6 critical, oldest 52 min"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "bad"
+                        },
+                        "lineHeight": 1.35,
+                        "size": 12
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "mid",
+            "kind": "grid",
+            "style": {
+              "base": {
+                "columns": [
+                  {
+                    "fr": 2
+                  },
+                  {
+                    "fr": 1
+                  }
+                ],
+                "gap": 12,
+                "width": "fill"
+              },
+              "tablet": {
+                "columns": [
+                  {
+                    "fr": 1
+                  }
+                ]
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Grid",
+            "children": [
+              {
+                "id": "trend",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "panel"
+                    },
+                    "border": {
+                      "color": {
+                        "style": "line"
+                      },
+                      "width": 1
+                    },
+                    "gap": 12,
+                    "padding": 16,
+                    "radius": 6
+                  }
+                },
+                "slot": {
+                  "cols": 1,
+                  "rows": 1
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "trendh",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "baseline",
+                        "gap": 8,
+                        "justify": "between",
+                        "wrap": true
+                      },
+                      "phone": {
+                        "direction": "row"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "trendt",
+                        "kind": "text",
+                        "props": {
+                          "level": "h2",
+                          "runs": [
+                            {
+                              "text": "Arrivals by mode"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "lineHeight": 1.3,
+                            "size": 15,
+                            "weight": 600
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      },
+                      {
+                        "id": "trendn",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "loads per hour, today"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "color": {
+                              "style": "muted"
+                            },
+                            "font": "up:jetbrains-mono",
+                            "lineHeight": 1.4,
+                            "size": 11,
+                            "weight": 500
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "trendc",
+                    "kind": "shape",
+                    "props": {
+                      "geometry": {
+                        "chart": "line",
+                        "grid": true,
+                        "labels": [
+                          "06",
+                          "07",
+                          "08",
+                          "09",
+                          "10",
+                          "11",
+                          "12",
+                          "13"
+                        ],
+                        "legend": true,
+                        "series": [
+                          {
+                            "color": "brand",
+                            "name": "Road",
+                            "values": [
+                              18,
+                              31,
+                              44,
+                              52,
+                              47,
+                              40,
+                              36,
+                              28
+                            ]
+                          },
+                          {
+                            "color": {
+                              "style": "warn"
+                            },
+                            "name": "Rail",
+                            "values": [
+                              12,
+                              14,
+                              22,
+                              30,
+                              34,
+                              26,
+                              20,
+                              17
+                            ]
+                          },
+                          {
+                            "color": {
+                              "style": "muted"
+                            },
+                            "name": "Barge",
+                            "values": [
+                              4,
+                              6,
+                              9,
+                              8,
+                              12,
+                              16,
+                              14,
+                              11
+                            ]
+                          }
+                        ],
+                        "type": "chart",
+                        "view": [
+                          640,
+                          240
+                        ]
+                      },
+                      "label": "Arrivals per hour by mode. Road peaks at 52 at 09:00, rail at 34 at 10:00, barge at 16 at 11:00."
+                    },
+                    "style": {
+                      "base": {
+                        "height": {
+                          "n": 240,
+                          "unit": "px"
+                        },
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Shape"
+                  }
+                ]
+              },
+              {
+                "id": "mix",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "panel"
+                    },
+                    "border": {
+                      "color": {
+                        "style": "line"
+                      },
+                      "width": 1
+                    },
+                    "gap": 12,
+                    "padding": 16,
+                    "radius": 6
+                  }
+                },
+                "slot": {
+                  "cols": 1,
+                  "rows": 1
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "mixt",
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Loads by status"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "lineHeight": 1.3,
+                        "size": 15,
+                        "weight": 600
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  },
+                  {
+                    "id": "mixb",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "center",
+                        "gap": 20,
+                        "justify": "center",
+                        "padding": [
+                          18,
+                          0,
+                          0,
+                          0
+                        ]
+                      },
+                      "phone": {
+                        "direction": "row"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "mixc",
+                        "kind": "shape",
+                        "props": {
+                          "geometry": {
+                            "type": "group",
+                            "view": [
+                              100,
+                              100
+                            ]
+                          },
+                          "label": "Loads by status: 255 on time, 74 at risk, 38 delayed, 45 delivered"
+                        },
+                        "style": {
+                          "base": {
+                            "height": {
+                              "n": 140,
+                              "unit": "px"
+                            },
+                            "width": {
+                              "n": 140,
+                              "unit": "px"
+                            }
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Shape",
+                        "children": [
+                          {
+                            "id": "arc0",
+                            "kind": "shape",
+                            "props": {
+                              "fill": "brand",
+                              "geometry": {
+                                "cx": 50,
+                                "cy": 50,
+                                "end": 220.8155339805825,
+                                "inner": 31,
+                                "r": 48,
+                                "start": 0,
+                                "type": "arc",
+                                "view": [
+                                  100,
+                                  100
+                                ]
+                              }
+                            },
+                            "slot": {
+                              "h": 100,
+                              "w": 100,
+                              "x": 0,
+                              "y": 0
+                            },
+                            "name": "Shape"
+                          },
+                          {
+                            "id": "arc1",
+                            "kind": "shape",
+                            "props": {
+                              "fill": {
+                                "style": "warn"
+                              },
+                              "geometry": {
+                                "cx": 50,
+                                "cy": 50,
+                                "end": 285.47572815533977,
+                                "inner": 31,
+                                "r": 48,
+                                "start": 222.8155339805825,
+                                "type": "arc",
+                                "view": [
+                                  100,
+                                  100
+                                ]
+                              }
+                            },
+                            "slot": {
+                              "h": 100,
+                              "w": 100,
+                              "x": 0,
+                              "y": 0
+                            },
+                            "name": "Shape"
+                          },
+                          {
+                            "id": "arc2",
+                            "kind": "shape",
+                            "props": {
+                              "fill": {
+                                "style": "bad"
+                              },
+                              "geometry": {
+                                "cx": 50,
+                                "cy": 50,
+                                "end": 318.6796116504854,
+                                "inner": 31,
+                                "r": 48,
+                                "start": 287.47572815533977,
+                                "type": "arc",
+                                "view": [
+                                  100,
+                                  100
+                                ]
+                              }
+                            },
+                            "slot": {
+                              "h": 100,
+                              "w": 100,
+                              "x": 0,
+                              "y": 0
+                            },
+                            "name": "Shape"
+                          },
+                          {
+                            "id": "arc3",
+                            "kind": "shape",
+                            "props": {
+                              "fill": {
+                                "style": "muted"
+                              },
+                              "geometry": {
+                                "cx": 50,
+                                "cy": 50,
+                                "end": 358,
+                                "inner": 31,
+                                "r": 48,
+                                "start": 320.6796116504854,
+                                "type": "arc",
+                                "view": [
+                                  100,
+                                  100
+                                ]
+                              }
+                            },
+                            "slot": {
+                              "h": 100,
+                              "w": 100,
+                              "x": 0,
+                              "y": 0
+                            },
+                            "name": "Shape"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "mixl",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "gap": 10
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "mx0",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "gap": 8
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "mxd0",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": "brand",
+                                    "height": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    },
+                                    "radius": 2,
+                                    "width": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Box"
+                              },
+                              {
+                                "id": "mxt0",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "On time 255"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.3,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "mx1",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "gap": 8
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "mxd1",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "warn"
+                                    },
+                                    "height": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    },
+                                    "radius": 2,
+                                    "width": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Box"
+                              },
+                              {
+                                "id": "mxt1",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "At risk 74"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.3,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "mx2",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "gap": 8
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "mxd2",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "bad"
+                                    },
+                                    "height": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    },
+                                    "radius": 2,
+                                    "width": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Box"
+                              },
+                              {
+                                "id": "mxt2",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Delayed 38"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.3,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "mx3",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "gap": 8
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "mxd3",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "muted"
+                                    },
+                                    "height": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    },
+                                    "radius": 2,
+                                    "width": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Box"
+                              },
+                              {
+                                "id": "mxt3",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Delivered 45"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.3,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "terms",
+            "kind": "grid",
+            "props": {
+              "cols": 3,
+              "phoneCols": 1,
+              "tabletCols": 2
+            },
+            "style": {
+              "base": {
+                "gap": 12,
+                "width": "fill"
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Grid",
+            "children": [
+              {
+                "id": "term1",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "panel"
+                    },
+                    "border": {
+                      "color": {
+                        "style": "line"
+                      },
+                      "width": 1
+                    },
+                    "gap": 12,
+                    "padding": 16,
+                    "radius": 6
+                  }
+                },
+                "slot": {
+                  "cols": 1,
+                  "rows": 1
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "termh1",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "baseline",
+                        "justify": "between"
+                      },
+                      "phone": {
+                        "direction": "row"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "termn1",
+                        "kind": "text",
+                        "props": {
+                          "level": "h2",
+                          "runs": [
+                            {
+                              "text": "Rotterdam"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "lineHeight": 1.3,
+                            "size": 15,
+                            "weight": 600
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      },
+                      {
+                        "id": "termt1",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "214 moves"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "color": {
+                              "style": "muted"
+                            },
+                            "font": "up:jetbrains-mono",
+                            "lineHeight": 1.4,
+                            "size": 11,
+                            "weight": 500
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "termc1",
+                    "kind": "shape",
+                    "motion": {
+                      "effect": "rise",
+                      "trigger": "enter-view"
+                    },
+                    "props": {
+                      "geometry": {
+                        "chart": "bar",
+                        "grid": true,
+                        "labels": [
+                          "06",
+                          "07",
+                          "08",
+                          "09",
+                          "10",
+                          "11",
+                          "12",
+                          "13"
+                        ],
+                        "series": [
+                          {
+                            "color": "brand",
+                            "name": "Moves",
+                            "values": [
+                              18,
+                              24,
+                              31,
+                              35,
+                              30,
+                              28,
+                              26,
+                              22
+                            ]
+                          }
+                        ],
+                        "type": "chart",
+                        "view": [
+                          320,
+                          150
+                        ]
+                      },
+                      "label": "Rotterdam: moves per hour, 18, 24, 31, 35, 30, 28, 26, 22"
+                    },
+                    "style": {
+                      "base": {
+                        "height": {
+                          "n": 150,
+                          "unit": "px"
+                        },
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Shape"
+                  }
+                ]
+              },
+              {
+                "id": "term2",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "panel"
+                    },
+                    "border": {
+                      "color": {
+                        "style": "line"
+                      },
+                      "width": 1
+                    },
+                    "gap": 12,
+                    "padding": 16,
+                    "radius": 6
+                  }
+                },
+                "slot": {
+                  "cols": 1,
+                  "rows": 1
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "termh2",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "baseline",
+                        "justify": "between"
+                      },
+                      "phone": {
+                        "direction": "row"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "termn2",
+                        "kind": "text",
+                        "props": {
+                          "level": "h2",
+                          "runs": [
+                            {
+                              "text": "Hamburg"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "lineHeight": 1.3,
+                            "size": 15,
+                            "weight": 600
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      },
+                      {
+                        "id": "termt2",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "167 moves"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "color": {
+                              "style": "muted"
+                            },
+                            "font": "up:jetbrains-mono",
+                            "lineHeight": 1.4,
+                            "size": 11,
+                            "weight": 500
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "termc2",
+                    "kind": "shape",
+                    "motion": {
+                      "effect": "rise",
+                      "trigger": "enter-view"
+                    },
+                    "props": {
+                      "geometry": {
+                        "chart": "bar",
+                        "grid": true,
+                        "labels": [
+                          "06",
+                          "07",
+                          "08",
+                          "09",
+                          "10",
+                          "11",
+                          "12",
+                          "13"
+                        ],
+                        "series": [
+                          {
+                            "color": "brand",
+                            "name": "Moves",
+                            "values": [
+                              12,
+                              19,
+                              27,
+                              29,
+                              24,
+                              21,
+                              19,
+                              16
+                            ]
+                          }
+                        ],
+                        "type": "chart",
+                        "view": [
+                          320,
+                          150
+                        ]
+                      },
+                      "label": "Hamburg: moves per hour, 12, 19, 27, 29, 24, 21, 19, 16"
+                    },
+                    "style": {
+                      "base": {
+                        "height": {
+                          "n": 150,
+                          "unit": "px"
+                        },
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Shape"
+                  }
+                ]
+              },
+              {
+                "id": "term3",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "panel"
+                    },
+                    "border": {
+                      "color": {
+                        "style": "line"
+                      },
+                      "width": 1
+                    },
+                    "gap": 12,
+                    "padding": 16,
+                    "radius": 6
+                  }
+                },
+                "slot": {
+                  "cols": 1,
+                  "rows": 1
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "termh3",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "baseline",
+                        "justify": "between"
+                      },
+                      "phone": {
+                        "direction": "row"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "termn3",
+                        "kind": "text",
+                        "props": {
+                          "level": "h2",
+                          "runs": [
+                            {
+                              "text": "Antwerp"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "lineHeight": 1.3,
+                            "size": 15,
+                            "weight": 600
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      },
+                      {
+                        "id": "termt3",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "189 moves"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "color": {
+                              "style": "muted"
+                            },
+                            "font": "up:jetbrains-mono",
+                            "lineHeight": 1.4,
+                            "size": 11,
+                            "weight": 500
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "termc3",
+                    "kind": "shape",
+                    "motion": {
+                      "effect": "rise",
+                      "trigger": "enter-view"
+                    },
+                    "props": {
+                      "geometry": {
+                        "chart": "bar",
+                        "grid": true,
+                        "labels": [
+                          "06",
+                          "07",
+                          "08",
+                          "09",
+                          "10",
+                          "11",
+                          "12",
+                          "13"
+                        ],
+                        "series": [
+                          {
+                            "color": "brand",
+                            "name": "Moves",
+                            "values": [
+                              15,
+                              21,
+                              26,
+                              30,
+                              29,
+                              25,
+                              23,
+                              20
+                            ]
+                          }
+                        ],
+                        "type": "chart",
+                        "view": [
+                          320,
+                          150
+                        ]
+                      },
+                      "label": "Antwerp: moves per hour, 15, 21, 26, 30, 29, 25, 23, 20"
+                    },
+                    "style": {
+                      "base": {
+                        "height": {
+                          "n": 150,
+                          "unit": "px"
+                        },
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Shape"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "now",
+            "kind": "column",
+            "state": [
+              {
+                "initial": "loading",
+                "name": "feed",
+                "values": [
+                  "loading",
+                  "ready",
+                  "error"
+                ]
+              }
+            ],
+            "style": {
+              "base": {
+                "bg": {
+                  "style": "panel"
+                },
+                "border": {
+                  "color": {
+                    "style": "line"
+                  },
+                  "width": 1
+                },
+                "gap": 12,
+                "padding": 16,
+                "radius": 6
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Stack",
+            "children": [
+              {
+                "id": "nowh",
+                "kind": "row",
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "justify": "between"
+                  },
+                  "phone": {
+                    "direction": "row"
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Side by side",
+                "children": [
+                  {
+                    "id": "nowt",
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Happening now"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "lineHeight": 1.3,
+                        "size": 15,
+                        "weight": 600
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  },
+                  {
+                    "id": "nown",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Every 15 s"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "muted"
+                        },
+                        "font": "up:jetbrains-mono",
+                        "lineHeight": 1.4,
+                        "size": 11,
+                        "weight": 500
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  }
+                ]
+              },
+              {
+                "id": "nowskel",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 12,
+                    "padding": [
+                      10,
+                      0,
+                      10,
+                      0
+                    ]
+                  },
+                  "when": [
+                    {
+                      "decl": {
+                        "hidden": true
+                      },
+                      "is": "ready",
+                      "state": "feed"
+                    },
+                    {
+                      "decl": {
+                        "hidden": true
+                      },
+                      "is": "error",
+                      "state": "feed"
+                    }
+                  ]
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "nowskel0",
+                    "kind": "box",
+                    "style": {
+                      "base": {
+                        "animate": "pulse",
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "height": {
+                          "n": 14,
+                          "unit": "px"
+                        },
+                        "radius": 3,
+                        "width": {
+                          "n": 80,
+                          "unit": "%"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Box"
+                  },
+                  {
+                    "id": "nowskel1",
+                    "kind": "box",
+                    "style": {
+                      "base": {
+                        "animate": "pulse",
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "height": {
+                          "n": 14,
+                          "unit": "px"
+                        },
+                        "radius": 3,
+                        "width": {
+                          "n": 80,
+                          "unit": "%"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Box"
+                  },
+                  {
+                    "id": "nowskel2",
+                    "kind": "box",
+                    "style": {
+                      "base": {
+                        "animate": "pulse",
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "height": {
+                          "n": 14,
+                          "unit": "px"
+                        },
+                        "radius": 3,
+                        "width": {
+                          "n": 80,
+                          "unit": "%"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Box"
+                  },
+                  {
+                    "id": "nowskel3",
+                    "kind": "box",
+                    "style": {
+                      "base": {
+                        "animate": "pulse",
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "height": {
+                          "n": 14,
+                          "unit": "px"
+                        },
+                        "radius": 3,
+                        "width": {
+                          "n": 80,
+                          "unit": "%"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Box"
+                  }
+                ]
+              },
+              {
+                "id": "nowerr",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "The feed did not answer. It tries again in 15 seconds."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "color": {
+                      "style": "bad"
+                    },
+                    "hidden": true,
+                    "padding": [
+                      10,
+                      0,
+                      10,
+                      0
+                    ],
+                    "size": 13
+                  },
+                  "when": [
+                    {
+                      "decl": {
+                        "hidden": false
+                      },
+                      "is": "error",
+                      "state": "feed"
+                    }
+                  ]
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Text"
+              },
+              {
+                "id": "nowlist",
+                "kind": "list",
+                "live": {
+                  "else": [
+                    {
+                      "is": "error",
+                      "show": "feed"
+                    }
+                  ],
+                  "load": {
+                    "every": 15
+                  },
+                  "rows": "rows",
+                  "source": "alerts",
+                  "then": [
+                    {
+                      "is": "ready",
+                      "show": "feed"
+                    }
+                  ]
+                },
+                "props": {
+                  "marker": "none"
+                },
+                "repeat": {
+                  "max": 8,
+                  "source": "alertrow"
+                },
+                "style": {
+                  "base": {
+                    "gap": 0,
+                    "padding": 0
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "List",
+                "children": [
+                  {
+                    "id": "nowrow",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "baseline",
+                        "borderTop": {
+                          "color": {
+                            "style": "line"
+                          },
+                          "width": 1
+                        },
+                        "gap": 14,
+                        "padding": [
+                          8,
+                          0,
+                          8,
+                          0
+                        ]
+                      },
+                      "phone": {
+                        "direction": "row"
+                      }
+                    },
+                    "slot": {},
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "nowat",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "bind": {
+                                "field": "at",
+                                "from": "item"
+                              },
+                              "text": ""
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "color": {
+                              "style": "muted"
+                            },
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "width": {
+                              "n": 44,
+                              "unit": "px"
+                            }
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      },
+                      {
+                        "id": "nowsev",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "bind": {
+                                "field": "severity",
+                                "from": "item"
+                              },
+                              "text": ""
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 12,
+                            "weight": 600,
+                            "width": {
+                              "n": 60,
+                              "unit": "px"
+                            }
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      },
+                      {
+                        "id": "nowtx",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "bind": {
+                                "field": "text",
+                                "from": "item"
+                              },
+                              "text": ""
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 1
+                        },
+                        "style": {
+                          "base": {
+                            "lineHeight": 1.4,
+                            "size": 13
+                          }
+                        },
+                        "name": "Text"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ovtab",
+            "kind": "row",
+            "props": {
+              "as": "nav",
+              "keys": "arrows"
+            },
+            "style": {
+              "base": {
+                "hidden": true
+              },
+              "phone": {
+                "bg": {
+                  "style": "panel"
+                },
+                "borderTop": {
+                  "color": {
+                    "style": "line"
+                  },
+                  "width": 1
+                },
+                "direction": "row",
+                "gap": 2,
+                "hidden": false,
+                "padding": [
+                  4,
+                  6,
+                  4,
+                  6
+                ],
+                "pin": "bottom",
+                "wrap": false,
+                "z": 20
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Side by side",
+            "children": [
+              {
+                "id": "ovtab0",
+                "kind": "button",
+                "props": {
+                  "current": true,
+                  "icon": "lucide:layout-dashboard",
+                  "label": "Overview",
+                  "link": {
+                    "page": "/"
+                  }
+                },
+                "slot": {
+                  "grow": 1
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "color": {
+                      "style": "muted"
+                    },
+                    "gap": 4,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      6,
+                      2,
+                      6,
+                      2
+                    ],
+                    "radius": 4,
+                    "size": 11,
+                    "weight": 500
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  }
+                },
+                "name": "Button"
+              },
+              {
+                "id": "ovtab1",
+                "kind": "button",
+                "props": {
+                  "icon": "lucide:package",
+                  "label": "Shipments",
+                  "link": {
+                    "page": "/shipments"
+                  }
+                },
+                "slot": {
+                  "grow": 1
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "color": {
+                      "style": "muted"
+                    },
+                    "gap": 4,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      6,
+                      2,
+                      6,
+                      2
+                    ],
+                    "radius": 4,
+                    "size": 11,
+                    "weight": 500
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  }
+                },
+                "name": "Button"
+              },
+              {
+                "id": "ovtab2",
+                "kind": "button",
+                "props": {
+                  "icon": "lucide:truck",
+                  "label": "Fleet",
+                  "link": {
+                    "page": "/fleet"
+                  }
+                },
+                "slot": {
+                  "grow": 1
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "color": {
+                      "style": "muted"
+                    },
+                    "gap": 4,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      6,
+                      2,
+                      6,
+                      2
+                    ],
+                    "radius": 4,
+                    "size": 11,
+                    "weight": 500
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  }
+                },
+                "name": "Button"
+              },
+              {
+                "id": "ovtab3",
+                "kind": "button",
+                "props": {
+                  "icon": "bell",
+                  "label": "Alerts",
+                  "link": {
+                    "page": "/alerts"
+                  }
+                },
+                "slot": {
+                  "grow": 1
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "color": {
+                      "style": "muted"
+                    },
+                    "gap": 4,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      6,
+                      2,
+                      6,
+                      2
+                    ],
+                    "radius": 4,
+                    "size": 11,
+                    "weight": 500
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  }
+                },
+                "name": "Button"
+              },
+              {
+                "id": "ovtab4",
+                "kind": "button",
+                "props": {
+                  "icon": "settings",
+                  "label": "Settings",
+                  "link": {
+                    "page": "/settings"
+                  }
+                },
+                "slot": {
+                  "grow": 1
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "color": {
+                      "style": "muted"
+                    },
+                    "gap": 4,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      6,
+                      2,
+                      6,
+                      2
+                    ],
+                    "radius": 4,
+                    "size": 11,
+                    "weight": 500
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  }
+                },
+                "name": "Button"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

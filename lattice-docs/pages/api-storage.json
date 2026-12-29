@@ -1,0 +1,920 @@
+{
+  "$schema": "../culm.schema.json",
+  "on": true,
+  "inFooter": false,
+  "icon": "",
+  "inMenu": false,
+  "id": "astorage",
+  "title": "Storage",
+  "slug": "/api/storage",
+  "root": {
+    "kind": "column",
+    "style": {
+      "base": {
+        "align": "center"
+      }
+    },
+    "children": [
+      {
+        "kind": "row",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1240,
+              "unit": "px"
+            },
+            "padding": [
+              0,
+              24,
+              0,
+              24
+            ],
+            "gap": 48,
+            "align": "start"
+          },
+          "tablet": {
+            "gap": 36
+          },
+          "md": {
+            "gap": 24,
+            "padding": [
+              0,
+              16,
+              0,
+              16
+            ]
+          },
+          "phone": {
+            "direction": "column",
+            "gap": 0
+          }
+        },
+        "children": [
+          {
+            "use": "../pieces/sidebar.json",
+            "slot": {},
+            "overrides": {
+              "iastorage.t": {
+                "props": {
+                  "current": true
+                }
+              },
+              "gapi": {
+                "props": {
+                  "open": true
+                }
+              }
+            }
+          },
+          {
+            "kind": "column",
+            "slot": {
+              "grow": 1,
+              "basis": {
+                "n": 0,
+                "unit": "px"
+              }
+            },
+            "style": {
+              "base": {
+                "gap": 40,
+                "padding": [
+                  40,
+                  0,
+                  72,
+                  0
+                ],
+                "maxWidth": {
+                  "n": 720,
+                  "unit": "px"
+                },
+                "minWidth": {
+                  "n": 0,
+                  "unit": "px"
+                }
+              },
+              "tablet": {
+                "maxWidth": "none"
+              },
+              "phone": {
+                "padding": [
+                  20,
+                  0,
+                  56,
+                  0
+                ],
+                "width": "fill"
+              }
+            },
+            "children": [
+              {
+                "use": "../pieces/page-head.json",
+                "kicker": "API reference",
+                "title": "Storage",
+                "summary": "The built-in adapters, and the five methods to write your own."
+              },
+              {
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 18
+                  }
+                },
+                "children": [
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "TypeScript",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "import",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " { indexedDb, sqlite, memory } "
+                            },
+                            {
+                              "text": "from",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " "
+                            },
+                            {
+                              "text": "'@lattice/core/storage'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Adapter interface"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "astorageh1"
+                  },
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "storage.d.ts",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "interface",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " Storage {\n  load(docId: string): Promise<Uint8Array[]>\n  append(docId: string, change: Uint8Array): Promise<"
+                            },
+                            {
+                              "text": "void",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": ">\n  replace(docId: string, snapshot: Uint8Array): Promise<"
+                            },
+                            {
+                              "text": "void",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": ">\n  remove(docId: string): Promise<"
+                            },
+                            {
+                              "text": "void",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": ">\n  list(): Promise<string[]>\n}"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "append",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " must be durable when its promise resolves. "
+                        },
+                        {
+                          "text": "replace",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " must be atomic: a crash leaves the old data or the new data, never a mix."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "indexedDb"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "astorageh2"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Stores each document in its own object store. Several tabs may share one database. They tell each other about changes over a "
+                        },
+                        {
+                          "text": "BroadcastChannel",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": ", with no trip to the relay."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "sqlite"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "astorageh3"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Uses one table, "
+                        },
+                        {
+                          "text": "changes(doc, seq, bytes)",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": ", in WAL mode. It needs "
+                        },
+                        {
+                          "text": "node:sqlite",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " or "
+                        },
+                        {
+                          "text": "bun:sqlite",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": ", and never a native add-on."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "memory"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "astorageh4"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Keeps everything in a "
+                        },
+                        {
+                          "text": "Map",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": ". Use it in tests."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Encrypt at rest"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "astorageh5"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Wrap any adapter with "
+                        },
+                        {
+                          "text": "encrypted(adapter, key)",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": ". It encrypts each change with AES-256-GCM before it reaches the adapter. Document ids stay readable."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "TypeScript",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "const",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " storage = encrypted(indexedDb("
+                            },
+                            {
+                              "text": "'notes'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": "), "
+                            },
+                            {
+                              "text": "await",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " loadKey())"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "use": "../pieces/pager.json",
+                "ends": "both",
+                "prevlabel": "Sync session",
+                "prevto": {
+                  "page": "/api/sync"
+                },
+                "nextlabel": "Server and errors",
+                "nextto": {
+                  "page": "/api/server"
+                }
+              }
+            ]
+          },
+          {
+            "use": "../pieces/toc.json",
+            "overrides": {
+              "t": {
+                "hide": {
+                  "tablet": true,
+                  "phone": true
+                }
+              }
+            },
+            "children": [
+              {
+                "kind": "button",
+                "props": {
+                  "label": "Adapter interface",
+                  "link": {
+                    "url": "#astorageh1"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "indexedDb",
+                  "link": {
+                    "url": "#astorageh2"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "sqlite",
+                  "link": {
+                    "url": "#astorageh3"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "memory",
+                  "link": {
+                    "url": "#astorageh4"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "Encrypt at rest",
+                  "link": {
+                    "url": "#astorageh5"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

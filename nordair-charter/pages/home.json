@@ -1,0 +1,785 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "Stockholm & Åland Seaplane Operations",
+  "navLabel": "Flights",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "home",
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "name": "Home Page",
+    "state": [
+      { "name": "boardmode", "values": ["departures", "telemetry"], "initial": "departures" }
+    ],
+    "style": { "base": { "width": "fill", "align": "center" } },
+    "children": [
+      {
+        "id": "herosec",
+        "kind": "column",
+        "name": "Hero Section",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 24, 52, 24],
+            "bg": { "style": "deck" },
+            "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+          },
+          "phone": { "padding": [28, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "herogrid",
+            "kind": "grid",
+            "name": "Hero Two-Column Grid",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 36
+              }
+            },
+            "children": [
+              {
+                "id": "herocopy",
+                "kind": "column",
+                "name": "Hero Copy Column",
+                "style": { "base": { "gap": 18 } },
+                "children": [
+                  {
+                    "id": "heroeye",
+                    "kind": "text",
+                    "name": "Operations Eyebrow",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrow",
+                      "runs": [{ "text": "ESSB NYBROVIKEN · AMPHIBIOUS DISPATCH" }]
+                    }
+                  },
+                  {
+                    "id": "heroh1",
+                    "kind": "text",
+                    "name": "Hero Headline",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [{ "text": "Seaplane charters from Stockholm to Åland and the Baltic." }]
+                    },
+                    "style": {
+                      "base": { "balance": true },
+                      "phone": { "size": 34 }
+                    }
+                  },
+                  {
+                    "id": "herolead",
+                    "kind": "text",
+                    "name": "Hero Lead",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [{ "text": "Dock-to-dock amphibious floatplane operations across Stockholm Skärgård, Mariehamn, Kökar, Rīga, and Gdańsk aboard our DHC-2 Beaver and Cessna 208A fleet." }]
+                    }
+                  },
+                  {
+                    "id": "herometrics",
+                    "kind": "row",
+                    "name": "Hero Telemetry Strip",
+                    "style": { "base": { "gap": 24, "wrap": true, "padding": [8, 0, 4, 0] } },
+                    "children": [
+                      {
+                        "id": "m1",
+                        "kind": "column",
+                        "name": "Metric Sandhamn",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "m1v", "kind": "text", "name": "Sandhamn Time", "props": { "level": "p", "runs": [{ "text": "18 MIN" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 20, "weight": 700, "color": "brand" } } },
+                          { "id": "m1l", "kind": "text", "name": "Sandhamn Label", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Nybroviken → Sandhamn" }] } }
+                        ]
+                      },
+                      {
+                        "id": "m2",
+                        "kind": "column",
+                        "name": "Metric Mariehamn",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "m2v", "kind": "text", "name": "Mariehamn Time", "props": { "level": "p", "runs": [{ "text": "42 MIN" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 20, "weight": 700, "color": "brand" } } },
+                          { "id": "m2l", "kind": "text", "name": "Mariehamn Label", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Stockholm → Åland EFMA" }] } }
+                        ]
+                      },
+                      {
+                        "id": "m3",
+                        "kind": "column",
+                        "name": "Metric Baltic",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "m3v", "kind": "text", "name": "Baltic Time", "props": { "level": "p", "runs": [{ "text": "2,313 KG" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 20, "weight": 700, "color": { "style": "amber-ink" } } } },
+                          { "id": "m3l", "kind": "text", "name": "Baltic Label", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "DHC-2 SE-KNA MTOW" }] } }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "heroactions",
+                    "kind": "row",
+                    "name": "Hero Action Buttons",
+                    "style": { "base": { "gap": 12, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "herobookbtn",
+                        "kind": "button",
+                        "name": "Book Charter Button",
+                        "props": { "label": "Request charter", "link": { "page": "/book" }, "icon": "arrow-right", "iconAfter": true },
+                        "style": {
+                          "base": {
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "padding": [12, 22, 12, 22],
+                            "radius": 6,
+                            "bg": "brand",
+                            "color": "bg",
+                            "size": 15,
+                            "weight": 600
+                          }
+                        }
+                      },
+                      {
+                        "id": "heropayloadbtn",
+                        "kind": "button",
+                        "name": "Payload Calculator Link",
+                        "props": { "label": "Weight & balance", "link": { "page": "/payload" } },
+                        "style": {
+                          "base": {
+                            "surface": "button",
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "padding": [12, 18, 12, 18],
+                            "radius": 6,
+                            "bg": "bg",
+                            "color": "ink",
+                            "size": 14,
+                            "weight": 500
+                          }
+                        }
+                      },
+                      {
+                        "id": "briefbtn",
+                        "kind": "button",
+                        "name": "Open Dock Briefing Modal",
+                        "props": { "label": "Dock briefing", "icon": "info" },
+                        "tool": {
+                          "name": "open_dock_briefing",
+                          "description": "Open the Nybroviken seaplane dock safety and boarding briefing modal dialog."
+                        },
+                        "on": [{ "on": "click", "do": { "open": "dockmodal" } }],
+                        "style": {
+                          "base": {
+                            "surface": "button",
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "padding": [12, 16, 12, 16],
+                            "radius": 6,
+                            "bg": "bg",
+                            "color": "brand",
+                            "font": "up:jetbrains-mono",
+                            "size": 13,
+                            "cursor": "pointer"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "heroartcol",
+                "kind": "column",
+                "name": "Hero Illustration Frame",
+                "style": { "base": { "gap": 8 } },
+                "children": [
+                  {
+                    "id": "heroimg",
+                    "kind": "image",
+                    "name": "Seaplane Radar Chart",
+                    "props": {
+                      "src": "/assets/seaplane-hero.svg",
+                      "alt": "NordAir DHC-2 Beaver amphibious floatplane SE-KNA technical blueprint over Stockholm Skärgård, Åland, and Rīga radar chart",
+                      "width": 760,
+                      "height": 520,
+                      "fit": "contain"
+                    },
+                    "style": { "base": { "width": "fill", "radius": 8, "shadow": { "style": "card" } } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "metarsec",
+        "kind": "column",
+        "name": "Live METAR and Departures Section",
+        "props": { "as": "section" },
+        "style": {
+          "base": { "width": "fill", "align": "center", "padding": [48, 24, 56, 24] },
+          "phone": { "padding": [28, 16, 40, 16] }
+        },
+        "children": [
+          {
+            "id": "opsgrid",
+            "kind": "grid",
+            "name": "Operations Two-Column Grid",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "depcard",
+                "kind": "column",
+                "name": "Live Departure Board Card",
+                "style": {
+                  "base": {
+                    "surface": "card",
+                    "padding": [24, 24, 24, 24],
+                    "bg": { "style": "board" },
+                    "color": { "style": "board-ink" },
+                    "radius": 8,
+                    "gap": 16
+                  },
+                  "phone": { "padding": [18, 16, 18, 16] }
+                },
+                "children": [
+                  {
+                    "id": "dephead",
+                    "kind": "row",
+                    "name": "Departure Board Header",
+                    "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 10 } },
+                    "children": [
+                      {
+                        "id": "deptitlecol",
+                        "kind": "column",
+                        "name": "Board Title Group",
+                        "style": { "base": { "gap": 4 } },
+                        "children": [
+                          {
+                            "id": "depeye",
+                            "kind": "text",
+                            "name": "Board Eyebrow",
+                            "props": { "level": "p", "runs": [{ "text": "LIVE FLIGHT BOARD · NYBROVIKEN DOCK 01" }] },
+                            "style": { "base": { "font": "up:jetbrains-mono", "size": 11, "upper": true, "letterSpacing": 0.14, "color": { "style": "board-cyan" } } }
+                          },
+                          {
+                            "id": "deph2",
+                            "kind": "text",
+                            "name": "Board Heading",
+                            "props": { "level": "h2", "runs": [{ "text": "Today's Seaplane Departures" }] },
+                            "style": { "base": { "size": 24, "weight": 700, "color": { "style": "board-ink" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "modebtn",
+                        "kind": "button",
+                        "name": "Toggle Telemetry Column",
+                        "props": { "label": "Toggle telemetry" },
+                        "tool": {
+                          "name": "switch_departure_view",
+                          "description": "Switch the live departure board between standard departures view and extended aircraft telemetry view."
+                        },
+                        "on": [{ "on": "click", "do": { "step": "boardmode", "by": 1, "over": ["departures", "telemetry"] } }],
+                        "style": {
+                          "base": {
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "padding": [8, 14, 8, 14],
+                            "radius": 6,
+                            "border": { "width": 1, "color": { "style": "board-cyan" } },
+                            "bg": { "style": "board" },
+                            "color": { "style": "board-cyan" },
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "cursor": "pointer"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "secfilterrow",
+                    "kind": "row",
+                    "name": "Live Sector Filter Bar",
+                    "style": { "base": { "gap": 8, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "sfall",
+                        "kind": "button",
+                        "name": "Sector All",
+                        "props": { "label": "All sectors" },
+                        "on": [{ "on": "click", "do": { "value": "sector", "to": "all" } }],
+                        "style": {
+                          "base": {
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "padding": [8, 12, 8, 12],
+                            "radius": 6,
+                            "border": { "width": 1, "color": { "style": "board-cyan" } },
+                            "bg": { "style": "board" },
+                            "color": { "style": "board-ink" },
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "cursor": "pointer"
+                          }
+                        }
+                      },
+                      {
+                        "id": "sfskg",
+                        "kind": "button",
+                        "name": "Sector Skärgård",
+                        "props": { "label": "Skärgård" },
+                        "on": [{ "on": "click", "do": { "value": "sector", "to": "skargard" } }],
+                        "style": {
+                          "base": {
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "padding": [8, 12, 8, 12],
+                            "radius": 6,
+                            "border": { "width": 1, "color": { "style": "board-cyan" } },
+                            "bg": { "style": "board" },
+                            "color": { "style": "board-ink" },
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "cursor": "pointer"
+                          }
+                        }
+                      },
+                      {
+                        "id": "sfala",
+                        "kind": "button",
+                        "name": "Sector Åland",
+                        "props": { "label": "Åland" },
+                        "on": [{ "on": "click", "do": { "value": "sector", "to": "aland" } }],
+                        "style": {
+                          "base": {
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "padding": [8, 12, 8, 12],
+                            "radius": 6,
+                            "border": { "width": 1, "color": { "style": "board-cyan" } },
+                            "bg": { "style": "board" },
+                            "color": { "style": "board-ink" },
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "cursor": "pointer"
+                          }
+                        }
+                      },
+                      {
+                        "id": "sfbal",
+                        "kind": "button",
+                        "name": "Sector Baltic",
+                        "props": { "label": "Baltic" },
+                        "on": [{ "on": "click", "do": { "value": "sector", "to": "baltic" } }],
+                        "style": {
+                          "base": {
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "padding": [8, 12, 8, 12],
+                            "radius": 6,
+                            "border": { "width": 1, "color": { "style": "board-cyan" } },
+                            "bg": { "style": "board" },
+                            "color": { "style": "board-ink" },
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "cursor": "pointer"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "telemnote",
+                    "kind": "box",
+                    "name": "Telemetry Mode Banner",
+                    "style": {
+                      "base": {
+                        "hidden": true,
+                        "padding": [10, 12, 10, 12],
+                        "radius": 4,
+                        "border": { "width": 1, "color": { "style": "board-amber" } }
+                      },
+                      "when": [{ "state": "boardmode", "is": "telemetry", "decl": { "hidden": false } }]
+                    },
+                    "children": [
+                      {
+                        "id": "telemtxt",
+                        "kind": "text",
+                        "name": "Telemetry Text",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "ADS-B TELEMETRY ACTIVE · VHF 122.750 MHz · FLOAT CHECK CLEARED" }]
+                        },
+                        "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "color": { "style": "board-amber" } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "deplist",
+                    "kind": "list",
+                    "name": "Live Departures List",
+                    "repeat": { "source": "departures", "max": 8 },
+                    "live": {
+                      "source": "departures",
+                      "load": "view",
+                      "send": { "sector": { "value": "sector" } },
+                      "rows": "flights"
+                    },
+                    "props": { "marker": "none", "divide": true },
+                    "style": { "base": { "direction": "column", "gap": 10, "width": "fill" } },
+                    "children": [
+                      {
+                        "id": "deprow",
+                        "kind": "row",
+                        "name": "Departure Row",
+                        "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 8, "padding": [8, 0, 8, 0] } },
+                        "children": [
+                          {
+                            "id": "depcol1",
+                            "kind": "column",
+                            "name": "Flight and Destination",
+                            "style": { "base": { "gap": 2 } },
+                            "children": [
+                              {
+                                "id": "depflt",
+                                "kind": "text",
+                                "name": "Flight ID and Dest",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    { "text": "", "bind": { "from": "item", "field": "flight" } },
+                                    { "text": " · " },
+                                    { "text": "", "bind": { "from": "item", "field": "destination" } }
+                                  ]
+                                },
+                                "style": { "base": { "font": "up:jetbrains-mono", "size": 14, "weight": 600, "color": { "style": "board-ink" } } }
+                              },
+                              {
+                                "id": "depac",
+                                "kind": "text",
+                                "name": "Aircraft and Dock",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    { "text": "", "bind": { "from": "item", "field": "aircraft" } },
+                                    { "text": " · " },
+                                    { "text": "", "bind": { "from": "item", "field": "dock" } }
+                                  ]
+                                },
+                                "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "color": { "style": "board-cyan" } } }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "depcol2",
+                            "kind": "column",
+                            "name": "ETD and Status",
+                            "style": { "base": { "gap": 2, "align": "end" } },
+                            "children": [
+                              {
+                                "id": "depetd",
+                                "kind": "text",
+                                "name": "ETD",
+                                "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "etd" } }] },
+                                "style": { "base": { "font": "up:jetbrains-mono", "size": 14, "weight": 700, "color": { "style": "board-amber" } } }
+                              },
+                              {
+                                "id": "depst",
+                                "kind": "text",
+                                "name": "Flight Status",
+                                "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "status" } }] },
+                                "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "color": { "style": "board-ink" } } }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "metarcard",
+                "kind": "column",
+                "name": "Live METAR and Sea State Card",
+                "style": {
+                  "base": {
+                    "surface": "card",
+                    "padding": [24, 24, 24, 24],
+                    "bg": "bg",
+                    "shadow": { "style": "card" },
+                    "gap": 16
+                  },
+                  "phone": { "padding": [18, 16, 18, 16] }
+                },
+                "children": [
+                  {
+                    "id": "metarhead",
+                    "kind": "row",
+                    "name": "METAR Header",
+                    "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 10 } },
+                    "children": [
+                      {
+                        "id": "metartit",
+                        "kind": "column",
+                        "name": "METAR Title Group",
+                        "style": { "base": { "gap": 4 } },
+                        "children": [
+                          {
+                            "id": "metareye",
+                            "kind": "text",
+                            "name": "METAR Eyebrow",
+                            "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "LIVE METAR & WATERDROME WIND" }] }
+                          },
+                          {
+                            "id": "metarh2",
+                            "kind": "text",
+                            "name": "METAR Heading",
+                            "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Archipelago Weather Briefing" }] }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "loadmetarbtn",
+                        "kind": "button",
+                        "name": "Fetch METAR Briefing Button",
+                        "props": { "label": "Pull live METAR", "icon": "globe" },
+                        "on": [{ "on": "click", "do": { "load": "metarlist" } }],
+                        "style": {
+                          "base": {
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "padding": [10, 16, 10, 16],
+                            "radius": 6,
+                            "bg": "brand",
+                            "color": "bg",
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "cursor": "pointer"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "metardesc",
+                    "kind": "text",
+                    "name": "METAR Instructions",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [{ "text": "Pull real-time QNH, surface winds, visibility, and Baltic wave height for ESSB Stockholm, EFMA Mariehamn (Åland), and EVRA Rīga before water takeoff." }]
+                    }
+                  },
+                  {
+                    "id": "metarlist",
+                    "kind": "list",
+                    "name": "Trigger-Loaded METAR Status",
+                    "repeat": { "source": "metar", "max": 4 },
+                    "live": { "source": "metar", "load": "trigger", "rows": "stations" },
+                    "tool": {
+                      "name": "read_metar_briefing",
+                      "description": "Fetch live aviation METAR, surface wind, visibility, and sea-state telemetry for Stockholm ESSB, Sandhamn, Mariehamn Åland EFMA, and Rīga EVRA and return the briefing text.",
+                      "returns": "text"
+                    },
+                    "props": { "marker": "none", "divide": true },
+                    "style": { "base": { "direction": "column", "gap": 10, "width": "fill" } },
+                    "children": [
+                      {
+                        "id": "metarrow",
+                        "kind": "column",
+                        "name": "METAR Station Row",
+                        "style": { "base": { "gap": 4, "padding": [8, 0, 8, 0] } },
+                        "children": [
+                          {
+                            "id": "metarst",
+                            "kind": "text",
+                            "name": "Station Code",
+                            "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "station" } }] },
+                            "style": { "base": { "font": "up:jetbrains-mono", "size": 13, "weight": 700, "color": "brand" } }
+                          },
+                          {
+                            "id": "metarraw",
+                            "kind": "text",
+                            "name": "Raw METAR String",
+                            "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "metar" } }] },
+                            "style": { "base": { "font": "up:jetbrains-mono", "size": 13, "color": "ink" } }
+                          },
+                          {
+                            "id": "metarwind",
+                            "kind": "text",
+                            "name": "Wind and Sea State",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "mono",
+                              "runs": [
+                                { "text": "", "bind": { "from": "item", "field": "wind" } },
+                                { "text": " · " },
+                                { "text": "", "bind": { "from": "item", "field": "seaState" } },
+                                { "text": " · " },
+                                { "text": "", "bind": { "from": "item", "field": "visibility" } }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "metarfoot",
+                    "kind": "box",
+                    "name": "Dispatch Channel Note",
+                    "style": { "base": { "padding": [12, 14, 12, 14], "radius": 6, "bg": { "style": "deck" } } },
+                    "children": [
+                      {
+                        "id": "metarfoottxt",
+                        "kind": "text",
+                        "name": "VHF Note",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "DISPATCH VHF 122.750 MHz · Swedish Maritime Rescue MRCC Channel 16 · Minimum water-alighting ceiling 800 ft / 3.0 km" }]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fleetsec",
+        "kind": "column",
+        "name": "Fleet and Capabilities Section",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 24, 60, 24],
+            "bg": { "style": "deck" },
+            "border": { "width": 1, "color": "line", "sides": ["top"] }
+          },
+          "phone": { "padding": [28, 16, 40, 16] }
+        },
+        "children": [
+          {
+            "id": "fleetin",
+            "kind": "column",
+            "name": "Fleet Inner",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1140, "unit": "px" }, "gap": 24 } },
+            "children": [
+              { "id": "fleeteye", "kind": "text", "name": "Fleet Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "AMPHIBIOUS FLEET · STOCKHOLM BROMMA & NYBROVIKEN" }] } },
+              { "id": "fleeth2", "kind": "text", "name": "Fleet Heading", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Three amphibious airframes for water and runway." }] }, "style": { "base": { "balance": true }, "phone": { "size": 26 } } },
+              {
+                "id": "fleetgrid",
+                "kind": "grid",
+                "name": "Fleet Cards Grid",
+                "props": { "cols": 3, "tabletCols": 1, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 20 } },
+                "children": [
+                  {
+                    "id": "fc1",
+                    "kind": "column",
+                    "name": "DHC-2 Beaver Card",
+                    "style": { "base": { "surface": "card", "padding": [22, 22, 22, 22], "bg": "bg", "shadow": { "style": "card" }, "gap": 10 } },
+                    "children": [
+                      { "id": "fc1reg", "kind": "text", "name": "Beaver Reg", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SE-KNA · SHORT-HOP WORKHORSE" }] } },
+                      { "id": "fc1t", "kind": "text", "name": "Beaver Title", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "DHC-2 Beaver Amphibian" }] } },
+                      { "id": "fc1b", "kind": "text", "name": "Beaver Copy", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Pratt & Whitney R-985 radial engine on Edo 4580 amphibious floats. Unmatched short-water takeoff in tight Skärgård coves." }] } },
+                      { "id": "fc1s", "kind": "text", "name": "Beaver Specs", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "6 pax · 2,313 kg MTOW · 108 kt cruise · 380 NM range" }] } }
+                    ]
+                  },
+                  {
+                    "id": "fc2",
+                    "kind": "column",
+                    "name": "C208A Caravan Card",
+                    "style": { "base": { "surface": "card", "padding": [22, 22, 22, 22], "bg": "bg", "shadow": { "style": "card" }, "gap": 10 } },
+                    "children": [
+                      { "id": "fc2reg", "kind": "text", "name": "Caravan Reg", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SE-NDR · ÅLAND EXPRESS" }] } },
+                      { "id": "fc2t", "kind": "text", "name": "Caravan Title", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Cessna 208A Caravan" }] } },
+                      { "id": "fc2b", "kind": "text", "name": "Caravan Copy", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Turboprop reliability on Wipline 8000 floats with Garmin G1000 NXi glass cockpit for rapid Mariehamn and Turku runs." }] } },
+                      { "id": "fc2s", "kind": "text", "name": "Caravan Specs", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "8 pax · 3,629 kg MTOW · 154 kt cruise · 620 NM range" }] } }
+                    ]
+                  },
+                  {
+                    "id": "fc3",
+                    "kind": "column",
+                    "name": "DHC-6 Twin Otter Card",
+                    "style": { "base": { "surface": "card", "padding": [22, 22, 22, 22], "bg": "bg", "shadow": { "style": "card" }, "gap": 10 } },
+                    "children": [
+                      { "id": "fc3reg", "kind": "text", "name": "Twin Otter Reg", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SE-NAB · BALTIC TWIN TURBINE" }] } },
+                      { "id": "fc3t", "kind": "text", "name": "Twin Otter Title", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "DHC-6 Twin Otter Series 400" }] } },
+                      { "id": "fc3b", "kind": "text", "name": "Twin Otter Copy", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Twin PT6A-34 turbines certified for open-sea crossings between Stockholm, Rīga Waterdrome, Gdańsk Bay, and Klaipėda." }] } },
+                      { "id": "fc3s", "kind": "text", "name": "Twin Otter Specs", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "14 pax · 5,670 kg MTOW · 162 kt cruise · 775 NM range" }] } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dockmodal",
+        "kind": "column",
+        "name": "Nybroviken Dock Briefing Dialog",
+        "props": { "layer": "dialog" },
+        "style": {
+          "base": {
+            "padding": [28, 28, 28, 28],
+            "radius": 8,
+            "bg": "bg",
+            "color": "ink",
+            "maxWidth": { "n": 540, "unit": "px" },
+            "gap": 16,
+            "border": { "width": 1, "color": "line" }
+          }
+        },
+        "children": [
+          { "id": "dmeye", "kind": "text", "name": "Modal Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "PRE-FLIGHT PASSENGER BRIEFING · DOCK 01" }] } },
+          { "id": "dmh2", "kind": "text", "name": "Modal Title", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Nybroviken Seaplane Boarding Protocol" }] } },
+          { "id": "dmbody", "kind": "text", "name": "Modal Copy", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Arrive 15 minutes before ETD at Strandvägen Kajplats 18. Soft-sided duffel bags are weighed in 0.5 kg increments prior to float-locker stowage. Auto-inflating PFD vests are fitted dockside before crossing the floating gangway." }] } },
+          {
+            "id": "dmclose",
+            "kind": "button",
+            "name": "Close Dock Briefing",
+            "props": { "label": "Acknowledge briefing", "icon": "check" },
+            "tool": {
+              "name": "close_dock_briefing",
+              "description": "Close the Nybroviken seaplane dock safety briefing modal dialog and return to the flight board."
+            },
+            "slot": { "align": "start" },
+            "on": [{ "on": "click", "do": { "close": "dockmodal" } }],
+            "style": {
+              "base": {
+                "minHeight": { "n": 44, "unit": "px" },
+                "padding": [10, 18, 10, 18],
+                "radius": 6,
+                "bg": "brand",
+                "color": "bg",
+                "size": 14,
+                "weight": 600,
+                "cursor": "pointer"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

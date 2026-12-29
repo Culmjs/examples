@@ -1,0 +1,181 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "callout",
+  "name": "Callout",
+  "settings": [
+    {
+      "key": "tone",
+      "label": "Tone",
+      "type": "choice",
+      "options": [
+        "note",
+        "warning",
+        "tip"
+      ],
+      "default": "note"
+    },
+    {
+      "key": "title",
+      "label": "Title",
+      "type": "text",
+      "part": "title",
+      "field": "text",
+      "default": "Note"
+    },
+    {
+      "key": "body",
+      "label": "Body",
+      "type": "slot",
+      "part": "body"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "tone": "warning"
+      },
+      "patch": {
+        "box": {
+          "style": {
+            "base": {
+              "bg": {
+                "style": "warnsoft"
+              }
+            }
+          }
+        },
+        "mark": {
+          "props": {
+            "name": "alert-circle"
+          },
+          "style": {
+            "base": {
+              "color": {
+                "style": "warn"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "when": {
+        "tone": "tip"
+      },
+      "patch": {
+        "box": {
+          "style": {
+            "base": {
+              "bg": {
+                "style": "goodsoft"
+              }
+            }
+          }
+        },
+        "mark": {
+          "props": {
+            "name": "check"
+          },
+          "style": {
+            "base": {
+              "color": {
+                "style": "good"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "root": {
+    "id": "box",
+    "kind": "row",
+    "style": {
+      "base": {
+        "gap": 12,
+        "align": "start",
+        "padding": [
+          16,
+          18,
+          16,
+          16
+        ],
+        "radius": 8,
+        "bg": {
+          "style": "brandsoft"
+        }
+      }
+    },
+    "children": [
+      {
+        "id": "mark",
+        "kind": "icon",
+        "props": {
+          "name": "info"
+        },
+        "style": {
+          "base": {
+            "size": 20,
+            "color": "brand",
+            "margin": [
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "words",
+        "kind": "column",
+        "slot": {
+          "grow": 1,
+          "basis": {
+            "n": 0,
+            "unit": "px"
+          }
+        },
+        "style": {
+          "base": {
+            "gap": 4,
+            "minWidth": {
+              "n": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "title",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "text": "Note"
+                }
+              ]
+            },
+            "style": {
+              "base": {
+                "size": 16,
+                "weight": 600
+              }
+            }
+          },
+          {
+            "id": "body",
+            "kind": "column",
+            "style": {
+              "base": {
+                "gap": 8
+              }
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

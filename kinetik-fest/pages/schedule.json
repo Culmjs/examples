@@ -1,0 +1,809 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "schedule",
+  "title": "3-Day Timetable & Kraftwerk Stage Routing",
+  "navLabel": "Schedule",
+  "slug": "/schedule",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "n2",
+    "kind": "column",
+    "name": "Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "align": "center",
+        "padding": [0, 0, 0, 0],
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "schedhero",
+        "kind": "column",
+        "name": "Schedule Hero",
+        "props": {
+          "as": "section",
+          "pattern": {
+            "tile": "lines",
+            "color": "brand",
+            "strength": 24,
+            "size": 14,
+            "drift": "y",
+            "driftMs": 14000
+          }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "bg": "deep",
+            "color": "on-deep",
+            "padding": [52, 60, 52, 60],
+            "borderBottom": { "width": 4, "color": "ink" }
+          },
+          "tablet": {
+            "padding": [40, 28, 40, 28]
+          },
+          "phone": {
+            "padding": [28, 16, 32, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "schedheroin",
+            "kind": "column",
+            "name": "Schedule Hero Column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "schedkicker",
+                "kind": "text",
+                "name": "Schedule Kicker",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "KRAFTWERK BERLIN // 72 HOURS OF LIVE SIGNAL" }]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:space-mono",
+                    "size": 13,
+                    "weight": 700,
+                    "upper": true,
+                    "letterSpacing": 0.08,
+                    "color": "accent"
+                  }
+                }
+              },
+              {
+                "id": "schedh1",
+                "kind": "text",
+                "name": "Timetable Heading",
+                "required": true,
+                "props": {
+                  "level": "h1",
+                  "runs": [
+                    { "text": "TIMETABLE" },
+                    { "br": true },
+                    { "text": "// OCT 16–18" }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:syne",
+                    "fluidSize": { "min": 42, "max": 92, "vw": 7.2 },
+                    "weight": 800,
+                    "lineHeight": 0.94,
+                    "letterSpacing": -0.03,
+                    "color": "accent",
+                    "unitHover": { "yPx": -10, "color": "brand" }
+                  },
+                  "phone": {
+                    "size": 36
+                  }
+                },
+                "motion": {
+                  "trigger": "load",
+                  "steps": [
+                    {
+                      "target": "words",
+                      "from": { "opacity": 0, "yPx": 22 },
+                      "to": { "opacity": 1, "yPx": 0 },
+                      "durationMs": 380,
+                      "staggerMs": 55,
+                      "ease": "expo-out"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "schedactrow",
+                "kind": "row",
+                "name": "Share Actions",
+                "style": {
+                  "base": {
+                    "gap": 14,
+                    "wrap": true,
+                    "align": "center"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "copyurlbtn",
+                    "kind": "button",
+                    "name": "Share Schedule Link",
+                    "props": {
+                      "label": "SHARE SCHEDULE URL",
+                      "done": "LINK COPIED TO CLIPBOARD",
+                      "icon": "copy"
+                    },
+                    "on": [
+                      { "on": "click", "do": { "copy": "address" } }
+                    ],
+                    "style": {
+                      "base": {
+                        "bg": "accent",
+                        "color": "on-accent",
+                        "font": "up:space-mono",
+                        "size": 13,
+                        "weight": 700,
+                        "upper": true,
+                        "padding": [10, 18, 10, 18],
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "border": { "width": 3, "color": "on-deep" },
+                        "shadow": { "style": "brutal-mag" }
+                      },
+                      "hover": {
+                        "bg": "brand",
+                        "color": "bg"
+                      }
+                    }
+                  },
+                  {
+                    "id": "copybriefbtn",
+                    "kind": "button",
+                    "name": "Copy Quick Guide",
+                    "props": {
+                      "label": "COPY QUICK BRIEF",
+                      "done": "BRIEF COPIED",
+                      "icon": "copy"
+                    },
+                    "on": [
+                      { "on": "click", "do": { "copy": "quicksched" } }
+                    ],
+                    "style": {
+                      "base": {
+                        "bg": "deep",
+                        "color": "on-deep",
+                        "font": "up:space-mono",
+                        "size": 13,
+                        "weight": 700,
+                        "upper": true,
+                        "padding": [10, 18, 10, 18],
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "border": { "width": 3, "color": "accent" }
+                      },
+                      "hover": {
+                        "bg": "accent",
+                        "color": "on-accent"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "quicksched",
+                "kind": "text",
+                "name": "Quick Reference Summary",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    { "text": "FRI 16: Doors 18:00 · Kowalska 19:00 · Studio Raster 20:30 · NULL_PTR 22:00 // SAT 17: Vargas 13:00 · Zora Veldt 21:30 // SUN 18: Brecht 12:30 · Closing Ensemble 20:00 — Kraftwerk Berlin, Köpenicker Str. 70." }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:space-mono",
+                    "size": 12,
+                    "lineHeight": 1.6,
+                    "color": "on-deep",
+                    "maxWidth": { "n": 82, "unit": "ch" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "schedmain",
+        "kind": "column",
+        "name": "Interactive Timetable",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "bg": "bg",
+            "padding": [52, 60, 64, 60],
+            "borderBottom": { "width": 4, "color": "ink" }
+          },
+          "tablet": {
+            "padding": [40, 28, 48, 28]
+          },
+          "phone": {
+            "padding": [32, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "schedwrap",
+            "kind": "column",
+            "name": "Timetable Column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "filterhead",
+                "kind": "column",
+                "name": "Filter Controls Header",
+                "style": {
+                  "base": { "gap": 14 }
+                },
+                "children": [
+                  {
+                    "id": "filtertitle",
+                    "kind": "text",
+                    "name": "Filter Label",
+                    "props": {
+                      "level": "h2",
+                      "runs": [{ "text": "FILTER BY DAY OR STAGE" }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:syne",
+                        "size": 30,
+                        "weight": 800,
+                        "color": "ink",
+                        "balance": true
+                      },
+                      "phone": {
+                        "size": 24
+                      }
+                    }
+                  },
+                  {
+                    "id": "filterbar",
+                    "kind": "row",
+                    "name": "Filter Buttons",
+                    "style": {
+                      "base": {
+                        "gap": 10,
+                        "wrap": true,
+                        "align": "center"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "fltall",
+                        "kind": "button",
+                        "name": "All Sessions",
+                        "props": { "label": "ALL SESSIONS (12)" },
+                        "on": [{ "on": "click", "do": { "filter": "schedlist" } }],
+                        "style": {
+                          "current": { "bg": "deep", "color": "accent", "shadow": { "style": "brutal-mag" } },
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "font": "up:space-mono",
+                            "size": 12,
+                            "weight": 700,
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "border": { "width": 3, "color": "ink" },
+                            "shadow": { "style": "brutal" }
+                          },
+                          "hover": { "bg": "brand", "color": "bg" }
+                        }
+                      },
+                      {
+                        "id": "fltfri",
+                        "kind": "button",
+                        "name": "Filter Friday",
+                        "props": { "label": "FRI OCT 16", "tag": "fri" },
+                        "on": [{ "on": "click", "do": { "filter": "schedlist" } }],
+                        "style": {
+                          "current": { "bg": "deep", "color": "accent", "shadow": { "style": "brutal-mag" } },
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "font": "up:space-mono",
+                            "size": 12,
+                            "weight": 700,
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "border": { "width": 3, "color": "ink" }
+                          },
+                          "hover": { "bg": "accent", "color": "on-accent" }
+                        }
+                      },
+                      {
+                        "id": "fltsat",
+                        "kind": "button",
+                        "name": "Filter Saturday",
+                        "props": { "label": "SAT OCT 17", "tag": "sat" },
+                        "on": [{ "on": "click", "do": { "filter": "schedlist" } }],
+                        "style": {
+                          "current": { "bg": "deep", "color": "accent", "shadow": { "style": "brutal-mag" } },
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "font": "up:space-mono",
+                            "size": 12,
+                            "weight": 700,
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "border": { "width": 3, "color": "ink" }
+                          },
+                          "hover": { "bg": "accent", "color": "on-accent" }
+                        }
+                      },
+                      {
+                        "id": "fltsun",
+                        "kind": "button",
+                        "name": "Filter Sunday",
+                        "props": { "label": "SUN OCT 18", "tag": "sun" },
+                        "on": [{ "on": "click", "do": { "filter": "schedlist" } }],
+                        "style": {
+                          "current": { "bg": "deep", "color": "accent", "shadow": { "style": "brutal-mag" } },
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "font": "up:space-mono",
+                            "size": 12,
+                            "weight": 700,
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "border": { "width": 3, "color": "ink" }
+                          },
+                          "hover": { "bg": "accent", "color": "on-accent" }
+                        }
+                      },
+                      {
+                        "id": "fltturbine",
+                        "kind": "button",
+                        "name": "Filter Turbine Hall",
+                        "props": { "label": "TURBINE HALL", "tag": "turbine" },
+                        "on": [{ "on": "click", "do": { "filter": "schedlist" } }],
+                        "style": {
+                          "current": { "shadow": { "style": "brutal-lime" } },
+                          "base": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "font": "up:space-mono",
+                            "size": 12,
+                            "weight": 700,
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "border": { "width": 3, "color": "ink" }
+                          },
+                          "hover": { "bg": "deep", "color": "accent" }
+                        }
+                      },
+                      {
+                        "id": "fltvault",
+                        "kind": "button",
+                        "name": "Filter Sub-Vault",
+                        "props": { "label": "SUB-VAULT", "tag": "vault" },
+                        "on": [{ "on": "click", "do": { "filter": "schedlist" } }],
+                        "style": {
+                          "current": { "shadow": { "style": "brutal-lime" } },
+                          "base": {
+                            "bg": { "style": "cobalt" },
+                            "color": "bg",
+                            "font": "up:space-mono",
+                            "size": 12,
+                            "weight": 700,
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "border": { "width": 3, "color": "ink" }
+                          },
+                          "hover": { "bg": "deep", "color": "accent" }
+                        }
+                      },
+                      {
+                        "id": "fltlab",
+                        "kind": "button",
+                        "name": "Filter Type Lab",
+                        "props": { "label": "TYPE LAB", "tag": "lab" },
+                        "on": [{ "on": "click", "do": { "filter": "schedlist" } }],
+                        "style": {
+                          "current": { "shadow": { "style": "brutal-mag" } },
+                          "base": {
+                            "bg": "accent",
+                            "color": "on-accent",
+                            "font": "up:space-mono",
+                            "size": 12,
+                            "weight": 700,
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "border": { "width": 3, "color": "ink" }
+                          },
+                          "hover": { "bg": "deep", "color": "accent" }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "schedlist",
+                "kind": "list",
+                "name": "Session Timetable List",
+                "repeat": {
+                  "source": "schedule"
+                },
+                "props": {
+                  "marker": "none",
+                  "chunk": 6,
+                  "showFirst": true
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "schedrow",
+                    "kind": "grid",
+                    "name": "Session Block",
+                    "props": {
+                      "cols": 12,
+                      "tabletCols": 12,
+                      "phoneCols": 1
+                    },
+                    "bind": {
+                      "tag": { "from": "item", "field": "tags" }
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "bg": "bg",
+                        "border": { "width": 3, "color": "ink" },
+                        "shadow": { "style": "brutal" },
+                        "padding": [18, 20, 18, 20],
+                        "gap": 16
+                      },
+                      "hover": {
+                        "bg": "accentSoft"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "rowtime",
+                        "kind": "column",
+                        "name": "Time Slab",
+                        "slot": { "cols": 2 },
+                        "style": {
+                          "base": {
+                            "bg": "deep",
+                            "color": "accent",
+                            "padding": [12, 12, 12, 12],
+                            "justify": "center",
+                            "gap": 4,
+                            "border": { "width": 2, "color": "ink" }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rday",
+                            "kind": "text",
+                            "name": "Day",
+                            "props": {
+                              "level": "p",
+                              "runs": [{ "text": "DAY", "bind": { "from": "item", "field": "day" } }]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:space-mono",
+                                "size": 11,
+                                "weight": 700,
+                                "color": "on-deep"
+                              }
+                            }
+                          },
+                          {
+                            "id": "rhour",
+                            "kind": "text",
+                            "name": "Time",
+                            "props": {
+                              "level": "p",
+                              "runs": [{ "text": "00:00", "bind": { "from": "item", "field": "time" } }]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:space-mono",
+                                "size": 20,
+                                "weight": 700,
+                                "color": "accent"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rowinfo",
+                        "kind": "column",
+                        "name": "Session Details",
+                        "slot": { "cols": 7 },
+                        "style": {
+                          "base": {
+                            "justify": "center",
+                            "gap": 6
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rartist",
+                            "kind": "text",
+                            "name": "Artist",
+                            "props": {
+                              "level": "h3",
+                              "runs": [{ "text": "ARTIST", "bind": { "from": "item", "field": "artist" } }]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:syne",
+                                "size": 22,
+                                "weight": 800,
+                                "color": "ink"
+                              },
+                              "phone": {
+                                "size": 19
+                              }
+                            }
+                          },
+                          {
+                            "id": "rtitle",
+                            "kind": "text",
+                            "name": "Session Title",
+                            "props": {
+                              "level": "p",
+                              "runs": [{ "text": "Session", "bind": { "from": "item", "field": "title" } }]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:space-grotesk",
+                                "size": 16,
+                                "weight": 500,
+                                "color": "ink"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rowmeta",
+                        "kind": "column",
+                        "name": "Stage and Format",
+                        "slot": { "cols": 3 },
+                        "style": {
+                          "base": {
+                            "justify": "center",
+                            "align": "end",
+                            "gap": 8
+                          },
+                          "phone": {
+                            "align": "start"
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rstage",
+                            "kind": "text",
+                            "name": "Stage Tag",
+                            "props": {
+                              "level": "p",
+                              "runs": [{ "text": "STAGE", "bind": { "from": "item", "field": "stage" } }]
+                            },
+                            "style": {
+                              "base": {
+                                "bg": "brand",
+                                "color": "bg",
+                                "font": "up:space-mono",
+                                "size": 11,
+                                "weight": 700,
+                                "padding": [6, 10, 6, 10],
+                                "border": { "width": 2, "color": "ink" }
+                              }
+                            }
+                          },
+                          {
+                            "id": "rformat",
+                            "kind": "text",
+                            "name": "Format Label",
+                            "props": {
+                              "level": "p",
+                              "runs": [{ "text": "LIVE", "bind": { "from": "item", "field": "format" } }]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:space-mono",
+                                "size": 12,
+                                "weight": 700,
+                                "color": "ink"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "schedmorewrap",
+                "kind": "row",
+                "name": "Load More Row",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "center",
+                    "padding": [8, 0, 0, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "schedmore",
+                    "kind": "button",
+                    "name": "Load More Sessions",
+                    "props": {
+                      "label": "LOAD NEXT 6 SESSIONS",
+                      "busy": "LOADING SIGNAL...",
+                      "done": "ALL MATCHING SESSIONS SHOWN"
+                    },
+                    "on": [
+                      { "on": "click", "do": { "more": "schedlist" } }
+                    ],
+                    "style": {
+                      "base": {
+                        "bg": "accent",
+                        "color": "on-accent",
+                        "font": "up:space-mono",
+                        "size": 14,
+                        "weight": 700,
+                        "upper": true,
+                        "padding": [14, 28, 14, 28],
+                        "minHeight": { "n": 50, "unit": "px" },
+                        "border": { "width": 3, "color": "ink" },
+                        "shadow": { "style": "brutal-lg" }
+                      },
+                      "hover": {
+                        "bg": "deep",
+                        "color": "accent"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "schedmap",
+        "kind": "column",
+        "name": "Kraftwerk Floor Diagram",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "bg": "deep",
+            "color": "on-deep",
+            "padding": [56, 60, 64, 60]
+          },
+          "tablet": {
+            "padding": [44, 28, 52, 28]
+          },
+          "phone": {
+            "padding": [32, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "mapwrap",
+            "kind": "column",
+            "name": "Diagram Column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "maph2",
+                "kind": "text",
+                "name": "Venue Routing Heading",
+                "props": {
+                  "level": "h2",
+                  "runs": [{ "text": "KRAFTWERK // STAGE ROUTING" }]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:syne",
+                    "size": 34,
+                    "weight": 800,
+                    "color": "accent",
+                    "balance": true
+                  },
+                  "phone": {
+                    "size": 26
+                  }
+                }
+              },
+              {
+                "id": "venuediag",
+                "kind": "shape",
+                "name": "Kraftwerk Stage Map",
+                "props": {
+                  "label": "Kraftwerk Berlin floor routing map: Gate to Turbine Hall, Sub-Vault, Type Lab, and Signal Bar",
+                  "geometry": {
+                    "type": "scene",
+                    "view": [960, 260]
+                  },
+                  "marks": [
+                    { "rect": [4, 4, 952, 252], "fill": "deep", "stroke": { "color": "accent", "width": 3 } },
+                    { "line": [244, 130, 356, 68], "stroke": { "color": "accent", "width": 3 } },
+                    { "line": [244, 130, 356, 192], "stroke": { "color": "accent", "width": 3 } },
+                    { "line": [604, 68, 716, 68], "stroke": { "color": "accent", "width": 3 } },
+                    { "line": [604, 192, 716, 192], "stroke": { "color": "accent", "width": 3 } },
+                    { "rect": [24, 86, 220, 88], "fill": "accent", "stroke": { "color": "on-deep", "width": 3 } },
+                    { "label": "GATE // CHECK-IN", "at": [134, 124], "anchor": "middle", "size": 15, "weight": 800, "font": "up:space-mono", "fill": "on-accent" },
+                    { "label": "KÖPENICKER STR. 70", "at": [134, 150], "anchor": "middle", "size": 11, "weight": 700, "font": "up:space-mono", "fill": "on-accent" },
+                    { "rect": [356, 24, 248, 88], "fill": "brand", "stroke": { "color": "on-deep", "width": 3 } },
+                    { "label": "TURBINE HALL", "at": [480, 62], "anchor": "middle", "size": 16, "weight": 800, "font": "up:syne", "fill": "bg" },
+                    { "label": "L1 · MAIN A/V RIG", "at": [480, 88], "anchor": "middle", "size": 11, "weight": 700, "font": "up:space-mono", "fill": "bg" },
+                    { "rect": [356, 148, 248, 88], "fill": { "style": "cobalt" }, "stroke": { "color": "on-deep", "width": 3 } },
+                    { "label": "SUB-VAULT", "at": [480, 186], "anchor": "middle", "size": 16, "weight": 800, "font": "up:syne", "fill": "bg" },
+                    { "label": "B1 · ALGORAVE BUNKER", "at": [480, 212], "anchor": "middle", "size": 11, "weight": 700, "font": "up:space-mono", "fill": "bg" },
+                    { "rect": [716, 24, 220, 88], "fill": "accent", "stroke": { "color": "on-deep", "width": 3 } },
+                    { "label": "TYPE LAB", "at": [826, 62], "anchor": "middle", "size": 16, "weight": 800, "font": "up:syne", "fill": "on-accent" },
+                    { "label": "L2 · WORKSHOPS", "at": [826, 88], "anchor": "middle", "size": 11, "weight": 700, "font": "up:space-mono", "fill": "on-accent" },
+                    { "rect": [716, 148, 220, 88], "fill": "bg", "stroke": { "color": "accent", "width": 3 } },
+                    { "label": "SIGNAL BAR", "at": [826, 186], "anchor": "middle", "size": 16, "weight": 800, "font": "up:syne", "fill": "ink" },
+                    { "label": "COURTYARD · 24H", "at": [826, 212], "anchor": "middle", "size": 11, "weight": 700, "font": "up:space-mono", "fill": "ink" }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "maxWidth": { "n": 1120, "unit": "px" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

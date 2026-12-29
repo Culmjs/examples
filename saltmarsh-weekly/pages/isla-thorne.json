@@ -1,0 +1,51 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "islathorne",
+  "title": "Isla Thorne",
+  "slug": "/isla-thorne",
+  "on": true,
+  "inMenu": false,
+  "inFooter": true,
+  "root": {
+    "id": "islathorneroot",
+    "kind": "column",
+    "children": [
+      {
+        "use": "../pieces/author.json",
+        "id": "islathornea",
+        "name": "Isla Thorne",
+        "role": "Editor at large",
+        "bio": "Isla Thorne writes about land that is on its way to being something else. She trained as a surveyor, which she says is mainly the art of standing still in a field. She has lived within sound of the sea since 2006, and within reach of it since 2019."
+      },
+      {
+        "id": "islathornel",
+        "kind": "list",
+        "style": { "base": {"padding": [8, 40, 88, 40], "gap": 44}, "phone": {"padding": [8, 20, 56, 20], "gap": 36} },
+        "repeat": { "source": "articles", "filter": {"field": "author", "is": "Isla Thorne"}, "sort": {"field": "date", "dir": "desc"} },
+        "children": [
+          {
+            "id": "islathornei",
+            "kind": "box",
+            "children": [
+              {
+                "use": "../pieces/card.json",
+                "id": "islathornec",
+                "size": "row",
+                "bind": {
+                  "src": { "from": "item", "field": "img" },
+                  "alt": { "from": "item", "field": "alt" },
+                  "section": { "from": "item", "field": "section" },
+                  "title": { "from": "item", "field": "title" },
+                  "link": { "from": "item", "field": "href" },
+                  "dek": { "from": "item", "field": "dek" },
+                  "author": { "from": "item", "field": "author" },
+                  "day": { "from": "item", "field": "day" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,703 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "exhibitions",
+  "title": "المعارض والأرشيف — دار الخط",
+  "navLabel": "المعارض",
+  "slug": "/exhibitions",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "exhroot",
+    "kind": "column",
+    "name": "Exhibitions page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "exhhero",
+        "kind": "column",
+        "name": "Exhibitions hero",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [56, 24, 52, 24],
+            "align": "center",
+            "bg": { "style": "sandstone" },
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" },
+              "sides": ["bottom"]
+            }
+          },
+          "phone": {
+            "padding": [36, 16, 36, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "exhherogrid",
+            "kind": "grid",
+            "name": "Exhibitions hero split",
+            "props": { "cols": 2, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 36
+              }
+            },
+            "children": [
+              {
+                "id": "exhherocopy",
+                "kind": "column",
+                "name": "Exhibitions intro",
+                "style": { "base": { "gap": 16, "align": "start" } },
+                "children": [
+                  {
+                    "id": "exheye",
+                    "kind": "text",
+                    "name": "Archive eyebrow",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrow",
+                      "runs": [{ "text": "أرشيف المعارض ٢٠٢٦–٢٠٢٧ · EXHIBITIONS ARCHIVE" }]
+                    }
+                  },
+                  {
+                    "id": "exhh1",
+                    "kind": "text",
+                    "name": "Exhibitions title",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [{ "text": "المعارضُ الفصلية وأرشيف القاعات" }]
+                    },
+                    "style": {
+                      "base": { "balance": true, "size": 48 },
+                      "phone": { "size": 34 }
+                    }
+                  },
+                  {
+                    "id": "exhlead",
+                    "kind": "text",
+                    "name": "Exhibitions overview",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        {
+                          "text": "اثنا عشر معرضاً موضوعياً تستكشف الكوفي المعماري، والنسبة الفاضلة في الثلث والنسخ، والمخطوطات المذهّبة، وتجارب الحروفية المعاصرة."
+                        }
+                      ]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 58, "unit": "ch" } } }
+                  },
+                  {
+                    "id": "exhsharebtn",
+                    "kind": "button",
+                    "name": "Copy archive link",
+                    "props": {
+                      "label": "نسخ رابط الأرشيف",
+                      "done": "نُسخ رابط المعارض"
+                    },
+                    "on": [{ "on": "click", "do": { "copy": "address" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "vellum" },
+                        "color": "brand",
+                        "padding": [10, 18, 10, 18],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 6,
+                        "size": 14,
+                        "weight": 600,
+                        "border": { "width": 1, "color": "brand" }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "exhcrest",
+                "kind": "shape",
+                "name": "Archive geometric frieze",
+                "props": {
+                  "label": "شريط هندسي معماري لأجنحة المعارض الأربعة",
+                  "geometry": { "type": "scene", "view": [420, 210] },
+                  "fill": "none",
+                  "marks": [
+                    { "rect": [8, 8, 404, 194, 10], "fill": { "style": "vellum" }, "stroke": { "color": { "style": "hairline" }, "width": 1.2 } },
+                    { "circle": [105, 105, 58], "fill": "none", "stroke": { "color": "brand", "width": 1.6 } },
+                    { "rect": [75, 75, 60, 60], "fill": "none", "stroke": { "color": { "style": "saffron" }, "width": 1.5 }, "repeat": { "count": 4, "rotate": [22.5, 105, 105] } },
+                    { "circle": [315, 105, 58], "fill": "none", "stroke": { "color": "brand", "width": 1.6 } },
+                    { "rect": [285, 75, 60, 60], "fill": "none", "stroke": { "color": { "style": "saffron" }, "width": 1.5 }, "repeat": { "count": 4, "rotate": [22.5, 315, 105] } },
+                    { "line": [165, 105, 255, 105], "stroke": { "color": { "style": "saffron" }, "width": 2 } },
+                    { "circle": [210, 105, 18], "fill": "brand" },
+                    { "circle": [210, 105, 6], "fill": { "style": "parchment" } }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "archiveband",
+        "kind": "column",
+        "name": "Filterable exhibition catalogue",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [64, 24, 72, 24],
+            "align": "center",
+            "bg": "bg"
+          },
+          "phone": {
+            "padding": [40, 16, 48, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "archiveinner",
+            "kind": "column",
+            "name": "Catalogue container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "filterhead",
+                "kind": "row",
+                "name": "Filter toolbar row",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "center",
+                    "wrap": true,
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "archiveh2",
+                    "kind": "text",
+                    "name": "Catalogue heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "تصفية المعارض حسب المدرسة الخطية" }]
+                    },
+                    "style": { "base": { "size": 30, "balance": true } }
+                  },
+                  {
+                    "id": "filterbar",
+                    "kind": "row",
+                    "name": "Script filter buttons",
+                    "style": { "base": { "wrap": true, "gap": 10 } },
+                    "children": [
+                      {
+                        "id": "fall",
+                        "kind": "button",
+                        "name": "Filter all exhibitions",
+                        "props": { "label": "الكل (١٢)" },
+                        "on": [{ "on": "click", "do": { "filter": "exhlist" } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "sandstone" },
+                            "color": "ink",
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "size": 15,
+                            "weight": 600,
+                            "border": { "width": 1, "color": { "style": "hairline" } }
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fkufic",
+                        "kind": "button",
+                        "name": "Filter Kufic",
+                        "props": { "label": "الكوفي", "tag": "kufic" },
+                        "on": [{ "on": "click", "do": { "filter": "exhlist" } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "sandstone" },
+                            "color": "ink",
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "size": 15,
+                            "weight": 600,
+                            "border": { "width": 1, "color": { "style": "hairline" } }
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fthuluth",
+                        "kind": "button",
+                        "name": "Filter Thuluth",
+                        "props": { "label": "الثلث والنسخ", "tag": "thuluth" },
+                        "on": [{ "on": "click", "do": { "filter": "exhlist" } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "sandstone" },
+                            "color": "ink",
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "size": 15,
+                            "weight": 600,
+                            "border": { "width": 1, "color": { "style": "hairline" } }
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fmodern",
+                        "kind": "button",
+                        "name": "Filter Contemporary",
+                        "props": { "label": "الخط المعاصر", "tag": "modern" },
+                        "on": [{ "on": "click", "do": { "filter": "exhlist" } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "sandstone" },
+                            "color": "ink",
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "size": 15,
+                            "weight": 600,
+                            "border": { "width": 1, "color": { "style": "hairline" } }
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fms",
+                        "kind": "button",
+                        "name": "Filter Manuscripts",
+                        "props": { "label": "المخطوطات", "tag": "manuscripts" },
+                        "on": [{ "on": "click", "do": { "filter": "exhlist" } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "sandstone" },
+                            "color": "ink",
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "size": 15,
+                            "weight": 600,
+                            "border": { "width": 1, "color": { "style": "hairline" } }
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "exhlist",
+                "kind": "list",
+                "name": "Exhibition archive list",
+                "repeat": { "source": "exhibitions" },
+                "props": {
+                  "chunk": 4,
+                  "showFirst": true
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "direction": "row",
+                    "wrap": true,
+                    "gap": 24
+                  },
+                  "phone": {
+                    "direction": "column",
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "exhcard",
+                    "kind": "column",
+                    "name": "Exhibition archive card",
+                    "bind": {
+                      "tag": { "from": "item", "field": "tag" }
+                    },
+                    "slot": {
+                      "grow": 1,
+                      "basis": { "n": 46, "unit": "%" }
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "vellum" },
+                        "padding": [24, 26, 24, 24],
+                        "radius": 10,
+                        "gap": 10,
+                        "border": { "width": 1, "color": { "style": "hairline" } }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "exhtop",
+                        "kind": "row",
+                        "name": "Card catalogue header",
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "justify": "between",
+                            "align": "center",
+                            "gap": 8
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "exhcat",
+                            "kind": "text",
+                            "name": "Exhibition category",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "eyebrow",
+                              "runs": [{ "text": "", "bind": { "from": "item", "field": "category" } }]
+                            }
+                          },
+                          {
+                            "id": "exhcode",
+                            "kind": "text",
+                            "name": "Catalogue code",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "meta",
+                              "runs": [{ "text": "", "bind": { "from": "item", "field": "code" } }]
+                            },
+                            "style": {
+                              "base": { "font": "sys:mono", "size": 12 }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "exhtitle",
+                        "kind": "text",
+                        "name": "Exhibition Arabic title",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "title" } }]
+                        }
+                      },
+                      {
+                        "id": "exhen",
+                        "kind": "text",
+                        "name": "Exhibition English title",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "meta",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "enTitle" } }]
+                        },
+                        "style": { "base": { "color": "brand", "weight": 600 } }
+                      },
+                      {
+                        "id": "exhsum",
+                        "kind": "text",
+                        "name": "Exhibition summary",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "summary" } }]
+                        },
+                        "style": { "base": { "size": 15, "lineHeight": 1.7 } }
+                      },
+                      {
+                        "id": "exhfoot",
+                        "kind": "row",
+                        "name": "Curator and dates",
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "justify": "between",
+                            "wrap": true,
+                            "gap": 8,
+                            "padding": [10, 0, 0, 0],
+                            "border": {
+                              "width": 1,
+                              "color": { "style": "hairline" },
+                              "sides": ["top"]
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "exhcur",
+                            "kind": "text",
+                            "name": "Curator",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "meta",
+                              "runs": [
+                                { "text": "تقييم: " },
+                                { "text": "", "bind": { "from": "item", "field": "curator" } }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "exhdate",
+                            "kind": "text",
+                            "name": "Exhibition dates",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "meta",
+                              "runs": [{ "text": "", "bind": { "from": "item", "field": "dates" } }]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "exhcontrols",
+                "kind": "row",
+                "name": "Archive pagination and window controls",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "center",
+                    "wrap": true,
+                    "gap": 14,
+                    "padding": [8, 0, 0, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "exhmore",
+                    "kind": "button",
+                    "name": "Load more exhibitions",
+                    "props": {
+                      "label": "عرض المزيد من المعارض",
+                      "busy": "جارٍ تحميل الأرشيف…",
+                      "done": "تم عرض جميع المعارض"
+                    },
+                    "on": [{ "on": "click", "do": { "more": "exhlist" } }],
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "padding": [12, 24, 12, 24],
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "radius": 6,
+                        "size": 15,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "id": "exhturns",
+                    "kind": "row",
+                    "name": "Window turn buttons",
+                    "style": { "base": { "gap": 10 } },
+                    "children": [
+                      {
+                        "id": "exhprev",
+                        "kind": "button",
+                        "name": "Shift window backward",
+                        "props": { "label": "تحريك للخلف" },
+                        "on": [{ "on": "click", "do": { "turn": "exhlist", "by": -1 } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "sandstone" },
+                            "color": "ink",
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "size": 14,
+                            "weight": 600,
+                            "border": { "width": 1, "color": { "style": "hairline" } }
+                          }
+                        }
+                      },
+                      {
+                        "id": "exhnext",
+                        "kind": "button",
+                        "name": "Shift window forward",
+                        "props": { "label": "تحريك للأمام" },
+                        "on": [{ "on": "click", "do": { "turn": "exhlist", "by": 1 } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "sandstone" },
+                            "color": "ink",
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "size": 14,
+                            "weight": 600,
+                            "border": { "width": 1, "color": { "style": "hairline" } }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "conservband",
+        "kind": "column",
+        "name": "Conservation and loans band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [64, 24, 64, 24],
+            "align": "center",
+            "bg": { "style": "sandstone" },
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" },
+              "sides": ["top"]
+            }
+          },
+          "phone": {
+            "padding": [40, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "conservgrid",
+            "kind": "grid",
+            "name": "Conservation split",
+            "props": { "cols": 2, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 32
+              }
+            },
+            "children": [
+              {
+                "id": "conserv1",
+                "kind": "column",
+                "name": "Light policy card",
+                "style": {
+                  "base": {
+                    "bg": { "style": "vellum" },
+                    "padding": [28, 28, 28, 28],
+                    "radius": 10,
+                    "gap": 10,
+                    "border": { "width": 1, "color": { "style": "hairline" } }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "c1h2",
+                    "kind": "text",
+                    "name": "Conservation heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h3",
+                      "runs": [{ "text": "سياسة الإضاءة وحفظ الرقوق" }]
+                    }
+                  },
+                  {
+                    "id": "c1p",
+                    "kind": "text",
+                    "name": "Conservation note",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "تُعرض الرقوق المصبوغة باللازورد والزعفران تحت شدة ضوء لا تتجاوز ٥٠ لوكس، وتُستبدل الأوراق كل ستة أشهر حفاظاً على نقاء الأصباغ المعدنية."
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "conserv2",
+                "kind": "column",
+                "name": "Traveling exhibitions card",
+                "style": {
+                  "base": {
+                    "bg": { "style": "vellum" },
+                    "padding": [28, 28, 28, 28],
+                    "radius": 10,
+                    "gap": 10,
+                    "border": { "width": 1, "color": { "style": "hairline" } }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "c2h2",
+                    "kind": "text",
+                    "name": "Loans heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h3",
+                      "runs": [{ "text": "الإعارات المتحفية والبحث العلمي" }]
+                    }
+                  },
+                  {
+                    "id": "c2p",
+                    "kind": "text",
+                    "name": "Loans note",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "يتعاون دار الخط مع متاحف القيروان والدوحة ومدريد لإعارة المخطوطات وإصدار كتالوجات ثنائية اللغة بالعربية والإنجليزية."
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

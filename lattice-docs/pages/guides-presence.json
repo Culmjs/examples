@@ -1,0 +1,699 @@
+{
+  "$schema": "../culm.schema.json",
+  "on": true,
+  "inFooter": false,
+  "icon": "",
+  "inMenu": false,
+  "id": "gpresence",
+  "title": "Presence and cursors",
+  "slug": "/guides/presence",
+  "root": {
+    "kind": "column",
+    "style": {
+      "base": {
+        "align": "center"
+      }
+    },
+    "children": [
+      {
+        "kind": "row",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1240,
+              "unit": "px"
+            },
+            "padding": [
+              0,
+              24,
+              0,
+              24
+            ],
+            "gap": 48,
+            "align": "start"
+          },
+          "tablet": {
+            "gap": 36
+          },
+          "md": {
+            "gap": 24,
+            "padding": [
+              0,
+              16,
+              0,
+              16
+            ]
+          },
+          "phone": {
+            "direction": "column",
+            "gap": 0
+          }
+        },
+        "children": [
+          {
+            "use": "../pieces/sidebar.json",
+            "slot": {},
+            "overrides": {
+              "igpresence.t": {
+                "props": {
+                  "current": true
+                }
+              },
+              "gguides": {
+                "props": {
+                  "open": true
+                }
+              }
+            }
+          },
+          {
+            "kind": "column",
+            "slot": {
+              "grow": 1,
+              "basis": {
+                "n": 0,
+                "unit": "px"
+              }
+            },
+            "style": {
+              "base": {
+                "gap": 40,
+                "padding": [
+                  40,
+                  0,
+                  72,
+                  0
+                ],
+                "maxWidth": {
+                  "n": 720,
+                  "unit": "px"
+                },
+                "minWidth": {
+                  "n": 0,
+                  "unit": "px"
+                }
+              },
+              "tablet": {
+                "maxWidth": "none"
+              },
+              "phone": {
+                "padding": [
+                  20,
+                  0,
+                  56,
+                  0
+                ],
+                "width": "fill"
+              }
+            },
+            "children": [
+              {
+                "use": "../pieces/page-head.json",
+                "kicker": "Guide",
+                "title": "Presence and cursors",
+                "summary": "Show who is here and where they are working, without writing any of it to the document."
+              },
+              {
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 18
+                  }
+                },
+                "children": [
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Presence is short-lived state that belongs to a connection: a name, a colour, a cursor. It is not part of the document and it is never stored."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Publish your state"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "gpresenceh1"
+                  },
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "presence.ts",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "session.presence.set({\n  name: "
+                            },
+                            {
+                              "text": "'Ines'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": ",\n  colour: "
+                            },
+                            {
+                              "text": "'#1d4ed8'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": ",\n  cursor: "
+                            },
+                            {
+                              "text": "null",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": ",\n})\n\neditor.onSelectionChange(range => {\n  session.presence.set({ cursor: doc.anchor("
+                            },
+                            {
+                              "text": "'body'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": ", range.start) })\n})"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "set",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " merges into the state you published before. Lattice sends at most one update every 50 ms, and always sends the last one."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Anchor a cursor to the text"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "gpresenceh2"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "An index such as "
+                        },
+                        {
+                          "text": "214",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " is wrong as soon as somebody types above it. "
+                        },
+                        {
+                          "text": "doc.anchor",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " returns a position that is tied to a character, so it moves with the text."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "TypeScript",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "const",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " at = doc.anchor("
+                            },
+                            {
+                              "text": "'body'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": ", "
+                            },
+                            {
+                              "text": "214",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": ")\n"
+                            },
+                            {
+                              "text": "// later, after other people have typed",
+                              "style": {
+                                "color": "#535d6e"
+                              },
+                              "dark": "#a0a9b8"
+                            },
+                            {
+                              "text": "\ndoc.resolve(at) "
+                            },
+                            {
+                              "text": "// 231",
+                              "style": {
+                                "color": "#535d6e"
+                              },
+                              "dark": "#a0a9b8"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Draw the others"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "gpresenceh3"
+                  },
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "avatars.ts",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "session.presence.subscribe(others => {\n  avatars.replaceChildren(\n    ...others.map(p => avatar(p.state.name, p.state.colour)),\n  )\n})"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "A peer leaves the list when its connection closes, or 15 seconds after its last heartbeat."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "use": "../pieces/callout.json",
+                    "tone": "tip",
+                    "title": "Do not animate every update",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "Interpolate a remote cursor over 80 ms and it looks live. Redraw a whole avatar row on every cursor move and a large room will use a full core."
+                            }
+                          ],
+                          "textStyle": "body"
+                        },
+                        "style": {
+                          "base": {}
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "use": "../pieces/pager.json",
+                "ends": "both",
+                "prevlabel": "Offline first",
+                "prevto": {
+                  "page": "/guides/offline-first"
+                },
+                "nextlabel": "Working with conflicts",
+                "nextto": {
+                  "page": "/guides/conflicts"
+                }
+              }
+            ]
+          },
+          {
+            "use": "../pieces/toc.json",
+            "overrides": {
+              "t": {
+                "hide": {
+                  "tablet": true,
+                  "phone": true
+                }
+              }
+            },
+            "children": [
+              {
+                "kind": "button",
+                "props": {
+                  "label": "Publish your state",
+                  "link": {
+                    "url": "#gpresenceh1"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "Anchor a cursor to the text",
+                  "link": {
+                    "url": "#gpresenceh2"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "Draw the others",
+                  "link": {
+                    "url": "#gpresenceh3"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

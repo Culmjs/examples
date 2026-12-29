@@ -1,0 +1,451 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "book",
+  "title": "Charter Dispatch & Booking Desk",
+  "navLabel": "Book",
+  "slug": "/book",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "calendar",
+  "root": {
+    "id": "bookroot",
+    "kind": "column",
+    "name": "Book Page",
+    "state": [
+      { "name": "dispatch", "values": ["idle", "confirmed", "failed"], "initial": "idle" }
+    ],
+    "style": { "base": { "width": "fill", "align": "center" } },
+    "children": [
+      {
+        "id": "bkhero",
+        "kind": "column",
+        "name": "Charter Desk Header",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [44, 24, 38, 24],
+            "bg": { "style": "deck" },
+            "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+          },
+          "phone": { "padding": [28, 16, 28, 16] }
+        },
+        "children": [
+          {
+            "id": "bkheroin",
+            "kind": "column",
+            "name": "Book Header Inner",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1140, "unit": "px" }, "gap": 14 } },
+            "children": [
+              { "id": "bkeye", "kind": "text", "name": "Charter Desk Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CHARTER DISPATCH DESK · VISITOR-CONFIRMED FILING" }] } },
+              {
+                "id": "bkh1",
+                "kind": "text",
+                "name": "Charter Desk Headline",
+                "required": true,
+                "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "File a seaplane charter request with Nybroviken dispatch." }] },
+                "style": { "base": { "maxWidth": { "n": 820, "unit": "px" }, "balance": true }, "phone": { "size": 32 } }
+              },
+              {
+                "id": "bklead",
+                "kind": "text",
+                "name": "Charter Desk Lead",
+                "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Provide your Stockholm Skärgård, Åland, Rīga, or Gdańsk leg parameters below. WebMCP agents may stage your flight plan, but final dispatch submission always waits for your click." }] },
+                "style": { "base": { "maxWidth": { "n": 720, "unit": "px" } } }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bkmain",
+        "kind": "column",
+        "name": "Charter Form Section",
+        "props": { "as": "section" },
+        "style": { "base": { "width": "fill", "align": "center", "padding": [44, 24, 68, 24] }, "phone": { "padding": [28, 16, 44, 16] } },
+        "children": [
+          {
+            "id": "bkgrid",
+            "kind": "grid",
+            "name": "Booking Two-Column Grid",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1140, "unit": "px" }, "gap": 32 } },
+            "children": [
+              {
+                "id": "charterform",
+                "kind": "form",
+                "name": "Seaplane Charter Dispatch Form",
+                "tool": {
+                  "name": "request_seaplane_charter",
+                  "description": "Stage a NordAir seaplane charter request with passenger contact, destination route, optional aircraft preference, departure date, luggage allowance, fuel reserve factor, passenger count, and numeric charter tail reference code. Waits for visitor confirmation before submitting.",
+                  "confirm": "visitor"
+                },
+                "live": {
+                  "source": "charter",
+                  "load": "submit",
+                  "send": {
+                    "passengerName": { "field": "passengername" },
+                    "contactEmail": { "field": "contactemail" },
+                    "route": { "field": "route" },
+                    "aircraft": { "field": "aircraft" },
+                    "departureDate": { "field": "departuredate" },
+                    "luggageKg": { "field": "luggagekg" },
+                    "fuelFactor": { "field": "fuelfactor" },
+                    "passengers": { "field": "passengers" },
+                    "tailRef": { "field": "tailref" }
+                  },
+                  "then": [
+                    { "store": "lastCharterRef", "field": "charterRef" },
+                    { "show": "dispatch", "is": "confirmed" }
+                  ],
+                  "else": [{ "show": "dispatch", "is": "failed" }]
+                },
+                "style": {
+                  "base": {
+                    "surface": "card",
+                    "direction": "column",
+                    "gap": 16,
+                    "padding": [28, 28, 28, 28],
+                    "bg": "bg",
+                    "shadow": { "style": "card" }
+                  },
+                  "phone": { "padding": [18, 16, 18, 16] }
+                },
+                "children": [
+                  { "id": "cfhead", "kind": "text", "name": "Form Heading", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Flight Plan & Manifest" }] } },
+                  {
+                    "id": "fpaxname",
+                    "kind": "field",
+                    "name": "Lead Passenger Name",
+                    "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                    "props": {
+                      "key": "passengername",
+                      "name": "name",
+                      "input": "text",
+                      "label": "Lead Passenger Name",
+                      "description": "Full name of the lead charter passenger or flight coordinator.",
+                      "placeholder": "Karin Sjöberg",
+                      "required": true
+                    }
+                  },
+                  {
+                    "id": "femail",
+                    "kind": "field",
+                    "name": "Dispatch Contact Email",
+                    "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                    "props": {
+                      "key": "contactemail",
+                      "name": "email",
+                      "input": "email",
+                      "label": "Dispatch Contact Email",
+                      "description": "Email address for dock boarding pass and flight release confirmation.",
+                      "placeholder": "karin@archipelago.example",
+                      "required": true
+                    }
+                  },
+                  {
+                    "id": "froute",
+                    "kind": "field",
+                    "name": "Destination Waterdrome",
+                    "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                    "props": {
+                      "key": "route",
+                      "input": "select",
+                      "label": "Destination Route",
+                      "placeholder": "Choose a waterdrome…",
+                      "description": "Charter destination slug across Stockholm Skärgård, Åland, or Baltic crossings.",
+                      "options": [
+                        { "value": "sandhamn", "label": "Sandhamn · Stockholm Skärgård (18 min)" },
+                        { "value": "vaxholm", "label": "Vaxholm · Inner Sound (11 min)" },
+                        { "value": "uto", "label": "Utö · Southern Skärgård (22 min)" },
+                        { "value": "mariehamn", "label": "Mariehamn · Åland EFMA (42 min)" },
+                        { "value": "kokar", "label": "Kökar · Outer Åland (54 min)" },
+                        { "value": "riga", "label": "Rīga Waterdrome · Baltic (138 min)" },
+                        { "value": "gdansk", "label": "Gdańsk Bay & Klaipėda · Baltic (155 min)" }
+                      ],
+                      "required": true
+                    }
+                  },
+                  {
+                    "id": "faircraft",
+                    "kind": "field",
+                    "name": "Preferred Airframe Optional",
+                    "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                    "props": {
+                      "key": "aircraft",
+                      "input": "select",
+                      "label": "Preferred Airframe (Optional)",
+                      "placeholder": "Dispatch assigns optimal floatplane…",
+                      "description": "Optional aircraft preference; leave empty to let dispatch assign based on payload.",
+                      "options": [
+                        { "value": "dhc2-beaver", "label": "DHC-2 Beaver Amphibian (SE-KNA · 6 pax)" },
+                        { "value": "c208-caravan", "label": "Cessna 208A Caravan (SE-NDR · 8 pax)" },
+                        { "value": "dhc6-twin-otter", "label": "DHC-6 Twin Otter 400 (SE-NAB · 14 pax)" }
+                      ],
+                      "required": false
+                    }
+                  },
+                  {
+                    "id": "rowdatepax",
+                    "kind": "row",
+                    "name": "Date and Passengers Row",
+                    "style": { "base": { "gap": 14, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "fdepdate",
+                        "kind": "field",
+                        "name": "Departure Date Field",
+                        "slot": { "grow": 1, "basis": { "n": 200, "unit": "px" } },
+                        "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                        "props": {
+                          "key": "departuredate",
+                          "input": "date",
+                          "label": "Departure Date",
+                          "description": "Requested charter departure date in ISO YYYY-MM-DD.",
+                          "min": "2026-12-15",
+                          "max": "2027-06-30",
+                          "step": 1,
+                          "required": true
+                        }
+                      },
+                      {
+                        "id": "fpax",
+                        "kind": "field",
+                        "name": "Passenger Count Field",
+                        "slot": { "grow": 1, "basis": { "n": 180, "unit": "px" } },
+                        "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                        "props": {
+                          "key": "passengers",
+                          "input": "number",
+                          "label": "Passengers (1–6)",
+                          "description": "Total seated passengers on DHC-2 charter leg.",
+                          "placeholder": "4",
+                          "min": 1,
+                          "max": 6,
+                          "step": 1,
+                          "required": true
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "rowlugfuel",
+                    "kind": "row",
+                    "name": "Luggage and Fuel Factor Row",
+                    "style": { "base": { "gap": 14, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "fluggage",
+                        "kind": "field",
+                        "name": "Luggage Allowance Field",
+                        "slot": { "grow": 1, "basis": { "n": 190, "unit": "px" } },
+                        "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                        "props": {
+                          "key": "luggagekg",
+                          "input": "number",
+                          "label": "Luggage Allowance (kg, 0.5 step)",
+                          "description": "Total cabin and float-locker luggage weight in half-kilogram increments.",
+                          "placeholder": "24.5",
+                          "step": 0.5,
+                          "required": true
+                        }
+                      },
+                      {
+                        "id": "ffuelfac",
+                        "kind": "field",
+                        "name": "Fuel Reserve Factor Field",
+                        "slot": { "grow": 1, "basis": { "n": 190, "unit": "px" } },
+                        "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                        "props": {
+                          "key": "fuelfactor",
+                          "input": "number",
+                          "label": "Fuel Reserve Factor (0.1 step)",
+                          "description": "Headwind and alternate-waterdrome fuel reserve multiplier.",
+                          "placeholder": "1.2",
+                          "step": 0.1,
+                          "required": true
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ftailref",
+                    "kind": "field",
+                    "name": "Charter Tail Reference Code",
+                    "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                    "props": {
+                      "key": "tailref",
+                      "name": "message",
+                      "input": "number",
+                      "label": "Charter / Tail Reference Code (100–9999)",
+                      "description": "Numeric four-digit NordAir corporate account or tail charter reference code.",
+                      "placeholder": "4042",
+                      "min": 100,
+                      "max": 9999,
+                      "required": true
+                    }
+                  },
+                  {
+                    "id": "cfsubmit",
+                    "kind": "button",
+                    "name": "Submit Charter Request",
+                    "props": { "label": "Confirm & file charter request", "icon": "arrow-right", "iconAfter": true },
+                    "style": {
+                      "base": {
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "padding": [12, 22, 12, 22],
+                        "bg": "brand",
+                        "color": "bg",
+                        "size": 15,
+                        "weight": 600,
+                        "cursor": "pointer"
+                      }
+                    }
+                  },
+                  {
+                    "id": "cfok",
+                    "kind": "box",
+                    "name": "Charter Confirmed Banner",
+                    "style": {
+                      "base": { "hidden": true, "padding": [14, 16, 14, 16], "radius": 6, "bg": { "style": "board" }, "color": { "style": "board-ink" } },
+                      "when": [{ "state": "dispatch", "is": "confirmed", "decl": { "hidden": false } }]
+                    },
+                    "children": [
+                      {
+                        "id": "cfoktxt",
+                        "kind": "text",
+                        "name": "Confirmation Text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            { "text": "DISPATCH FILED · REF " },
+                            { "text": "", "bind": { "from": "value", "field": "lastCharterRef" } }
+                          ]
+                        },
+                        "style": { "base": { "font": "up:jetbrains-mono", "size": 13, "weight": 700, "color": { "style": "board-amber" } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cferr",
+                    "kind": "box",
+                    "name": "Charter Error Banner",
+                    "style": {
+                      "base": { "hidden": true, "padding": [14, 16, 14, 16], "radius": 6, "border": { "width": 1, "color": { "style": "amber" } }, "bg": { "style": "deck" } },
+                      "when": [{ "state": "dispatch", "is": "failed", "decl": { "hidden": false } }]
+                    },
+                    "children": [
+                      {
+                        "id": "cferrtxt",
+                        "kind": "text",
+                        "name": "Error Message",
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "DISPATCH REJECTED · Verify date window, step increments, and reference code." }] }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "bkside",
+                "kind": "column",
+                "name": "Dispatch Guidelines Column",
+                "style": { "base": { "gap": 20 } },
+                "children": [
+                  {
+                    "id": "bkstatuscard",
+                    "kind": "column",
+                    "name": "Active Filing Status Card",
+                    "style": {
+                      "base": {
+                        "surface": "card",
+                        "padding": [24, 24, 24, 24],
+                        "bg": { "style": "board" },
+                        "color": { "style": "board-ink" },
+                        "radius": 8,
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      { "id": "bks1", "kind": "text", "name": "Status Eyebrow", "props": { "level": "p", "runs": [{ "text": "DISPATCH SESSION LEDGER" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 11, "upper": true, "letterSpacing": 0.14, "color": { "style": "board-cyan" } } } },
+                      { "id": "bks2", "kind": "text", "name": "Status Heading", "props": { "level": "h2", "runs": [{ "text": "Latest Filed Charter Reference" }] }, "style": { "base": { "size": 22, "weight": 700, "color": { "style": "board-ink" } } } },
+                      {
+                        "id": "bksref",
+                        "kind": "text",
+                        "name": "Stored Charter Reference",
+                        "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "value", "field": "lastCharterRef" } }] },
+                        "style": { "base": { "font": "up:jetbrains-mono", "size": 16, "weight": 700, "color": { "style": "board-amber" } } }
+                      },
+                      { "id": "bksnote", "kind": "text", "name": "Confirmation Rule Note", "props": { "level": "p", "runs": [{ "text": "Stored for this browser tab. Automated assistants calling request_seaplane_charter populate validated fields and focus the submit button without transmitting until you confirm." }] }, "style": { "base": { "size": 14, "lineHeight": 1.55, "color": { "style": "board-ink" } } } }
+                    ]
+                  },
+                  {
+                    "id": "bkrules",
+                    "kind": "column",
+                    "name": "Operational Parameters Card",
+                    "style": { "base": { "surface": "card", "padding": [24, 24, 24, 24], "bg": { "style": "deck" }, "gap": 12 } },
+                    "children": [
+                      { "id": "bkreye", "kind": "text", "name": "Rules Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CHARTER FILING SPECIFICATION" }] } },
+                      { "id": "bkrh2", "kind": "text", "name": "Rules Heading", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Seasonal Schedule & Weight Rules" }] }, "style": { "base": { "balance": true } } },
+                      { "id": "bkr1", "kind": "text", "name": "Rule 1", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SEASON WINDOW · 2026-12-15 through 2027-06-30 (daily water/ice ops)" }] } },
+                      { "id": "bkr2", "kind": "text", "name": "Rule 2", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "LUGGAGE SCALE · Calibrated to 0.5 kg steps (soft duffels required)" }] } },
+                      { "id": "bkr3", "kind": "text", "name": "Rule 3", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "FUEL FACTOR · 0.1 reserve increments (1.0 standard, 1.3 Baltic headwind)" }] } },
+                      { "id": "bkr4", "kind": "text", "name": "Rule 4", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "TAIL REF CODE · Corporate or charter clearance pin 100–9999" }] } },
+                      {
+                        "id": "cancelbtn",
+                        "kind": "button",
+                        "name": "Weather Cancellation Policy Popover Trigger",
+                        "props": { "label": "Weather hold policy", "icon": "info" },
+                        "tool": {
+                          "name": "open_weather_hold_policy",
+                          "description": "Open the NordAir weather-hold and sea-state rebooking policy popover."
+                        },
+                        "slot": { "align": "start" },
+                        "on": [{ "on": "click", "do": { "open": "wxpop" } }],
+                        "style": {
+                          "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "bg": "bg", "color": "brand", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wxpop",
+                    "kind": "column",
+                    "name": "Weather Hold Policy Popover",
+                    "props": { "layer": "popover-auto" },
+                    "style": {
+                      "base": {
+                        "padding": [22, 22, 22, 22],
+                        "radius": 8,
+                        "bg": "bg",
+                        "color": "ink",
+                        "maxWidth": { "n": 420, "unit": "px" },
+                        "gap": 12,
+                        "border": { "width": 1, "color": "line" },
+                        "shadow": { "style": "card" }
+                      }
+                    },
+                    "children": [
+                      { "id": "wxpeye", "kind": "text", "name": "Policy Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SEA STATE & CEILING GUARANTEE" }] } },
+                      { "id": "wxptxt", "kind": "text", "name": "Policy Text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "If Baltic wave height exceeds 0.8 m or ceiling drops below 800 ft at Mariehamn, Sandhamn, or Rīga, NordAir re-routes onto Bromma/EFMA asphalt runways or refunds 100% with zero penalty." }] } },
+                      {
+                        "id": "wxpclose",
+                        "kind": "button",
+                        "name": "Close Policy Popover",
+                        "props": { "label": "Dismiss", "icon": "close" },
+                        "slot": { "align": "start" },
+                        "on": [{ "on": "click", "do": { "close": "wxpop" } }],
+                        "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [8, 14, 8, 14], "bg": { "style": "deck" }, "color": "ink", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,2654 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "changelog",
+  "title": "Changelog",
+  "slug": "/changelog",
+  "icon": "",
+  "on": true,
+  "inMenu": true,
+  "inFooter": false,
+  "root": {
+    "id": "n3",
+    "kind": "column",
+    "name": "Page",
+    "slot": {},
+    "children": [
+      {
+        "id": "chgmain",
+        "kind": "column",
+        "state": [
+          {
+            "initial": "all",
+            "name": "show",
+            "values": [
+              "all",
+              "added",
+              "changed",
+              "fixed"
+            ]
+          }
+        ],
+        "style": {
+          "base": {
+            "align": "center",
+            "padding": [
+              96,
+              32,
+              120,
+              32
+            ],
+            "width": "fill"
+          },
+          "phone": {
+            "padding": [
+              56,
+              20,
+              72,
+              20
+            ]
+          }
+        },
+        "slot": {
+          "grow": 0,
+          "align": "stretch"
+        },
+        "name": "Stack",
+        "children": [
+          {
+            "id": "chgw",
+            "kind": "column",
+            "style": {
+              "base": {
+                "gap": 48,
+                "maxWidth": {
+                  "n": 1240,
+                  "unit": "px"
+                },
+                "width": "fill"
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Stack",
+            "children": [
+              {
+                "id": "chgtop",
+                "kind": "row",
+                "style": {
+                  "base": {
+                    "align": "end",
+                    "gap": 32,
+                    "justify": "between"
+                  },
+                  "tablet": {
+                    "align": "start",
+                    "direction": "column"
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Side by side",
+                "children": [
+                  {
+                    "id": "chgh1",
+                    "kind": "text",
+                    "props": {
+                      "level": "h1",
+                      "runs": [
+                        {
+                          "text": "What changed, and why."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "balance": true,
+                        "fluidSize": {
+                          "max": 100,
+                          "min": 46,
+                          "vw": 7
+                        },
+                        "letterSpacing": -0.045,
+                        "lineHeight": 0.94,
+                        "maxWidth": {
+                          "n": 760,
+                          "unit": "px"
+                        },
+                        "weight": 600
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  },
+                  {
+                    "id": "chgf",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "gap": 8,
+                        "wrap": true
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "chgfa",
+                        "kind": "button",
+                        "on": [
+                          {
+                            "do": {
+                              "set": "show",
+                              "to": "all"
+                            },
+                            "on": "click"
+                          }
+                        ],
+                        "props": {
+                          "label": "All"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "alpha": 0,
+                              "style": "ink"
+                            },
+                            "border": {
+                              "color": {
+                                "alpha": 0.35,
+                                "style": "ink"
+                              },
+                              "width": 1
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "font": "up:hanken-grotesk",
+                            "padding": [
+                              11,
+                              16,
+                              11,
+                              16
+                            ],
+                            "radius": 99,
+                            "size": 16,
+                            "transition": {
+                              "ease": "out",
+                              "ms": 160,
+                              "what": "colour"
+                            },
+                            "weight": 600
+                          },
+                          "darkHover": {
+                            "bg": {
+                              "alpha": 0.6,
+                              "style": "water"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "brand"
+                              },
+                              "offset": 3,
+                              "width": 3
+                            }
+                          },
+                          "hover": {
+                            "bg": {
+                              "alpha": 0.08,
+                              "style": "ink"
+                            }
+                          },
+                          "when": [
+                            {
+                              "darkHover": {
+                                "bg": {
+                                  "style": "ink"
+                                }
+                              },
+                              "decl": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "border": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 1
+                                },
+                                "color": {
+                                  "style": "canvas"
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "ink"
+                                }
+                              },
+                              "is": "all",
+                              "state": "show"
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Button"
+                      },
+                      {
+                        "id": "chgfb",
+                        "kind": "button",
+                        "on": [
+                          {
+                            "do": {
+                              "set": "show",
+                              "to": "added"
+                            },
+                            "on": "click"
+                          }
+                        ],
+                        "props": {
+                          "label": "Added"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "alpha": 0,
+                              "style": "ink"
+                            },
+                            "border": {
+                              "color": {
+                                "alpha": 0.35,
+                                "style": "ink"
+                              },
+                              "width": 1
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "font": "up:hanken-grotesk",
+                            "padding": [
+                              11,
+                              16,
+                              11,
+                              16
+                            ],
+                            "radius": 99,
+                            "size": 16,
+                            "transition": {
+                              "ease": "out",
+                              "ms": 160,
+                              "what": "colour"
+                            },
+                            "weight": 600
+                          },
+                          "darkHover": {
+                            "bg": {
+                              "alpha": 0.6,
+                              "style": "water"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "brand"
+                              },
+                              "offset": 3,
+                              "width": 3
+                            }
+                          },
+                          "hover": {
+                            "bg": {
+                              "alpha": 0.08,
+                              "style": "ink"
+                            }
+                          },
+                          "when": [
+                            {
+                              "darkHover": {
+                                "bg": {
+                                  "style": "ink"
+                                }
+                              },
+                              "decl": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "border": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 1
+                                },
+                                "color": {
+                                  "style": "canvas"
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "ink"
+                                }
+                              },
+                              "is": "added",
+                              "state": "show"
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Button"
+                      },
+                      {
+                        "id": "chgfc",
+                        "kind": "button",
+                        "on": [
+                          {
+                            "do": {
+                              "set": "show",
+                              "to": "changed"
+                            },
+                            "on": "click"
+                          }
+                        ],
+                        "props": {
+                          "label": "Changed"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "alpha": 0,
+                              "style": "ink"
+                            },
+                            "border": {
+                              "color": {
+                                "alpha": 0.35,
+                                "style": "ink"
+                              },
+                              "width": 1
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "font": "up:hanken-grotesk",
+                            "padding": [
+                              11,
+                              16,
+                              11,
+                              16
+                            ],
+                            "radius": 99,
+                            "size": 16,
+                            "transition": {
+                              "ease": "out",
+                              "ms": 160,
+                              "what": "colour"
+                            },
+                            "weight": 600
+                          },
+                          "darkHover": {
+                            "bg": {
+                              "alpha": 0.6,
+                              "style": "water"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "brand"
+                              },
+                              "offset": 3,
+                              "width": 3
+                            }
+                          },
+                          "hover": {
+                            "bg": {
+                              "alpha": 0.08,
+                              "style": "ink"
+                            }
+                          },
+                          "when": [
+                            {
+                              "darkHover": {
+                                "bg": {
+                                  "style": "ink"
+                                }
+                              },
+                              "decl": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "border": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 1
+                                },
+                                "color": {
+                                  "style": "canvas"
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "ink"
+                                }
+                              },
+                              "is": "changed",
+                              "state": "show"
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Button"
+                      },
+                      {
+                        "id": "chgfd",
+                        "kind": "button",
+                        "on": [
+                          {
+                            "do": {
+                              "set": "show",
+                              "to": "fixed"
+                            },
+                            "on": "click"
+                          }
+                        ],
+                        "props": {
+                          "label": "Fixed"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "alpha": 0,
+                              "style": "ink"
+                            },
+                            "border": {
+                              "color": {
+                                "alpha": 0.35,
+                                "style": "ink"
+                              },
+                              "width": 1
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "font": "up:hanken-grotesk",
+                            "padding": [
+                              11,
+                              16,
+                              11,
+                              16
+                            ],
+                            "radius": 99,
+                            "size": 16,
+                            "transition": {
+                              "ease": "out",
+                              "ms": 160,
+                              "what": "colour"
+                            },
+                            "weight": 600
+                          },
+                          "darkHover": {
+                            "bg": {
+                              "alpha": 0.6,
+                              "style": "water"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "brand"
+                              },
+                              "offset": 3,
+                              "width": 3
+                            }
+                          },
+                          "hover": {
+                            "bg": {
+                              "alpha": 0.08,
+                              "style": "ink"
+                            }
+                          },
+                          "when": [
+                            {
+                              "darkHover": {
+                                "bg": {
+                                  "style": "ink"
+                                }
+                              },
+                              "decl": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "border": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 1
+                                },
+                                "color": {
+                                  "style": "canvas"
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "ink"
+                                }
+                              },
+                              "is": "fixed",
+                              "state": "show"
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Button"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "chglist",
+                "kind": "column",
+                "style": {
+                  "base": {}
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "chge0",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "start",
+                        "border": {
+                          "color": {
+                            "alpha": 0.35,
+                            "style": "ink"
+                          },
+                          "sides": [
+                            "top"
+                          ],
+                          "width": 1
+                        },
+                        "gap": 56,
+                        "padding": [
+                          36,
+                          0,
+                          48,
+                          0
+                        ]
+                      },
+                      "md": {
+                        "align": "stretch",
+                        "direction": "column",
+                        "gap": 18
+                      },
+                      "when": [
+                        {
+                          "decl": {
+                            "hidden": true
+                          },
+                          "is": "changed",
+                          "state": "show"
+                        },
+                        {
+                          "decl": {
+                            "hidden": true
+                          },
+                          "is": "fixed",
+                          "state": "show"
+                        }
+                      ]
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "chgm0",
+                        "kind": "column",
+                        "slot": {
+                          "basis": {
+                            "n": 24,
+                            "unit": "%"
+                          }
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 4,
+                            "inset": {
+                              "top": {
+                                "n": 100,
+                                "unit": "px"
+                              }
+                            },
+                            "position": "sticky"
+                          },
+                          "md": {
+                            "inset": {
+                              "top": {
+                                "n": 0,
+                                "unit": "px"
+                              }
+                            },
+                            "position": "relative"
+                          }
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "chgv0",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "4.2"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:familjen-grotesk",
+                                "letterSpacing": -0.035,
+                                "lineHeight": 1,
+                                "size": 40,
+                                "weight": 600
+                              },
+                              "phone": {
+                                "size": 32
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "chgd0",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "9 December 2026"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "font": "up:sometype-mono",
+                                "size": 14
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "chgb0",
+                        "kind": "column",
+                        "slot": {
+                          "basis": {
+                            "n": 70,
+                            "unit": "%"
+                          },
+                          "grow": 1
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 12,
+                            "width": "fill"
+                          }
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "chgk0",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "gap": 9
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "box",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "kelp"
+                                    },
+                                    "height": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    },
+                                    "radius": 99,
+                                    "width": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Box"
+                              },
+                              {
+                                "id": "textadded",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Added"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "kelp"
+                                    },
+                                    "font": "up:sometype-mono",
+                                    "size": 15
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "chgh0",
+                            "kind": "text",
+                            "props": {
+                              "level": "h2",
+                              "runs": [
+                                {
+                                  "text": "Replay by customer"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:familjen-grotesk",
+                                "letterSpacing": -0.02,
+                                "lineHeight": 1.1,
+                                "size": 30,
+                                "weight": 600
+                              },
+                              "phone": {
+                                "size": 26
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "chgp0",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Pick one customer and replay only what they missed. Everyone else stays where they are."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "lineHeight": 1.55,
+                                "maxWidth": {
+                                  "n": 620,
+                                  "unit": "px"
+                                },
+                                "size": 18
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "rowtheclitakes",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "start",
+                                "gap": 10
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "text",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "+"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "kelp"
+                                    },
+                                    "font": "up:sometype-mono",
+                                    "size": 16
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "texttheclitakes",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "The CLI takes --customer"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 17
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "rowreplaysnowshow",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "start",
+                                "gap": 10
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "text2",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "+"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "kelp"
+                                    },
+                                    "font": "up:sometype-mono",
+                                    "size": 16
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "textreplaysnowsho",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Replays now show who asked for them"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 17
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "chge1",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "start",
+                        "border": {
+                          "color": {
+                            "alpha": 0.35,
+                            "style": "ink"
+                          },
+                          "sides": [
+                            "top"
+                          ],
+                          "width": 1
+                        },
+                        "gap": 56,
+                        "padding": [
+                          36,
+                          0,
+                          48,
+                          0
+                        ]
+                      },
+                      "md": {
+                        "align": "stretch",
+                        "direction": "column",
+                        "gap": 18
+                      },
+                      "when": [
+                        {
+                          "decl": {
+                            "hidden": true
+                          },
+                          "is": "added",
+                          "state": "show"
+                        },
+                        {
+                          "decl": {
+                            "hidden": true
+                          },
+                          "is": "changed",
+                          "state": "show"
+                        }
+                      ]
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "chgm1",
+                        "kind": "column",
+                        "slot": {
+                          "basis": {
+                            "n": 24,
+                            "unit": "%"
+                          }
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 4,
+                            "inset": {
+                              "top": {
+                                "n": 100,
+                                "unit": "px"
+                              }
+                            },
+                            "position": "sticky"
+                          },
+                          "md": {
+                            "inset": {
+                              "top": {
+                                "n": 0,
+                                "unit": "px"
+                              }
+                            },
+                            "position": "relative"
+                          }
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "chgv1",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "4.1.3"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:familjen-grotesk",
+                                "letterSpacing": -0.035,
+                                "lineHeight": 1,
+                                "size": 40,
+                                "weight": 600
+                              },
+                              "phone": {
+                                "size": 32
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "chgd1",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "27 November 2026"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "font": "up:sometype-mono",
+                                "size": 14
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "chgb1",
+                        "kind": "column",
+                        "slot": {
+                          "basis": {
+                            "n": 70,
+                            "unit": "%"
+                          },
+                          "grow": 1
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 12,
+                            "width": "fill"
+                          }
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "chgk1",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "gap": 9
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "box2",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "brand"
+                                    },
+                                    "height": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    },
+                                    "radius": 99,
+                                    "width": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Box"
+                              },
+                              {
+                                "id": "textfixed",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Fixed"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "brand"
+                                    },
+                                    "font": "up:sometype-mono",
+                                    "size": 15
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "h2stalesignatures",
+                            "kind": "text",
+                            "props": {
+                              "level": "h2",
+                              "runs": [
+                                {
+                                  "text": "Stale signatures on long holds"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:familjen-grotesk",
+                                "letterSpacing": -0.02,
+                                "lineHeight": 1.1,
+                                "size": 30,
+                                "weight": 600
+                              },
+                              "phone": {
+                                "size": 26
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "chgp1",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Events held for more than five minutes kept their first timestamp, and strict checks refused them. We now sign again at replay and keep the original beside it."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "lineHeight": 1.55,
+                                "maxWidth": {
+                                  "n": 620,
+                                  "unit": "px"
+                                },
+                                "size": 18
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "chge2",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "start",
+                        "border": {
+                          "color": {
+                            "alpha": 0.35,
+                            "style": "ink"
+                          },
+                          "sides": [
+                            "top"
+                          ],
+                          "width": 1
+                        },
+                        "gap": 56,
+                        "padding": [
+                          36,
+                          0,
+                          48,
+                          0
+                        ]
+                      },
+                      "md": {
+                        "align": "stretch",
+                        "direction": "column",
+                        "gap": 18
+                      },
+                      "when": [
+                        {
+                          "decl": {
+                            "hidden": true
+                          },
+                          "is": "added",
+                          "state": "show"
+                        },
+                        {
+                          "decl": {
+                            "hidden": true
+                          },
+                          "is": "fixed",
+                          "state": "show"
+                        }
+                      ]
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "chgm2",
+                        "kind": "column",
+                        "slot": {
+                          "basis": {
+                            "n": 24,
+                            "unit": "%"
+                          }
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 4,
+                            "inset": {
+                              "top": {
+                                "n": 100,
+                                "unit": "px"
+                              }
+                            },
+                            "position": "sticky"
+                          },
+                          "md": {
+                            "inset": {
+                              "top": {
+                                "n": 0,
+                                "unit": "px"
+                              }
+                            },
+                            "position": "relative"
+                          }
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "chgv2",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "4.1"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:familjen-grotesk",
+                                "letterSpacing": -0.035,
+                                "lineHeight": 1,
+                                "size": 40,
+                                "weight": 600
+                              },
+                              "phone": {
+                                "size": 32
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "chgd2",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "12 November 2026"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "font": "up:sometype-mono",
+                                "size": 14
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "chgb2",
+                        "kind": "column",
+                        "slot": {
+                          "basis": {
+                            "n": 70,
+                            "unit": "%"
+                          },
+                          "grow": 1
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 12,
+                            "width": "fill"
+                          }
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "chgk2",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "gap": 9
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "box3",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "height": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    },
+                                    "radius": 99,
+                                    "width": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Box"
+                              },
+                              {
+                                "id": "textchanged",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Changed"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "ink"
+                                    },
+                                    "font": "up:sometype-mono",
+                                    "size": 15
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "chgh2",
+                            "kind": "text",
+                            "props": {
+                              "level": "h2",
+                              "runs": [
+                                {
+                                  "text": "Three failures, not five"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:familjen-grotesk",
+                                "letterSpacing": -0.02,
+                                "lineHeight": 1.1,
+                                "size": 30,
+                                "weight": 600
+                              },
+                              "phone": {
+                                "size": 26
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "chgp2",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "An endpoint pauses after three failures in a row. In our own data the fourth and fifth never succeeded, and they cost you a minute."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "lineHeight": 1.55,
+                                "maxWidth": {
+                                  "n": 620,
+                                  "unit": "px"
+                                },
+                                "size": 18
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "rowyoucanstill",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "start",
+                                "gap": 10
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "text4",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "+"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "kelp"
+                                    },
+                                    "font": "up:sometype-mono",
+                                    "size": 16
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "textyoucanstill",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "You can still set your own number, from 1 to 20"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 17
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "chge3",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "start",
+                        "border": {
+                          "color": {
+                            "alpha": 0.35,
+                            "style": "ink"
+                          },
+                          "sides": [
+                            "top"
+                          ],
+                          "width": 1
+                        },
+                        "gap": 56,
+                        "padding": [
+                          36,
+                          0,
+                          48,
+                          0
+                        ]
+                      },
+                      "md": {
+                        "align": "stretch",
+                        "direction": "column",
+                        "gap": 18
+                      },
+                      "when": [
+                        {
+                          "decl": {
+                            "hidden": true
+                          },
+                          "is": "changed",
+                          "state": "show"
+                        },
+                        {
+                          "decl": {
+                            "hidden": true
+                          },
+                          "is": "fixed",
+                          "state": "show"
+                        }
+                      ]
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "chgm3",
+                        "kind": "column",
+                        "slot": {
+                          "basis": {
+                            "n": 24,
+                            "unit": "%"
+                          }
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 4,
+                            "inset": {
+                              "top": {
+                                "n": 100,
+                                "unit": "px"
+                              }
+                            },
+                            "position": "sticky"
+                          },
+                          "md": {
+                            "inset": {
+                              "top": {
+                                "n": 0,
+                                "unit": "px"
+                              }
+                            },
+                            "position": "relative"
+                          }
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "chgv3",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "4.0"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:familjen-grotesk",
+                                "letterSpacing": -0.035,
+                                "lineHeight": 1,
+                                "size": 40,
+                                "weight": 600
+                              },
+                              "phone": {
+                                "size": 32
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "chgd3",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "20 October 2026"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "font": "up:sometype-mono",
+                                "size": 14
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "chgb3",
+                        "kind": "column",
+                        "slot": {
+                          "basis": {
+                            "n": 70,
+                            "unit": "%"
+                          },
+                          "grow": 1
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 12,
+                            "width": "fill"
+                          }
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "chgk3",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "gap": 9
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "box4",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "kelp"
+                                    },
+                                    "height": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    },
+                                    "radius": 99,
+                                    "width": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Box"
+                              },
+                              {
+                                "id": "textadded2",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Added"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "kelp"
+                                    },
+                                    "font": "up:sometype-mono",
+                                    "size": 15
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "chgh3",
+                            "kind": "text",
+                            "props": {
+                              "level": "h2",
+                              "runs": [
+                                {
+                                  "text": "Stockholm"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:familjen-grotesk",
+                                "letterSpacing": -0.02,
+                                "lineHeight": 1.1,
+                                "size": 30,
+                                "weight": 600
+                              },
+                              "phone": {
+                                "size": 26
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "chgp3",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "A second region in the EU. Workspaces can move between Frankfurt and Stockholm without a new address."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "lineHeight": 1.55,
+                                "maxWidth": {
+                                  "n": 620,
+                                  "unit": "px"
+                                },
+                                "size": 18
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "rowmovestakeabout",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "start",
+                                "gap": 10
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "text5",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "+"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "kelp"
+                                    },
+                                    "font": "up:sometype-mono",
+                                    "size": 16
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "textmovestakeabou",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Moves take about four minutes"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 17
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "rownothingisdropp",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "start",
+                                "gap": 10
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "text6",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "+"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "kelp"
+                                    },
+                                    "font": "up:sometype-mono",
+                                    "size": 16
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "textnothingisdrop",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Nothing is dropped during a move"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 17
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "chge4",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "start",
+                        "border": {
+                          "color": {
+                            "alpha": 0.35,
+                            "style": "ink"
+                          },
+                          "sides": [
+                            "top"
+                          ],
+                          "width": 1
+                        },
+                        "gap": 56,
+                        "padding": [
+                          36,
+                          0,
+                          48,
+                          0
+                        ]
+                      },
+                      "md": {
+                        "align": "stretch",
+                        "direction": "column",
+                        "gap": 18
+                      },
+                      "when": [
+                        {
+                          "decl": {
+                            "hidden": true
+                          },
+                          "is": "added",
+                          "state": "show"
+                        },
+                        {
+                          "decl": {
+                            "hidden": true
+                          },
+                          "is": "changed",
+                          "state": "show"
+                        }
+                      ]
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "chgm4",
+                        "kind": "column",
+                        "slot": {
+                          "basis": {
+                            "n": 24,
+                            "unit": "%"
+                          }
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 4,
+                            "inset": {
+                              "top": {
+                                "n": 100,
+                                "unit": "px"
+                              }
+                            },
+                            "position": "sticky"
+                          },
+                          "md": {
+                            "inset": {
+                              "top": {
+                                "n": 0,
+                                "unit": "px"
+                              }
+                            },
+                            "position": "relative"
+                          }
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "chgv4",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "3.9.2"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:familjen-grotesk",
+                                "letterSpacing": -0.035,
+                                "lineHeight": 1,
+                                "size": 40,
+                                "weight": 600
+                              },
+                              "phone": {
+                                "size": 32
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "chgd4",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "2 October 2026"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "font": "up:sometype-mono",
+                                "size": 14
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "chgb4",
+                        "kind": "column",
+                        "slot": {
+                          "basis": {
+                            "n": 70,
+                            "unit": "%"
+                          },
+                          "grow": 1
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 12,
+                            "width": "fill"
+                          }
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "chgk4",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "gap": 9
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "box5",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "brand"
+                                    },
+                                    "height": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    },
+                                    "radius": 99,
+                                    "width": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Box"
+                              },
+                              {
+                                "id": "textfixed2",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Fixed"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "brand"
+                                    },
+                                    "font": "up:sometype-mono",
+                                    "size": 15
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "chgh4",
+                            "kind": "text",
+                            "props": {
+                              "level": "h2",
+                              "runs": [
+                                {
+                                  "text": "Two rows for one timeout"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:familjen-grotesk",
+                                "letterSpacing": -0.02,
+                                "lineHeight": 1.1,
+                                "size": 30,
+                                "weight": 600
+                              },
+                              "phone": {
+                                "size": 26
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "chgp4",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "A timeout followed by a reset was listed as two attempts. It is one, and old records are corrected."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "lineHeight": 1.55,
+                                "maxWidth": {
+                                  "n": 620,
+                                  "unit": "px"
+                                },
+                                "size": 18
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "chge5",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "start",
+                        "border": {
+                          "color": {
+                            "alpha": 0.35,
+                            "style": "ink"
+                          },
+                          "sides": [
+                            "top"
+                          ],
+                          "width": 1
+                        },
+                        "gap": 56,
+                        "padding": [
+                          36,
+                          0,
+                          48,
+                          0
+                        ]
+                      },
+                      "md": {
+                        "align": "stretch",
+                        "direction": "column",
+                        "gap": 18
+                      },
+                      "when": [
+                        {
+                          "decl": {
+                            "hidden": true
+                          },
+                          "is": "added",
+                          "state": "show"
+                        },
+                        {
+                          "decl": {
+                            "hidden": true
+                          },
+                          "is": "fixed",
+                          "state": "show"
+                        }
+                      ]
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "chgm5",
+                        "kind": "column",
+                        "slot": {
+                          "basis": {
+                            "n": 24,
+                            "unit": "%"
+                          }
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 4,
+                            "inset": {
+                              "top": {
+                                "n": 100,
+                                "unit": "px"
+                              }
+                            },
+                            "position": "sticky"
+                          },
+                          "md": {
+                            "inset": {
+                              "top": {
+                                "n": 0,
+                                "unit": "px"
+                              }
+                            },
+                            "position": "relative"
+                          }
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "chgv5",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "3.9"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:familjen-grotesk",
+                                "letterSpacing": -0.035,
+                                "lineHeight": 1,
+                                "size": 40,
+                                "weight": 600
+                              },
+                              "phone": {
+                                "size": 32
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "chgd5",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "15 September 2026"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "font": "up:sometype-mono",
+                                "size": 14
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "chgb5",
+                        "kind": "column",
+                        "slot": {
+                          "basis": {
+                            "n": 70,
+                            "unit": "%"
+                          },
+                          "grow": 1
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 12,
+                            "width": "fill"
+                          }
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "chgk5",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "gap": 9
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "box6",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "height": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    },
+                                    "radius": 99,
+                                    "width": {
+                                      "n": 9,
+                                      "unit": "px"
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Box"
+                              },
+                              {
+                                "id": "textchanged2",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Changed"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "ink"
+                                    },
+                                    "font": "up:sometype-mono",
+                                    "size": 15
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "chgh5",
+                            "kind": "text",
+                            "props": {
+                              "level": "h2",
+                              "runs": [
+                                {
+                                  "text": "Quieter alerts"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:familjen-grotesk",
+                                "letterSpacing": -0.02,
+                                "lineHeight": 1.1,
+                                "size": 30,
+                                "weight": 600
+                              },
+                              "phone": {
+                                "size": 26
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "chgp5",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "One message when an endpoint pauses, one when it drains. The messages in between are gone."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "lineHeight": 1.55,
+                                "maxWidth": {
+                                  "n": 620,
+                                  "unit": "px"
+                                },
+                                "size": 18
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

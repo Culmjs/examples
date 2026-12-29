@@ -1,0 +1,814 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "caliber",
+  "title": "Calibre K-01",
+  "navLabel": "Caliber",
+  "slug": "/caliber",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "calroot",
+    "kind": "column",
+    "name": "Caliber Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "bg": { "style": "obsidian" },
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "calhero",
+        "kind": "column",
+        "name": "Caliber Hero",
+        "props": {
+          "as": "section",
+          "track": true,
+          "pattern": {
+            "tile": "cross",
+            "color": "brand",
+            "strength": 5,
+            "size": 28,
+            "fade": "bottom",
+            "drift": "xy",
+            "driftMs": 60000
+          }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "obsidian" },
+            "padding": [84, 32, 84, 32],
+            "align": "center",
+            "spotlight": { "size": 520, "color": { "style": "gold" }, "strength": 0.15 },
+            "border": {
+              "width": 1,
+              "color": { "style": "caseedge" },
+              "sides": ["bottom"]
+            }
+          },
+          "tablet": { "padding": [64, 32, 64, 32] },
+          "phone": { "padding": [44, 20, 48, 20] }
+        },
+        "children": [
+          {
+            "id": "calherogrid",
+            "kind": "grid",
+            "name": "Caliber Hero Columns",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "columns": [{ "fr": 1.05 }, { "fr": 0.95 }],
+                "gap": 52
+              },
+              "tablet": { "columns": [{ "fr": 1 }], "gap": 36 },
+              "phone": { "columns": [{ "fr": 1 }], "gap": 28 }
+            },
+            "children": [
+              {
+                "id": "calherocopy",
+                "kind": "column",
+                "name": "Caliber Hero Text",
+                "style": { "base": { "justify": "center", "align": "start", "gap": 22 } },
+                "children": [
+                  {
+                    "id": "calh1",
+                    "kind": "text",
+                    "name": "Caliber Heading",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [{ "text": "Mechanical Architecture & Finishing" }]
+                    },
+                    "style": {
+                      "base": {
+                        "fluidSize": { "min": 42, "max": 68 },
+                        "lineHeight": 1.0,
+                        "balance": true,
+                        "unitHover": { "yPx": -4, "color": "brand" }
+                      },
+                      "phone": { "size": 38 }
+                    },
+                    "motion": {
+                      "trigger": "load",
+                      "steps": [
+                        {
+                          "target": "words",
+                          "from": { "opacity": 0, "yPx": 16, "blur": 12 },
+                          "to": { "opacity": 1, "yPx": 0, "blur": 0 },
+                          "durationMs": 740,
+                          "staggerMs": 80,
+                          "ease": "expo-out"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "callead",
+                    "kind": "text",
+                    "name": "Caliber Intro",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        {
+                          "text": "Every KURO movement is conceived from a blank drafting plate in Geneva and finished by hand without stamping or chemical brightening. Scroll below to inspect our torque train and comparative tolerances."
+                        }
+                      ]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 50, "unit": "ch" } } }
+                  },
+                  {
+                    "id": "calpulsebar",
+                    "kind": "row",
+                    "name": "Tourbillon Harmonic Row",
+                    "style": { "base": { "align": "center", "gap": 14 } },
+                    "children": [
+                      {
+                        "id": "calbeat",
+                        "kind": "box",
+                        "name": "Harmonic Beat Indicator",
+                        "style": {
+                          "base": {
+                            "width": { "n": 10, "unit": "px" },
+                            "height": { "n": 10, "unit": "px" },
+                            "radius": 99,
+                            "bg": "brand",
+                            "pulse": { "kind": "beat", "ms": 1200 }
+                          }
+                        }
+                      },
+                      {
+                        "id": "calbeattxt",
+                        "kind": "text",
+                        "name": "Harmonic Text",
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "THREE IN-HOUSE CALIBRES · K-01 · K-02T · K-03R" }] },
+                        "style": { "base": { "size": 11, "color": "brand", "letterSpacing": 0.14 } }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "calschematicbox",
+                "kind": "box",
+                "name": "Gear Train Schematic Box",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "void" },
+                    "border": { "width": 1, "color": { "style": "caseedge" } },
+                    "radius": 2,
+                    "padding": 24
+                  }
+                },
+                "children": [
+                  {
+                    "id": "calgears",
+                    "kind": "shape",
+                    "name": "Calibre Gear Train Schematic",
+                    "props": {
+                      "label": "Interlocking mechanical gear train from twin barrels through center, third, fourth, and escape wheels",
+                      "geometry": { "type": "scene", "view": [480, 320] },
+                      "fill": "none",
+                      "marks": [
+                        { "circle": [118, 158, 72], "fill": { "style": "goldfaint" }, "stroke": { "color": "brand", "width": 1.5 } },
+                        { "line": [118, 80, 118, 86], "stroke": { "color": "brand", "width": 1.6 }, "repeat": { "count": 24, "rotate": [15, 118, 158] } },
+                        { "circle": [242, 132, 52], "fill": { "style": "obsidian" }, "stroke": { "color": { "style": "silver" }, "width": 1.4 } },
+                        { "line": [242, 74, 242, 80], "stroke": { "color": { "style": "silver" }, "width": 1.3 }, "repeat": { "count": 18, "rotate": [20, 242, 132] } },
+                        { "circle": [242, 132, 6], "fill": { "style": "ruby" } },
+                        { "circle": [346, 178, 42], "fill": { "style": "obsidian" }, "stroke": { "color": "brand", "width": 1.4 } },
+                        { "line": [346, 130, 346, 136], "stroke": { "color": "brand", "width": 1.2 }, "repeat": { "count": 16, "rotate": [22.5, 346, 178] } },
+                        { "circle": [346, 178, 5], "fill": { "style": "ruby" } },
+                        { "circle": [416, 128, 28], "fill": { "style": "void" }, "stroke": { "color": { "style": "blued" }, "width": 1.4 } },
+                        { "circle": [416, 128, 4], "fill": { "style": "ruby" } },
+                        { "line": [118, 158, 242, 132], "stroke": { "color": { "style": "golddim" }, "width": 0.8, "dash": [3, 3] } },
+                        { "line": [242, 132, 346, 178], "stroke": { "color": { "style": "golddim" }, "width": 0.8, "dash": [3, 3] } },
+                        { "line": [346, 178, 416, 128], "stroke": { "color": { "style": "golddim" }, "width": 0.8, "dash": [3, 3] } },
+                        { "label": "BARREL", "at": [118, 256], "anchor": "middle", "size": 9, "font": "up:ibm-plex-mono", "fill": "brand" },
+                        { "label": "CENTER", "at": [242, 256], "anchor": "middle", "size": 9, "font": "up:ibm-plex-mono", "fill": { "style": "stone" } },
+                        { "label": "FOURTH", "at": [346, 256], "anchor": "middle", "size": 9, "font": "up:ibm-plex-mono", "fill": { "style": "stone" } },
+                        { "label": "ESCAPE", "at": [416, 256], "anchor": "middle", "size": 9, "font": "up:ibm-plex-mono", "fill": "brand" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "follow": { "x": -10, "y": -6, "lag": 0.25 }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "scrollsec",
+        "kind": "column",
+        "name": "Pinned Scroll Escapement Scene",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "chamber" },
+            "padding": [80, 32, 80, 32],
+            "align": "center",
+            "border": {
+              "width": 1,
+              "color": { "style": "caseedge" },
+              "sides": ["bottom"]
+            }
+          },
+          "tablet": { "padding": [64, 32, 64, 32] },
+          "phone": { "padding": [48, 20, 48, 20] }
+        },
+        "motion": {
+          "trigger": "scroll",
+          "pinPx": 480,
+          "steps": [
+            {
+              "target": { "id": "scrolldial" },
+              "from": { "rotateDeg": 0 },
+              "to": { "rotateDeg": 180 },
+              "durationMs": 1000,
+              "ease": "linear"
+            },
+            {
+              "target": { "id": "scrollpath", "part": "path" },
+              "from": { "draw": 0 },
+              "to": { "draw": 1 },
+              "durationMs": 1000,
+              "ease": "linear"
+            }
+          ]
+        },
+        "children": [
+          {
+            "id": "scrollcard",
+            "kind": "grid",
+            "name": "Scroll Kinematics Stage",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "columns": [{ "fr": 0.95 }, { "fr": 1.05 }],
+                "gap": 52,
+                "bg": { "style": "obsidian" },
+                "border": { "width": 1, "color": { "style": "caseedge" } },
+                "padding": 40
+              },
+              "tablet": { "columns": [{ "fr": 1 }], "padding": 28, "gap": 32 },
+              "phone": { "columns": [{ "fr": 1 }], "padding": 22, "gap": 24 }
+            },
+            "children": [
+              {
+                "id": "scrollvisual",
+                "kind": "box",
+                "name": "Scroll Driven Balance Stage",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "aspect": 1,
+                    "maxWidth": { "n": 360, "unit": "px" },
+                    "place": "center",
+                    "bg": { "style": "void" },
+                    "border": { "width": 1, "color": { "style": "caseedge" } },
+                    "radius": 2
+                  }
+                },
+                "children": [
+                  {
+                    "id": "scrolldial",
+                    "kind": "shape",
+                    "name": "Scroll-Scrubbed Tourbillon Cage",
+                    "props": {
+                      "label": "Scroll-scrubbed titanium tourbillon carriage rotating 180 degrees",
+                      "geometry": { "type": "scene", "view": [360, 360] },
+                      "fill": "none",
+                      "marks": [
+                        { "circle": [180, 180, 140], "fill": "none", "stroke": { "color": { "style": "golddim" }, "width": 1 } },
+                        { "line": [180, 42, 180, 52], "stroke": { "color": "brand", "width": 1.2 }, "repeat": { "count": 36, "rotate": 10 } },
+                        { "circle": [180, 180, 102], "fill": "none", "stroke": { "color": "brand", "width": 2.2 } },
+                        { "line": [180, 180, 180, 78], "stroke": { "color": { "style": "silver" }, "width": 2.4 }, "repeat": { "count": 3, "rotate": 120 } },
+                        { "circle": [180, 180, 46], "fill": "none", "stroke": { "color": { "style": "blued" }, "width": 1.4 } },
+                        { "circle": [180, 180, 12], "fill": "brand" },
+                        { "circle": [180, 180, 6], "fill": { "style": "ruby" } }
+                      ]
+                    },
+                    "style": { "base": { "width": "fill" } }
+                  },
+                  {
+                    "id": "scrollpath",
+                    "kind": "shape",
+                    "name": "Scroll Drawn Energy Arc",
+                    "placement": { "mode": "front", "x": 0, "y": 0 },
+                    "props": {
+                      "geometry": {
+                        "type": "path",
+                        "view": [360, 360],
+                        "d": "M 180 24 A 156 156 0 1 1 24 180"
+                      },
+                      "fill": "none",
+                      "stroke": { "color": "brand", "width": 2.5 }
+                    },
+                    "style": { "base": { "width": "fill", "height": "fill" } }
+                  }
+                ]
+              },
+              {
+                "id": "scrollcopy",
+                "kind": "column",
+                "name": "Scroll Story Narrative",
+                "style": { "base": { "justify": "center", "gap": 20 } },
+                "children": [
+                  {
+                    "id": "scrollh2",
+                    "kind": "text",
+                    "name": "Constant Force Heading",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Constant-Force Remontoir Kinematics" }] },
+                    "style": { "base": { "balance": true }, "phone": { "size": 32 } }
+                  },
+                  {
+                    "id": "scrollp1",
+                    "kind": "text",
+                    "name": "Remontoir Description",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "As a mainspring unwinds across four days, torque delivered to the escapement normally falls by thirty percent. Calibre K-03R isolates the balance wheel behind a one-second spring remontoir, releasing identical energy impulses from hour one to hour ninety-six."
+                        }
+                      ]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 52, "unit": "ch" } } }
+                  },
+                  {
+                    "id": "scrollspec",
+                    "kind": "text",
+                    "name": "Kinematic Summary",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SCROLL TO SCRUB 180° CARRIAGE ROTATION · 0.29 G TITANIUM CAGE" }] },
+                    "style": { "base": { "size": 11, "color": "brand", "letterSpacing": 0.14 } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "chartsec",
+        "kind": "column",
+        "name": "Isochronism Measurement Section",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "obsidian" },
+            "padding": [88, 32, 88, 32],
+            "align": "center",
+            "border": {
+              "width": 1,
+              "color": { "style": "caseedge" },
+              "sides": ["bottom"]
+            }
+          },
+          "tablet": { "padding": [64, 32, 64, 32] },
+          "phone": { "padding": [48, 20, 48, 20] }
+        },
+        "children": [
+          {
+            "id": "chartgrid",
+            "kind": "grid",
+            "name": "Chronometry Curve Grid",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "columns": [{ "fr": 1.1 }, { "fr": 0.9 }],
+                "gap": 48
+              },
+              "tablet": { "columns": [{ "fr": 1 }], "gap": 32 },
+              "phone": { "columns": [{ "fr": 1 }], "gap": 24 }
+            },
+            "children": [
+              {
+                "id": "chartbox",
+                "kind": "box",
+                "name": "Amplitude Chart Frame",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "chamber" },
+                    "border": { "width": 1, "color": { "style": "caseedge" } },
+                    "radius": 2,
+                    "padding": 24
+                  }
+                },
+                "children": [
+                  {
+                    "id": "isochart",
+                    "kind": "shape",
+                    "name": "72-Hour Cumulative Chronometric Drift",
+                    "props": {
+                      "label": "Line chart comparing 72-hour cumulative rate drift in seconds for Calibre K-03R Remontoir versus standard single barrel",
+                      "geometry": {
+                        "type": "chart",
+                        "chart": "line",
+                        "view": [500, 280],
+                        "grid": true,
+                        "legend": true,
+                        "labels": ["0h", "12h", "24h", "36h", "48h", "60h", "72h"],
+                        "series": [
+                          { "name": "K-03R Remontoir (s)", "values": [0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2], "color": "brand" },
+                          { "name": "Single Barrel Ref. (s)", "values": [0, 0.9, 2.1, 3.6, 5.4, 7.8, 10.6], "color": { "style": "silver" } }
+                        ]
+                      }
+                    },
+                    "style": { "base": { "width": "fill" } }
+                  }
+                ]
+              },
+              {
+                "id": "chartcopy",
+                "kind": "column",
+                "name": "Amplitude Commentary",
+                "style": { "base": { "justify": "center", "gap": 18 } },
+                "children": [
+                  {
+                    "id": "charth2",
+                    "kind": "text",
+                    "name": "Amplitude Heading",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Measured 72-Hour Chronometric Drift" }] },
+                    "style": { "base": { "balance": true }, "phone": { "size": 32 } }
+                  },
+                  {
+                    "id": "chartp",
+                    "kind": "text",
+                    "name": "Amplitude Explanation",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "Every uncased calibre is logged across six positions and three temperatures (8°C, 23°C, 38°C) before casing. Our constant-force remontoir holds cumulative deviation under 1.2 seconds across seventy-two hours."
+                        }
+                      ]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 48, "unit": "ch" } } }
+                  },
+                  {
+                    "id": "charttag",
+                    "kind": "text",
+                    "name": "Testing Standard",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "GENEVA OBSERVATORY BENCH · 432 HOURS LOGGED PER SERIAL" }] },
+                    "style": { "base": { "size": 11, "color": "brand", "letterSpacing": 0.14 } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tablesec",
+        "kind": "column",
+        "name": "Caliber Specifications Table Section",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "chamber" },
+            "padding": [88, 32, 88, 32],
+            "align": "center",
+            "border": {
+              "width": 1,
+              "color": { "style": "caseedge" },
+              "sides": ["bottom"]
+            }
+          },
+          "tablet": { "padding": [64, 32, 64, 32] },
+          "phone": { "padding": [48, 20, 48, 20] }
+        },
+        "children": [
+          {
+            "id": "tableinner",
+            "kind": "column",
+            "name": "Specifications Container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 32
+              }
+            },
+            "children": [
+              {
+                "id": "tableh2",
+                "kind": "text",
+                "name": "Specs Table Title",
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Calibre Technical Ledger" }] },
+                "style": { "base": { "balance": true }, "phone": { "size": 30 } }
+              },
+              {
+                "id": "tablescroll",
+                "kind": "box",
+                "name": "Responsive Table Wrapper",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "overflow": "scroll-x",
+                    "bg": { "style": "obsidian" },
+                    "border": { "width": 1, "color": { "style": "caseedge" } },
+                    "radius": 2
+                  }
+                },
+                "children": [
+                  {
+                    "id": "caltable",
+                    "kind": "table",
+                    "name": "Caliber Comparison Table",
+                    "props": { "header": true },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "minWidth": { "n": 640, "unit": "px" },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "color": { "style": "stone" }
+                      },
+                      "phone": {
+                        "size": 11
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "trhead",
+                        "kind": "table-row",
+                        "name": "Table Header Row",
+                        "style": { "base": { "bg": { "style": "graphite" }, "borderBottom": { "width": 1, "color": { "style": "golddim" } } } },
+                        "children": [
+                          { "id": "th1", "kind": "table-cell", "name": "Header Parameter", "style": { "base": { "padding": [16, 20, 16, 20], "textAlign": "start", "color": "brand", "upper": true, "letterSpacing": 0.12 }, "phone": { "padding": [10, 6, 10, 6], "letterSpacing": 0.04 } }, "children": [{ "id": "th1t", "kind": "text", "name": "Parameter Label", "props": { "level": "span", "runs": [{ "text": "Spec" }] } }] },
+                          { "id": "th2", "kind": "table-cell", "name": "Header K-01", "style": { "base": { "padding": [16, 20, 16, 20], "textAlign": "start", "color": "ink", "upper": true, "letterSpacing": 0.12 }, "phone": { "padding": [10, 6, 10, 6], "letterSpacing": 0.04 } }, "children": [{ "id": "th2t", "kind": "text", "name": "K-01 Header", "props": { "level": "span", "runs": [{ "text": "K-01" }] } }] },
+                          { "id": "th3", "kind": "table-cell", "name": "Header K-02T", "style": { "base": { "padding": [16, 20, 16, 20], "textAlign": "start", "color": "ink", "upper": true, "letterSpacing": 0.12 }, "phone": { "padding": [10, 6, 10, 6], "letterSpacing": 0.04 } }, "children": [{ "id": "th3t", "kind": "text", "name": "K-02T Header", "props": { "level": "span", "runs": [{ "text": "K-02T" }] } }] },
+                          { "id": "th4", "kind": "table-cell", "name": "Header K-03R", "style": { "base": { "padding": [16, 20, 16, 20], "textAlign": "start", "color": "ink", "upper": true, "letterSpacing": 0.12 }, "phone": { "padding": [10, 6, 10, 6], "letterSpacing": 0.04 } }, "children": [{ "id": "th4t", "kind": "text", "name": "K-03R Header", "props": { "level": "span", "runs": [{ "text": "K-03R" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "tr1",
+                        "kind": "table-row",
+                        "name": "Dimensions Row",
+                        "style": { "base": { "borderBottom": { "width": 1, "color": { "style": "caseedge" } } } },
+                        "children": [
+                          { "id": "tr1c1", "kind": "table-cell", "name": "Dimensions Key", "style": { "base": { "padding": [15, 20, 15, 20], "color": "ink" }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr1t1", "kind": "text", "name": "Dim Label", "props": { "level": "span", "runs": [{ "text": "Size" }] } }] },
+                          { "id": "tr1c2", "kind": "table-cell", "name": "K-01 Dim", "style": { "base": { "padding": [15, 20, 15, 20] }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr1t2", "kind": "text", "name": "K-01 Dim Val", "props": { "level": "span", "runs": [{ "text": "31.6 × 3.6 mm" }] } }] },
+                          { "id": "tr1c3", "kind": "table-cell", "name": "K-02T Dim", "style": { "base": { "padding": [15, 20, 15, 20] }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr1t3", "kind": "text", "name": "K-02T Dim Val", "props": { "level": "span", "runs": [{ "text": "32.8 × 5.1 mm" }] } }] },
+                          { "id": "tr1c4", "kind": "table-cell", "name": "K-03R Dim", "style": { "base": { "padding": [15, 20, 15, 20] }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr1t4", "kind": "text", "name": "K-03R Dim Val", "props": { "level": "span", "runs": [{ "text": "32.0 × 4.4 mm" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "tr2",
+                        "kind": "table-row",
+                        "name": "Components Row",
+                        "style": { "base": { "borderBottom": { "width": 1, "color": { "style": "caseedge" } } } },
+                        "children": [
+                          { "id": "tr2c1", "kind": "table-cell", "name": "Parts Key", "style": { "base": { "padding": [15, 20, 15, 20], "color": "ink" }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr2t1", "kind": "text", "name": "Parts Label", "props": { "level": "span", "runs": [{ "text": "Parts" }] } }] },
+                          { "id": "tr2c2", "kind": "table-cell", "name": "K-01 Parts", "style": { "base": { "padding": [15, 20, 15, 20] }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr2t2", "kind": "text", "name": "K-01 Parts Val", "props": { "level": "span", "runs": [{ "text": "248 / 31 J" }] } }] },
+                          { "id": "tr2c3", "kind": "table-cell", "name": "K-02T Parts", "style": { "base": { "padding": [15, 20, 15, 20] }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr2t3", "kind": "text", "name": "K-02T Parts Val", "props": { "level": "span", "runs": [{ "text": "312 / 37 J" }] } }] },
+                          { "id": "tr2c4", "kind": "table-cell", "name": "K-03R Parts", "style": { "base": { "padding": [15, 20, 15, 20] }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr2t4", "kind": "text", "name": "K-03R Parts Val", "props": { "level": "span", "runs": [{ "text": "286 / 35 J" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "tr3",
+                        "kind": "table-row",
+                        "name": "Frequency Row",
+                        "style": { "base": { "borderBottom": { "width": 1, "color": { "style": "caseedge" } } } },
+                        "children": [
+                          { "id": "tr3c1", "kind": "table-cell", "name": "Freq Key", "style": { "base": { "padding": [15, 20, 15, 20], "color": "ink" }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr3t1", "kind": "text", "name": "Freq Label", "props": { "level": "span", "runs": [{ "text": "Rate" }] } }] },
+                          { "id": "tr3c2", "kind": "table-cell", "name": "K-01 Freq", "style": { "base": { "padding": [15, 20, 15, 20] }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr3t2", "kind": "text", "name": "K-01 Freq Val", "props": { "level": "span", "runs": [{ "text": "21,600 vph" }] } }] },
+                          { "id": "tr3c3", "kind": "table-cell", "name": "K-02T Freq", "style": { "base": { "padding": [15, 20, 15, 20] }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr3t3", "kind": "text", "name": "K-02T Freq Val", "props": { "level": "span", "runs": [{ "text": "18,000 vph" }] } }] },
+                          { "id": "tr3c4", "kind": "table-cell", "name": "K-03R Freq", "style": { "base": { "padding": [15, 20, 15, 20] }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr3t4", "kind": "text", "name": "K-03R Freq Val", "props": { "level": "span", "runs": [{ "text": "21,600 vph" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "tr4",
+                        "kind": "table-row",
+                        "name": "Reserve Row",
+                        "style": { "base": { "borderBottom": { "width": 1, "color": { "style": "caseedge" } } } },
+                        "children": [
+                          { "id": "tr4c1", "kind": "table-cell", "name": "Reserve Key", "style": { "base": { "padding": [15, 20, 15, 20], "color": "ink" }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr4t1", "kind": "text", "name": "Reserve Label", "props": { "level": "span", "runs": [{ "text": "Reserve" }] } }] },
+                          { "id": "tr4c2", "kind": "table-cell", "name": "K-01 Reserve", "style": { "base": { "padding": [15, 20, 15, 20], "color": "brand" }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr4t2", "kind": "text", "name": "K-01 Res Val", "props": { "level": "span", "runs": [{ "text": "72 Hours" }] } }] },
+                          { "id": "tr4c3", "kind": "table-cell", "name": "K-02T Reserve", "style": { "base": { "padding": [15, 20, 15, 20], "color": "brand" }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr4t3", "kind": "text", "name": "K-02T Res Val", "props": { "level": "span", "runs": [{ "text": "80 Hours" }] } }] },
+                          { "id": "tr4c4", "kind": "table-cell", "name": "K-03R Reserve", "style": { "base": { "padding": [15, 20, 15, 20], "color": "brand" }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr4t4", "kind": "text", "name": "K-03R Res Val", "props": { "level": "span", "runs": [{ "text": "96 Hours" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "tr5",
+                        "kind": "table-row",
+                        "name": "Plate Material Row",
+                        "children": [
+                          { "id": "tr5c1", "kind": "table-cell", "name": "Plate Key", "style": { "base": { "padding": [15, 20, 15, 20], "color": "ink" }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr5t1", "kind": "text", "name": "Plate Label", "props": { "level": "span", "runs": [{ "text": "Bridges" }] } }] },
+                          { "id": "tr5c2", "kind": "table-cell", "name": "K-01 Plate", "style": { "base": { "padding": [15, 20, 15, 20] }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr5t2", "kind": "text", "name": "K-01 Plate Val", "props": { "level": "span", "runs": [{ "text": "Maillechort" }] } }] },
+                          { "id": "tr5c3", "kind": "table-cell", "name": "K-02T Plate", "style": { "base": { "padding": [15, 20, 15, 20] }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr5t3", "kind": "text", "name": "K-02T Plate Val", "props": { "level": "span", "runs": [{ "text": "Shakudō" }] } }] },
+                          { "id": "tr5c4", "kind": "table-cell", "name": "K-03R Plate", "style": { "base": { "padding": [15, 20, 15, 20] }, "phone": { "padding": [10, 6, 10, 6] } }, "children": [{ "id": "tr5t4", "kind": "text", "name": "K-03R Plate Val", "props": { "level": "span", "runs": [{ "text": "NiAg Frost" }] } }] }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "glosssec",
+        "kind": "column",
+        "name": "Horological Finishing Notes",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "obsidian" },
+            "padding": [88, 32, 88, 32],
+            "align": "center"
+          },
+          "tablet": { "padding": [64, 32, 64, 32] },
+          "phone": { "padding": [48, 20, 48, 20] }
+        },
+        "children": [
+          {
+            "id": "glossgrid",
+            "kind": "grid",
+            "name": "Glossary Layout",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "columns": [{ "fr": 0.75 }, { "fr": 1.25 }],
+                "gap": 48
+              },
+              "tablet": { "columns": [{ "fr": 1 }], "gap": 32 },
+              "phone": { "columns": [{ "fr": 1 }], "gap": 24 }
+            },
+            "children": [
+              {
+                "id": "glossintro",
+                "kind": "column",
+                "name": "Glossary Intro",
+                "style": { "base": { "gap": 16 } },
+                "children": [
+                  {
+                    "id": "glossh2",
+                    "kind": "text",
+                    "name": "Glossary Heading",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Atelier Hand Finishing" }] },
+                    "style": { "base": { "balance": true, "size": 36 }, "phone": { "size": 30 } }
+                  },
+                  {
+                    "id": "glossp",
+                    "kind": "text",
+                    "name": "Glossary Lead",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        { "text": "Every hidden surface beneath the dial receives the same hand decoration as the exhibition bridges visible through the sapphire back." }
+                      ]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 40, "unit": "ch" } } }
+                  }
+                ]
+              },
+              {
+                "id": "glosslist",
+                "kind": "column",
+                "name": "Finishing Disclosures",
+                "props": { "divide": true },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "border": { "width": 1, "color": { "style": "caseedge" }, "sides": ["top", "bottom"] }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "det1",
+                    "kind": "details",
+                    "name": "Black Polishing Disclosure",
+                    "props": {
+                      "summary": "Spéculaire Black Polishing on Steel Bridges",
+                      "marker": "plus",
+                      "markerMs": 220,
+                      "open": true
+                    },
+                    "style": {
+                      "base": {
+                        "padding": [20, 0, 20, 0],
+                        "font": "up:cormorant-garamond",
+                        "size": 24,
+                        "color": "ink"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "det1p",
+                        "kind": "text",
+                        "name": "Black Polishing Copy",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "Hardened steel tourbillon bridges and regulator caps are lapped by hand on zinc and tin plates charged with sub-micron diamantine paste until incident light reflects in a single plane, appearing pitch black from oblique angles." }
+                          ]
+                        },
+                        "style": { "base": { "padding": [12, 0, 4, 0], "maxWidth": { "n": 58, "unit": "ch" } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "det2",
+                    "kind": "details",
+                    "name": "Maillechort Disclosure",
+                    "props": {
+                      "summary": "Untreated German Silver Patination",
+                      "marker": "plus",
+                      "markerMs": 220
+                    },
+                    "style": {
+                      "base": {
+                        "padding": [20, 0, 20, 0],
+                        "font": "up:cormorant-garamond",
+                        "size": 24,
+                        "color": "ink"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "det2p",
+                        "kind": "text",
+                        "name": "Maillechort Copy",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "Unlike rhodium-plated brass, our copper-nickel-zinc bridges are left bare after graining. Over five to ten years the alloy develops a faint golden warmth unique to the movement's microclimate." }
+                          ]
+                        },
+                        "style": { "base": { "padding": [12, 0, 4, 0], "maxWidth": { "n": 58, "unit": "ch" } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "det3",
+                    "kind": "details",
+                    "name": "Urushi Aging Disclosure",
+                    "props": {
+                      "summary": "Natural Polymerization of Kyoto Kuro-Urushi",
+                      "marker": "plus",
+                      "markerMs": 220
+                    },
+                    "style": {
+                      "base": {
+                        "padding": [20, 0, 20, 0],
+                        "font": "up:cormorant-garamond",
+                        "size": 24,
+                        "color": "ink"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "det3p",
+                        "kind": "text",
+                        "name": "Urushi Aging Copy",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "True urushi does not dry by evaporation; it polymerizes enzymatically in warm humidity, producing an optically deep obsidian lacquer impervious to solvents and ultraviolet fading across centuries." }
+                          ]
+                        },
+                        "style": { "base": { "padding": [12, 0, 4, 0], "maxWidth": { "n": 58, "unit": "ch" } } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

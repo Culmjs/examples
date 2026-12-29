@@ -1,0 +1,534 @@
+// Propose page: Telescope time proposal form with date, select, radio, checkbox, number + color-scheme: dark chrome
+{
+  "$schema": "../culm.schema.json",
+  "id": "propose",
+  "title": "Propose Observation Time — Kepler Array",
+  "navLabel": "Propose",
+  "slug": "/propose",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "proproot",
+    "kind": "column",
+    "name": "Propose Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "padding": [48, 24, 72, 24],
+        "align": "center",
+        "gap": 36
+      },
+      "phone": {
+        "padding": [32, 16, 48, 16],
+        "gap": 24
+      }
+    },
+    "children": [
+      {
+        "id": "prophead",
+        "kind": "column",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 12
+          }
+        },
+        "children": [
+          {
+            "id": "propeye",
+            "kind": "text",
+            "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CYCLE 14 TIME ALLOCATION COMMITTEE · 1,280 OPEN HOURS" }] }
+          },
+          {
+            "id": "proph1",
+            "kind": "text",
+            "required": true,
+            "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Propose Observation Time" }] },
+            "style": {
+              "base": { "balance": true },
+              "phone": { "size": 34 }
+            }
+          },
+          {
+            "id": "proplead",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "textStyle": "lead",
+              "runs": [
+                { "text": "Request phased-array observing hours for exoplanet transit confirmation, magnetospheric burst tracking, or citizen follow-up. All approved Cycle 14 datasets publish openly under CC-BY-4.0." }
+              ]
+            },
+            "style": { "base": { "maxWidth": { "n": 760, "unit": "px" } } }
+          }
+        ]
+      },
+      {
+        "id": "propgrid",
+        "kind": "grid",
+        "name": "Proposal Layout Grid",
+        "props": { "cols": 12, "tabletCols": 1, "phoneCols": 1 },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 28
+          }
+        },
+        "children": [
+          {
+            "id": "propinfo",
+            "kind": "column",
+            "name": "Allocation Guidelines",
+            "slot": { "cols": 4 },
+            "style": {
+              "base": {
+                "gap": 18
+              }
+            },
+            "children": [
+              {
+                "id": "infocard1",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line-hair" } },
+                    "radius": 4,
+                    "padding": [22, 22, 22, 22],
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  { "id": "ic1e", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SCHEDULE WINDOWS" }] } },
+                  { "id": "ic1h", "kind": "text", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Cycle 14 Cadence" }] }, "style": { "base": { "balance": true } } },
+                  { "id": "ic1b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Observing blocks run 2026-12-15 through 2027-12-31. Minimum integration is 2.0 hours; maximum continuous track per target is 120.0 hours in 0.5-hour increments." }] } }
+                ]
+              },
+              {
+                "id": "infocard2",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line-amber" } },
+                    "radius": 4,
+                    "padding": [22, 22, 22, 22],
+                    "gap": 10
+                  }
+                },
+                "children": [
+                  { "id": "ic2e", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "ATMOSPHERIC CRITERIA" }] }, "style": { "base": { "color": { "style": "amber" } } } },
+                  { "id": "ic2b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Ka-Band (32 GHz) tracks trigger dynamically when Chajnantor PWV drops below 1.0 mm. L- and X-Band tracks execute in all non-storm weather." }] } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "propformwrap",
+            "kind": "column",
+            "name": "Proposal Form Column",
+            "slot": { "cols": 8 },
+            "style": {
+              "base": {
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "propform",
+                "kind": "form",
+                "name": "Cycle 14 Proposal Form",
+                "props": {
+                  "formId": "Cycle14Allocation"
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "direction": "column",
+                    "gap": 18,
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line-hair" } },
+                    "radius": 4,
+                    "padding": [28, 28, 28, 28]
+                  },
+                  "phone": {
+                    "padding": [20, 16, 20, 16]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "pfh2",
+                    "kind": "text",
+                    "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Cycle 14 Allocation Request" }] },
+                    "style": { "base": { "balance": true } }
+                  },
+                  {
+                    "id": "pfrow1",
+                    "kind": "grid",
+                    "props": { "cols": 2, "tabletCols": 2, "phoneCols": 1 },
+                    "style": { "base": { "width": "fill", "gap": 16 } },
+                    "children": [
+                      {
+                        "id": "fpi",
+                        "kind": "field",
+                        "name": "Principal Investigator",
+                        "props": {
+                          "name": "name",
+                          "input": "text",
+                          "label": "Principal Investigator",
+                          "placeholder": "Dr. Elena Morales",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "color": { "style": "ink" },
+                            "input": {
+                              "bg": { "style": "surface-raised" },
+                              "color": { "style": "ink" },
+                              "border": { "style": "line-hair" },
+                              "radius": 4
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "femail",
+                        "kind": "field",
+                        "name": "Institutional Email",
+                        "props": {
+                          "name": "email",
+                          "input": "email",
+                          "label": "Institutional Email",
+                          "placeholder": "emorales@observatory.example",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "color": { "style": "ink" },
+                            "input": {
+                              "bg": { "style": "surface-raised" },
+                              "color": { "style": "ink" },
+                              "border": { "style": "line-hair" },
+                              "radius": 4
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "pfrow2",
+                    "kind": "grid",
+                    "props": { "cols": 3, "tabletCols": 2, "phoneCols": 1 },
+                    "style": { "base": { "width": "fill", "gap": 16 } },
+                    "children": [
+                      {
+                        "id": "fdate",
+                        "kind": "field",
+                        "name": "Observing Window Start",
+                        "props": {
+                          "name": "name",
+                          "input": "date",
+                          "label": "Window Start (UTC)",
+                          "min": "2026-12-15",
+                          "max": "2027-12-31",
+                          "step": 1,
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "color": { "style": "ink" },
+                            "input": {
+                              "bg": { "style": "surface-raised" },
+                              "color": { "style": "ink" },
+                              "border": { "style": "line-hair" },
+                              "radius": 4
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fband",
+                        "kind": "field",
+                        "name": "Receiver Band",
+                        "props": {
+                          "name": "name",
+                          "input": "select",
+                          "label": "Receiver Band",
+                          "placeholder": "Select band...",
+                          "required": true,
+                          "options": [
+                            { "value": "l-band", "label": "L-Band (1.42 GHz · H-I / Bursts)" },
+                            { "value": "s-band", "label": "S-Band (3.00 GHz · Continuum)" },
+                            { "value": "x-band", "label": "X-Band (8.40 GHz · Astrometry)" },
+                            { "value": "ku-band", "label": "Ku-Band (15.0 GHz · Dual-Pol)" },
+                            { "value": "ka-band", "label": "Ka-Band (32.0 GHz · Dry Window)" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "color": { "style": "ink" },
+                            "input": {
+                              "bg": { "style": "surface-raised" },
+                              "color": { "style": "ink" },
+                              "border": { "style": "line-hair" },
+                              "radius": 4
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fhours",
+                        "kind": "field",
+                        "name": "Integration Hours",
+                        "props": {
+                          "name": "name",
+                          "input": "number",
+                          "label": "Integration (hours)",
+                          "placeholder": "12.5",
+                          "min": 2,
+                          "max": 120,
+                          "step": 0.5,
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "color": { "style": "ink" },
+                            "input": {
+                              "bg": { "style": "surface-raised" },
+                              "color": { "style": "ink" },
+                              "border": { "style": "line-hair" },
+                              "radius": 4
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "farray",
+                    "kind": "field",
+                    "name": "Array Configuration",
+                    "props": {
+                      "name": "subject",
+                      "input": "radio",
+                      "label": "Array Baseline Configuration",
+                      "required": true,
+                      "options": [
+                        { "value": "compact-1km", "label": "Compact Core (1.1 km — High surface brightness)" },
+                        { "value": "medium-4km", "label": "Standard Spiral (4.2 km — Transit survey default)" },
+                        { "value": "extended-12km", "label": "Extended Arm (12.0 km — Crowded galactic fields)" },
+                        { "value": "vlbi-16km", "label": "Full Chajnantor VLBI (16.4 km — Sub-arcsec astrometry)" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 500,
+                        "color": { "style": "ink" },
+                        "bg": { "style": "surface-raised" },
+                        "border": { "width": 1, "color": { "style": "line-hair" } },
+                        "radius": 4,
+                        "padding": [14, 16, 14, 16]
+                      }
+                    }
+                  },
+                  {
+                    "id": "fopen",
+                    "kind": "field",
+                    "name": "Open Archive Consent",
+                    "props": {
+                      "name": "message",
+                      "input": "checkbox",
+                      "label": "Publish FITS cubes and lightcurves openly under CC-BY-4.0 (no embargo).",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:ibm-plex-sans",
+                        "size": 14,
+                        "color": { "style": "ink-soft" },
+                        "bg": { "style": "surface-raised" },
+                        "border": { "width": 1, "color": { "style": "line-hair" } },
+                        "radius": 4,
+                        "padding": [12, 14, 12, 14]
+                      }
+                    }
+                  },
+                  {
+                    "id": "pfsubmit",
+                    "kind": "button",
+                    "name": "Submit Proposal",
+                    "props": {
+                      "label": "Submit Cycle 14 Proposal"
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 13,
+                        "weight": 700,
+                        "color": { "style": "on-cyan" },
+                        "bg": { "style": "cyan" },
+                        "padding": [12, 22, 12, 22],
+                        "cursor": "pointer"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "tooform",
+                "kind": "form",
+                "name": "Rapid Target-of-Opportunity Form",
+                "props": {
+                  "formId": "RapidToOAlert"
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "direction": "column",
+                    "gap": 16,
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line-hair" } },
+                    "radius": 4,
+                    "padding": [24, 28, 24, 28]
+                  },
+                  "phone": {
+                    "padding": [20, 16, 20, 16]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "tooh2",
+                    "kind": "text",
+                    "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Target-of-Opportunity Trigger Memo" }] },
+                    "style": { "base": { "balance": true } }
+                  },
+                  {
+                    "id": "toorow",
+                    "kind": "grid",
+                    "props": { "cols": 2, "tabletCols": 2, "phoneCols": 1 },
+                    "style": { "base": { "width": "fill", "gap": 16 } },
+                    "children": [
+                      {
+                        "id": "tootarget",
+                        "kind": "field",
+                        "props": {
+                          "name": "subject",
+                          "input": "text",
+                          "label": "Target ID & Coordinates (J2000)",
+                          "placeholder": "KPL-881d · 18h44m12s +44d11m02s",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "color": { "style": "ink" },
+                            "input": {
+                              "bg": { "style": "surface-raised" },
+                              "color": { "style": "ink" },
+                              "border": { "style": "line-hair" },
+                              "radius": 4
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "tooemail",
+                        "kind": "field",
+                        "props": {
+                          "name": "email",
+                          "input": "email",
+                          "label": "24-Hour Trigger Contact Email",
+                          "placeholder": "trigger@observatory.example",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "color": { "style": "ink" },
+                            "input": {
+                              "bg": { "style": "surface-raised" },
+                              "color": { "style": "ink" },
+                              "border": { "style": "line-hair" },
+                              "radius": 4
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "toomsg",
+                    "kind": "field",
+                    "props": {
+                      "name": "message",
+                      "label": "Ephemeris & Scientific Justification",
+                      "placeholder": "Transit midpoint UTC, expected flux dip (ppm), and dump cadence...",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "color": { "style": "ink" },
+                        "input": {
+                          "bg": { "style": "surface-raised" },
+                          "color": { "style": "ink" },
+                          "border": { "style": "line-hair" },
+                          "radius": 4
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "toosubmit",
+                    "kind": "button",
+                    "props": { "label": "Dispatch ToO Trigger" },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "color": { "style": "ink" },
+                        "bg": { "style": "surface-raised" },
+                        "border": { "width": 1, "color": { "style": "line-cyan" } },
+                        "padding": [10, 18, 10, 18],
+                        "cursor": "pointer"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

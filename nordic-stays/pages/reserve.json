@@ -1,0 +1,497 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "reserve",
+  "title": "Direct Cabin Reservation",
+  "navLabel": "Reserve",
+  "slug": "/reserve",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "calendar",
+  "root": {
+    "id": "resroot",
+    "kind": "column",
+    "name": "Reserve Page",
+    "state": [
+      { "name": "sauna", "values": "on-off", "initial": "off" },
+      { "name": "transfer", "values": "on-off", "initial": "on" },
+      { "name": "ferryslot", "values": ["afternoon", "evening"], "initial": "afternoon" },
+      { "name": "booking", "values": ["idle", "confirmed", "failed"], "initial": "idle" }
+    ],
+    "style": { "base": { "width": "fill", "align": "center" } },
+    "children": [
+      {
+        "id": "reshero",
+        "kind": "column",
+        "name": "Reserve Hero",
+        "props": { "as": "section" },
+        "style": {
+          "base": { "width": "fill", "align": "center", "padding": [48, 24, 36, 24], "bg": { "style": "mist" }, "border": { "width": 1, "color": "line", "sides": ["bottom"] } },
+          "phone": { "padding": [32, 16, 24, 16] }
+        },
+        "children": [
+          {
+            "id": "resheroin",
+            "kind": "column",
+            "name": "Reserve Hero Inner",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 12 } },
+            "children": [
+              { "id": "reseye", "kind": "text", "name": "Reserve Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "DIRECT RESERVATION · FLÅM DESK" }] } },
+              {
+                "id": "resh1",
+                "kind": "text",
+                "name": "Reserve Title",
+                "required": true,
+                "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Hold your days on the fjord." }] },
+                "style": { "base": { "balance": true }, "phone": { "size": 34 } }
+              },
+              {
+                "id": "reslead",
+                "kind": "text",
+                "name": "Reserve Lead",
+                "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Submit a direct reservation request to our Western Norway desk. Booking assistants may pre-fill your details, but final submission always waits for your click." }] },
+                "style": { "base": { "maxWidth": { "n": 700, "unit": "px" } } }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "resmain",
+        "kind": "column",
+        "name": "Reservation Content",
+        "props": { "as": "section" },
+        "style": { "base": { "width": "fill", "align": "center", "padding": [48, 24, 68, 24] }, "phone": { "padding": [28, 16, 44, 16] } },
+        "children": [
+          {
+            "id": "resgrid",
+            "kind": "grid",
+            "name": "Reservation Two-Column Grid",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 32 } },
+            "children": [
+              {
+                "id": "formcol",
+                "kind": "column",
+                "name": "Booking Form Column",
+                "style": { "base": { "gap": 20 } },
+                "children": [
+                  {
+                    "id": "bookingform",
+                    "kind": "form",
+                    "name": "Cabin Reservation Form",
+                    "tool": {
+                      "name": "reserve_cabin",
+                      "description": "Fill the Fjordline cabin reservation form with guest details, cabin slug, check-in date, nights, and guests. Waits for visitor confirmation before submitting.",
+                      "confirm": "visitor"
+                    },
+                    "live": {
+                      "source": "reserve",
+                      "load": "submit",
+                      "send": {
+                        "guestName": { "field": "guestname" },
+                        "guestEmail": { "field": "guestemail" },
+                        "cabin": { "field": "cabin" },
+                        "checkIn": { "field": "checkin" },
+                        "nights": { "field": "nights" },
+                        "guests": { "field": "guests" },
+                        "notes": { "field": "notes" }
+                      },
+                      "then": [
+                        { "store": "lastRef", "field": "confirmationCode" },
+                        { "show": "booking", "is": "confirmed" }
+                      ],
+                      "else": [{ "show": "booking", "is": "failed" }]
+                    },
+                    "style": { "base": { "surface": "card", "direction": "column", "gap": 16, "padding": [26, 26, 26, 26], "bg": "bg", "shadow": { "style": "card" } }, "phone": { "padding": [18, 16, 18, 16] } },
+                    "children": [
+                      { "id": "formh", "kind": "text", "name": "Form Heading", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Guest & Stay Details" }] } },
+                      {
+                        "id": "fguestname",
+                        "kind": "field",
+                        "name": "Guest Name Field",
+                        "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                        "props": { "key": "guestname", "name": "name", "input": "text", "label": "Full Name", "description": "Primary guest full name for the cabin reservation.", "placeholder": "Astrid Lindholm", "required": true }
+                      },
+                      {
+                        "id": "fguestemail",
+                        "kind": "field",
+                        "name": "Guest Email Field",
+                        "style": {
+                          "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } },
+                          "invalid": { "color": "#9B2C2C" }
+                        },
+                        "props": { "key": "guestemail", "name": "email", "input": "email", "label": "Email Address", "description": "Guest email address for confirmation code and fjord ferry schedule.", "placeholder": "astrid@nordic.example", "required": true }
+                      },
+                      {
+                        "id": "fcabin",
+                        "kind": "field",
+                        "name": "Cabin Choice Field",
+                        "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                        "props": {
+                          "key": "cabin",
+                          "input": "select",
+                          "label": "Architectural Cabin",
+                          "placeholder": "Select a cabin…",
+                          "description": "Cabin slug to book: skygge, varde, lyng, bre, mose, or nord.",
+                          "options": [
+                            { "value": "skygge", "label": "Skygge Pavilion · Sognefjord" },
+                            { "value": "varde", "label": "Varde Lookout · Aurland" },
+                            { "value": "lyng", "label": "Lyng Boathouse · Hardanger" },
+                            { "value": "bre", "label": "Bre Studio · Geiranger" },
+                            { "value": "mose", "label": "Mose Sanctuary · Nærøyfjord" },
+                            { "value": "nord", "label": "Nord Fjordhouse · Luster" }
+                          ],
+                          "required": true
+                        }
+                      },
+                      {
+                        "id": "stayrow",
+                        "kind": "row",
+                        "name": "Dates and Guests Row",
+                        "style": { "base": { "gap": 14, "wrap": true } },
+                        "children": [
+                          {
+                            "id": "fcheckin",
+                            "kind": "field",
+                            "name": "Check-In Date Field",
+                            "slot": { "grow": 1, "basis": { "n": 180, "unit": "px" } },
+                            "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                            "props": {
+                              "key": "checkin",
+                              "input": "date",
+                              "label": "Check-in Date",
+                              "description": "Preferred arrival date.",
+                              "min": "2026-01-01",
+                              "max": "2027-12-31",
+                              "required": true
+                            }
+                          },
+                          {
+                            "id": "fnights",
+                            "kind": "field",
+                            "name": "Nights Field",
+                            "slot": { "grow": 0, "basis": { "n": 100, "unit": "px" } },
+                            "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                            "props": {
+                              "key": "nights",
+                              "input": "number",
+                              "label": "Nights",
+                              "description": "Number of nights to stay (1 to 14).",
+                              "placeholder": "3",
+                              "min": 1,
+                              "max": 14,
+                              "step": 1,
+                              "required": true
+                            }
+                          },
+                          {
+                            "id": "fguests",
+                            "kind": "field",
+                            "name": "Guests Field",
+                            "slot": { "grow": 0, "basis": { "n": 100, "unit": "px" } },
+                            "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                            "props": {
+                              "key": "guests",
+                              "input": "number",
+                              "label": "Guests",
+                              "description": "Total number of guests (1 to 6).",
+                              "placeholder": "2",
+                              "min": 1,
+                              "max": 6,
+                              "step": 1,
+                              "required": true
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "fnotes",
+                        "kind": "field",
+                        "name": "Arrival Notes Field",
+                        "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                        "props": { "key": "notes", "name": "message", "label": "Arrival & Sauna Notes (optional)", "description": "Optional notes about dietary preferences, electric ferry timing, or private sauna heating.", "placeholder": "Arriving on the 14:30 Flåm electric ferry. Please pre-heat the cedar sauna." }
+                      },
+                      {
+                        "id": "submitres",
+                        "kind": "button",
+                        "name": "Confirm Reservation Button",
+                        "props": { "label": "Confirm reservation request", "icon": "check" },
+                        "style": { "base": { "padding": [12, 22, 12, 22], "radius": 6, "bg": "brand", "color": "bg", "size": 15, "weight": 500, "cursor": "pointer" } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "confbox",
+                    "kind": "column",
+                    "name": "Confirmation Banner",
+                    "style": {
+                      "base": { "surface": "card", "hidden": true, "padding": [20, 22, 20, 22], "bg": "accentSoft", "gap": 6 },
+                      "when": [{ "state": "booking", "is": "confirmed", "decl": { "hidden": false } }]
+                    },
+                    "children": [
+                      { "id": "confeye", "kind": "text", "name": "Confirmed Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "RESERVATION RECEIVED" }] } },
+                      {
+                        "id": "confcode",
+                        "kind": "text",
+                        "name": "Confirmation Reference",
+                        "props": { "level": "p", "textStyle": "h3", "runs": [{ "text": "Reference: " }, { "text": "", "bind": { "from": "value", "field": "lastRef" } }] }
+                      },
+                      { "id": "confnote", "kind": "text", "name": "Confirmed Detail", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Our Flåm desk has locked your cabin window and logged your ferry seat." }] } }
+                    ]
+                  },
+                  {
+                    "id": "failbox",
+                    "kind": "box",
+                    "name": "Reservation Error Banner",
+                    "style": {
+                      "base": { "surface": "card", "hidden": true, "padding": [16, 20, 16, 20], "bg": "accentSoft" },
+                      "when": [{ "state": "booking", "is": "failed", "decl": { "hidden": false } }]
+                    },
+                    "children": [
+                      { "id": "failtxt", "kind": "text", "name": "Error Copy", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Reservation could not reach the booking server. Verify fields and start server.mjs." }] } }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "sidecol",
+                "kind": "column",
+                "name": "Amenities and Live Windows",
+                "style": { "base": { "gap": 24 } },
+                "children": [
+                  {
+                    "id": "amenbox",
+                    "kind": "column",
+                    "name": "Retreat Amenities Panel",
+                    "style": { "base": { "surface": "card", "padding": [24, 24, 24, 24], "bg": "accentSoft", "gap": 14 } },
+                    "children": [
+                      { "id": "ameneye", "kind": "text", "name": "Amenities Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "STAY PREPARATIONS" }] } },
+                      { "id": "amenh", "kind": "text", "name": "Amenities Heading", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Wellness & Fjord Transfers" }] }, "style": { "base": { "balance": true } } },
+                      {
+                        "id": "amenbtns",
+                        "kind": "row",
+                        "name": "Amenity Toggle Buttons",
+                        "style": { "base": { "gap": 10, "wrap": true } },
+                        "children": [
+                          {
+                            "id": "togglesauna",
+                            "kind": "button",
+                            "name": "Toggle Sauna Add-on",
+                            "props": { "label": "Wood-fired sauna (+850 NOK/n)" },
+                            "tool": { "name": "toggle_sauna_addon", "description": "Toggle the private wood-fired fjord sauna add-on preference on the reservation page." },
+                            "on": [{ "on": "click", "do": { "toggle": "sauna" } }],
+                            "style": {
+                              "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 14, 10, 14], "bg": "bg", "color": "ink", "font": "sys:mono", "size": 12, "cursor": "pointer" },
+                              "when": [{ "state": "sauna", "is": "on", "decl": { "bg": "brand", "color": "bg" } }]
+                            }
+                          },
+                          {
+                            "id": "toggleferry",
+                            "kind": "button",
+                            "name": "Toggle Boat Transfer",
+                            "props": { "label": "Electric ferry transfer" },
+                            "tool": { "name": "toggle_boat_transfer", "description": "Toggle inclusion of the electric fjord ferry transfer from Flåm pier." },
+                            "on": [{ "on": "click", "do": { "toggle": "transfer" } }],
+                            "style": {
+                              "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 14, 10, 14], "bg": "bg", "color": "ink", "font": "sys:mono", "size": 12, "cursor": "pointer" },
+                              "when": [{ "state": "transfer", "is": "on", "decl": { "bg": "brand", "color": "bg" } }]
+                            }
+                          },
+                          {
+                            "id": "openpol",
+                            "kind": "button",
+                            "name": "Open Stay Policies",
+                            "props": { "label": "House rules & policies", "icon": "info" },
+                            "tool": { "name": "open_stay_policies", "description": "Open the Fjordline off-grid house rules, cancellation terms, and solar etiquette popover." },
+                            "on": [{ "on": "click", "do": { "open": "policypop" } }],
+                            "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 14, 10, 14], "bg": "bg", "color": "brand", "font": "sys:mono", "size": 12, "cursor": "pointer" } }
+                          },
+                          {
+                            "id": "openferrybtn",
+                            "kind": "button",
+                            "name": "Open Ferry Schedule Modal",
+                            "props": { "label": "Ferry boarding schedule", "icon": "clock" },
+                            "tool": { "name": "open_ferry_modal", "description": "Open the modal Flåm electric ferry departure schedule dialog." },
+                            "on": [{ "on": "click", "do": { "open": "ferrymodal" } }],
+                            "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 14, 10, 14], "bg": "bg", "color": "brand", "font": "sys:mono", "size": 12, "cursor": "pointer" } }
+                          }
+                        ]
+                      },
+                      { "id": "saunaon", "kind": "text", "name": "Sauna Selected Note", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "✓ Private wood-fired cedar sauna & cold-plunge robes added." }] }, "style": { "base": { "hidden": true, "color": "brand" }, "when": [{ "state": "sauna", "is": "on", "decl": { "hidden": false } }] } },
+                      { "id": "ferryon", "kind": "text", "name": "Ferry Selected Note", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "✓ Complimentary silent electric ferry from Flåm pier included." }] }, "style": { "base": { "hidden": true, "color": "brand" }, "when": [{ "state": "transfer", "is": "on", "decl": { "hidden": false } }] } }
+                    ]
+                  },
+                  {
+                    "id": "policypop",
+                    "kind": "column",
+                    "name": "Stay Policies Popover",
+                    "props": { "layer": "popover-auto" },
+                    "style": { "base": { "surface": "card", "maxWidth": { "n": 460, "unit": "px" }, "padding": [24, 24, 24, 24], "bg": "bg", "shadow": "strong", "gap": 12 } },
+                    "children": [
+                      { "id": "ppoph", "kind": "text", "name": "Policies Title", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Off-Grid House Rules & Cancellation" }] } },
+                      { "id": "ppopb", "kind": "text", "name": "Policies Text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Check-in from 15:00; check-out by 11:00. Full refund up to 14 days prior. Cabins run on alpine solar storage — hairdryers and high-draw heaters are not permitted, while induction kettles, lighting, and USB-C power are available 24/7." }] } },
+                      {
+                        "id": "ppopx",
+                        "kind": "button",
+                        "name": "Close Policies",
+                        "props": { "label": "Understood" },
+                        "on": [{ "on": "click", "do": { "close": "policypop" } }],
+                        "style": { "base": { "padding": [8, 16, 8, 16], "radius": 6, "bg": "brand", "color": "bg", "size": 13, "cursor": "pointer" } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ferrymodal",
+                    "kind": "column",
+                    "name": "Electric Ferry Schedule Modal",
+                    "props": { "layer": "dialog" },
+                    "style": { "base": { "surface": "card", "maxWidth": { "n": 460, "unit": "px" }, "padding": [24, 24, 24, 24], "bg": "bg", "shadow": "strong", "gap": 14 } },
+                    "children": [
+                      { "id": "fmodh", "kind": "text", "name": "Ferry Modal Heading", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Flåm Electric Ferry Departures" }] } },
+                      { "id": "fmodb", "kind": "text", "name": "Ferry Modal Copy", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Silent battery vessels depart Flåm Private Pier daily at 14:30 and 18:00. Select your preferred boarding window below." }] } },
+                      { "id": "fslot1", "kind": "text", "name": "Afternoon Ferry Slot", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SELECTED DEPARTURE: 14:30 Afternoon Crossing · 25 min across Sognefjord" }] }, "style": { "base": { "hidden": true, "color": "brand" }, "when": [{ "state": "ferryslot", "is": "afternoon", "decl": { "hidden": false } }] } },
+                      { "id": "fslot2", "kind": "text", "name": "Evening Ferry Slot", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SELECTED DEPARTURE: 18:00 Evening Crossing · Direct twilight arrival" }] }, "style": { "base": { "hidden": true, "color": "brand" }, "when": [{ "state": "ferryslot", "is": "evening", "decl": { "hidden": false } }] } },
+                      {
+                        "id": "fmodacts",
+                        "kind": "row",
+                        "name": "Ferry Modal Actions",
+                        "style": { "base": { "gap": 10, "wrap": true } },
+                        "children": [
+                          {
+                            "id": "ferryslotbtn",
+                            "kind": "button",
+                            "name": "Switch Ferry Departure",
+                            "props": { "label": "Switch 14:30 / 18:00 slot" },
+                            "tool": { "name": "toggle_ferry_departure", "description": "Switch preferred electric ferry departure inside the schedule dialog between 14:30 afternoon and 18:00 evening." },
+                            "on": [{ "on": "click", "do": { "step": "ferryslot", "by": 1, "over": ["afternoon", "evening"] } }],
+                            "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 14, 10, 14], "bg": "accentSoft", "color": "ink", "font": "sys:mono", "size": 12, "cursor": "pointer" } }
+                          },
+                          {
+                            "id": "closeferrybtn",
+                            "kind": "button",
+                            "name": "Close Ferry Modal",
+                            "props": { "label": "Done" },
+                            "on": [{ "on": "click", "do": { "close": "ferrymodal" } }],
+                            "style": { "base": { "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 18, 10, 18], "radius": 6, "bg": "brand", "color": "bg", "size": 13, "cursor": "pointer" } }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "liveavailbox",
+                    "kind": "column",
+                    "name": "Live Availability Reference",
+                    "style": { "base": { "surface": "card", "padding": [24, 24, 24, 24], "bg": "bg", "gap": 12 } },
+                    "children": [
+                      { "id": "liveaveye", "kind": "text", "name": "Live Status Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "LIVE CABIN INVENTORY · CURRENT SEASON" }] } },
+                      {
+                        "id": "resavaillist",
+                        "kind": "list",
+                        "name": "Reserve Live Availability List",
+                        "repeat": { "source": "availability", "max": 6 },
+                        "live": { "source": "availability", "load": "view", "rows": "cabins" },
+                        "props": { "marker": "none", "divide": true },
+                        "style": { "base": { "direction": "column", "gap": 8, "width": "fill" } },
+                        "children": [
+                          {
+                            "id": "resavrow",
+                            "kind": "row",
+                            "name": "Inventory Row",
+                            "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 8, "padding": [6, 0, 6, 0] } },
+                            "children": [
+                              { "id": "resavc", "kind": "text", "name": "Inventory Cabin", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "", "bind": { "from": "item", "field": "cabin" } }] } },
+                              {
+                                "id": "resavs",
+                                "kind": "text",
+                                "name": "Inventory Status",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "mono",
+                                  "runs": [
+                                    { "text": "", "bind": { "from": "item", "field": "nightsLeft" } },
+                                    { "text": " · " },
+                                    { "text": "", "bind": { "from": "item", "field": "rateLabel" } }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "pierbox",
+                    "kind": "column",
+                    "name": "On-Demand Pier Telemetry",
+                    "style": { "base": { "surface": "card", "padding": [24, 24, 24, 24], "bg": "bg", "gap": 12 } },
+                    "children": [
+                      {
+                        "id": "pierhead",
+                        "kind": "row",
+                        "name": "Pier Telemetry Header",
+                        "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 10 } },
+                        "children": [
+                          { "id": "piereye", "kind": "text", "name": "Pier Telemetry Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "ON-DEMAND FLÅM PIER TELEMETRY" }] } },
+                          {
+                            "id": "loadweatherbtn",
+                            "kind": "button",
+                            "name": "Load Pier Conditions",
+                            "props": { "label": "Load live conditions", "icon": "wind" },
+                            "on": [{ "on": "click", "do": { "load": "pierweather" } }],
+                            "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [8, 14, 8, 14], "bg": "accentSoft", "color": "brand", "font": "sys:mono", "size": 12, "cursor": "pointer" } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "pierweather",
+                        "kind": "list",
+                        "name": "Trigger-Loaded Pier Weather",
+                        "repeat": { "source": "weather", "max": 4 },
+                        "live": { "source": "weather", "load": "trigger", "rows": "readings" },
+                        "tool": {
+                          "name": "read_fjord_weather",
+                          "description": "Fetch live Flåm pier air temperature, fjord water temperature, wind speed, and sauna readiness and return the readings as text.",
+                          "returns": "text"
+                        },
+                        "props": { "marker": "none", "divide": true },
+                        "style": { "base": { "direction": "column", "gap": 6, "width": "fill" } },
+                        "children": [
+                          {
+                            "id": "pierrow",
+                            "kind": "row",
+                            "name": "Pier Reading Row",
+                            "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 8, "padding": [4, 0, 4, 0] } },
+                            "children": [
+                              { "id": "pierm", "kind": "text", "name": "Pier Metric", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "metric" } }] } },
+                              {
+                                "id": "pierv",
+                                "kind": "text",
+                                "name": "Pier Value",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "mono",
+                                  "runs": [
+                                    { "text": "", "bind": { "from": "item", "field": "reading" } },
+                                    { "text": " · " },
+                                    { "text": "", "bind": { "from": "item", "field": "detail" } }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

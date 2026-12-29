@@ -1,0 +1,469 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "tour",
+  "title": "Schedule a Private Architectural Tour",
+  "navLabel": "Tour",
+  "slug": "/tour",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "tourroot",
+    "kind": "column",
+    "name": "Private Tours Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "padding": [48, 24, 68, 24],
+        "gap": 32
+      },
+      "phone": { "padding": [32, 16, 48, 16] }
+    },
+    "children": [
+      {
+        "id": "tourhdr",
+        "kind": "column",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 10,
+            "padding": [0, 0, 22, 0],
+            "borderBottom": { "width": 1, "color": { "style": "line" } }
+          }
+        },
+        "children": [
+          { "id": "toureye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "By Appointment · Seattle, Bainbridge & San Juan Archipelago" }] } },
+          {
+            "id": "tourh1",
+            "kind": "text",
+            "required": true,
+            "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Schedule a Private Tour" }] },
+            "style": { "base": { "balance": true }, "phone": { "size": 38 } }
+          },
+          {
+            "id": "tourlead",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "textStyle": "lead",
+              "runs": [
+                {
+                  "text": "Private showings are hosted by a Harborline architectural broker with original drawings, geotechnical shoreline surveys, and ferry or floatplane dock coordination. Agent bookings prepare your request and pause for visitor confirmation."
+                }
+              ]
+            },
+            "style": { "base": { "maxWidth": { "n": 800, "unit": "px" } } }
+          }
+        ]
+      },
+      {
+        "id": "tourgrid",
+        "kind": "row",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 28,
+            "wrap": true,
+            "align": "start"
+          }
+        },
+        "children": [
+          {
+            "id": "tourformpanel",
+            "kind": "column",
+            "slot": { "grow": 2, "basis": { "n": 620, "unit": "px" } },
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": { "style": "line" } },
+                "borderTop": { "width": 3, "color": "brand" },
+                "radius": 6,
+                "padding": [28, 28, 28, 28],
+                "gap": 18
+              },
+              "phone": { "padding": [20, 18, 20, 18] }
+            },
+            "children": [
+              { "id": "tfh2", "kind": "text", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Private Viewing Request" }] } },
+              {
+                "id": "tourform",
+                "kind": "form",
+                "name": "Private Tour Booking Form",
+                "props": { "formId": "private-tour-booking" },
+                "live": {
+                  "source": "tourBooking",
+                  "load": "submit",
+                  "send": {
+                    "residence": { "field": "residence" },
+                    "tourDate": { "field": "tourDate" },
+                    "partySize": { "field": "partySize" },
+                    "arrivalWindow": { "field": "arrivalWindow" },
+                    "buyerName": { "field": "buyerName" },
+                    "buyerEmail": { "field": "buyerEmail" },
+                    "architectNotes": { "field": "architectNotes" }
+                  }
+                },
+                "tool": {
+                  "name": "schedule_private_tour",
+                  "description": "Fill and validate a Harborline Realty private architectural tour request, then pause for the visitor to review and click submit.",
+                  "confirm": "visitor"
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "direction": "column",
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "fresidence",
+                    "kind": "field",
+                    "name": "Residence Select",
+                    "props": {
+                      "key": "residence",
+                      "input": "select",
+                      "required": true,
+                      "label": "Residence to Tour",
+                      "placeholder": "Select a residence…",
+                      "description": "Required architectural residence from the Harborline portfolio.",
+                      "options": [
+                        { "value": "hl-01", "label": "The Cedar & Basalt Lake Pavilion — Denny-Blaine ($6.45M)" },
+                        { "value": "hl-02", "label": "Perkins Lane Glass Cantilever — Magnolia Bluff ($5.15M)" },
+                        { "value": "hl-03", "label": "Old-Growth Ravine Courtyard House — Mercer Island ($3.42M)" },
+                        { "value": "hl-05", "label": "Cantilevered Sound Overlook — Bainbridge Wing Point ($4.28M)" },
+                        { "value": "hl-08", "label": "Laurelhurst Limestone Boathouse — Madison Park ($8.90M)" },
+                        { "value": "hl-10", "label": "Shoal Bay Timber Boathouse — Lopez Island ($3.89M)" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "weight": 600,
+                        "color": "ink",
+                        "input": { "bg": "bg", "color": "ink", "border": { "style": "line" }, "radius": 4 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fdateqty",
+                    "kind": "grid",
+                    "props": { "cols": 2, "tabletCols": 2, "phoneCols": 1 },
+                    "style": { "base": { "width": "fill", "gap": 14 } },
+                    "children": [
+                      {
+                        "id": "ftourdate",
+                        "kind": "field",
+                        "name": "Preferred Tour Date",
+                        "props": {
+                          "key": "tourDate",
+                          "input": "date",
+                          "required": true,
+                          "min": "2026-06-01",
+                          "max": "2026-12-31",
+                          "step": 1,
+                          "label": "Preferred Viewing Date",
+                          "description": "Preferred private tour date in YYYY-MM-DD format."
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "size": 14,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": { "bg": "bg", "color": "ink", "border": { "style": "line" }, "radius": 4 }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fpartysize",
+                        "kind": "field",
+                        "name": "Party Size",
+                        "props": {
+                          "key": "partySize",
+                          "input": "number",
+                          "required": true,
+                          "min": 1,
+                          "max": 6,
+                          "step": 1,
+                          "label": "Guests in Party (1–6)",
+                          "placeholder": "2",
+                          "description": "Total number of guests attending the private viewing, whole number from 1 to 6."
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "size": 14,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": { "bg": "bg", "color": "ink", "border": { "style": "line" }, "radius": 4 }
+                          },
+                          "invalid": {
+                            "color": { "style": "coppertext" }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "farrival",
+                    "kind": "field",
+                    "name": "Arrival Window",
+                    "props": {
+                      "key": "arrivalWindow",
+                      "input": "select",
+                      "required": false,
+                      "label": "Preferred Light & Arrival Window (Optional)",
+                      "placeholder": "Flexible daylight appointment",
+                      "description": "Optional preferred sunlight window or ferry arrival schedule; pass empty string to clear.",
+                      "options": [
+                        { "value": "morning-light", "label": "Morning Light (9:30 AM – 11:30 AM)" },
+                        { "value": "midday-ferry", "label": "Midday Bainbridge Ferry Sync (1:00 PM)" },
+                        { "value": "golden-hour", "label": "West-Facing Golden Hour (4:30 PM – 6:30 PM)" },
+                        { "value": "dock-approach", "label": "Private Boat or Floatplane Dock Approach" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "weight": 600,
+                        "color": "ink",
+                        "input": { "bg": "bg", "color": "ink", "border": { "style": "line" }, "radius": 4 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fnameemail",
+                    "kind": "grid",
+                    "props": { "cols": 2, "tabletCols": 2, "phoneCols": 1 },
+                    "style": { "base": { "width": "fill", "gap": 14 } },
+                    "children": [
+                      {
+                        "id": "fbuyername",
+                        "kind": "field",
+                        "name": "Buyer Name",
+                        "props": {
+                          "key": "buyerName",
+                          "input": "text",
+                          "required": true,
+                          "label": "Full Name",
+                          "placeholder": "Claire Lindholm",
+                          "description": "Primary buyer or buyer representative full name."
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "size": 14,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": { "bg": "bg", "color": "ink", "border": { "style": "line" }, "radius": 4 }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fbuyeremail",
+                        "kind": "field",
+                        "name": "Buyer Email",
+                        "props": {
+                          "key": "buyerEmail",
+                          "name": "email",
+                          "input": "email",
+                          "required": true,
+                          "label": "Email Address",
+                          "placeholder": "claire@pacific.example",
+                          "description": "Email address for private dossier and showing itinerary."
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "size": 14,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": { "bg": "bg", "color": "ink", "border": { "style": "line" }, "radius": 4 }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "fnotes",
+                    "kind": "field",
+                    "name": "Architectural Notes",
+                    "props": {
+                      "key": "architectNotes",
+                      "name": "message",
+                      "input": "text",
+                      "required": false,
+                      "label": "Architectural Priorities or Dock Notes (Optional)",
+                      "placeholder": "Dock draft, guest studio needs, or architectural questions…",
+                      "description": "Optional notes on architectural requirements, moorage draft, or pre-showing documents."
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "weight": 600,
+                        "color": "ink",
+                        "input": { "bg": "bg", "color": "ink", "border": { "style": "line" }, "radius": 4 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "toursubmit",
+                    "kind": "button",
+                    "name": "Submit Private Tour Request",
+                    "props": { "label": "Confirm & Request Private Tour" },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "bg": "brand",
+                        "color": "bg",
+                        "radius": 4,
+                        "padding": [13, 22, 13, 22],
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "size": 15,
+                        "weight": 600,
+                        "cursor": "pointer"
+                      },
+                      "hover": { "bg": { "style": "copper" }, "color": { "style": "limestone" } },
+                      "focus": { "border": { "width": 2, "color": { "style": "copper" } } }
+                    }
+                  },
+                  {
+                    "id": "tourok",
+                    "kind": "box",
+                    "name": "Tour Confirmed Banner",
+                    "style": {
+                      "base": {
+                        "hidden": true,
+                        "bg": { "style": "pinemuted" },
+                        "border": { "width": 1, "color": "brand" },
+                        "borderLeft": { "width": 4, "color": "brand" },
+                        "radius": 4,
+                        "padding": [14, 16, 14, 16]
+                      },
+                      "when": [{ "state": "live", "is": "ready", "decl": { "hidden": false } }]
+                    },
+                    "children": [
+                      {
+                        "id": "touroktxt",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "Private tour request received by our Seattle brokerage desk. A managing architectural broker will confirm gate codes, ferry timing, and blueprint access within two hours."
+                            }
+                          ]
+                        },
+                        "style": { "base": { "size": 14, "weight": 600, "color": { "style": "pine" } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tourerr",
+                    "kind": "box",
+                    "name": "Tour Error Banner",
+                    "style": {
+                      "base": {
+                        "hidden": true,
+                        "bg": { "style": "coppermuted" },
+                        "border": { "width": 1, "color": { "style": "copper" } },
+                        "borderLeft": { "width": 4, "color": { "style": "copper" } },
+                        "radius": 4,
+                        "padding": [14, 16, 14, 16]
+                      },
+                      "when": [{ "state": "live", "is": "error", "decl": { "hidden": false } }]
+                    },
+                    "children": [
+                      {
+                        "id": "tourerrtxt",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "Unable to reach the Harborline scheduling desk right now. Please retry or call our Western Avenue office directly."
+                            }
+                          ]
+                        },
+                        "style": { "base": { "size": 14, "weight": 600, "color": { "style": "coppertext" } } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "tourside",
+            "kind": "column",
+            "name": "Viewing Protocol Sidebar",
+            "slot": { "grow": 1, "basis": { "n": 300, "unit": "px" } },
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": { "style": "line" } },
+                "borderTop": { "width": 3, "color": { "style": "copper" } },
+                "radius": 6,
+                "padding": [24, 24, 24, 24],
+                "gap": 16
+              }
+            },
+            "children": [
+              { "id": "tsideeye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Concierge Logistics" }] } },
+              { "id": "tsideh2", "kind": "text", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Waterfront Showing Protocol" }] } },
+              {
+                "id": "tsidedesc",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Every showing includes a 90-minute architectural walkthrough, structural dossier review, and undisturbed shoreline time."
+                    }
+                  ]
+                },
+                "style": { "base": { "size": 14, "color": { "style": "muted" } } }
+              },
+              {
+                "id": "tsidelist",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 12,
+                    "padding": [12, 0, 12, 0],
+                    "borderTop": { "width": 1, "color": { "style": "line" } },
+                    "borderBottom": { "width": 1, "color": { "style": "line" } }
+                  }
+                },
+                "children": [
+                  { "id": "ts1", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "BAINBRIDGE FERRY · Meet at Bainbridge Terminal 5 min after arrival" }] } },
+                  { "id": "ts2", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SAN JUAN ARCHIPELAGO · Kenmore Air Lake Union floatplane charters available" }] } },
+                  { "id": "ts3", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "PRIVACY · Discreet single-party appointments; no overlapping tours" }] } }
+                ]
+              },
+              {
+                "id": "tsideoffice",
+                "kind": "column",
+                "style": { "base": { "gap": 4 } },
+                "children": [
+                  { "id": "tsoff1", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Seattle Desk" }] } },
+                  { "id": "tsoff2", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "1420 Western Ave, Suite 400" }] } },
+                  { "id": "tsoff3", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Seattle, WA 98101 · +1 (206) 555-0148" }] } }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

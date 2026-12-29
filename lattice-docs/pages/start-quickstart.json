@@ -1,0 +1,1390 @@
+{
+  "$schema": "../culm.schema.json",
+  "on": true,
+  "inFooter": false,
+  "icon": "",
+  "inMenu": true,
+  "id": "squickstart",
+  "title": "Quickstart",
+  "slug": "/start/quickstart",
+  "navLabel": "Docs",
+  "root": {
+    "kind": "column",
+    "style": {
+      "base": {
+        "align": "center"
+      }
+    },
+    "children": [
+      {
+        "kind": "row",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1240,
+              "unit": "px"
+            },
+            "padding": [
+              0,
+              24,
+              0,
+              24
+            ],
+            "gap": 48,
+            "align": "start"
+          },
+          "tablet": {
+            "gap": 36
+          },
+          "md": {
+            "gap": 24,
+            "padding": [
+              0,
+              16,
+              0,
+              16
+            ]
+          },
+          "phone": {
+            "direction": "column",
+            "gap": 0
+          }
+        },
+        "children": [
+          {
+            "use": "../pieces/sidebar.json",
+            "slot": {},
+            "overrides": {
+              "isquickstart.t": {
+                "props": {
+                  "current": true
+                }
+              },
+              "gstart": {
+                "props": {
+                  "open": true
+                }
+              }
+            }
+          },
+          {
+            "kind": "column",
+            "slot": {
+              "grow": 1,
+              "basis": {
+                "n": 0,
+                "unit": "px"
+              }
+            },
+            "style": {
+              "base": {
+                "gap": 40,
+                "padding": [
+                  40,
+                  0,
+                  72,
+                  0
+                ],
+                "maxWidth": {
+                  "n": 720,
+                  "unit": "px"
+                },
+                "minWidth": {
+                  "n": 0,
+                  "unit": "px"
+                }
+              },
+              "tablet": {
+                "maxWidth": "none"
+              },
+              "phone": {
+                "padding": [
+                  20,
+                  0,
+                  56,
+                  0
+                ],
+                "width": "fill"
+              }
+            },
+            "children": [
+              {
+                "use": "../pieces/page-head.json",
+                "kicker": "Getting started",
+                "title": "Quickstart",
+                "summary": "Build a shared checklist that keeps working offline and catches up when the connection returns."
+              },
+              {
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 18
+                  }
+                },
+                "children": [
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "You will build a checklist that two people can edit at once. It takes about ten minutes. You need Node 20 and an empty folder with the package "
+                        },
+                        {
+                          "text": "installed",
+                          "link": {
+                            "page": "/start/installation"
+                          }
+                        },
+                        {
+                          "text": "."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Describe the document"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "squickstarth1"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "A shape names every field and the way concurrent edits to that field combine."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "src/checklist.ts",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "import",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " { shape, list, map, register, text } "
+                            },
+                            {
+                              "text": "from",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " "
+                            },
+                            {
+                              "text": "'@lattice/core'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": "\n\n"
+                            },
+                            {
+                              "text": "export",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " "
+                            },
+                            {
+                              "text": "const",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " checklist = shape({\n  title: text(),\n  items: list(map({\n    label: text(),\n    done: register("
+                            },
+                            {
+                              "text": "false",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": "),\n  })),\n})"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "The title and labels are "
+                        },
+                        {
+                          "text": "text",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": ", so two people typing in one line keep both edits. "
+                        },
+                        {
+                          "text": "done",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " is a "
+                        },
+                        {
+                          "text": "register",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": ": the last write wins, which is what people expect of a checkbox."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Start a relay"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "squickstarth2"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "The relay stores changes and passes them on. It never resolves a conflict, because replicas do that themselves."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "relay.ts",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "import",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " { createServer } "
+                            },
+                            {
+                              "text": "from",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " "
+                            },
+                            {
+                              "text": "'@lattice/core/server'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": "\n"
+                            },
+                            {
+                              "text": "import",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " { sqlite } "
+                            },
+                            {
+                              "text": "from",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " "
+                            },
+                            {
+                              "text": "'@lattice/core/storage'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": "\n\n"
+                            },
+                            {
+                              "text": "const",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " server = createServer({\n  storage: sqlite("
+                            },
+                            {
+                              "text": "'./lattice.db'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": "),\n  authorize: () => ({ read: "
+                            },
+                            {
+                              "text": "true",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": ", write: "
+                            },
+                            {
+                              "text": "true",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " }),\n})\n\nserver.listen("
+                            },
+                            {
+                              "text": "8787",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": ")"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "use": "../pieces/callout.json",
+                    "tone": "warning",
+                    "title": "This relay lets anyone write",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "authorize",
+                              "style": {
+                                "font": "up:ibm-plex-mono",
+                                "size": 14,
+                                "bg": {
+                                  "style": "soft"
+                                },
+                                "radius": 4
+                              }
+                            },
+                            {
+                              "text": " returns full access so the example is short. Read "
+                            },
+                            {
+                              "text": "Access control",
+                              "link": {
+                                "page": "/guides/access-control"
+                              }
+                            },
+                            {
+                              "text": " before you put a relay on a public address."
+                            }
+                          ],
+                          "textStyle": "body"
+                        },
+                        "style": {
+                          "base": {}
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Connect the page"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "squickstarth3"
+                  },
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "src/main.ts",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "import",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " { createDoc } "
+                            },
+                            {
+                              "text": "from",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " "
+                            },
+                            {
+                              "text": "'@lattice/core'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": "\n"
+                            },
+                            {
+                              "text": "import",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " { connect } "
+                            },
+                            {
+                              "text": "from",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " "
+                            },
+                            {
+                              "text": "'@lattice/core/sync'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": "\n"
+                            },
+                            {
+                              "text": "import",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " { indexedDb } "
+                            },
+                            {
+                              "text": "from",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " "
+                            },
+                            {
+                              "text": "'@lattice/core/storage'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": "\n"
+                            },
+                            {
+                              "text": "import",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " { checklist } "
+                            },
+                            {
+                              "text": "from",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " "
+                            },
+                            {
+                              "text": "'./checklist'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": "\n\n"
+                            },
+                            {
+                              "text": "const",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " doc = createDoc(checklist, { id: "
+                            },
+                            {
+                              "text": "'groceries'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": " })\n"
+                            },
+                            {
+                              "text": "const",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " session = connect(doc, {\n  url: "
+                            },
+                            {
+                              "text": "'ws://localhost:8787'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": ",\n  storage: indexedDb("
+                            },
+                            {
+                              "text": "'checklists'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": "),\n})\n\ndoc.subscribe(render)\n"
+                            },
+                            {
+                              "text": "await",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " session.ready"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "session.ready",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " resolves when the local copy has loaded. It does not wait for the network, so the page is useful on a train."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Make a change"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "squickstarth4"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Every edit goes through "
+                        },
+                        {
+                          "text": "change",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": ". The function gets a draft that you mutate as a plain object."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "TypeScript",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "doc.change(d => {\n  d.items.push({ label: "
+                            },
+                            {
+                              "text": "'Oat milk'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": ", done: "
+                            },
+                            {
+                              "text": "false",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " })\n})"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "See it converge"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "squickstarth5"
+                  },
+                  {
+                    "kind": "list",
+                    "props": {
+                      "marker": "decimal"
+                    },
+                    "style": {
+                      "base": {
+                        "gap": 8,
+                        "padding": [
+                          0,
+                          0,
+                          0,
+                          22
+                        ],
+                        "size": 17,
+                        "lineHeight": 1.65
+                      }
+                    },
+                    "children": [
+                      {
+                        "kind": "box",
+                        "style": {
+                          "base": {}
+                        },
+                        "children": [
+                          {
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Open the page in two windows."
+                                }
+                              ],
+                              "textStyle": "body"
+                            },
+                            "style": {
+                              "base": {}
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "box",
+                        "style": {
+                          "base": {}
+                        },
+                        "children": [
+                          {
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Stop the relay."
+                                }
+                              ],
+                              "textStyle": "body"
+                            },
+                            "style": {
+                              "base": {}
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "box",
+                        "style": {
+                          "base": {}
+                        },
+                        "children": [
+                          {
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Add a different item in each window."
+                                }
+                              ],
+                              "textStyle": "body"
+                            },
+                            "style": {
+                              "base": {}
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "box",
+                        "style": {
+                          "base": {}
+                        },
+                        "children": [
+                          {
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Start the relay again."
+                                }
+                              ],
+                              "textStyle": "body"
+                            },
+                            "style": {
+                              "base": {}
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Both windows show both items, in the same order, within one round trip. Read "
+                        },
+                        {
+                          "text": "Core concepts",
+                          "link": {
+                            "page": "/start/concepts"
+                          }
+                        },
+                        {
+                          "text": " to learn why the order is the same."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  }
+                ]
+              },
+              {
+                "use": "../pieces/pager.json",
+                "ends": "both",
+                "prevlabel": "Installation",
+                "prevto": {
+                  "page": "/start/installation"
+                },
+                "nextlabel": "Core concepts",
+                "nextto": {
+                  "page": "/start/concepts"
+                }
+              }
+            ]
+          },
+          {
+            "use": "../pieces/toc.json",
+            "overrides": {
+              "t": {
+                "hide": {
+                  "tablet": true,
+                  "phone": true
+                }
+              }
+            },
+            "children": [
+              {
+                "kind": "button",
+                "props": {
+                  "label": "Describe the document",
+                  "link": {
+                    "url": "#squickstarth1"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "Start a relay",
+                  "link": {
+                    "url": "#squickstarth2"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "Connect the page",
+                  "link": {
+                    "url": "#squickstarth3"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "Make a change",
+                  "link": {
+                    "url": "#squickstarth4"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "See it converge",
+                  "link": {
+                    "url": "#squickstarth5"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

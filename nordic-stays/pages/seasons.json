@@ -1,0 +1,251 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "seasons",
+  "title": "Seasons & Field Journal",
+  "navLabel": "Seasons",
+  "slug": "/seasons",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "book",
+  "root": {
+    "id": "seasroot",
+    "kind": "column",
+    "name": "Seasons Journal Page",
+    "state": [{ "name": "pack", "values": ["winter", "spring", "summer", "autumn"], "initial": "autumn" }],
+    "style": { "base": { "width": "fill", "align": "center" } },
+    "children": [
+      {
+        "id": "readbar",
+        "kind": "box",
+        "name": "Reading Progress Bar",
+        "on": [{ "on": "scroll", "do": { "progress": "page" } }],
+        "style": {
+          "base": {
+            "position": "fixed",
+            "inset": { "top": { "n": 0, "unit": "px" }, "left": { "n": 0, "unit": "px" } },
+            "width": { "n": 0, "unit": "%" },
+            "height": { "n": 3, "unit": "px" },
+            "z": 50,
+            "bg": "brand"
+          }
+        },
+        "children": []
+      },
+      {
+        "id": "seashero",
+        "kind": "column",
+        "name": "Seasons Hero",
+        "props": {
+          "as": "section",
+          "pattern": { "tile": "lines", "color": "brand", "strength": 7, "size": 32, "drift": "y", "driftMs": 36000 }
+        },
+        "style": {
+          "base": { "width": "fill", "align": "center", "padding": [56, 24, 44, 24], "bg": { "style": "mist" }, "border": { "width": 1, "color": "line", "sides": ["bottom"] } },
+          "phone": { "padding": [32, 16, 28, 16] }
+        },
+        "children": [
+          {
+            "id": "seasheroin",
+            "kind": "column",
+            "name": "Seasons Hero Inner",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 16 } },
+            "children": [
+              { "id": "seaseye", "kind": "text", "name": "Journal Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "FJORDLINE FIELD JOURNAL · LATITUDE 61° NORTH" }] } },
+              {
+                "id": "seash1",
+                "kind": "text",
+                "name": "Journal Title",
+                "required": true,
+                "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Four rhythms of light, mist, and cold water." }] },
+                "style": { "base": { "balance": true }, "phone": { "size": 34 } }
+              },
+              { "id": "seaslead", "kind": "text", "name": "Journal Lead", "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Western Norway shifts dramatically between blue winter twilight and nineteen-hour solstice light. Use our seasonal field guide and Flåm pier coordinates to plan your crossing." }] } },
+              {
+                "id": "coordcard",
+                "kind": "row",
+                "name": "Pier GPS Coordinates Panel",
+                "style": { "base": { "surface": "card", "width": "fill", "padding": [16, 20, 16, 20], "bg": "bg", "justify": "between", "align": "center", "wrap": true, "gap": 14 } },
+                "children": [
+                  {
+                    "id": "coordmeta",
+                    "kind": "column",
+                    "name": "Coordinates Text Block",
+                    "style": { "base": { "gap": 4 } },
+                    "children": [
+                      { "id": "coordlbl", "kind": "text", "name": "Pier Label", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "ELECTRIC FERRY DEPARTURE PIER" }] } },
+                      { "id": "piercoords", "kind": "text", "name": "GPS Coordinates", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "61°04'27.1\"N 6°35'03.8\"E · Flåm Private Pier, 5743 Aurland" }] } }
+                    ]
+                  },
+                  {
+                    "id": "copycoords",
+                    "kind": "button",
+                    "name": "Copy GPS Coordinates Button",
+                    "props": { "label": "Copy GPS coordinates", "icon": "copy", "done": "Coordinates copied" },
+                    "on": [{ "on": "click", "do": { "copy": "piercoords" } }],
+                    "style": { "base": { "minHeight": { "n": 44, "unit": "px" }, "padding": [11, 18, 11, 18], "radius": 6, "bg": "brand", "color": "bg", "font": "sys:mono", "size": 12, "cursor": "pointer" } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "journalbody",
+        "kind": "column",
+        "name": "Seasonal Field Essays",
+        "props": { "as": "article" },
+        "style": { "base": { "width": "fill", "align": "center", "padding": [52, 24, 68, 24] }, "phone": { "padding": [32, 16, 44, 16] } },
+        "children": [
+          {
+            "id": "essaycol",
+            "kind": "column",
+            "name": "Essay Column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 36 } },
+            "children": [
+              {
+                "id": "packbox",
+                "kind": "column",
+                "name": "Seasonal Packing Guide",
+                "style": { "base": { "surface": "card", "padding": [22, 24, 22, 24], "bg": "accentSoft", "gap": 12 } },
+                "children": [
+                  {
+                    "id": "packtop",
+                    "kind": "row",
+                    "name": "Packing Header",
+                    "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 12 } },
+                    "children": [
+                      { "id": "packeye", "kind": "text", "name": "Packing Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SEASONAL PACKING BRIEF" }] } },
+                      {
+                        "id": "packbtn",
+                        "kind": "button",
+                        "name": "Cycle Packing Season",
+                        "props": { "label": "Next season brief" },
+                        "tool": { "name": "cycle_packing_list", "description": "Cycle the Fjordline seasonal packing recommendation between winter, spring, summer, and autumn." },
+                        "on": [{ "on": "click", "do": { "step": "pack", "by": 1, "over": ["winter", "spring", "summer", "autumn"] } }],
+                        "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "bg": "bg", "font": "sys:mono", "size": 12, "color": "brand", "cursor": "pointer" } }
+                      }
+                    ]
+                  },
+                  { "id": "packaut", "kind": "text", "name": "Autumn Pack", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Autumn (Sept–Nov): Merino base layers, waterproof shell for fjord drizzle, wool slippers for spruce floors, and swimwear for cold plunges after cedar sauna sessions." }] }, "style": { "base": { "hidden": true }, "when": [{ "state": "pack", "is": "autumn", "decl": { "hidden": false } }] } },
+                  { "id": "packwin", "kind": "text", "name": "Winter Pack", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Winter (Dec–Feb): Insulated down parka, crampon-compatible boots for Aurland ridge snow, headlamp for blue-hour trails, and wool beanie for stargazing skylights." }] }, "style": { "base": { "hidden": true }, "when": [{ "state": "pack", "is": "winter", "decl": { "hidden": false } }] } },
+                  { "id": "packspr", "kind": "text", "name": "Spring Pack", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Spring (Mar–May): Layered fleece, trail boots for meltwater paths, binoculars for fjord sea eagles, and light knitwear for crisp orchard mornings." }] }, "style": { "base": { "hidden": true }, "when": [{ "state": "pack", "is": "spring", "decl": { "hidden": false } }] } },
+                  { "id": "packsum", "kind": "text", "name": "Summer Pack", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Summer (Jun–Aug): Breathable linen, lightweight windbreaker for electric ferry crossings, sleep mask for 19-hour northern daylight, and drybag for fjord kayaks." }] }, "style": { "base": { "hidden": true }, "when": [{ "state": "pack", "is": "summer", "decl": { "hidden": false } }] } }
+                ]
+              },
+              {
+                "id": "s1",
+                "kind": "column",
+                "name": "Winter Essay",
+                "style": { "base": { "gap": 12, "padding": [0, 0, 26, 0], "border": { "width": 1, "color": "line", "sides": ["bottom"] } } },
+                "children": [
+                  { "id": "s1eye", "kind": "text", "name": "Winter Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "01 · DECEMBER — FEBRUARY · 5.5 HOURS DAYLIGHT" }] } },
+                  { "id": "s1h", "kind": "text", "name": "Winter Heading", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Winter Twilight & Woodsmoke" }] }, "style": { "base": { "balance": true } } },
+                  { "id": "s1p1", "kind": "text", "name": "Winter Paragraph 1", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "In mid-winter the sun skims below the Aurland peaks, turning the fjord into a long silver-blue corridor. Inside Varde Lookout and Bre Studio, cast-iron stoves hold steady warmth while fresh powder settles silently along the roof beams." }] } },
+                  { "id": "s1p2", "kind": "text", "name": "Winter Paragraph 2", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Guests spend late afternoons splitting birch kindling, heating the cedar sauna to 85°C, and stepping directly onto the snow terrace to watch clear winter constellations arc above the granite cliffs." }] } }
+                ]
+              },
+              {
+                "id": "s2",
+                "kind": "column",
+                "name": "Spring Essay",
+                "style": { "base": { "gap": 12, "padding": [0, 0, 26, 0], "border": { "width": 1, "color": "line", "sides": ["bottom"] } } },
+                "children": [
+                  { "id": "s2eye", "kind": "text", "name": "Spring Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "02 · MARCH — MAY · MELTWATER & BLOSSOM" }] } },
+                  { "id": "s2h", "kind": "text", "name": "Spring Heading", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Thaw Along Hardanger" }] } },
+                  { "id": "s2p1", "kind": "text", "name": "Spring Paragraph 1", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "As highland snowpacks begin to yield, dozens of thin silver waterfalls awaken down every rock face. Along Hardangerfjord, apple and cherry orchards bloom pale white right down to the water's edge beside Lyng Boathouse." }] } },
+                  { "id": "s2p2", "kind": "text", "name": "Spring Paragraph 2", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Mornings remain crisp enough for a steaming kettle on the pier while the afternoon sun warms raw timber decks to twenty degrees." }] } }
+                ]
+              },
+              {
+                "id": "s3",
+                "kind": "column",
+                "name": "Summer Essay",
+                "style": { "base": { "gap": 12, "padding": [0, 0, 26, 0], "border": { "width": 1, "color": "line", "sides": ["bottom"] } } },
+                "children": [
+                  { "id": "s3eye", "kind": "text", "name": "Summer Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "03 · JUNE — AUGUST · 19 HOURS LIGHT" }] } },
+                  { "id": "s3h", "kind": "text", "name": "Summer Heading", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Glassy Midnight Water" }] } },
+                  { "id": "s3p1", "kind": "text", "name": "Summer Paragraph 1", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "High summer suspends time across Sognefjord and Luster. Dusk lingers past eleven in the evening, inviting silent sea-kayak crossings along mirrored glacial water before returning to Skygge Pavilion or Nord Fjordhouse." }] } },
+                  { "id": "s3p2", "kind": "text", "name": "Summer Paragraph 2", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Our cantilevered glass bays slide fully open so pine-scented fjord air moves freely through the living studio." }] } }
+                ]
+              },
+              {
+                "id": "s4",
+                "kind": "column",
+                "name": "Autumn Essay",
+                "style": { "base": { "gap": 12 } },
+                "children": [
+                  { "id": "s4eye", "kind": "text", "name": "Autumn Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "04 · SEPTEMBER — NOVEMBER · LOW MIST & MOSS" }] } },
+                  { "id": "s4h", "kind": "text", "name": "Autumn Heading", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Autumn Heather & Fjord Mist" }] }, "style": { "base": { "balance": true } } },
+                  { "id": "s4p1", "kind": "text", "name": "Autumn Paragraph 1", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Autumn is the quietest season in Western Norway. Cloud banks drift halfway down the Naeroyfjord walls, softening the forest around Mose Sanctuary into muted slate, deep pine, and copper birch." }] } },
+                  { "id": "s4p2", "kind": "text", "name": "Autumn Paragraph 2", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Cold fjord water at 7°C paired with cedar sauna steam makes October our most requested month for creative sabbaticals and restorative solo stays." }] } }
+                ]
+              },
+              {
+                "id": "dispatchform",
+                "kind": "form",
+                "name": "Seasonal Dispatch Preferences Form",
+                "style": { "base": { "surface": "card", "direction": "column", "gap": 16, "padding": [24, 26, 24, 26], "bg": "accentSoft" } },
+                "children": [
+                  { "id": "dispeye", "kind": "text", "name": "Dispatch Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "QUARTERLY FIELD DISPATCH" }] } },
+                  { "id": "disph", "kind": "text", "name": "Dispatch Heading", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Receive opening windows for your preferred season." }] } },
+                  {
+                    "id": "dispseason",
+                    "kind": "field",
+                    "name": "Preferred Season Radio",
+                    "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                    "props": {
+                      "name": "subject",
+                      "input": "radio",
+                      "label": "Preferred Nordic Season",
+                      "options": [
+                        { "value": "winter", "label": "Winter twilight" },
+                        { "value": "spring", "label": "Spring thaw" },
+                        { "value": "summer", "label": "Midnight summer" },
+                        { "value": "autumn", "label": "Autumn mist" }
+                      ],
+                      "required": true
+                    }
+                  },
+                  {
+                    "id": "dispemail",
+                    "kind": "field",
+                    "name": "Dispatch Email",
+                    "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } } },
+                    "props": { "name": "email", "input": "email", "label": "Email Address", "placeholder": "soren@bergen.example", "required": true }
+                  },
+                  {
+                    "id": "dispsauna",
+                    "kind": "field",
+                    "name": "Sauna Alerts Checkbox",
+                    "style": { "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 } } },
+                    "props": { "name": "name", "input": "checkbox", "label": "Include winter solstice & cedar sauna retreat releases" }
+                  },
+                  {
+                    "id": "dispsubmit",
+                    "kind": "button",
+                    "name": "Subscribe Dispatch Button",
+                    "slot": { "align": "start" },
+                    "props": { "label": "Join quarterly dispatch", "icon": "mail" },
+                    "style": { "base": { "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 20, 10, 20], "radius": 6, "bg": "brand", "color": "bg", "size": 14, "weight": 500, "cursor": "pointer" } }
+                  }
+                ]
+              },
+              {
+                "id": "seascta",
+                "kind": "row",
+                "name": "Journal Footer CTA",
+                "style": { "base": { "gap": 14, "wrap": true, "align": "center" } },
+                "children": [
+                  { "id": "seasbtn1", "kind": "button", "name": "Reserve From Journal", "props": { "label": "Plan your seasonal stay", "link": { "page": "/reserve" }, "icon": "arrow-right", "iconAfter": true }, "style": { "base": { "padding": [12, 22, 12, 22], "radius": 6, "bg": "brand", "color": "bg", "size": 15, "weight": 500 } } },
+                  { "id": "seasbtn2", "kind": "button", "name": "Browse Cabins", "props": { "label": "Inspect all six cabins", "link": { "page": "/cabins" } }, "style": { "base": { "surface": "button", "padding": [12, 20, 12, 20], "color": "ink", "size": 15 } } }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

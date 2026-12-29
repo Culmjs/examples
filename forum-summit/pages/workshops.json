@@ -1,0 +1,794 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "workshops",
+  "title": "Hands-On Systems Workshops",
+  "navLabel": "Workshops",
+  "slug": "/workshops",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "wsroot",
+    "kind": "column",
+    "name": "Workshops Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "padding": [44, 24, 64, 24],
+        "gap": 32
+      },
+      "phone": {
+        "padding": [28, 16, 48, 16],
+        "gap": 24
+      }
+    },
+    "children": [
+      {
+        "id": "wshead",
+        "kind": "row",
+        "name": "Workshops Header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "justify": "between",
+            "align": "end",
+            "wrap": true,
+            "gap": 20,
+            "padding": [0, 0, 20, 0],
+            "borderBottom": { "width": 1, "color": "line" }
+          }
+        },
+        "children": [
+          {
+            "id": "wsheadcopy",
+            "kind": "column",
+            "name": "Workshops Heading Block",
+            "slot": { "grow": 1, "basis": { "n": 460, "unit": "px" } },
+            "style": { "base": { "gap": 10 } },
+            "children": [
+              {
+                "id": "wseye",
+                "kind": "text",
+                "name": "Workshops Eyebrow",
+                "props": {
+                  "level": "p",
+                  "textStyle": "eyebrow",
+                  "runs": [{ "text": "BARE-METAL LABS · 24–36 SEATS PER ROOM · BEURS VAN BERLAGE" }]
+                }
+              },
+              {
+                "id": "wsh1",
+                "kind": "text",
+                "name": "Workshops Headline",
+                "required": true,
+                "props": {
+                  "level": "h1",
+                  "textStyle": "h1",
+                  "runs": [{ "text": "Interactive Track Seat Matrix & Labs" }]
+                },
+                "style": {
+                  "base": { "balance": true },
+                  "phone": { "size": 36 }
+                }
+              },
+              {
+                "id": "wslead",
+                "kind": "text",
+                "name": "Workshops Lead",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    {
+                      "text": "Inspect live seat occupancy per track in the kept Track Seat Matrix island, or launch the Prerequisite Check modal to verify your local compiler and kernel environment."
+                    }
+                  ]
+                },
+                "style": { "base": { "maxWidth": { "n": 720, "unit": "px" } } }
+              }
+            ]
+          },
+          {
+            "id": "wsactions",
+            "kind": "row",
+            "name": "Workshop Primary Actions",
+            "style": {
+              "base": { "gap": 10, "wrap": true, "align": "center" }
+            },
+            "children": [
+              {
+                "id": "openprereqbtn",
+                "kind": "button",
+                "name": "Open Prerequisite Check",
+                "props": {
+                  "label": "Run Prerequisite Check"
+                },
+                "on": [
+                  { "on": "click", "do": { "open": "prereqdialog" } }
+                ],
+                "tool": {
+                  "name": "openPrerequisiteCheck",
+                  "description": "Open the modal Workshop Prerequisite Check dialog to verify Rust, C++23, LLVM, or DevContainer requirements."
+                },
+                "style": {
+                  "base": {
+                    "bg": "brand",
+                    "color": "bg",
+                    "radius": 4,
+                    "padding": [12, 18, 12, 18],
+                    "minHeight": { "n": 46, "unit": "px" },
+                    "size": 14,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  }
+                }
+              },
+              {
+                "id": "wsreglink",
+                "kind": "button",
+                "name": "Proceed to Pass Registration",
+                "props": {
+                  "label": "Register Lab Seat",
+                  "link": { "page": "/register" }
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [12, 18, 12, 18],
+                    "minHeight": { "n": 46, "unit": "px" },
+                    "size": 14,
+                    "weight": 600
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "matrixpanel",
+        "kind": "column",
+        "name": "Track Seat Matrix Workspace",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "bg": { "style": "surface" },
+            "border": { "width": 1, "color": "line" },
+            "borderTop": { "width": 3, "color": "brand" },
+            "radius": 6,
+            "padding": [24, 24, 24, 24],
+            "gap": 16
+          },
+          "phone": {
+            "padding": [18, 16, 18, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "matrixtop",
+            "kind": "row",
+            "name": "Matrix Title Bar",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 10
+              }
+            },
+            "children": [
+              {
+                "id": "matrixh2",
+                "kind": "text",
+                "name": "Matrix Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [{ "text": "Track Seat Matrix (Live Island · fetch: self)" }]
+                }
+              },
+              {
+                "id": "matrixtag",
+                "kind": "text",
+                "name": "Matrix Acts Tag",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "WEBMCP ACTS // selectWorkshop · queryWorkshopMatrix" }]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "color": { "style": "emeraldtext" },
+                    "bg": { "style": "emeraldsoft" },
+                    "border": { "width": 1, "color": { "style": "emeraldline" } },
+                    "radius": 4,
+                    "padding": [4, 10, 4, 10]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "matrixisland",
+            "kind": "island",
+            "name": "Interactive Track Seat Matrix",
+            "props": {
+              "island": "seat-matrix",
+              "settings": {}
+            },
+            "acts": ["selectWorkshop", "queryWorkshopMatrix"],
+            "style": {
+              "base": {
+                "width": "fill"
+              }
+            },
+            "children": [
+              {
+                "id": "matrixstage",
+                "kind": "column",
+                "name": "Matrix SVG Mount Container",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "matrixfallbacksvg",
+                    "kind": "shape",
+                    "name": "Static Workshop Matrix Fallback",
+                    "props": {
+                      "geometry": { "type": "scene", "view": [640, 290] },
+                      "label": "Static fallback diagram of Systems Summit 27 workshop seat capacity across four tracks",
+                      "marks": [
+                        { "rect": [0, 0, 640, 290, 6], "fill": "bg", "stroke": { "color": "line", "width": 1 } },
+                        { "rect": [14, 18, 612, 56, 4], "fill": { "style": "indigosoft" }, "stroke": { "color": "brand", "width": 1.6 } },
+                        { "label": "LAB-01 · CONSENSUS · Deterministic Raft & Paxos Simulation (7/32 open)", "at": [28, 50], "size": 12, "weight": 700, "font": "up:jetbrains-mono", "fill": "ink" },
+                        { "rect": [14, 84, 612, 56, 4], "fill": { "style": "surface" }, "stroke": { "color": "line", "width": 1 } },
+                        { "label": "LAB-02 · COMPILERS · Equality Saturation & E-Graph Compilers (12/28 open)", "at": [28, 116], "size": 12, "weight": 600, "font": "up:jetbrains-mono", "fill": "ink" },
+                        { "rect": [14, 150, 612, 56, 4], "fill": { "style": "surface" }, "stroke": { "color": "line", "width": 1 } },
+                        { "label": "LAB-03 · STORAGE · Zero-Copy io_uring NVMe Storage Engine (4/24 open)", "at": [28, 182], "size": 12, "weight": 600, "font": "up:jetbrains-mono", "fill": "ink" },
+                        { "rect": [14, 216, 612, 56, 4], "fill": { "style": "surface" }, "stroke": { "color": "line", "width": 1 } },
+                        { "label": "LAB-04 · RUNTIME · Cranelift & WebAssembly Component JITs (18/36 open)", "at": [28, 248], "size": 12, "weight": 600, "font": "up:jetbrains-mono", "fill": "ink" }
+                      ]
+                    },
+                    "style": { "base": { "width": "fill" } }
+                  }
+                ]
+              },
+              {
+                "id": "matrixreadout",
+                "kind": "column",
+                "name": "Selected Lab Summary",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "line" },
+                    "borderLeft": { "width": 4, "color": "brand" },
+                    "radius": 4,
+                    "padding": [16, 18, 16, 18],
+                    "margin": [16, 0, 0, 0],
+                    "gap": 6
+                  }
+                },
+                "children": [
+                  {
+                    "id": "selectedlab",
+                    "kind": "text",
+                    "name": "Selected Workshop Label",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "LAB-01: Deterministic Raft & Paxos Simulation (1 seat)" }]
+                    },
+                    "style": { "base": { "font": "up:space-grotesk", "size": 18, "weight": 700, "color": "ink" } }
+                  },
+                  {
+                    "id": "labcapacity",
+                    "kind": "text",
+                    "name": "Lab Capacity Readout",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "EUR 290 lab total (EUR 290/seat · 7 of 32 seats open)" }]
+                    },
+                    "style": { "base": { "font": "up:jetbrains-mono", "size": 13, "weight": 700, "color": { "style": "emeraldtext" } } }
+                  },
+                  {
+                    "id": "labprereq",
+                    "kind": "text",
+                    "name": "Lab Prerequisites",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "Prerequisites: Rust 1.85+ or Go 1.24+; familiarity with replicated state machines" }]
+                    },
+                    "style": { "base": { "size": 14, "color": "ink" } }
+                  },
+                  {
+                    "id": "labroom",
+                    "kind": "text",
+                    "name": "Lab Room and Instructor",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "May 19 · 14:00–17:30 CET · Lab 2.04 · Beurs van Berlage · Dr. Anke Lindeman (TU Delft)" }]
+                    },
+                    "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "color": "muted" } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "labgrid",
+        "kind": "grid",
+        "name": "Workshop Syllabus Grid",
+        "props": {
+          "cols": 2,
+          "tabletCols": 2,
+          "phoneCols": 1
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 18
+          }
+        },
+        "children": [
+          {
+            "id": "syl1",
+            "kind": "column",
+            "name": "LAB-01 Syllabus",
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": "line" },
+                "radius": 6,
+                "padding": [20, 22, 20, 22],
+                "gap": 8
+              }
+            },
+            "children": [
+              {
+                "id": "syl1tag",
+                "kind": "text",
+                "name": "LAB-01 Tag",
+                "props": { "level": "p", "runs": [{ "text": "LAB-01 // CONSENSUS · MAY 19" }] },
+                "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "weight": 600, "color": "brand" } }
+              },
+              {
+                "id": "syl1h",
+                "kind": "text",
+                "name": "LAB-01 Title",
+                "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Deterministic Raft & Paxos Simulation" }] }
+              },
+              {
+                "id": "syl1p",
+                "kind": "text",
+                "name": "LAB-01 Details",
+                "props": {
+                  "level": "p",
+                  "textStyle": "body",
+                  "runs": [{ "text": "Build a seeded network simulator that injects asymmetric partitions, disk fsync drops, and clock skew to catch election safety violations in milliseconds." }]
+                },
+                "style": { "base": { "size": 15, "color": "muted" } }
+              }
+            ]
+          },
+          {
+            "id": "syl2",
+            "kind": "column",
+            "name": "LAB-02 Syllabus",
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": "line" },
+                "radius": 6,
+                "padding": [20, 22, 20, 22],
+                "gap": 8
+              }
+            },
+            "children": [
+              {
+                "id": "syl2tag",
+                "kind": "text",
+                "name": "LAB-02 Tag",
+                "props": { "level": "p", "runs": [{ "text": "LAB-02 // COMPILERS · MAY 20" }] },
+                "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "weight": 600, "color": { "style": "emeraldtext" } } }
+              },
+              {
+                "id": "syl2h",
+                "kind": "text",
+                "name": "LAB-02 Title",
+                "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Equality Saturation & E-Graph Compilers" }] }
+              },
+              {
+                "id": "syl2p",
+                "kind": "text",
+                "name": "LAB-02 Details",
+                "props": {
+                  "level": "p",
+                  "textStyle": "body",
+                  "runs": [{ "text": "Implement an egglog optimizer for vector arithmetic, encode register-pressure cost functions, and verify rewrites with automated SMT checks." }]
+                },
+                "style": { "base": { "size": 15, "color": "muted" } }
+              }
+            ]
+          },
+          {
+            "id": "syl3",
+            "kind": "column",
+            "name": "LAB-03 Syllabus",
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": "line" },
+                "radius": 6,
+                "padding": [20, 22, 20, 22],
+                "gap": 8
+              }
+            },
+            "children": [
+              {
+                "id": "syl3tag",
+                "kind": "text",
+                "name": "LAB-03 Tag",
+                "props": { "level": "p", "runs": [{ "text": "LAB-03 // STORAGE · MAY 20" }] },
+                "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "weight": 600, "color": "brand" } }
+              },
+              {
+                "id": "syl3h",
+                "kind": "text",
+                "name": "LAB-03 Title",
+                "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Zero-Copy io_uring NVMe Storage Engine" }] }
+              },
+              {
+                "id": "syl3p",
+                "kind": "text",
+                "name": "LAB-03 Details",
+                "props": {
+                  "level": "p",
+                  "textStyle": "body",
+                  "runs": [{ "text": "Write an append-only key-value store using registered buffers, SQPOLL submission rings, and direct block-aligned reads on NVMe loaner hardware." }]
+                },
+                "style": { "base": { "size": 15, "color": "muted" } }
+              }
+            ]
+          },
+          {
+            "id": "syl4",
+            "kind": "column",
+            "name": "LAB-04 Syllabus",
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": "line" },
+                "radius": 6,
+                "padding": [20, 22, 20, 22],
+                "gap": 8
+              }
+            },
+            "children": [
+              {
+                "id": "syl4tag",
+                "kind": "text",
+                "name": "LAB-04 Tag",
+                "props": { "level": "p", "runs": [{ "text": "LAB-04 // RUNTIME · MAY 21" }] },
+                "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "weight": 600, "color": { "style": "emeraldtext" } } }
+              },
+              {
+                "id": "syl4h",
+                "kind": "text",
+                "name": "LAB-04 Title",
+                "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Cranelift & WebAssembly Component JITs" }] }
+              },
+              {
+                "id": "syl4p",
+                "kind": "text",
+                "name": "LAB-04 Details",
+                "props": {
+                  "level": "p",
+                  "textStyle": "body",
+                  "runs": [{ "text": "Lower Wasm IR into Cranelift CLIF, inspect generated x86-64/ARM64 machine code, and benchmark zero-copy host-guest component calls." }]
+                },
+                "style": { "base": { "size": 15, "color": "muted" } }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "prereqdialog",
+        "kind": "column",
+        "name": "Prerequisite Check Modal Dialog",
+        "props": {
+          "layer": "dialog",
+          "labelledBy": "prereqtitle"
+        },
+        "state": [
+          { "name": "toolchain", "values": ["rust", "cpp", "llvm"], "initial": "rust" },
+          { "name": "container", "values": "on-off", "initial": "off" }
+        ],
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 580, "unit": "px" },
+            "bg": "bg",
+            "color": "ink",
+            "border": { "width": 1, "color": "line" },
+            "borderTop": { "width": 3, "color": "brand" },
+            "radius": 6,
+            "shadow": { "style": "card" },
+            "padding": [24, 24, 24, 24],
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "prereqeye",
+            "kind": "text",
+            "name": "Modal Eyebrow",
+            "props": {
+              "level": "p",
+              "textStyle": "eyebrow",
+              "runs": [{ "text": "MODAL PREREQUISITE CHECK // ISOLATED WEBMCP TOOLS" }]
+            }
+          },
+          {
+            "id": "prereqtitle",
+            "kind": "text",
+            "name": "Modal Title",
+            "props": {
+              "level": "h2",
+              "textStyle": "h3",
+              "runs": [{ "text": "Workshop Environment & Toolchain Readiness" }]
+            }
+          },
+          {
+            "id": "prereqdesc",
+            "kind": "text",
+            "name": "Modal Intro",
+            "props": {
+              "level": "p",
+              "textStyle": "body",
+              "runs": [
+                {
+                  "text": "Verify the exact toolchain versions required before arriving in Amsterdam. While this modal is open, background page tools are isolated and only modal checklist tools are offered."
+                }
+              ]
+            },
+            "style": { "base": { "size": 14, "color": "muted" } }
+          },
+          {
+            "id": "prereqrust",
+            "kind": "box",
+            "name": "Rust Checklist Box",
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "indigosoft" },
+                "border": { "width": 1, "color": { "style": "indigoborder" } },
+                "radius": 4,
+                "padding": [14, 16, 14, 16]
+              },
+              "when": [
+                { "state": "toolchain", "is": "cpp", "decl": { "hidden": true } },
+                { "state": "toolchain", "is": "llvm", "decl": { "hidden": true } }
+              ]
+            },
+            "children": [
+              {
+                "id": "prereqrusttxt",
+                "kind": "text",
+                "name": "Rust Checklist",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "ACTIVE TRACK: Rust 1.85+ (cargo-nextest, egglog 0.4, rust-analyzer) — Required for LAB-01 & LAB-02." }]
+                },
+                "style": { "base": { "font": "up:jetbrains-mono", "size": 13, "weight": 600, "color": "ink" } }
+              }
+            ]
+          },
+          {
+            "id": "prereqcpp",
+            "kind": "box",
+            "name": "C++23 Checklist Box",
+            "style": {
+              "base": {
+                "hidden": true,
+                "width": "fill",
+                "bg": { "style": "indigosoft" },
+                "border": { "width": 1, "color": { "style": "indigoborder" } },
+                "radius": 4,
+                "padding": [14, 16, 14, 16]
+              },
+              "when": [
+                { "state": "toolchain", "is": "cpp", "decl": { "hidden": false } }
+              ]
+            },
+            "children": [
+              {
+                "id": "prereqcpptxt",
+                "kind": "text",
+                "name": "C++23 Checklist",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "ACTIVE TRACK: Clang 20 / GCC 14 + liburing 2.9 on Linux 6.6+ — Required for LAB-03 NVMe Engine." }]
+                },
+                "style": { "base": { "font": "up:jetbrains-mono", "size": 13, "weight": 600, "color": "ink" } }
+              }
+            ]
+          },
+          {
+            "id": "prereqllvm",
+            "kind": "box",
+            "name": "LLVM Checklist Box",
+            "style": {
+              "base": {
+                "hidden": true,
+                "width": "fill",
+                "bg": { "style": "indigosoft" },
+                "border": { "width": 1, "color": { "style": "indigoborder" } },
+                "radius": 4,
+                "padding": [14, 16, 14, 16]
+              },
+              "when": [
+                { "state": "toolchain", "is": "llvm", "decl": { "hidden": false } }
+              ]
+            },
+            "children": [
+              {
+                "id": "prereqllvmtxt",
+                "kind": "text",
+                "name": "LLVM Checklist",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "ACTIVE TRACK: LLVM 20 + Wasmtime 30 + Z3 4.13 — Required for LAB-04 Cranelift & Wasm JITs." }]
+                },
+                "style": { "base": { "font": "up:jetbrains-mono", "size": 13, "weight": 600, "color": "ink" } }
+              }
+            ]
+          },
+          {
+            "id": "prereqdevbox",
+            "kind": "box",
+            "name": "DevContainer Mode Notice",
+            "style": {
+              "base": {
+                "hidden": true,
+                "width": "fill",
+                "bg": { "style": "emeraldsoft" },
+                "border": { "width": 1, "color": { "style": "emeraldline" } },
+                "radius": 4,
+                "padding": [12, 16, 12, 16]
+              },
+              "when": [
+                { "state": "container", "is": "on", "decl": { "hidden": false } }
+              ]
+            },
+            "children": [
+              {
+                "id": "prereqdevtxt",
+                "kind": "text",
+                "name": "DevContainer Command",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "DEVCONTAINER ENABLED: ghcr.io/systems-summit-27/lab-env:2027.05 (pre-cached on Amsterdam venue LAN)." }]
+                },
+                "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "weight": 600, "color": { "style": "emeraldtext" } } }
+              }
+            ]
+          },
+          {
+            "id": "prereqbtns",
+            "kind": "row",
+            "name": "Modal Controls",
+            "style": {
+              "base": {
+                "width": "fill",
+                "gap": 10,
+                "wrap": true,
+                "justify": "between",
+                "align": "center"
+              }
+            },
+            "children": [
+              {
+                "id": "cycletoolbtn",
+                "kind": "button",
+                "name": "Cycle Toolchain",
+                "props": { "label": "Cycle Toolchain" },
+                "on": [
+                  { "on": "click", "do": { "step": "toolchain", "by": 1, "over": ["rust", "cpp", "llvm"] } }
+                ],
+                "tool": {
+                  "name": "cyclePrereqToolchain",
+                  "description": "Step the modal prerequisite checklist across Rust 1.85+, C++23/io_uring, and LLVM 20 toolchains."
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [10, 14, 10, 14],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 13,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  }
+                }
+              },
+              {
+                "id": "toggledevbtn",
+                "kind": "button",
+                "name": "Toggle DevContainer Mode",
+                "props": { "label": "Toggle DevContainer" },
+                "on": [
+                  { "on": "click", "do": { "toggle": "container" } }
+                ],
+                "tool": {
+                  "name": "toggleContainerMode",
+                  "description": "Toggle the pre-cached Amsterdam Summit DevContainer image instructions inside the Prerequisite Check modal."
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [10, 14, 10, 14],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 13,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  }
+                }
+              },
+              {
+                "id": "closeprereqbtn",
+                "kind": "button",
+                "name": "Close Prerequisite Check",
+                "props": { "label": "Done & Close" },
+                "on": [
+                  { "on": "click", "do": { "close": "prereqdialog" } }
+                ],
+                "tool": {
+                  "name": "closePrerequisiteCheck",
+                  "description": "Close the Workshop Prerequisite Check modal dialog and restore background page tools."
+                },
+                "style": {
+                  "base": {
+                    "bg": "brand",
+                    "color": "bg",
+                    "radius": 4,
+                    "padding": [10, 18, 10, 18],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 13,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

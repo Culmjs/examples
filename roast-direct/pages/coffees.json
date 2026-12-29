@@ -1,0 +1,408 @@
+// Coffees / Shop page
+// Uses Page.navLabel, filter & more declared as WebMCP page tools, aria-pressed `current` layer styling, FlowSlot in list, and keep:true cart island
+{
+  "$schema": "../culm.schema.json",
+  "id": "coffees",
+  "title": "Single-Origin Coffees & Blends",
+  "navLabel": "Coffees",
+  "slug": "/coffees",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "shoproot",
+    "kind": "column",
+    "name": "Coffees Page",
+    "style": { "base": { "width": "fill", "align": "center", "gap": 0 } },
+    "children": [
+      {
+        "id": "shophero",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 24, 36, 24],
+            "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+          },
+          "phone": { "padding": [28, 16, 24, 16] }
+        },
+        "children": [
+          {
+            "id": "shophead",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 12 } },
+            "children": [
+              { "id": "shopeye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Roastery Archive · 9 Fresh Harvest Lots" }] } },
+              { "id": "shoph1", "kind": "text", "required": true, "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Single-Origin Coffees & Blends" }] }, "style": { "base": { "balance": true }, "phone": { "size": 34 } } },
+              { "id": "shoplead", "kind": "text", "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Filter by roast curve or processing method — exposed to browser agents as native WebMCP filter & pagination tools. Every lot is packed to order in 340g kraft valve bags." }] }, "style": { "base": { "maxWidth": { "n": 700, "unit": "px" } } } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "state": [{ "name": "grindguide", "values": "on-off", "initial": "off" }],
+        "style": {
+          "base": { "width": "fill", "align": "center", "padding": [36, 24, 56, 24] },
+          "phone": { "padding": [24, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "catinner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 24 } },
+            "children": [
+              {
+                "id": "filterbar",
+                "kind": "row",
+                "name": "Catalog Filter Bar",
+                "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 12 } },
+                "children": [
+                  {
+                    "id": "filterpills",
+                    "kind": "row",
+                    "name": "Roast & Process Filters",
+                    "style": { "base": { "gap": 8, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "fall",
+                        "kind": "button",
+                        "props": { "label": "All Lots (9)" },
+                        "tool": {
+                          "name": "filter_all_coffees",
+                          "description": "Reset the Tide & Ember coffee catalogue filter to show all 9 harvest lots."
+                        },
+                        "on": [{ "on": "click", "do": { "filter": "coffeelist" } }],
+                        "style": {
+                          "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 999, "border": { "width": 1, "color": "line" }, "bg": { "style": "paper" }, "color": "ink", "weight": 600, "size": 14 },
+                          "current": { "bg": "ink", "color": "bg", "border": { "width": 1, "color": "ink" } },
+                          "hover": { "border": { "width": 1, "color": "brand" }, "color": "brand" }
+                        }
+                      },
+                      {
+                        "id": "flight",
+                        "kind": "button",
+                        "props": { "label": "Light Roast", "tag": "light" },
+                        "tool": {
+                          "name": "filter_light_roasts",
+                          "description": "Filter the coffee catalogue to Light Roast single-origin lots."
+                        },
+                        "on": [{ "on": "click", "do": { "filter": "coffeelist" } }],
+                        "style": {
+                          "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 999, "border": { "width": 1, "color": "line" }, "bg": { "style": "paper" }, "color": "ink", "weight": 600, "size": 14 },
+                          "current": { "bg": { "style": "sagebtn" }, "color": { "style": "cream" }, "border": { "width": 1, "color": { "style": "sagebtn" } } },
+                          "hover": { "border": { "width": 1, "color": "brand" }, "color": "brand" }
+                        }
+                      },
+                      {
+                        "id": "fmed",
+                        "kind": "button",
+                        "props": { "label": "Medium Roast", "tag": "medium" },
+                        "tool": {
+                          "name": "filter_medium_roasts",
+                          "description": "Filter the coffee catalogue to Medium Roast lots."
+                        },
+                        "on": [{ "on": "click", "do": { "filter": "coffeelist" } }],
+                        "style": {
+                          "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 999, "border": { "width": 1, "color": "line" }, "bg": { "style": "paper" }, "color": "ink", "weight": 600, "size": 14 },
+                          "current": { "bg": { "style": "emberbtn" }, "color": { "style": "cream" }, "border": { "width": 1, "color": { "style": "emberbtn" } } },
+                          "hover": { "border": { "width": 1, "color": "brand" }, "color": "brand" }
+                        }
+                      },
+                      {
+                        "id": "fesp",
+                        "kind": "button",
+                        "props": { "label": "Espresso", "tag": "espresso" },
+                        "tool": {
+                          "name": "filter_espresso_roasts",
+                          "description": "Filter the coffee catalogue to Espresso roasts and blends."
+                        },
+                        "on": [{ "on": "click", "do": { "filter": "coffeelist" } }],
+                        "style": {
+                          "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 999, "border": { "width": 1, "color": "line" }, "bg": { "style": "paper" }, "color": "ink", "weight": 600, "size": 14 },
+                          "current": { "bg": "ink", "color": "bg", "border": { "width": 1, "color": "ink" } },
+                          "hover": { "border": { "width": 1, "color": "brand" }, "color": "brand" }
+                        }
+                      },
+                      {
+                        "id": "fwash",
+                        "kind": "button",
+                        "props": { "label": "Washed Process", "tag": "washed" },
+                        "on": [{ "on": "click", "do": { "filter": "coffeelist" } }],
+                        "style": {
+                          "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 999, "border": { "width": 1, "color": "line" }, "bg": { "style": "paper" }, "color": "ink", "weight": 600, "size": 14 },
+                          "current": { "bg": "ink", "color": "bg", "border": { "width": 1, "color": "ink" } },
+                          "hover": { "border": { "width": 1, "color": "brand" }, "color": "brand" }
+                        }
+                      },
+                      {
+                        "id": "fnat",
+                        "kind": "button",
+                        "props": { "label": "Natural & Honey", "tag": "natural" },
+                        "on": [{ "on": "click", "do": { "filter": "coffeelist" } }],
+                        "style": {
+                          "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 999, "border": { "width": 1, "color": "line" }, "bg": { "style": "paper" }, "color": "ink", "weight": 600, "size": 14 },
+                          "current": { "bg": "ink", "color": "bg", "border": { "width": 1, "color": "ink" } },
+                          "hover": { "border": { "width": 1, "color": "brand" }, "color": "brand" }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "grindguidebtn",
+                    "kind": "button",
+                    "props": { "label": "Grind Size Guide" },
+                    "tool": {
+                      "name": "toggle_grind_guide",
+                      "description": "Show or hide the coffee grind-size matching reference card on the Coffees page."
+                    },
+                    "on": [{ "on": "click", "do": { "toggle": "grindguide" } }],
+                    "style": {
+                      "base": {
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 8,
+                        "border": { "width": 1, "color": { "style": "sage" } },
+                        "color": { "style": "sage" },
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 500
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "grindpanel",
+                "kind": "grid",
+                "name": "Grind Guide Panel",
+                "props": { "cols": 4, "tabletCols": 2, "phoneCols": 1 },
+                "style": {
+                  "base": {
+                    "hidden": true,
+                    "padding": [20, 20, 20, 20],
+                    "radius": 12,
+                    "bg": { "style": "sagesoft" },
+                    "border": { "width": 1, "color": "line" },
+                    "gap": 16
+                  },
+                  "when": [{ "state": "grindguide", "is": "on", "decl": { "hidden": false } }]
+                },
+                "children": [
+                  { "id": "gg1", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Whole Bean: ", "style": { "weight": 700 } }, { "text": "Peak aroma retention for home burr grinders." }] }, "style": { "base": { "size": 14, "color": "ink" } } },
+                  { "id": "gg2", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Pour-Over (650µm): ", "style": { "weight": 700 } }, { "text": "Fine sea salt for V60, Kalita, and Chemex." }] }, "style": { "base": { "size": 14, "color": "ink" } } },
+                  { "id": "gg3", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Espresso (280µm): ", "style": { "weight": 700 } }, { "text": "Powdered sugar texture for 9-bar machines." }] }, "style": { "base": { "size": 14, "color": "ink" } } },
+                  { "id": "gg4", "kind": "text", "props": { "level": "p", "runs": [{ "text": "French Press (950µm): ", "style": { "weight": 700 } }, { "text": "Coarse breadcrumbs for immersion and cold brew." }] }, "style": { "base": { "size": 14, "color": "ink" } } }
+                ]
+              },
+              {
+                "id": "coffeelist",
+                "kind": "list",
+                "name": "Coffee Catalogue List",
+                "props": { "marker": "none", "chunk": 6, "showFirst": true },
+                "repeat": { "source": "coffees", "max": 9 },
+                "style": {
+                  "base": {
+                    "direction": "row",
+                    "wrap": true,
+                    "gap": 24,
+                    "padding": [0, 0, 0, 0],
+                    "margin": [0, 0, 0, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "coffeecard",
+                    "kind": "column",
+                    "name": "Lot Card",
+                    "slot": { "grow": 1, "basis": { "n": 310, "unit": "px" } },
+                    "bind": { "tag": { "from": "item", "field": "tags" } },
+                    "style": {
+                      "base": {
+                        "minWidth": { "n": 270, "unit": "px" },
+                        "maxWidth": { "n": 390, "unit": "px" },
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 14,
+                        "padding": [18, 18, 20, 18],
+                        "gap": 10
+                      },
+                      "phone": { "width": "fill", "maxWidth": "fill" }
+                    },
+                    "children": [
+                      {
+                        "id": "ccimg",
+                        "kind": "image",
+                        "props": { "alt": "Coffee bag", "width": 360, "height": 280 },
+                        "bind": {
+                          "src": { "from": "item", "field": "image" },
+                          "alt": { "from": "item", "field": "alt" }
+                        },
+                        "style": { "base": { "width": "fill", "radius": 10 } }
+                      },
+                      {
+                        "id": "cctop",
+                        "kind": "row",
+                        "style": { "base": { "justify": "between", "align": "center", "gap": 8 } },
+                        "children": [
+                          {
+                            "id": "ccroast",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "roast" } }] },
+                            "style": { "base": { "color": "brand", "weight": 500 } }
+                          },
+                          {
+                            "id": "ccprice",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "price" } }] },
+                            "style": { "base": { "color": "ink", "weight": 500 } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "ccname",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "name" } }] }
+                      },
+                      {
+                        "id": "ccmeta",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            { "text": "", "bind": { "from": "item", "field": "origin" } },
+                            { "text": " · " },
+                            { "text": "", "bind": { "from": "item", "field": "process" } }
+                          ]
+                        },
+                        "style": { "base": { "size": 14, "color": "muted" } }
+                      },
+                      {
+                        "id": "ccnotes",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "notes" } }] },
+                        "style": {
+                          "base": {
+                            "size": 14,
+                            "weight": 500,
+                            "color": "ink",
+                            "padding": [10, 12, 10, 12],
+                            "radius": 8,
+                            "bg": "bg",
+                            "border": { "width": 1, "color": "line" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "ccsku",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [
+                            { "text": "SKU: " },
+                            { "text": "", "bind": { "from": "item", "field": "sku" } },
+                            { "text": " · " },
+                            { "text": "", "bind": { "from": "item", "field": "elevation" } }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "morerow",
+                "kind": "row",
+                "style": { "base": { "justify": "center", "padding": [8, 0, 0, 0] } },
+                "children": [
+                  {
+                    "id": "morebtn",
+                    "kind": "button",
+                    "name": "Load More Lots",
+                    "props": {
+                      "label": "Show Remaining Harvest Lots",
+                      "busy": "Opening roastery archive...",
+                      "done": "All matching lots shown"
+                    },
+                    "tool": {
+                      "name": "load_more_coffees",
+                      "description": "Reveal the next page of single-origin coffee lots in the catalogue."
+                    },
+                    "on": [{ "on": "click", "do": { "more": "coffeelist" } }],
+                    "style": {
+                      "base": {
+                        "padding": [12, 24, 12, 24],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 8,
+                        "border": { "width": 1, "color": "ink" },
+                        "color": "ink",
+                        "weight": 600,
+                        "size": 15
+                      },
+                      "hover": { "bg": "ink", "color": "bg" }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shopcartband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 24, 64, 24],
+            "bg": { "style": "paper" },
+            "borderTop": { "width": 3, "color": "brand" }
+          },
+          "phone": { "padding": [32, 16, 40, 16] }
+        },
+        "children": [
+          {
+            "id": "shopcartin",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 16 } },
+            "children": [
+              { "id": "scarteye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Bag Builder & Subscription · WebMCP Acts" }] } },
+              { "id": "scarth2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Your Roast Bag" }] } },
+              {
+                "id": "shopcart",
+                "kind": "island",
+                "name": "Shop Cart Island",
+                "props": { "island": "roast-cart", "settings": {} },
+                "acts": ["add_bag", "set_grind", "get_cart", "clear_cart"],
+                "style": { "base": { "width": "fill" } },
+                "children": [
+                  {
+                    "id": "shopcartfb",
+                    "kind": "box",
+                    "style": { "base": { "padding": [14, 18, 14, 18], "radius": 10, "border": { "width": 1, "color": "line" }, "bg": "bg", "margin": [0, 0, 12, 0] } },
+                    "children": [
+                      {
+                        "id": "shopcartfbt",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "Select any coffee SKU above to configure whole-bean or custom grind bags. Subscription orders save 12% and pause anytime." }] },
+                        "style": { "base": { "size": 14, "color": "muted" } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1906 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "Kyoto & Geneva Haute Horlogerie",
+  "navLabel": "Maison",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "name": "Home Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "bg": { "style": "obsidian" },
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "progbar",
+        "kind": "box",
+        "name": "Reading Progress Hairline",
+        "on": [{ "on": "scroll", "do": { "progress": "page" } }],
+        "style": {
+          "base": {
+            "position": "fixed",
+            "inset": { "top": { "n": 0, "unit": "px" }, "left": { "n": 0, "unit": "px" } },
+            "z": 60,
+            "width": { "n": 0, "unit": "px" },
+            "height": { "n": 2, "unit": "px" },
+            "bg": "brand"
+          }
+        }
+      },
+      {
+        "id": "herosec",
+        "kind": "column",
+        "name": "Hero Showcase",
+        "props": {
+          "as": "section",
+          "track": true,
+          "pattern": {
+            "tile": "diagonal",
+            "color": "brand",
+            "strength": 6,
+            "size": 28,
+            "fade": "bottom",
+            "drift": "xy",
+            "driftMs": 54000
+          }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "obsidian" },
+            "padding": [88, 32, 96, 32],
+            "align": "center",
+            "spotlight": { "size": 560, "color": { "style": "gold" }, "strength": 0.15 },
+            "border": {
+              "width": 1,
+              "color": { "style": "caseedge" },
+              "sides": ["bottom"]
+            }
+          },
+          "tablet": {
+            "padding": [64, 32, 72, 32]
+          },
+          "phone": {
+            "padding": [44, 20, 56, 20]
+          }
+        },
+        "children": [
+          {
+            "id": "herogrid",
+            "kind": "grid",
+            "name": "Hero Columns",
+            "props": {
+              "cols": 2,
+              "tabletCols": 1,
+              "phoneCols": 1
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "columns": [{ "fr": 1.05 }, { "fr": 0.95 }],
+                "gap": 56
+              },
+              "tablet": {
+                "columns": [{ "fr": 1 }],
+                "gap": 44
+              },
+              "phone": {
+                "columns": [{ "fr": 1 }],
+                "gap": 36
+              }
+            },
+            "children": [
+              {
+                "id": "herocopy",
+                "kind": "column",
+                "name": "Hero Narrative",
+                "style": {
+                  "base": {
+                    "justify": "center",
+                    "align": "start",
+                    "gap": 28
+                  }
+                },
+                "children": [
+                  {
+                    "id": "heroh1",
+                    "kind": "text",
+                    "name": "Hero Title",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [
+                        { "text": "Architecture of Mechanical Silence" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "fluidSize": { "min": 44, "max": 76 },
+                        "lineHeight": 0.98,
+                        "letterSpacing": -0.02,
+                        "balance": true,
+                        "color": "ink",
+                        "unitHover": { "yPx": -4, "color": "brand" }
+                      },
+                      "phone": {
+                        "size": 44,
+                        "lineHeight": 1.04
+                      }
+                    },
+                    "motion": {
+                      "trigger": "load",
+                      "steps": [
+                        {
+                          "target": "words",
+                          "from": { "opacity": 0, "yPx": 16, "blur": 12 },
+                          "to": { "opacity": 1, "yPx": 0, "blur": 0 },
+                          "durationMs": 760,
+                          "staggerMs": 85,
+                          "ease": "expo-out"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "herolead",
+                    "kind": "text",
+                    "name": "Hero Introduction",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        {
+                          "text": "Fifty-eight hand-finished mechanical timepieces constructed each year between Kyoto and Geneva. Fourteen-coat Kuro-urushi dials over untreated German silver calibres regulated in six positions."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "maxWidth": { "n": 48, "unit": "ch" },
+                        "color": { "style": "stone" }
+                      }
+                    },
+                    "motion": {
+                      "trigger": "load",
+                      "steps": [
+                        {
+                          "target": "self",
+                          "from": { "opacity": 0, "yPx": 12, "blur": 8 },
+                          "to": { "opacity": 1, "yPx": 0, "blur": 0 },
+                          "durationMs": 700,
+                          "delayMs": 220,
+                          "ease": "expo-out"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "heroctas",
+                    "kind": "row",
+                    "name": "Hero Actions",
+                    "style": {
+                      "base": {
+                        "gap": 16,
+                        "wrap": true,
+                        "align": "center"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "btncol",
+                        "kind": "button",
+                        "name": "Explore Collection CTA",
+                        "slot": { "align": "start" },
+                        "props": {
+                          "label": "Explore Collection",
+                          "link": { "page": "/collection" }
+                        },
+                        "style": {
+                          "base": {
+                            "bg": "brand",
+                            "color": { "style": "obsidian" },
+                            "padding": [14, 28, 14, 28],
+                            "minHeight": { "n": 46, "unit": "px" },
+                            "radius": 2,
+                            "font": "up:inter",
+                            "size": 12,
+                            "weight": 500,
+                            "upper": true,
+                            "letterSpacing": 0.16,
+                            "transition": { "what": "colour", "ms": 220, "ease": "smooth" }
+                          },
+                          "hover": {
+                            "bg": { "style": "ivory" },
+                            "color": { "style": "obsidian" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "btnvisit",
+                        "kind": "button",
+                        "name": "Private Viewing CTA",
+                        "slot": { "align": "start" },
+                        "props": {
+                          "label": "Request Private Viewing",
+                          "link": { "page": "/atelier" }
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "obsidian" },
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "golddim" } },
+                            "padding": [14, 26, 14, 26],
+                            "minHeight": { "n": 46, "unit": "px" },
+                            "radius": 2,
+                            "font": "up:inter",
+                            "size": 12,
+                            "weight": 400,
+                            "upper": true,
+                            "letterSpacing": 0.16,
+                            "transition": { "what": "colour", "ms": 220, "ease": "smooth" }
+                          },
+                          "hover": {
+                            "borderColor": "brand",
+                            "color": "brand"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "herostatus",
+                    "kind": "row",
+                    "name": "Atelier Allocation Status",
+                    "style": {
+                      "base": {
+                        "align": "center",
+                        "gap": 14,
+                        "padding": [20, 0, 0, 0],
+                        "width": "fill",
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "caseedge" },
+                          "sides": ["top"]
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "pingdot",
+                        "kind": "box",
+                        "name": "Allocation Beacon",
+                        "style": {
+                          "base": {
+                            "width": { "n": 8, "unit": "px" },
+                            "height": { "n": 8, "unit": "px" },
+                            "radius": 99,
+                            "bg": "brand",
+                            "color": "brand",
+                            "pulse": { "kind": "ping", "ms": 2400 }
+                          }
+                        }
+                      },
+                      {
+                        "id": "statustxt",
+                        "kind": "text",
+                        "name": "Allocation Text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [
+                            { "text": "2026–2027 ALLOCATION LEDGER OPEN · REF. K-01 & K-02T" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 11,
+                            "upper": true,
+                            "letterSpacing": 0.14,
+                            "color": { "style": "stone" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "watchvitrine",
+                "kind": "column",
+                "name": "Timepiece Showcase Column",
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "watchstage",
+                    "kind": "box",
+                    "name": "Interactive Obsidian Vitrine",
+                    "props": {
+                      "track": "page"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "maxWidth": { "n": 480, "unit": "px" },
+                        "aspect": 1,
+                        "bg": { "style": "void" },
+                        "border": { "width": 1, "color": { "style": "caseedge" } },
+                        "radius": 4,
+                        "shadow": { "style": "vitrine" },
+                        "overflow": "clip",
+                        "spotlight": { "size": 340, "color": { "style": "gold" }, "strength": 0.2 }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "watchcase",
+                        "kind": "shape",
+                        "name": "KURO Ref K-01 Case and Urushi Dial",
+                        "props": {
+                          "label": "KURO Ref. K-01 Obsidian Urushi mechanical timepiece dial with brushed champagne gold bezel and open balance aperture",
+                          "geometry": { "type": "scene", "view": [500, 500] },
+                          "fill": "none",
+                          "marks": [
+                            { "circle": [250, 250, 224], "fill": "none", "stroke": { "color": { "style": "caseedge" }, "width": 0.75 }, "opacity": 0.65 },
+                            { "path": "M186 42 L202 84 L164 106 L156 58 Z", "fill": { "from": { "style": "gold" }, "to": { "style": "golddim" }, "angle": 140 }, "stroke": { "color": { "style": "gold" }, "width": 0.8 } },
+                            { "path": "M314 42 L298 84 L336 106 L344 58 Z", "fill": { "from": { "style": "goldsoft" }, "to": { "style": "golddim" }, "angle": 40 }, "stroke": { "color": { "style": "gold" }, "width": 0.8 } },
+                            { "path": "M186 458 L202 416 L164 394 L156 442 Z", "fill": { "from": { "style": "golddim" }, "to": { "style": "goldsoft" }, "angle": 140 }, "stroke": { "color": { "style": "gold" }, "width": 0.8 } },
+                            { "path": "M314 458 L298 416 L336 394 L344 442 Z", "fill": { "from": { "style": "golddim" }, "to": { "style": "gold" }, "angle": 40 }, "stroke": { "color": { "style": "gold" }, "width": 0.8 } },
+                            { "rect": [425, 226, 22, 48, 4], "fill": { "from": { "style": "gold" }, "to": { "style": "golddim" }, "angle": 180 }, "stroke": { "color": { "style": "gold" }, "width": 1 } },
+                            { "line": [427, 233, 445, 233], "stroke": { "color": { "style": "void" }, "width": 1.2 }, "repeat": { "count": 6, "step": [0, 7] } },
+                            { "circle": [250, 250, 184], "fill": { "stops": [{ "color": { "style": "gold" }, "at": 0 }, { "color": { "style": "golddim" }, "at": 45 }, { "color": { "style": "goldsoft" }, "at": 78 }, { "color": { "style": "golddim" }, "at": 100 }], "angle": 135 }, "stroke": { "color": { "style": "gold" }, "width": 1.2 } },
+                            { "circle": [250, 250, 173], "fill": { "style": "obsidian" }, "stroke": { "color": { "style": "golddim" }, "width": 1.5 } },
+                            { "circle": [250, 250, 168], "fill": { "stops": [{ "color": { "style": "graphite" }, "at": 0 }, { "color": { "style": "obsidian" }, "at": 58 }, { "color": { "style": "void" }, "at": 100 }], "radial": [0.34, 0.28, 0.85] }, "stroke": { "color": { "style": "goldsoft" }, "width": 0.8 } },
+                            { "circle": [250, 250, 156], "fill": "none", "stroke": { "color": { "style": "golddim" }, "width": 0.7 }, "opacity": 0.7 },
+                            { "circle": [250, 250, 148], "fill": "none", "stroke": { "color": { "style": "golddim" }, "width": 0.6 }, "opacity": 0.5 },
+                            { "line": [250, 94, 250, 102], "stroke": { "color": { "style": "goldsoft" }, "width": 0.9 }, "opacity": 0.75, "repeat": { "count": 60, "rotate": 6 } },
+                            { "rect": [248.3, 107, 3.4, 20, 0.5], "fill": { "from": { "style": "ivory" }, "to": { "style": "gold" }, "angle": 90 }, "repeat": { "count": 12, "rotate": 30 } },
+                            { "rect": [244, 106, 3.2, 23, 0.5], "fill": "brand" },
+                            { "rect": [252.8, 106, 3.2, 23, 0.5], "fill": "brand" },
+                            { "circle": [250, 250, 94], "fill": "none", "stroke": { "color": { "style": "golddim" }, "width": 0.6 }, "opacity": 0.45, "repeat": { "count": 6, "scale": 0.93 } },
+                            { "circle": [250, 250, 62], "fill": { "style": "void" }, "stroke": { "color": { "style": "goldsoft" }, "width": 1.2 } },
+                            { "circle": [250, 250, 56], "fill": "none", "stroke": { "color": { "style": "golddim" }, "width": 0.7, "dash": [2, 3] } },
+                            { "label": "KURO", "at": [250, 162], "anchor": "middle", "size": 19, "weight": 500, "font": "up:cormorant-garamond", "fill": "ink" },
+                            { "label": "KYOTO · GENEVA", "at": [250, 177], "anchor": "middle", "size": 7.5, "weight": 400, "font": "up:ibm-plex-mono", "fill": "brand", "opacity": 0.9 },
+                            { "label": "CALIBRE K-01", "at": [250, 344], "anchor": "middle", "size": 8, "weight": 400, "font": "up:ibm-plex-mono", "fill": { "style": "stone" }, "opacity": 0.85 },
+                            { "label": "SWISS · JAPAN", "at": [250, 358], "anchor": "middle", "size": 6.5, "weight": 400, "font": "up:ibm-plex-mono", "fill": { "style": "ash" }, "opacity": 0.8 }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "follow": { "x": -10, "y": -8, "rotate": -1.8, "lag": 0.35 }
+                          }
+                        }
+                      },
+                      {
+                        "id": "watchwheelwrap",
+                        "kind": "box",
+                        "name": "Escapement Parallax Carrier",
+                        "placement": { "mode": "front", "x": 0, "y": 0 },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "height": "fill",
+                            "follow": { "x": 2, "y": 2, "lag": 0.25 }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "watchwheel",
+                            "kind": "shape",
+                            "name": "Oscillating Escapement Balance Wheel",
+                            "props": {
+                              "geometry": { "type": "scene", "view": [500, 500] },
+                              "fill": "none",
+                              "marks": [
+                                { "circle": [250, 250, 46], "fill": "none", "stroke": { "color": "brand", "width": 2.4 } },
+                                { "circle": [250, 250, 37], "fill": "none", "stroke": { "color": { "style": "golddim" }, "width": 0.9 } },
+                                { "line": [250, 200, 250, 206], "stroke": { "color": "brand", "width": 2.2 }, "repeat": { "count": 18, "rotate": 20 } },
+                                { "line": [250, 250, 250, 205], "stroke": { "color": { "style": "goldsoft" }, "width": 2.4 }, "repeat": { "count": 3, "rotate": 120 } },
+                                { "circle": [250, 250, 24], "fill": "none", "stroke": { "color": { "style": "blued" }, "width": 1.1 }, "opacity": 0.85 },
+                                { "circle": [250, 250, 17], "fill": "none", "stroke": { "color": { "style": "blued" }, "width": 0.9 }, "opacity": 0.75 },
+                                { "circle": [250, 250, 11], "fill": "none", "stroke": { "color": { "style": "silver" }, "width": 1 } }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "height": "fill"
+                              }
+                            },
+                            "motion": {
+                              "trigger": "load",
+                              "repeat": "loop",
+                              "steps": [
+                                {
+                                  "target": "self",
+                                  "from": { "rotateDeg": -22 },
+                                  "to": { "rotateDeg": 22 },
+                                  "durationMs": 950,
+                                  "ease": "ease-out"
+                                },
+                                {
+                                  "target": "self",
+                                  "from": { "rotateDeg": 22 },
+                                  "to": { "rotateDeg": -22 },
+                                  "durationMs": 950,
+                                  "ease": "ease-out"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "watchhands",
+                        "kind": "shape",
+                        "name": "Faceted Dauphine Hands",
+                        "placement": { "mode": "front", "x": 0, "y": 0 },
+                        "props": {
+                          "geometry": { "type": "scene", "view": [500, 500] },
+                          "fill": "none",
+                          "marks": [
+                            { "path": "M250 250 L242 246 L168 196 L250 250 Z", "fill": { "style": "ivory" } },
+                            { "path": "M250 250 L256 242 L168 196 L250 250 Z", "fill": { "style": "gold" } },
+                            { "path": "M250 250 L245 243 L358 164 L250 250 Z", "fill": { "style": "ivory" } },
+                            { "path": "M250 250 L255 254 L358 164 L250 250 Z", "fill": { "style": "goldsoft" } },
+                            { "circle": [250, 250, 8.5], "fill": "brand", "stroke": { "color": { "style": "void" }, "width": 1 } },
+                            { "circle": [250, 250, 4.2], "fill": { "style": "ruby" } }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "height": "fill",
+                            "follow": { "x": 10, "y": 8, "scale": 0.025, "lag": 0.22 }
+                          }
+                        }
+                      },
+                      {
+                        "id": "watchsweep",
+                        "kind": "shape",
+                        "name": "Continuous Seconds Hand",
+                        "placement": { "mode": "front", "x": 0, "y": 0 },
+                        "props": {
+                          "geometry": { "type": "scene", "view": [500, 500] },
+                          "fill": "none",
+                          "marks": [
+                            { "line": [250, 286, 250, 104], "stroke": { "color": "brand", "width": 1.3 } },
+                            { "circle": [250, 274, 4.5], "fill": "none", "stroke": { "color": "brand", "width": 1.2 } },
+                            { "circle": [250, 250, 2.2], "fill": { "style": "ivory" } }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "height": "fill"
+                          }
+                        },
+                        "motion": {
+                          "trigger": "load",
+                          "repeat": "loop",
+                          "steps": [
+                            {
+                              "target": "self",
+                              "from": { "rotateDeg": 0 },
+                              "to": { "rotateDeg": 360 },
+                              "durationMs": 10000,
+                              "ease": "linear"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "watchcrystal",
+                        "kind": "shape",
+                        "name": "Sapphire Reflection and Corner Reticles",
+                        "placement": { "mode": "front", "x": 0, "y": 0 },
+                        "props": {
+                          "geometry": { "type": "scene", "view": [500, 500] },
+                          "fill": "none",
+                          "marks": [
+                            { "arc": { "cx": 250, "cy": 250, "r": 164, "inner": 152, "start": -55, "end": 18 }, "fill": { "from": { "style": "ivory" }, "to": { "style": "gold" }, "angle": 120 }, "opacity": 0.14 },
+                            { "line": [22, 22, 38, 22], "stroke": { "color": { "style": "golddim" }, "width": 1 } },
+                            { "line": [22, 22, 22, 38], "stroke": { "color": { "style": "golddim" }, "width": 1 } },
+                            { "line": [478, 22, 462, 22], "stroke": { "color": { "style": "golddim" }, "width": 1 } },
+                            { "line": [478, 22, 478, 38], "stroke": { "color": { "style": "golddim" }, "width": 1 } },
+                            { "line": [22, 478, 38, 478], "stroke": { "color": { "style": "golddim" }, "width": 1 } },
+                            { "line": [22, 478, 22, 462], "stroke": { "color": { "style": "golddim" }, "width": 1 } },
+                            { "line": [478, 478, 462, 478], "stroke": { "color": { "style": "golddim" }, "width": 1 } },
+                            { "line": [478, 478, 478, 462], "stroke": { "color": { "style": "golddim" }, "width": 1 } }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "height": "fill",
+                            "follow": { "x": 16, "y": 12, "rotate": 2.2, "lag": 0.16 }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "watchcaption",
+                    "kind": "row",
+                    "name": "Vitrine Caption Bar",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "maxWidth": { "n": 480, "unit": "px" },
+                        "justify": "between",
+                        "align": "center",
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "wcapl",
+                        "kind": "text",
+                        "name": "Reference Caption",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "REF. K-01 · URUSHI NOIR" }]
+                        },
+                        "style": {
+                          "base": { "size": 11, "color": "brand", "letterSpacing": 0.16 }
+                        }
+                      },
+                      {
+                        "id": "wcapr",
+                        "kind": "text",
+                        "name": "Dimensions Caption",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "38.5 MM × 8.2 MM · 21,600 VPH" }]
+                        },
+                        "style": {
+                          "base": { "size": 11, "color": { "style": "ash" }, "letterSpacing": 0.12 }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "calibsec",
+        "kind": "column",
+        "name": "Calibre Breakdown Section",
+        "props": {
+          "as": "section",
+          "pattern": {
+            "tile": "scales",
+            "color": "brand",
+            "strength": 5,
+            "size": 36,
+            "density": "right",
+            "drift": "x",
+            "driftMs": 64000
+          }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "chamber" },
+            "padding": [96, 32, 96, 32],
+            "align": "center",
+            "border": {
+              "width": 1,
+              "color": { "style": "caseedge" },
+              "sides": ["bottom"]
+            }
+          },
+          "tablet": {
+            "padding": [72, 32, 72, 32]
+          },
+          "phone": {
+            "padding": [56, 20, 56, 20]
+          }
+        },
+        "children": [
+          {
+            "id": "calibgrid",
+            "kind": "grid",
+            "name": "Calibre Breakdown Grid",
+            "props": {
+              "cols": 2,
+              "tabletCols": 1,
+              "phoneCols": 1
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "columns": [{ "fr": 1.05 }, { "fr": 0.95 }],
+                "gap": 56
+              },
+              "tablet": {
+                "columns": [{ "fr": 1 }],
+                "gap": 40
+              },
+              "phone": {
+                "columns": [{ "fr": 1 }],
+                "gap": 32
+              }
+            },
+            "children": [
+              {
+                "id": "calibframe",
+                "kind": "box",
+                "name": "Calibre K-01 Plate Vitrine",
+                "props": { "track": true },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "obsidian" },
+                    "border": { "width": 1, "color": { "style": "caseedge" } },
+                    "radius": 2,
+                    "padding": 24,
+                    "spotlight": { "size": 360, "color": { "style": "gold" }, "strength": 0.15 }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "caliberart",
+                    "kind": "shape",
+                    "name": "Calibre K-01 Open Caseback Architecture",
+                    "props": {
+                      "label": "Calibre K-01 untreated German silver movement with twin barrels, ruby bearings, and balance",
+                      "geometry": { "type": "scene", "view": [520, 460] },
+                      "fill": "none",
+                      "marks": [
+                        { "circle": [260, 198, 174], "fill": { "style": "void" }, "stroke": { "color": { "style": "golddim" }, "width": 1.4 } },
+                        { "circle": [260, 198, 164], "fill": { "style": "obsidian" }, "stroke": { "color": { "style": "caseedge" }, "width": 1 } },
+                        { "arc": { "cx": 260, "cy": 198, "r": 156, "inner": 0, "start": -135, "end": 125 }, "fill": { "from": { "style": "graphite" }, "to": { "style": "chamber" }, "angle": 145 }, "stroke": { "color": { "style": "silver" }, "width": 1.1 } },
+                        { "line": [126, 98, 382, 98], "stroke": { "color": { "style": "caseedge" }, "width": 0.7 }, "opacity": 0.55, "repeat": { "count": 13, "step": [0, 15] } },
+                        { "circle": [194, 138, 48], "fill": { "style": "goldfaint" }, "stroke": { "color": { "style": "goldsoft" }, "width": 1.2 } },
+                        { "circle": [194, 138, 39], "fill": "none", "stroke": { "color": { "style": "golddim" }, "width": 0.9, "dash": [3, 3] } },
+                        { "circle": [194, 138, 11], "fill": { "style": "silver" }, "stroke": { "color": { "style": "void" }, "width": 1 } },
+                        { "circle": [304, 122, 43], "fill": { "style": "goldfaint" }, "stroke": { "color": { "style": "goldsoft" }, "width": 1.2 } },
+                        { "circle": [304, 122, 34], "fill": "none", "stroke": { "color": { "style": "golddim" }, "width": 0.9, "dash": [3, 3] } },
+                        { "circle": [304, 122, 9], "fill": { "style": "silver" }, "stroke": { "color": { "style": "void" }, "width": 1 } },
+                        { "circle": [260, 208, 30], "fill": "none", "stroke": { "color": "brand", "width": 1.4 } },
+                        { "line": [260, 174, 260, 180], "stroke": { "color": "brand", "width": 1.2 }, "repeat": { "count": 16, "rotate": [22.5, 260, 208] } },
+                        { "circle": [194, 266, 46], "fill": { "style": "void" }, "stroke": { "color": "brand", "width": 2 } },
+                        { "circle": [194, 266, 37], "fill": "none", "stroke": { "color": { "style": "golddim" }, "width": 0.8 } },
+                        { "line": [194, 266, 194, 222], "stroke": { "color": "brand", "width": 1.8 }, "repeat": { "count": 3, "rotate": [120, 194, 266] } },
+                        { "circle": [194, 266, 18], "fill": "none", "stroke": { "color": { "style": "blued" }, "width": 1 } },
+                        { "path": "M138 244 Q194 218 250 250 L246 272 Q194 248 142 272 Z", "fill": { "from": { "style": "chamber" }, "to": { "style": "graphite" }, "angle": 90 }, "stroke": { "color": { "style": "silver" }, "width": 1.1 } },
+                        { "circle": [260, 208, 7.5], "fill": "brand" },
+                        { "circle": [260, 208, 4], "fill": { "style": "ruby" } },
+                        { "circle": [194, 266, 8.5], "fill": "brand" },
+                        { "circle": [194, 266, 4.5], "fill": { "style": "ruby" } },
+                        { "circle": [332, 218, 7], "fill": "brand" },
+                        { "circle": [332, 218, 3.8], "fill": { "style": "ruby" } },
+                        { "circle": [318, 276, 6], "fill": "brand" },
+                        { "circle": [318, 276, 3.2], "fill": { "style": "ruby" } },
+                        { "circle": [146, 200, 5], "fill": { "style": "blued" }, "stroke": { "color": { "style": "silver" }, "width": 0.6 } },
+                        { "circle": [378, 168, 5], "fill": { "style": "blued" }, "stroke": { "color": { "style": "silver" }, "width": 0.6 } },
+                        { "circle": [254, 68, 5], "fill": { "style": "blued" }, "stroke": { "color": { "style": "silver" }, "width": 0.6 } },
+                        { "circle": [356, 282, 5], "fill": { "style": "blued" }, "stroke": { "color": { "style": "silver" }, "width": 0.6 } },
+                        { "label": "CALIBRE K-01", "at": [260, 412], "anchor": "middle", "size": 11, "weight": 500, "font": "up:ibm-plex-mono", "fill": "brand" },
+                        { "label": "THIRTY-ONE JEWELS · SIX POSITIONS", "at": [260, 434], "anchor": "middle", "size": 9, "weight": 400, "font": "up:ibm-plex-mono", "fill": { "style": "stone" } }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "follow": { "x": 8, "y": 6, "lag": 0.3 }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "calibtext",
+                "kind": "column",
+                "name": "Calibre Details",
+                "style": {
+                  "base": {
+                    "justify": "center",
+                    "align": "start",
+                    "gap": 24
+                  }
+                },
+                "children": [
+                  {
+                    "id": "calibh2",
+                    "kind": "text",
+                    "name": "Calibre Heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "In-House Calibre K-01" }]
+                    },
+                    "style": {
+                      "base": {
+                        "balance": true
+                      },
+                      "phone": { "size": 34 }
+                    },
+                    "motion": {
+                      "trigger": "enter-view",
+                      "steps": [
+                        {
+                          "target": "self",
+                          "from": { "opacity": 0, "yPx": 16, "blur": 8 },
+                          "to": { "opacity": 1, "yPx": 0, "blur": 0 },
+                          "durationMs": 700,
+                          "ease": "expo-out"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "calibp",
+                    "kind": "text",
+                    "name": "Calibre Description",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "Machined from raw, unplated Maillechort that deepens over decades into a warm champagne patina. Every bridge edge receives a hand-filed 45-degree bevel burnished with gentian wood before assembly."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": { "maxWidth": { "n": 50, "unit": "ch" } }
+                    }
+                  },
+                  {
+                    "id": "beatbar",
+                    "kind": "row",
+                    "name": "Oscillation Rhythm Indicator",
+                    "style": {
+                      "base": {
+                        "align": "center",
+                        "gap": 14,
+                        "padding": [12, 16, 12, 16],
+                        "bg": { "style": "obsidian" },
+                        "border": { "width": 1, "color": { "style": "caseedge" } },
+                        "radius": 2
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "beatcore",
+                        "kind": "box",
+                        "name": "Escapement Beat Heart",
+                        "style": {
+                          "base": {
+                            "width": { "n": 10, "unit": "px" },
+                            "height": { "n": 10, "unit": "px" },
+                            "radius": 99,
+                            "bg": { "style": "ruby" },
+                            "pulse": { "kind": "beat", "ms": 1000 }
+                          }
+                        }
+                      },
+                      {
+                        "id": "beattxt",
+                        "kind": "text",
+                        "name": "Frequency Telemetry",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "21,600 VPH · 3.0 HZ FREE-SPRUNG BREGUET OVERCOIL" }]
+                        },
+                        "style": {
+                          "base": { "size": 11, "color": "ink", "letterSpacing": 0.1 }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "calibspecs",
+                    "kind": "grid",
+                    "name": "Calibre Key Figures",
+                    "props": {
+                      "cols": 2,
+                      "tabletCols": 2,
+                      "phoneCols": 2,
+                      "divide": true
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "border": { "width": 1, "color": { "style": "caseedge" } }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "spec1",
+                        "kind": "column",
+                        "name": "Power Reserve Spec",
+                        "style": { "base": { "padding": 18, "gap": 6 } },
+                        "children": [
+                          {
+                            "id": "spec1v",
+                            "kind": "text",
+                            "name": "Reserve Value",
+                            "props": { "level": "p", "runs": [{ "text": "72 Hours" }] },
+                            "style": { "base": { "font": "up:cormorant-garamond", "size": 28, "color": "ink" } }
+                          },
+                          {
+                            "id": "spec1l",
+                            "kind": "text",
+                            "name": "Reserve Label",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "TWIN SERIES BARRELS" }] },
+                            "style": { "base": { "size": 11, "color": { "style": "ash" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "spec2",
+                        "kind": "column",
+                        "name": "Components Spec",
+                        "style": { "base": { "padding": 18, "gap": 6 } },
+                        "children": [
+                          {
+                            "id": "spec2v",
+                            "kind": "text",
+                            "name": "Parts Value",
+                            "props": { "level": "p", "runs": [{ "text": "248 Parts" }] },
+                            "style": { "base": { "font": "up:cormorant-garamond", "size": 28, "color": "ink" } }
+                          },
+                          {
+                            "id": "spec2l",
+                            "kind": "text",
+                            "name": "Parts Label",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "31 RUBY CHATONS" }] },
+                            "style": { "base": { "size": 11, "color": { "style": "ash" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "spec3",
+                        "kind": "column",
+                        "name": "Precision Spec",
+                        "style": { "base": { "padding": 18, "gap": 6 } },
+                        "children": [
+                          {
+                            "id": "spec3v",
+                            "kind": "text",
+                            "name": "Tolerance Value",
+                            "props": { "level": "p", "runs": [{ "text": "−1 / +2 s" }] },
+                            "style": { "base": { "font": "up:cormorant-garamond", "size": 28, "color": "brand" } }
+                          },
+                          {
+                            "id": "spec3l",
+                            "kind": "text",
+                            "name": "Tolerance Label",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SIX-POSITION RATE" }] },
+                            "style": { "base": { "size": 11, "color": { "style": "ash" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "spec4",
+                        "kind": "column",
+                        "name": "Thickness Spec",
+                        "style": { "base": { "padding": 18, "gap": 6 } },
+                        "children": [
+                          {
+                            "id": "spec4v",
+                            "kind": "text",
+                            "name": "Height Value",
+                            "props": { "level": "p", "runs": [{ "text": "3.6 mm" }] },
+                            "style": { "base": { "font": "up:cormorant-garamond", "size": 28, "color": "ink" } }
+                          },
+                          {
+                            "id": "spec4l",
+                            "kind": "text",
+                            "name": "Height Label",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "MOVEMENT PROFILE" }] },
+                            "style": { "base": { "size": 11, "color": { "style": "ash" } } }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "calibcta",
+                    "kind": "button",
+                    "name": "Examine Calibre Architecture",
+                    "slot": { "align": "start" },
+                    "props": {
+                      "label": "Examine Movement Architecture",
+                      "link": { "page": "/caliber" }
+                    },
+                    "style": {
+                      "base": {
+                        "color": "brand",
+                        "border": { "width": 1, "color": { "style": "golddim" } },
+                        "padding": [12, 24, 12, 24],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 2,
+                        "font": "up:inter",
+                        "size": 12,
+                        "upper": true,
+                        "letterSpacing": 0.16,
+                        "transition": { "what": "colour", "ms": 200, "ease": "smooth" }
+                      },
+                      "hover": {
+                        "bg": "brand",
+                        "color": { "style": "obsidian" },
+                        "borderColor": "brand"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "craftsec",
+        "kind": "column",
+        "name": "Craftsmanship Chapters",
+        "props": { "as": "section" },
+        "state": [
+          { "name": "chapter", "values": ["urushi", "anglage", "overcoil"], "initial": "urushi" }
+        ],
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "obsidian" },
+            "padding": [96, 32, 96, 32],
+            "align": "center",
+            "border": {
+              "width": 1,
+              "color": { "style": "caseedge" },
+              "sides": ["bottom"]
+            }
+          },
+          "tablet": { "padding": [72, 32, 72, 32] },
+          "phone": { "padding": [56, 20, 56, 20] }
+        },
+        "children": [
+          {
+            "id": "craftinner",
+            "kind": "column",
+            "name": "Chapters Container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 44
+              }
+            },
+            "children": [
+              {
+                "id": "crafthead",
+                "kind": "row",
+                "name": "Chapters Header Bar",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "end",
+                    "wrap": true,
+                    "gap": 24
+                  },
+                  "phone": {
+                    "direction": "column",
+                    "align": "start"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "crafth2",
+                    "kind": "text",
+                    "name": "Chapters Heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "Three Disciplines of Hand Craft" }]
+                    },
+                    "style": {
+                      "base": { "balance": true },
+                      "phone": { "size": 34 }
+                    }
+                  },
+                  {
+                    "id": "chaptabs",
+                    "kind": "row",
+                    "name": "Chapter Switcher",
+                    "props": { "tabs": "list" },
+                    "style": {
+                      "base": {
+                        "gap": 8,
+                        "wrap": true
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "taburushi",
+                        "kind": "button",
+                        "name": "Urushi Chapter Tab",
+                        "props": { "label": "I. Kyoto Urushi", "tabs": "tab" },
+                        "on": [{ "on": "click", "do": { "set": "chapter", "to": "urushi" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "font": "up:ibm-plex-mono",
+                            "size": 11,
+                            "upper": true,
+                            "letterSpacing": 0.14,
+                            "color": { "style": "stone" },
+                            "border": { "width": 1, "color": { "style": "caseedge" } },
+                            "radius": 2
+                          },
+                          "hover": { "color": "ink", "borderColor": { "style": "golddim" } },
+                          "when": [
+                            {
+                              "state": "chapter",
+                              "is": "urushi",
+                              "decl": {
+                                "bg": "brand",
+                                "color": { "style": "obsidian" },
+                                "borderColor": "brand"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "tabanglage",
+                        "kind": "button",
+                        "name": "Anglage Chapter Tab",
+                        "props": { "label": "II. Geneva Anglage", "tabs": "tab" },
+                        "on": [{ "on": "click", "do": { "set": "chapter", "to": "anglage" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "font": "up:ibm-plex-mono",
+                            "size": 11,
+                            "upper": true,
+                            "letterSpacing": 0.14,
+                            "color": { "style": "stone" },
+                            "border": { "width": 1, "color": { "style": "caseedge" } },
+                            "radius": 2
+                          },
+                          "hover": { "color": "ink", "borderColor": { "style": "golddim" } },
+                          "when": [
+                            {
+                              "state": "chapter",
+                              "is": "anglage",
+                              "decl": {
+                                "bg": "brand",
+                                "color": { "style": "obsidian" },
+                                "borderColor": "brand"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "tabovercoil",
+                        "kind": "button",
+                        "name": "Overcoil Chapter Tab",
+                        "props": { "label": "III. Isochronism", "tabs": "tab" },
+                        "on": [{ "on": "click", "do": { "set": "chapter", "to": "overcoil" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "font": "up:ibm-plex-mono",
+                            "size": 11,
+                            "upper": true,
+                            "letterSpacing": 0.14,
+                            "color": { "style": "stone" },
+                            "border": { "width": 1, "color": { "style": "caseedge" } },
+                            "radius": 2
+                          },
+                          "hover": { "color": "ink", "borderColor": { "style": "golddim" } },
+                          "when": [
+                            {
+                              "state": "chapter",
+                              "is": "overcoil",
+                              "decl": {
+                                "bg": "brand",
+                                "color": { "style": "obsidian" },
+                                "borderColor": "brand"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "panurushi",
+                "kind": "box",
+                "name": "Urushi Craft Panel",
+                "props": { "tabs": "panel" },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "chamber" },
+                    "border": { "width": 1, "color": { "style": "caseedge" } },
+                    "padding": 40,
+                    "hidden": true
+                  },
+                  "tablet": { "padding": 28 },
+                  "phone": { "padding": 22 },
+                  "when": [{ "state": "chapter", "is": "urushi", "decl": { "hidden": false } }]
+                },
+                "children": [
+                  {
+                    "id": "panurushig",
+                    "kind": "grid",
+                    "name": "Urushi Craft Grid",
+                    "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+                    "style": {
+                      "base": { "width": "fill", "columns": [{ "fr": 0.9 }, { "fr": 1.1 }], "gap": 44 },
+                      "tablet": { "columns": [{ "fr": 1 }] },
+                      "phone": { "columns": [{ "fr": 1 }], "gap": 24 }
+                    },
+                    "children": [
+                  {
+                    "id": "urushishape",
+                    "kind": "shape",
+                    "name": "Urushi Lacquer Layer Diagram",
+                    "props": {
+                      "label": "Cross-section diagram of fourteen layers of Kyoto Kuro-urushi black lacquer dusted with 24k gold",
+                      "geometry": { "type": "scene", "view": [400, 280] },
+                      "fill": "none",
+                      "marks": [
+                        { "rect": [0, 0, 400, 280], "fill": { "style": "void" } },
+                        { "circle": [200, 114, 92], "fill": { "stops": [{ "color": { "style": "graphite" }, "at": 0 }, { "color": { "style": "void" }, "at": 100 }], "radial": [0.35, 0.3, 0.8] }, "stroke": { "color": { "style": "golddim" }, "width": 1 } },
+                        { "circle": [200, 114, 82], "fill": "none", "stroke": { "color": "brand", "width": 0.6 }, "opacity": 0.6, "repeat": { "count": 14, "scale": 0.93, "opacity": [0.55, 0.1] } },
+                        { "line": [42, 226, 358, 226], "stroke": { "color": { "style": "caseedge" }, "width": 1 } },
+                        { "label": "14 COATS · MURO HUMIDITY CURED · 78% RH", "at": [200, 256], "anchor": "middle", "size": 9.5, "font": "up:ibm-plex-mono", "fill": "brand" }
+                      ]
+                    },
+                    "style": { "base": { "width": "fill" } }
+                  },
+                  {
+                    "id": "urushicopy",
+                    "kind": "column",
+                    "name": "Urushi Narrative",
+                    "style": { "base": { "justify": "center", "gap": 18 } },
+                    "children": [
+                      {
+                        "id": "urushih3",
+                        "kind": "text",
+                        "name": "Urushi Heading",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Fourteen Coats of Kyoto Urushi" }] }
+                      },
+                      {
+                        "id": "uruship1",
+                        "kind": "text",
+                        "name": "Urushi Paragraph",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "Raw sap harvested from Toxicodendron vernicifluum trees in Wajima is filtered through hemp cloth and brushed onto silver dial blanks in fourteen successive micro-layers. Between coats, each dial rests seventy-two hours inside a cypress muro chamber before wet-polishing with magnolia charcoal."
+                            }
+                          ]
+                        },
+                        "style": { "base": { "maxWidth": { "n": 54, "unit": "ch" } } }
+                      },
+                      {
+                        "id": "urushimeta",
+                        "kind": "text",
+                        "name": "Urushi Workshop Spec",
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "ATELIER NAKAGYO · KYOTO · 6 WEEKS PER DIAL" }] },
+                        "style": { "base": { "color": "brand", "size": 11, "letterSpacing": 0.15 } }
+                      }
+                    ]
+                  }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "pananglage",
+                "kind": "box",
+                "name": "Anglage Craft Panel",
+                "props": { "tabs": "panel" },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "chamber" },
+                    "border": { "width": 1, "color": { "style": "caseedge" } },
+                    "padding": 40,
+                    "hidden": true
+                  },
+                  "tablet": { "padding": 28 },
+                  "phone": { "padding": 22 },
+                  "when": [{ "state": "chapter", "is": "anglage", "decl": { "hidden": false } }]
+                },
+                "children": [
+                  {
+                    "id": "pananglageg",
+                    "kind": "grid",
+                    "name": "Anglage Craft Grid",
+                    "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+                    "style": {
+                      "base": { "width": "fill", "columns": [{ "fr": 0.9 }, { "fr": 1.1 }], "gap": 44 },
+                      "tablet": { "columns": [{ "fr": 1 }] },
+                      "phone": { "columns": [{ "fr": 1 }], "gap": 24 }
+                    },
+                    "children": [
+                  {
+                    "id": "anglageshape",
+                    "kind": "shape",
+                    "name": "Bridge Bevel Geometry Diagram",
+                    "props": {
+                      "label": "Architectural drawing of a 45-degree inward bridge bevel and black-polished steel cap",
+                      "geometry": { "type": "scene", "view": [400, 280] },
+                      "fill": "none",
+                      "marks": [
+                        { "rect": [0, 0, 400, 280], "fill": { "style": "void" } },
+                        { "path": "M64 190 L132 82 L268 82 L336 190 Z", "fill": { "from": { "style": "graphite" }, "to": { "style": "obsidian" }, "angle": 160 }, "stroke": { "color": { "style": "silver" }, "width": 1.4 } },
+                        { "path": "M132 82 L268 82 L252 104 L148 104 Z", "fill": { "from": { "style": "ivory" }, "to": { "style": "gold" }, "angle": 90 }, "opacity": 0.85 },
+                        { "line": [132, 82, 132, 42], "stroke": { "color": { "style": "golddim" }, "width": 0.8, "dash": [3, 3] } },
+                        { "arc": { "cx": 132, "cy": 82, "r": 26, "inner": 25, "start": 0, "end": 45 }, "fill": "brand" },
+                        { "circle": [200, 148, 22], "fill": "none", "stroke": { "color": "brand", "width": 1.2 } },
+                        { "circle": [200, 148, 12], "fill": { "style": "ruby" } },
+                        { "label": "45° HAND-FILED INTERIOR ANGLES · GENTIAN WOOD", "at": [200, 252], "anchor": "middle", "size": 8.5, "font": "up:ibm-plex-mono", "fill": "brand" }
+                      ]
+                    },
+                    "style": { "base": { "width": "fill" } }
+                  },
+                  {
+                    "id": "anglagecopy",
+                    "kind": "column",
+                    "name": "Anglage Narrative",
+                    "style": { "base": { "justify": "center", "gap": 18 } },
+                    "children": [
+                      {
+                        "id": "anglageh3",
+                        "kind": "text",
+                        "name": "Anglage Heading",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Interior Angles in Raw Maillechort" }] }
+                      },
+                      {
+                        "id": "anglagep1",
+                        "kind": "text",
+                        "name": "Anglage Paragraph",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "No milling cutter can produce a sharp interior angle. Every K-01 bridge features seven hand-cut inward angles finished with diamond paste on boxwood and gentian pegs, paired with tin-plate black polishing on the escape wheel cock."
+                            }
+                          ]
+                        },
+                        "style": { "base": { "maxWidth": { "n": 54, "unit": "ch" } } }
+                      },
+                      {
+                        "id": "anglagemeta",
+                        "kind": "text",
+                        "name": "Geneva Workshop Spec",
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "BENCH RUE DU RHÔNE · GENEVA · 42 HOURS PER CALIBRE" }] },
+                        "style": { "base": { "color": "brand", "size": 11, "letterSpacing": 0.15 } }
+                      }
+                    ]
+                  }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "panovercoil",
+                "kind": "box",
+                "name": "Overcoil Craft Panel",
+                "props": { "tabs": "panel" },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "chamber" },
+                    "border": { "width": 1, "color": { "style": "caseedge" } },
+                    "padding": 40,
+                    "hidden": true
+                  },
+                  "tablet": { "padding": 28 },
+                  "phone": { "padding": 22 },
+                  "when": [{ "state": "chapter", "is": "overcoil", "decl": { "hidden": false } }]
+                },
+                "children": [
+                  {
+                    "id": "panovercoilg",
+                    "kind": "grid",
+                    "name": "Overcoil Craft Grid",
+                    "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+                    "style": {
+                      "base": { "width": "fill", "columns": [{ "fr": 0.9 }, { "fr": 1.1 }], "gap": 44 },
+                      "tablet": { "columns": [{ "fr": 1 }] },
+                      "phone": { "columns": [{ "fr": 1 }], "gap": 24 }
+                    },
+                    "children": [
+                  {
+                    "id": "overcoilshape",
+                    "kind": "shape",
+                    "name": "Breguet Overcoil Geometry",
+                    "props": {
+                      "label": "Concentric breathing curve of a hand-formed Breguet terminal overcoil balance spring",
+                      "geometry": { "type": "scene", "view": [400, 280] },
+                      "fill": "none",
+                      "marks": [
+                        { "rect": [0, 0, 400, 280], "fill": { "style": "void" } },
+                        { "circle": [200, 134, 88], "fill": "none", "stroke": { "color": { "style": "blued" }, "width": 1.3 }, "repeat": { "count": 9, "scale": 0.86 } },
+                        { "arc": { "cx": 200, "cy": 134, "r": 98, "inner": 95, "start": -40, "end": 140 }, "fill": "brand" },
+                        { "circle": [200, 134, 7], "fill": "brand" },
+                        { "circle": [200, 134, 3.5], "fill": { "style": "ruby" } },
+                        { "label": "PHILLIPS TERMINAL CURVE · CONCENTRIC BREATHING", "at": [200, 252], "anchor": "middle", "size": 8.5, "font": "up:ibm-plex-mono", "fill": "brand" }
+                      ]
+                    },
+                    "style": { "base": { "width": "fill" } }
+                  },
+                  {
+                    "id": "overcoilcopy",
+                    "kind": "column",
+                    "name": "Overcoil Narrative",
+                    "style": { "base": { "justify": "center", "gap": 18 } },
+                    "children": [
+                      {
+                        "id": "overcoilh3",
+                        "kind": "text",
+                        "name": "Overcoil Heading",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Free-Sprung Six-Position Regulation" }] }
+                      },
+                      {
+                        "id": "overcoilp1",
+                        "kind": "text",
+                        "name": "Overcoil Paragraph",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "Our balance springs are terminated by hand with a Phillips overcoil so the coil expands concentrically regardless of wrist orientation. Six gold inertia blocks replace the index curb, preserving daily rate stability across forty-eight hours of torque decay."
+                            }
+                          ]
+                        },
+                        "style": { "base": { "maxWidth": { "n": 54, "unit": "ch" } } }
+                      },
+                      {
+                        "id": "overcoilmeta",
+                        "kind": "text",
+                        "name": "Regulation Spec",
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "OBSERVATORY PROTOCOL · 18 DAYS THERMAL TESTING" }] },
+                        "style": { "base": { "color": "brand", "size": 11, "letterSpacing": 0.15 } }
+                      }
+                    ]
+                  }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "refsec",
+        "kind": "column",
+        "name": "Flagship References Section",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "chamber" },
+            "padding": [96, 32, 96, 32],
+            "align": "center",
+            "border": {
+              "width": 1,
+              "color": { "style": "caseedge" },
+              "sides": ["bottom"]
+            }
+          },
+          "tablet": { "padding": [72, 32, 72, 32] },
+          "phone": { "padding": [56, 20, 56, 20] }
+        },
+        "children": [
+          {
+            "id": "refinner",
+            "kind": "column",
+            "name": "References Container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 44
+              }
+            },
+            "children": [
+              {
+                "id": "refhead",
+                "kind": "row",
+                "name": "References Header",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "end",
+                    "wrap": true,
+                    "gap": 24
+                  }
+                },
+                "children": [
+                  {
+                    "id": "refh2",
+                    "kind": "text",
+                    "name": "References Title",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Signature Timepieces" }] },
+                    "style": { "base": { "balance": true }, "phone": { "size": 34 } }
+                  },
+                  {
+                    "id": "refallbtn",
+                    "kind": "button",
+                    "name": "View Complete Catalogue",
+                    "slot": { "align": "end" },
+                    "props": {
+                      "label": "All Six References",
+                      "link": { "page": "/collection" }
+                    },
+                    "style": {
+                      "base": {
+                        "color": "brand",
+                        "border": { "width": 1, "color": { "style": "golddim" } },
+                        "padding": [11, 22, 11, 22],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 2,
+                        "font": "up:inter",
+                        "size": 12,
+                        "upper": true,
+                        "letterSpacing": 0.15,
+                        "transition": { "what": "colour", "ms": 200, "ease": "smooth" }
+                      },
+                      "hover": {
+                        "bg": "brand",
+                        "color": { "style": "obsidian" },
+                        "borderColor": "brand"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "refgrid",
+                "kind": "grid",
+                "name": "Flagship Watches Grid",
+                "props": { "cols": 3, "tabletCols": 2, "phoneCols": 1 },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 24
+                  }
+                },
+                "children": [
+                  {
+                    "id": "cardk01",
+                    "kind": "column",
+                    "name": "Ref K-01 Vitrine",
+                    "props": { "track": true },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "obsidian" },
+                        "border": { "width": 1, "color": { "style": "caseedge" } },
+                        "radius": 2,
+                        "padding": 28,
+                        "gap": 20,
+                        "spotlight": { "size": 280, "color": { "style": "gold" }, "strength": 0.15 },
+                        "transition": { "what": "colour", "ms": 250, "ease": "smooth" }
+                      },
+                      "hover": {
+                        "borderColor": { "style": "golddim" }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "dialk01",
+                        "kind": "shape",
+                        "name": "Ref K-01 Urushi Noir Dial",
+                        "props": {
+                          "label": "KURO Ref. K-01 Urushi Noir watch dial",
+                          "geometry": { "type": "scene", "view": [260, 260] },
+                          "fill": "none",
+                          "marks": [
+                            { "circle": [130, 130, 102], "fill": { "style": "void" }, "stroke": { "color": { "style": "goldsoft" }, "width": 2.4 } },
+                            { "circle": [130, 130, 94], "fill": { "stops": [{ "color": { "style": "graphite" }, "at": 0 }, { "color": { "style": "void" }, "at": 100 }], "radial": [0.35, 0.3, 0.85] }, "stroke": { "color": { "style": "golddim" }, "width": 0.8 } },
+                            { "rect": [129, 44, 2, 13], "fill": "brand", "repeat": { "count": 12, "rotate": 30 } },
+                            { "circle": [130, 172, 22], "fill": { "style": "obsidian" }, "stroke": { "color": { "style": "golddim" }, "width": 0.8 } },
+                            { "line": [130, 172, 130, 154], "stroke": { "color": "brand", "width": 1.1 } },
+                            { "line": [130, 130, 88, 102], "stroke": { "color": "ink", "width": 2.6 } },
+                            { "line": [130, 130, 182, 86], "stroke": { "color": "brand", "width": 2 } },
+                            { "circle": [130, 130, 4], "fill": { "style": "ruby" } }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "follow": { "x": 8, "y": 8, "scale": 0.04, "lag": 0.3 }
+                          }
+                        }
+                      },
+                      {
+                        "id": "k01meta",
+                        "kind": "column",
+                        "name": "Ref K-01 Info",
+                        "style": { "base": { "gap": 8 } },
+                        "children": [
+                          {
+                            "id": "k01ref",
+                            "kind": "text",
+                            "name": "K-01 Code",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "REF. K-01 · 38.5 MM" }] },
+                            "style": { "base": { "size": 11, "color": "brand", "letterSpacing": 0.14 } }
+                          },
+                          {
+                            "id": "k01title",
+                            "kind": "text",
+                            "name": "K-01 Name",
+                            "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Urushi Noir" }] }
+                          },
+                          {
+                            "id": "k01desc",
+                            "kind": "text",
+                            "name": "K-01 Summary",
+                            "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Fourteen-coat Kyoto black lacquer, Grade 5 titanium case, Calibre K-01." }] }
+                          },
+                          {
+                            "id": "k01price",
+                            "kind": "text",
+                            "name": "K-01 Price",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "CHF 48,000 · 18 / YEAR" }] },
+                            "style": { "base": { "size": 11, "color": { "style": "ash" }, "padding": [8, 0, 0, 0] } }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cardk02",
+                    "kind": "column",
+                    "name": "Ref K-02T Vitrine",
+                    "props": { "track": true },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "obsidian" },
+                        "border": { "width": 1, "color": { "style": "caseedge" } },
+                        "radius": 2,
+                        "padding": 28,
+                        "gap": 20,
+                        "spotlight": { "size": 280, "color": { "style": "gold" }, "strength": 0.15 },
+                        "transition": { "what": "colour", "ms": 250, "ease": "smooth" }
+                      },
+                      "hover": {
+                        "borderColor": { "style": "golddim" }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "dialk02",
+                        "kind": "shape",
+                        "name": "Ref K-02T Tourbillon Sabi Dial",
+                        "props": {
+                          "label": "KURO Ref. K-02T Tourbillon Sabi flying tourbillon dial",
+                          "geometry": { "type": "scene", "view": [260, 260] },
+                          "fill": "none",
+                          "marks": [
+                            { "circle": [130, 130, 102], "fill": { "style": "void" }, "stroke": { "color": { "style": "silver" }, "width": 2.4 } },
+                            { "circle": [130, 130, 94], "fill": { "style": "obsidian" }, "stroke": { "color": { "style": "caseedge" }, "width": 0.8 } },
+                            { "rect": [129, 44, 2, 11], "fill": { "style": "silver" }, "repeat": { "count": 12, "rotate": 30 } },
+                            { "circle": [130, 168, 30], "fill": { "style": "void" }, "stroke": { "color": "brand", "width": 1.6 } },
+                            { "line": [130, 168, 130, 140], "stroke": { "color": "brand", "width": 1.4 }, "repeat": { "count": 3, "rotate": [120, 130, 168] } },
+                            { "circle": [130, 168, 4.5], "fill": { "style": "ruby" } },
+                            { "line": [130, 112, 92, 86], "stroke": { "color": "ink", "width": 2.4 } },
+                            { "line": [130, 112, 174, 78], "stroke": { "color": "brand", "width": 1.8 } },
+                            { "circle": [130, 112, 3.5], "fill": "brand" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "follow": { "x": 8, "y": 8, "scale": 0.04, "lag": 0.3 }
+                          }
+                        }
+                      },
+                      {
+                        "id": "k02meta",
+                        "kind": "column",
+                        "name": "Ref K-02T Info",
+                        "style": { "base": { "gap": 8 } },
+                        "children": [
+                          {
+                            "id": "k02ref",
+                            "kind": "text",
+                            "name": "K-02T Code",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "REF. K-02T · 40.0 MM" }] },
+                            "style": { "base": { "size": 11, "color": "brand", "letterSpacing": 0.14 } }
+                          },
+                          {
+                            "id": "k02title",
+                            "kind": "text",
+                            "name": "K-02T Name",
+                            "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Tourbillon Sabi" }] }
+                          },
+                          {
+                            "id": "k02desc",
+                            "kind": "text",
+                            "name": "K-02T Summary",
+                            "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "0.29 g titanium flying tourbillon over black-oxidised shakudō in platinum." }] }
+                          },
+                          {
+                            "id": "k02price",
+                            "kind": "text",
+                            "name": "K-02T Price",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "CHF 168,000 · 6 / YEAR" }] },
+                            "style": { "base": { "size": 11, "color": { "style": "ash" }, "padding": [8, 0, 0, 0] } }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cardk03",
+                    "kind": "column",
+                    "name": "Ref K-03R Vitrine",
+                    "props": { "track": true },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "obsidian" },
+                        "border": { "width": 1, "color": { "style": "caseedge" } },
+                        "radius": 2,
+                        "padding": 28,
+                        "gap": 20,
+                        "spotlight": { "size": 280, "color": { "style": "gold" }, "strength": 0.15 },
+                        "transition": { "what": "colour", "ms": 250, "ease": "smooth" }
+                      },
+                      "hover": {
+                        "borderColor": { "style": "golddim" }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "dialk03",
+                        "kind": "shape",
+                        "name": "Ref K-03R Chronometre Reserve Dial",
+                        "props": {
+                          "label": "KURO Ref. K-03R Chronomètre Réserve dial with linear power-reserve arc",
+                          "geometry": { "type": "scene", "view": [260, 260] },
+                          "fill": "none",
+                          "marks": [
+                            { "circle": [130, 130, 102], "fill": { "style": "void" }, "stroke": { "color": "brand", "width": 2.6 } },
+                            { "circle": [130, 130, 94], "fill": { "style": "chamber" }, "stroke": { "color": { "style": "golddim" }, "width": 0.8 } },
+                            { "circle": [130, 130, 74], "fill": "none", "stroke": { "color": { "style": "golddim" }, "width": 0.6 }, "opacity": 0.5, "repeat": { "count": 5, "scale": 0.9 } },
+                            { "rect": [129, 44, 2, 12], "fill": "brand", "repeat": { "count": 12, "rotate": 30 } },
+                            { "arc": { "cx": 130, "cy": 130, "r": 62, "inner": 54, "start": -115, "end": -35 }, "fill": "brand" },
+                            { "line": [130, 130, 96, 98], "stroke": { "color": "ink", "width": 2.6 } },
+                            { "line": [130, 130, 178, 92], "stroke": { "color": "brand", "width": 2 } },
+                            { "line": [130, 130, 130, 190], "stroke": { "color": { "style": "blued" }, "width": 1.4 } },
+                            { "circle": [130, 130, 4], "fill": { "style": "ruby" } }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "follow": { "x": 8, "y": 8, "scale": 0.04, "lag": 0.3 }
+                          }
+                        }
+                      },
+                      {
+                        "id": "k03meta",
+                        "kind": "column",
+                        "name": "Ref K-03R Info",
+                        "style": { "base": { "gap": 8 } },
+                        "children": [
+                          {
+                            "id": "k03ref",
+                            "kind": "text",
+                            "name": "K-03R Code",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "REF. K-03R · 39.0 MM" }] },
+                            "style": { "base": { "size": 11, "color": "brand", "letterSpacing": 0.14 } }
+                          },
+                          {
+                            "id": "k03title",
+                            "kind": "text",
+                            "name": "K-03R Name",
+                            "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Chronomètre Réserve" }] }
+                          },
+                          {
+                            "id": "k03desc",
+                            "kind": "text",
+                            "name": "K-03R Summary",
+                            "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "96-hour constant-force remontoir with rose-engine obsidian guilloché." }] }
+                          },
+                          {
+                            "id": "k03price",
+                            "kind": "text",
+                            "name": "K-03R Price",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "CHF 74,000 · 12 / YEAR" }] },
+                            "style": { "base": { "size": 11, "color": { "style": "ash" }, "padding": [8, 0, 0, 0] } }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "invsec",
+        "kind": "column",
+        "name": "Private Appointment Section",
+        "props": {
+          "as": "section",
+          "track": true,
+          "pattern": {
+            "tile": "lines",
+            "color": "brand",
+            "strength": 5,
+            "size": 18,
+            "density": "bottom",
+            "drift": "y",
+            "driftMs": 42000
+          }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "obsidian" },
+            "padding": [96, 32, 96, 32],
+            "align": "center",
+            "spotlight": { "size": 520, "color": { "style": "gold" }, "strength": 0.1 }
+          },
+          "tablet": { "padding": [72, 32, 72, 32] },
+          "phone": { "padding": [56, 20, 56, 20] }
+        },
+        "children": [
+          {
+            "id": "invgrid",
+            "kind": "grid",
+            "name": "Appointment Invitation Grid",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "columns": [{ "fr": 1.2 }, { "fr": 0.8 }],
+                "gap": 48
+              },
+              "tablet": { "columns": [{ "fr": 1 }], "gap": 32 },
+              "phone": { "columns": [{ "fr": 1 }], "gap": 28 }
+            },
+            "children": [
+              {
+                "id": "invleft",
+                "kind": "column",
+                "name": "Invitation Headline Column",
+                "style": { "base": { "gap": 18 } },
+                "children": [
+                  {
+                    "id": "invh2",
+                    "kind": "text",
+                    "name": "Invitation Heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "By Private Appointment Only" }]
+                    },
+                    "style": { "base": { "balance": true }, "phone": { "size": 34 } }
+                  },
+                  {
+                    "id": "invp",
+                    "kind": "text",
+                    "name": "Invitation Copy",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        {
+                          "text": "Every KURO timepiece is commissioned directly with our watchmakers in Kyoto or Geneva. Inspect uncased calibres, dial lacquer proofs, and case metals in quiet privacy."
+                        }
+                      ]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 50, "unit": "ch" } } }
+                  }
+                ]
+              },
+              {
+                "id": "invright",
+                "kind": "column",
+                "name": "Invitation Action Column",
+                "style": {
+                  "base": {
+                    "justify": "center",
+                    "align": "start",
+                    "gap": 20,
+                    "padding": 32,
+                    "bg": { "style": "chamber" },
+                    "border": { "width": 1, "color": { "style": "caseedge" } },
+                    "radius": 2
+                  }
+                },
+                "children": [
+                  {
+                    "id": "invloc",
+                    "kind": "text",
+                    "name": "Salon Locations",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "mono",
+                      "runs": [
+                        { "text": "KYOTO SALON · NAKAGYO-KU" },
+                        { "br": true },
+                        { "text": "GENEVA SALON · RUE DU RHÔNE 42" }
+                      ]
+                    },
+                    "style": { "base": { "size": 12, "color": "ink", "lineHeight": 1.8 } }
+                  },
+                  {
+                    "id": "invcta",
+                    "kind": "button",
+                    "name": "Reserve Salon Viewing",
+                    "slot": { "align": "start" },
+                    "props": {
+                      "label": "Schedule Private Salon",
+                      "link": { "page": "/atelier" }
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": { "style": "obsidian" },
+                        "padding": [14, 28, 14, 28],
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "radius": 2,
+                        "font": "up:inter",
+                        "size": 12,
+                        "weight": 500,
+                        "upper": true,
+                        "letterSpacing": 0.16,
+                        "transition": { "what": "colour", "ms": 220, "ease": "smooth" }
+                      },
+                      "hover": {
+                        "bg": { "style": "ivory" },
+                        "color": { "style": "obsidian" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

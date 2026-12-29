@@ -1,0 +1,2707 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "returns",
+  "title": "Returns",
+  "slug": "/returns",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "returnsroot",
+    "kind": "column",
+    "style": {
+      "base": {
+        "width": "fill"
+      }
+    },
+    "children": [
+      {
+        "id": "rh",
+        "kind": "column",
+        "props": {
+          "as": "section"
+        },
+        "style": {
+          "phone": {
+            "padding": [
+              44,
+              18,
+              44,
+              18
+            ]
+          },
+          "base": {
+            "bg": {
+              "style": "safety"
+            },
+            "padding": [
+              48,
+              32,
+              56,
+              32
+            ],
+            "width": "fill",
+            "align": "center"
+          }
+        },
+        "children": [
+          {
+            "id": "rhin",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": {
+                  "n": 1160,
+                  "unit": "px"
+                },
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "rhh",
+                "kind": "text",
+                "props": {
+                  "level": "h1",
+                  "textStyle": "display",
+                  "runs": [
+                    {
+                      "text": "Send it back"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "fluidSize": {
+                      "min": 60,
+                      "max": 150,
+                      "vw": 11
+                    }
+                  }
+                }
+              },
+              {
+                "id": "rhp",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "body",
+                  "runs": [
+                    {
+                      "text": "Three short steps. Late, damaged and wrong items go back free. Your label works for 14 days."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "size": 20,
+                    "maxWidth": {
+                      "n": 56,
+                      "unit": "ch"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rmain",
+        "kind": "column",
+        "props": {
+          "as": "section"
+        },
+        "style": {
+          "phone": {
+            "padding": [
+              44,
+              18,
+              44,
+              18
+            ]
+          },
+          "base": {
+            "bg": {
+              "style": "paper"
+            },
+            "padding": [
+              72,
+              32,
+              72,
+              32
+            ],
+            "width": "fill",
+            "align": "center"
+          }
+        },
+        "children": [
+          {
+            "id": "rmainin",
+            "kind": "column",
+            "style": {
+              "tablet": {
+                "direction": "column",
+                "align": "stretch"
+              },
+              "base": {
+                "width": "fill",
+                "maxWidth": {
+                  "n": 1160,
+                  "unit": "px"
+                },
+                "gap": 48,
+                "direction": "row",
+                "align": "start"
+              }
+            },
+            "children": [
+              {
+                "id": "rflow",
+                "kind": "column",
+                "slot": {
+                  "grow": 1.7,
+                  "basis": {
+                    "n": 0,
+                    "unit": "px"
+                  }
+                },
+                "state": [
+                  {
+                    "name": "step",
+                    "values": [
+                      "1",
+                      "2",
+                      "3",
+                      "done"
+                    ],
+                    "initial": "1"
+                  },
+                  {
+                    "name": "fail",
+                    "values": [
+                      "no",
+                      "yes"
+                    ],
+                    "initial": "no"
+                  }
+                ],
+                "style": {
+                  "base": {
+                    "gap": 24
+                  }
+                },
+                "children": [
+                  {
+                    "id": "retform",
+                    "kind": "form",
+                    "required": false,
+                    "tool": {
+                      "name": "startReturn",
+                      "description": "Book a return and create its label. All steps are filled by this one call. Afterwards readReturnLabel gives the return number and the label cost."
+                    },
+                    "live": {
+                      "source": "return",
+                      "load": "submit",
+                      "send": {
+                        "number": {
+                          "field": "number"
+                        },
+                        "reason": {
+                          "field": "reason"
+                        },
+                        "method": {
+                          "field": "method"
+                        },
+                        "weight": {
+                          "field": "weight"
+                        },
+                        "email": {
+                          "field": "email"
+                        }
+                      },
+                      "then": [
+                        {
+                          "store": "retid",
+                          "field": "id"
+                        },
+                        {
+                          "store": "retcost",
+                          "field": "cost"
+                        },
+                        {
+                          "store": "rethow",
+                          "field": "how"
+                        },
+                        {
+                          "show": "step",
+                          "is": "done"
+                        },
+                        {
+                          "show": "fail",
+                          "is": "no"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "show": "fail",
+                          "is": "yes"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "gap": 0
+                      },
+                      "when": [
+                        {
+                          "state": "step",
+                          "is": "done",
+                          "decl": {
+                            "hidden": true
+                          }
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "id": "sp1",
+                        "kind": "column",
+                        "style": {
+                          "when": [
+                            {
+                              "state": "step",
+                              "is": "1",
+                              "decl": {
+                                "hidden": false
+                              }
+                            }
+                          ],
+                          "base": {
+                            "hidden": true,
+                            "gap": 24
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "stp1",
+                            "kind": "row",
+                            "props": {
+                              "keys": "arrows"
+                            },
+                            "style": {
+                              "phone": {
+                                "direction": "row"
+                              },
+                              "base": {
+                                "gap": 0,
+                                "align": "stretch"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "stp1b1",
+                                "kind": "button",
+                                "props": {
+                                  "label": "1  Which parcel",
+                                  "type": "button",
+                                  "current": true
+                                },
+                                "on": [
+                                  {
+                                    "on": "click",
+                                    "do": {
+                                      "set": "step",
+                                      "to": "1"
+                                    }
+                                  }
+                                ],
+                                "slot": {
+                                  "grow": 1,
+                                  "basis": {
+                                    "n": 0,
+                                    "unit": "px"
+                                  }
+                                },
+                                "style": {
+                                  "base": {
+                                    "height": {
+                                      "n": 64,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      12,
+                                      0,
+                                      12
+                                    ],
+                                    "size": 22,
+                                    "weight": 800,
+                                    "font": "up:barlow-condensed",
+                                    "upper": true,
+                                    "letterSpacing": 0.02,
+                                    "gap": 10,
+                                    "radius": 0,
+                                    "border": {
+                                      "width": 4,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    },
+                                    "justify": "center",
+                                    "align": "center",
+                                    "nowrap": false,
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 120,
+                                      "ease": "out"
+                                    },
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "dock"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  },
+                                  "current": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "safety"
+                                    }
+                                  },
+                                  "phone": {
+                                    "size": 16,
+                                    "height": {
+                                      "n": 60,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      6,
+                                      0,
+                                      6
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "stp1b2",
+                                "kind": "button",
+                                "props": {
+                                  "label": "2  Why and how",
+                                  "type": "button"
+                                },
+                                "on": [
+                                  {
+                                    "on": "click",
+                                    "do": {
+                                      "set": "step",
+                                      "to": "2"
+                                    }
+                                  }
+                                ],
+                                "slot": {
+                                  "grow": 1,
+                                  "basis": {
+                                    "n": 0,
+                                    "unit": "px"
+                                  }
+                                },
+                                "style": {
+                                  "base": {
+                                    "height": {
+                                      "n": 64,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      12,
+                                      0,
+                                      12
+                                    ],
+                                    "size": 22,
+                                    "weight": 800,
+                                    "font": "up:barlow-condensed",
+                                    "upper": true,
+                                    "letterSpacing": 0.02,
+                                    "gap": 10,
+                                    "radius": 0,
+                                    "border": {
+                                      "width": 4,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    },
+                                    "justify": "center",
+                                    "align": "center",
+                                    "nowrap": false,
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 120,
+                                      "ease": "out"
+                                    },
+                                    "borderWidth": [
+                                      4,
+                                      4,
+                                      4,
+                                      0
+                                    ],
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "dock"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  },
+                                  "current": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "safety"
+                                    }
+                                  },
+                                  "phone": {
+                                    "size": 16,
+                                    "height": {
+                                      "n": 60,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      6,
+                                      0,
+                                      6
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "stp1b3",
+                                "kind": "button",
+                                "props": {
+                                  "label": "3  Check and book",
+                                  "type": "button"
+                                },
+                                "on": [
+                                  {
+                                    "on": "click",
+                                    "do": {
+                                      "set": "step",
+                                      "to": "3"
+                                    }
+                                  }
+                                ],
+                                "slot": {
+                                  "grow": 1,
+                                  "basis": {
+                                    "n": 0,
+                                    "unit": "px"
+                                  }
+                                },
+                                "style": {
+                                  "base": {
+                                    "height": {
+                                      "n": 64,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      12,
+                                      0,
+                                      12
+                                    ],
+                                    "size": 22,
+                                    "weight": 800,
+                                    "font": "up:barlow-condensed",
+                                    "upper": true,
+                                    "letterSpacing": 0.02,
+                                    "gap": 10,
+                                    "radius": 0,
+                                    "border": {
+                                      "width": 4,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    },
+                                    "justify": "center",
+                                    "align": "center",
+                                    "nowrap": false,
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 120,
+                                      "ease": "out"
+                                    },
+                                    "borderWidth": [
+                                      4,
+                                      4,
+                                      4,
+                                      0
+                                    ],
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "dock"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  },
+                                  "current": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "safety"
+                                    }
+                                  },
+                                  "phone": {
+                                    "size": 16,
+                                    "height": {
+                                      "n": 60,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      6,
+                                      0,
+                                      6
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "sph1",
+                            "kind": "text",
+                            "props": {
+                              "level": "h2",
+                              "textStyle": "h2",
+                              "runs": [
+                                {
+                                  "text": "Which parcel is going back?"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "rnum",
+                            "kind": "field",
+                            "required": false,
+                            "props": {
+                              "label": "Tracking number",
+                              "key": "number",
+                              "required": true,
+                              "placeholder": "PW-4471-2085",
+                              "description": "Tracking number of the parcel to send back, for example PW-4471-2085."
+                            },
+                            "style": {
+                              "base": {
+                                "gap": 8,
+                                "weight": 600,
+                                "size": 16,
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "border": {
+                                  "width": 3,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "radius": 0,
+                                "height": {
+                                  "n": 56,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  0,
+                                  16,
+                                  0,
+                                  16
+                                ],
+                                "input": {
+                                  "size": 19
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              },
+                              "invalid": {
+                                "input": {
+                                  "border": {
+                                    "style": "alert"
+                                  }
+                                }
+                              },
+                              "disabled": {
+                                "bg": {
+                                  "style": "dock"
+                                },
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "opacity": 0.75
+                              }
+                            }
+                          },
+                          {
+                            "id": "rlast",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "small",
+                              "runs": [
+                                {
+                                  "text": "You last tracked: "
+                                },
+                                {
+                                  "text": "nothing yet",
+                                  "bind": {
+                                    "from": "value",
+                                    "field": "parcel"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "rmail",
+                            "kind": "field",
+                            "required": false,
+                            "props": {
+                              "label": "Email for the label",
+                              "key": "email",
+                              "input": "email",
+                              "required": true,
+                              "placeholder": "you@example.com",
+                              "description": "Email address that receives the label."
+                            },
+                            "style": {
+                              "base": {
+                                "gap": 8,
+                                "weight": 600,
+                                "size": 16,
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "border": {
+                                  "width": 3,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "radius": 0,
+                                "height": {
+                                  "n": 56,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  0,
+                                  16,
+                                  0,
+                                  16
+                                ],
+                                "input": {
+                                  "size": 19
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              },
+                              "invalid": {
+                                "input": {
+                                  "border": {
+                                    "style": "alert"
+                                  }
+                                }
+                              },
+                              "disabled": {
+                                "bg": {
+                                  "style": "dock"
+                                },
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "opacity": 0.75
+                              }
+                            }
+                          },
+                          {
+                            "id": "rn1",
+                            "kind": "row",
+                            "style": {
+                              "phone": {
+                                "direction": "row"
+                              },
+                              "base": {
+                                "gap": 12
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "rgo1",
+                                "kind": "button",
+                                "on": [
+                                  {
+                                    "on": "click",
+                                    "do": {
+                                      "set": "step",
+                                      "to": "2"
+                                    }
+                                  }
+                                ],
+                                "props": {
+                                  "label": "Next: why and how",
+                                  "type": "button"
+                                },
+                                "style": {
+                                  "base": {
+                                    "height": {
+                                      "n": 56,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      26,
+                                      0,
+                                      26
+                                    ],
+                                    "size": 20,
+                                    "weight": 800,
+                                    "font": "up:barlow-condensed",
+                                    "upper": true,
+                                    "letterSpacing": 0.02,
+                                    "gap": 10,
+                                    "radius": 0,
+                                    "border": {
+                                      "width": 4,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    },
+                                    "justify": "center",
+                                    "align": "center",
+                                    "nowrap": true,
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 120,
+                                      "ease": "out"
+                                    },
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "safety"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "safety"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "sp2",
+                        "kind": "column",
+                        "style": {
+                          "when": [
+                            {
+                              "state": "step",
+                              "is": "2",
+                              "decl": {
+                                "hidden": false
+                              }
+                            }
+                          ],
+                          "base": {
+                            "hidden": true,
+                            "gap": 24
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "stp2",
+                            "kind": "row",
+                            "props": {
+                              "keys": "arrows"
+                            },
+                            "style": {
+                              "phone": {
+                                "direction": "row"
+                              },
+                              "base": {
+                                "gap": 0,
+                                "align": "stretch"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "stp2b1",
+                                "kind": "button",
+                                "props": {
+                                  "label": "1  Which parcel",
+                                  "type": "button"
+                                },
+                                "on": [
+                                  {
+                                    "on": "click",
+                                    "do": {
+                                      "set": "step",
+                                      "to": "1"
+                                    }
+                                  }
+                                ],
+                                "slot": {
+                                  "grow": 1,
+                                  "basis": {
+                                    "n": 0,
+                                    "unit": "px"
+                                  }
+                                },
+                                "style": {
+                                  "base": {
+                                    "height": {
+                                      "n": 64,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      12,
+                                      0,
+                                      12
+                                    ],
+                                    "size": 22,
+                                    "weight": 800,
+                                    "font": "up:barlow-condensed",
+                                    "upper": true,
+                                    "letterSpacing": 0.02,
+                                    "gap": 10,
+                                    "radius": 0,
+                                    "border": {
+                                      "width": 4,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    },
+                                    "justify": "center",
+                                    "align": "center",
+                                    "nowrap": false,
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 120,
+                                      "ease": "out"
+                                    },
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "dock"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  },
+                                  "current": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "safety"
+                                    }
+                                  },
+                                  "phone": {
+                                    "size": 16,
+                                    "height": {
+                                      "n": 60,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      6,
+                                      0,
+                                      6
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "stp2b2",
+                                "kind": "button",
+                                "props": {
+                                  "label": "2  Why and how",
+                                  "type": "button",
+                                  "current": true
+                                },
+                                "on": [
+                                  {
+                                    "on": "click",
+                                    "do": {
+                                      "set": "step",
+                                      "to": "2"
+                                    }
+                                  }
+                                ],
+                                "slot": {
+                                  "grow": 1,
+                                  "basis": {
+                                    "n": 0,
+                                    "unit": "px"
+                                  }
+                                },
+                                "style": {
+                                  "base": {
+                                    "height": {
+                                      "n": 64,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      12,
+                                      0,
+                                      12
+                                    ],
+                                    "size": 22,
+                                    "weight": 800,
+                                    "font": "up:barlow-condensed",
+                                    "upper": true,
+                                    "letterSpacing": 0.02,
+                                    "gap": 10,
+                                    "radius": 0,
+                                    "border": {
+                                      "width": 4,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    },
+                                    "justify": "center",
+                                    "align": "center",
+                                    "nowrap": false,
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 120,
+                                      "ease": "out"
+                                    },
+                                    "borderWidth": [
+                                      4,
+                                      4,
+                                      4,
+                                      0
+                                    ],
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "dock"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  },
+                                  "current": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "safety"
+                                    }
+                                  },
+                                  "phone": {
+                                    "size": 16,
+                                    "height": {
+                                      "n": 60,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      6,
+                                      0,
+                                      6
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "stp2b3",
+                                "kind": "button",
+                                "props": {
+                                  "label": "3  Check and book",
+                                  "type": "button"
+                                },
+                                "on": [
+                                  {
+                                    "on": "click",
+                                    "do": {
+                                      "set": "step",
+                                      "to": "3"
+                                    }
+                                  }
+                                ],
+                                "slot": {
+                                  "grow": 1,
+                                  "basis": {
+                                    "n": 0,
+                                    "unit": "px"
+                                  }
+                                },
+                                "style": {
+                                  "base": {
+                                    "height": {
+                                      "n": 64,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      12,
+                                      0,
+                                      12
+                                    ],
+                                    "size": 22,
+                                    "weight": 800,
+                                    "font": "up:barlow-condensed",
+                                    "upper": true,
+                                    "letterSpacing": 0.02,
+                                    "gap": 10,
+                                    "radius": 0,
+                                    "border": {
+                                      "width": 4,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    },
+                                    "justify": "center",
+                                    "align": "center",
+                                    "nowrap": false,
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 120,
+                                      "ease": "out"
+                                    },
+                                    "borderWidth": [
+                                      4,
+                                      4,
+                                      4,
+                                      0
+                                    ],
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "dock"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  },
+                                  "current": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "safety"
+                                    }
+                                  },
+                                  "phone": {
+                                    "size": 16,
+                                    "height": {
+                                      "n": 60,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      6,
+                                      0,
+                                      6
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "sph2",
+                            "kind": "text",
+                            "props": {
+                              "level": "h2",
+                              "textStyle": "h2",
+                              "runs": [
+                                {
+                                  "text": "Why, and how will you send it?"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "rwhy",
+                            "kind": "field",
+                            "required": false,
+                            "props": {
+                              "label": "Reason",
+                              "input": "select",
+                              "icon": "chevron-down",
+                              "options": [
+                                {
+                                  "value": "late",
+                                  "label": "It came too late"
+                                },
+                                {
+                                  "value": "damaged",
+                                  "label": "It arrived damaged"
+                                },
+                                {
+                                  "value": "wrong",
+                                  "label": "It is not what I ordered"
+                                },
+                                {
+                                  "value": "size",
+                                  "label": "It does not fit"
+                                },
+                                {
+                                  "value": "mind",
+                                  "label": "I changed my mind"
+                                }
+                              ],
+                              "key": "reason",
+                              "required": true,
+                              "placeholder": "Choose a reason",
+                              "description": "Why it is going back. late, damaged and wrong are free."
+                            },
+                            "style": {
+                              "base": {
+                                "gap": 8,
+                                "weight": 600,
+                                "size": 16,
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "border": {
+                                  "width": 3,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "radius": 0,
+                                "height": {
+                                  "n": 56,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  0,
+                                  16,
+                                  0,
+                                  16
+                                ],
+                                "input": {
+                                  "size": 19
+                                },
+                                "appearance": "none",
+                                "mark": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "size": 22
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              },
+                              "invalid": {
+                                "input": {
+                                  "border": {
+                                    "style": "alert"
+                                  }
+                                }
+                              },
+                              "disabled": {
+                                "bg": {
+                                  "style": "dock"
+                                },
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "opacity": 0.75
+                              }
+                            }
+                          },
+                          {
+                            "id": "rhow",
+                            "kind": "field",
+                            "required": false,
+                            "props": {
+                              "label": "How it travels",
+                              "input": "select",
+                              "icon": "chevron-down",
+                              "options": [
+                                {
+                                  "value": "shop",
+                                  "label": "Drop at a ParcelShop"
+                                },
+                                {
+                                  "value": "locker",
+                                  "label": "Leave in a locker"
+                                },
+                                {
+                                  "value": "collect",
+                                  "label": "Collect from my door"
+                                }
+                              ],
+                              "key": "method",
+                              "required": true,
+                              "placeholder": "Choose a way",
+                              "description": "shop: drop at a ParcelShop. locker: leave in a locker. collect: a driver collects it."
+                            },
+                            "style": {
+                              "base": {
+                                "gap": 8,
+                                "weight": 600,
+                                "size": 16,
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "border": {
+                                  "width": 3,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "radius": 0,
+                                "height": {
+                                  "n": 56,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  0,
+                                  16,
+                                  0,
+                                  16
+                                ],
+                                "input": {
+                                  "size": 19
+                                },
+                                "appearance": "none",
+                                "mark": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "size": 22
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              },
+                              "invalid": {
+                                "input": {
+                                  "border": {
+                                    "style": "alert"
+                                  }
+                                }
+                              },
+                              "disabled": {
+                                "bg": {
+                                  "style": "dock"
+                                },
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "opacity": 0.75
+                              }
+                            }
+                          },
+                          {
+                            "id": "rkg",
+                            "kind": "field",
+                            "required": false,
+                            "props": {
+                              "label": "Weight in kilograms",
+                              "key": "weight",
+                              "input": "number",
+                              "min": 0.5,
+                              "max": 20,
+                              "step": 0.5,
+                              "value": "2",
+                              "required": true,
+                              "description": "Weight of the packed parcel in kilograms"
+                            },
+                            "style": {
+                              "base": {
+                                "gap": 8,
+                                "weight": 600,
+                                "size": 16,
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "border": {
+                                  "width": 3,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "radius": 0,
+                                "height": {
+                                  "n": 56,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  0,
+                                  16,
+                                  0,
+                                  16
+                                ],
+                                "input": {
+                                  "size": 19
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              },
+                              "invalid": {
+                                "input": {
+                                  "border": {
+                                    "style": "alert"
+                                  }
+                                }
+                              },
+                              "disabled": {
+                                "bg": {
+                                  "style": "dock"
+                                },
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "opacity": 0.75
+                              }
+                            }
+                          },
+                          {
+                            "id": "rn2",
+                            "kind": "row",
+                            "style": {
+                              "phone": {
+                                "direction": "row"
+                              },
+                              "base": {
+                                "gap": 12,
+                                "wrap": true
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "rgo2",
+                                "kind": "button",
+                                "on": [
+                                  {
+                                    "on": "click",
+                                    "do": {
+                                      "set": "step",
+                                      "to": "3"
+                                    }
+                                  }
+                                ],
+                                "props": {
+                                  "label": "Next: check it",
+                                  "type": "button"
+                                },
+                                "style": {
+                                  "base": {
+                                    "height": {
+                                      "n": 56,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      26,
+                                      0,
+                                      26
+                                    ],
+                                    "size": 20,
+                                    "weight": 800,
+                                    "font": "up:barlow-condensed",
+                                    "upper": true,
+                                    "letterSpacing": 0.02,
+                                    "gap": 10,
+                                    "radius": 0,
+                                    "border": {
+                                      "width": 4,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    },
+                                    "justify": "center",
+                                    "align": "center",
+                                    "nowrap": true,
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 120,
+                                      "ease": "out"
+                                    },
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "safety"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "safety"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "id": "rback2",
+                                "kind": "button",
+                                "on": [
+                                  {
+                                    "on": "click",
+                                    "do": {
+                                      "set": "step",
+                                      "to": "1"
+                                    }
+                                  }
+                                ],
+                                "props": {
+                                  "label": "Back",
+                                  "type": "button"
+                                },
+                                "style": {
+                                  "base": {
+                                    "height": {
+                                      "n": 56,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      26,
+                                      0,
+                                      26
+                                    ],
+                                    "size": 20,
+                                    "weight": 800,
+                                    "font": "up:barlow-condensed",
+                                    "upper": true,
+                                    "letterSpacing": 0.02,
+                                    "gap": 10,
+                                    "radius": 0,
+                                    "border": {
+                                      "width": 4,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    },
+                                    "justify": "center",
+                                    "align": "center",
+                                    "nowrap": true,
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 120,
+                                      "ease": "out"
+                                    },
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "paper"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "sp3",
+                        "kind": "column",
+                        "style": {
+                          "when": [
+                            {
+                              "state": "step",
+                              "is": "3",
+                              "decl": {
+                                "hidden": false
+                              }
+                            }
+                          ],
+                          "base": {
+                            "hidden": true,
+                            "gap": 24
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "stp3",
+                            "kind": "row",
+                            "props": {
+                              "keys": "arrows"
+                            },
+                            "style": {
+                              "phone": {
+                                "direction": "row"
+                              },
+                              "base": {
+                                "gap": 0,
+                                "align": "stretch"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "stp3b1",
+                                "kind": "button",
+                                "props": {
+                                  "label": "1  Which parcel",
+                                  "type": "button"
+                                },
+                                "on": [
+                                  {
+                                    "on": "click",
+                                    "do": {
+                                      "set": "step",
+                                      "to": "1"
+                                    }
+                                  }
+                                ],
+                                "slot": {
+                                  "grow": 1,
+                                  "basis": {
+                                    "n": 0,
+                                    "unit": "px"
+                                  }
+                                },
+                                "style": {
+                                  "base": {
+                                    "height": {
+                                      "n": 64,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      12,
+                                      0,
+                                      12
+                                    ],
+                                    "size": 22,
+                                    "weight": 800,
+                                    "font": "up:barlow-condensed",
+                                    "upper": true,
+                                    "letterSpacing": 0.02,
+                                    "gap": 10,
+                                    "radius": 0,
+                                    "border": {
+                                      "width": 4,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    },
+                                    "justify": "center",
+                                    "align": "center",
+                                    "nowrap": false,
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 120,
+                                      "ease": "out"
+                                    },
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "dock"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  },
+                                  "current": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "safety"
+                                    }
+                                  },
+                                  "phone": {
+                                    "size": 16,
+                                    "height": {
+                                      "n": 60,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      6,
+                                      0,
+                                      6
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "stp3b2",
+                                "kind": "button",
+                                "props": {
+                                  "label": "2  Why and how",
+                                  "type": "button"
+                                },
+                                "on": [
+                                  {
+                                    "on": "click",
+                                    "do": {
+                                      "set": "step",
+                                      "to": "2"
+                                    }
+                                  }
+                                ],
+                                "slot": {
+                                  "grow": 1,
+                                  "basis": {
+                                    "n": 0,
+                                    "unit": "px"
+                                  }
+                                },
+                                "style": {
+                                  "base": {
+                                    "height": {
+                                      "n": 64,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      12,
+                                      0,
+                                      12
+                                    ],
+                                    "size": 22,
+                                    "weight": 800,
+                                    "font": "up:barlow-condensed",
+                                    "upper": true,
+                                    "letterSpacing": 0.02,
+                                    "gap": 10,
+                                    "radius": 0,
+                                    "border": {
+                                      "width": 4,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    },
+                                    "justify": "center",
+                                    "align": "center",
+                                    "nowrap": false,
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 120,
+                                      "ease": "out"
+                                    },
+                                    "borderWidth": [
+                                      4,
+                                      4,
+                                      4,
+                                      0
+                                    ],
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "dock"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  },
+                                  "current": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "safety"
+                                    }
+                                  },
+                                  "phone": {
+                                    "size": 16,
+                                    "height": {
+                                      "n": 60,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      6,
+                                      0,
+                                      6
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "stp3b3",
+                                "kind": "button",
+                                "props": {
+                                  "label": "3  Check and book",
+                                  "type": "button",
+                                  "current": true
+                                },
+                                "on": [
+                                  {
+                                    "on": "click",
+                                    "do": {
+                                      "set": "step",
+                                      "to": "3"
+                                    }
+                                  }
+                                ],
+                                "slot": {
+                                  "grow": 1,
+                                  "basis": {
+                                    "n": 0,
+                                    "unit": "px"
+                                  }
+                                },
+                                "style": {
+                                  "base": {
+                                    "height": {
+                                      "n": 64,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      12,
+                                      0,
+                                      12
+                                    ],
+                                    "size": 22,
+                                    "weight": 800,
+                                    "font": "up:barlow-condensed",
+                                    "upper": true,
+                                    "letterSpacing": 0.02,
+                                    "gap": 10,
+                                    "radius": 0,
+                                    "border": {
+                                      "width": 4,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    },
+                                    "justify": "center",
+                                    "align": "center",
+                                    "nowrap": false,
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 120,
+                                      "ease": "out"
+                                    },
+                                    "borderWidth": [
+                                      4,
+                                      4,
+                                      4,
+                                      0
+                                    ],
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "dock"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  },
+                                  "current": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "safety"
+                                    }
+                                  },
+                                  "phone": {
+                                    "size": 16,
+                                    "height": {
+                                      "n": 60,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      6,
+                                      0,
+                                      6
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "sph3",
+                            "kind": "text",
+                            "props": {
+                              "level": "h2",
+                              "textStyle": "h2",
+                              "runs": [
+                                {
+                                  "text": "Check and book"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "r3p",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "body",
+                              "runs": [
+                                {
+                                  "text": "Look at the label price on this page. We charge it when you hand the parcel over, never before. Steps 1 and 2 both need every answer filled in first."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "maxWidth": {
+                                  "n": 60,
+                                  "unit": "ch"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "rn3",
+                            "kind": "row",
+                            "style": {
+                              "phone": {
+                                "direction": "row"
+                              },
+                              "base": {
+                                "gap": 12,
+                                "wrap": true
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "rsend",
+                                "kind": "button",
+                                "props": {
+                                  "label": "Book this return"
+                                },
+                                "style": {
+                                  "base": {
+                                    "height": {
+                                      "n": 56,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      26,
+                                      0,
+                                      26
+                                    ],
+                                    "size": 20,
+                                    "weight": 800,
+                                    "font": "up:barlow-condensed",
+                                    "upper": true,
+                                    "letterSpacing": 0.02,
+                                    "gap": 10,
+                                    "radius": 0,
+                                    "border": {
+                                      "width": 4,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    },
+                                    "justify": "center",
+                                    "align": "center",
+                                    "nowrap": true,
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 120,
+                                      "ease": "out"
+                                    },
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "safety"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "safety"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "id": "rback3",
+                                "kind": "button",
+                                "on": [
+                                  {
+                                    "on": "click",
+                                    "do": {
+                                      "set": "step",
+                                      "to": "2"
+                                    }
+                                  }
+                                ],
+                                "props": {
+                                  "label": "Back",
+                                  "type": "button"
+                                },
+                                "style": {
+                                  "base": {
+                                    "height": {
+                                      "n": 56,
+                                      "unit": "px"
+                                    },
+                                    "padding": [
+                                      0,
+                                      26,
+                                      0,
+                                      26
+                                    ],
+                                    "size": 20,
+                                    "weight": 800,
+                                    "font": "up:barlow-condensed",
+                                    "upper": true,
+                                    "letterSpacing": 0.02,
+                                    "gap": 10,
+                                    "radius": 0,
+                                    "border": {
+                                      "width": 4,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    },
+                                    "justify": "center",
+                                    "align": "center",
+                                    "nowrap": true,
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 120,
+                                      "ease": "out"
+                                    },
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "paper"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "rfail",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "label",
+                              "runs": [
+                                {
+                                  "text": "We could not book that. Check the tracking number and the weight, then try again."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "hidden": true,
+                                "bg": {
+                                  "style": "alert"
+                                },
+                                "color": {
+                                  "style": "paper"
+                                },
+                                "padding": [
+                                  10,
+                                  14,
+                                  10,
+                                  14
+                                ]
+                              },
+                              "when": [
+                                {
+                                  "state": "fail",
+                                  "is": "yes",
+                                  "decl": {
+                                    "hidden": false
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "rdone",
+                    "kind": "column",
+                    "style": {
+                      "when": [
+                        {
+                          "state": "step",
+                          "is": "done",
+                          "decl": {
+                            "hidden": false
+                          }
+                        }
+                      ],
+                      "phone": {
+                        "padding": 20
+                      },
+                      "base": {
+                        "hidden": true,
+                        "gap": 20,
+                        "border": {
+                          "width": 6,
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "padding": 32,
+                        "bg": {
+                          "style": "safety"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "rdoneh",
+                        "kind": "text",
+                        "props": {
+                          "level": "h2",
+                          "textStyle": "h1",
+                          "runs": [
+                            {
+                              "text": "Booked: "
+                            },
+                            {
+                              "text": "",
+                              "bind": {
+                                "from": "value",
+                                "field": "retid"
+                              }
+                            }
+                          ]
+                        },
+                        "style": {
+                          "phone": {
+                            "size": 48
+                          }
+                        }
+                      },
+                      {
+                        "id": "rdonep",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": {
+                                "from": "value",
+                                "field": "rethow"
+                              }
+                            },
+                            {
+                              "text": ". Label cost: "
+                            },
+                            {
+                              "text": "",
+                              "bind": {
+                                "from": "value",
+                                "field": "retcost"
+                              }
+                            },
+                            {
+                              "text": ". We have emailed the label; show it on your phone or print it."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 20
+                          }
+                        }
+                      },
+                      {
+                        "id": "rdoner",
+                        "kind": "row",
+                        "style": {
+                          "phone": {
+                            "direction": "row"
+                          },
+                          "base": {
+                            "gap": 12,
+                            "wrap": true
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rlabel",
+                            "kind": "button",
+                            "on": [
+                              {
+                                "on": "click",
+                                "do": {
+                                  "load": "receipt"
+                                }
+                              }
+                            ],
+                            "props": {
+                              "label": "Show the label"
+                            },
+                            "style": {
+                              "base": {
+                                "height": {
+                                  "n": 56,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  0,
+                                  26,
+                                  0,
+                                  26
+                                ],
+                                "size": 20,
+                                "weight": 800,
+                                "font": "up:barlow-condensed",
+                                "upper": true,
+                                "letterSpacing": 0.02,
+                                "gap": 10,
+                                "radius": 0,
+                                "border": {
+                                  "width": 4,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "justify": "center",
+                                "align": "center",
+                                "nowrap": true,
+                                "transition": {
+                                  "what": "colour",
+                                  "ms": 120,
+                                  "ease": "out"
+                                },
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "safety"
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "safety"
+                                },
+                                "color": {
+                                  "style": "ink"
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "ragain",
+                            "kind": "button",
+                            "on": [
+                              {
+                                "on": "click",
+                                "do": {
+                                  "set": "step",
+                                  "to": "1"
+                                }
+                              }
+                            ],
+                            "tool": {
+                              "name": "startAnotherReturn",
+                              "description": "Go back to the empty return form."
+                            },
+                            "props": {
+                              "label": "Return another"
+                            },
+                            "style": {
+                              "base": {
+                                "height": {
+                                  "n": 56,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  0,
+                                  26,
+                                  0,
+                                  26
+                                ],
+                                "size": 20,
+                                "weight": 800,
+                                "font": "up:barlow-condensed",
+                                "upper": true,
+                                "letterSpacing": 0.02,
+                                "gap": 10,
+                                "radius": 0,
+                                "border": {
+                                  "width": 4,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "justify": "center",
+                                "align": "center",
+                                "nowrap": true,
+                                "transition": {
+                                  "what": "colour",
+                                  "ms": 120,
+                                  "ease": "out"
+                                },
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "color": {
+                                  "style": "ink"
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "paper"
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "receipt",
+                        "kind": "list",
+                        "repeat": {
+                          "source": "answer",
+                          "max": 3
+                        },
+                        "live": {
+                          "source": "receipt",
+                          "load": "trigger",
+                          "rows": "rows",
+                          "send": {
+                            "id": {
+                              "value": "retid"
+                            }
+                          }
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 0,
+                            "bg": {
+                              "style": "paper"
+                            },
+                            "border": {
+                              "width": 4,
+                              "color": {
+                                "style": "ink"
+                              }
+                            },
+                            "padding": [
+                              12,
+                              18,
+                              12,
+                              18
+                            ],
+                            "hidden": true
+                          },
+                          "when": [
+                            {
+                              "state": "live",
+                              "is": "ready",
+                              "decl": {
+                                "hidden": false
+                              }
+                            }
+                          ]
+                        },
+                        "children": [
+                          {
+                            "id": "receiptr",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "gap": 20,
+                                "align": "center",
+                                "padding": 0,
+                                "borderBottom": {
+                                  "width": 0,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                }
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "receiptl",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "h3",
+                                  "runs": [
+                                    {
+                                      "text": "",
+                                      "bind": {
+                                        "from": "item",
+                                        "field": "line"
+                                      }
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 24
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ],
+                        "tool": {
+                          "name": "readReturnLabel",
+                          "description": "Read the return number, how it travels and the label cost of the return just booked.",
+                          "returns": "text"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "quote",
+                "kind": "island",
+                "props": {
+                  "island": "label-quote",
+                  "settings": {}
+                },
+                "acts": [
+                  "quoteReturnLabel"
+                ],
+                "style": {
+                  "tablet": {
+                    "width": "fill"
+                  },
+                  "base": {
+                    "width": {
+                      "n": 380,
+                      "unit": "px"
+                    },
+                    "border": {
+                      "width": 4,
+                      "color": {
+                        "style": "ink"
+                      }
+                    },
+                    "padding": 24,
+                    "bg": {
+                      "style": "dock"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "qbox",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "gap": 14
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "qh",
+                        "kind": "text",
+                        "props": {
+                          "level": "h2",
+                          "textStyle": "h2",
+                          "runs": [
+                            {
+                              "text": "Label price"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 36
+                          }
+                        }
+                      },
+                      {
+                        "id": "qprice",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "display",
+                          "runs": [
+                            {
+                              "text": "£3.05"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 96
+                          }
+                        }
+                      },
+                      {
+                        "id": "qnote",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "ParcelShop from £3.05, locker from £3.35, collected from £5.50. Free when it is late, damaged or wrong."
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

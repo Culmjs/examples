@@ -1,0 +1,3845 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "fleet",
+  "title": "Fleet",
+  "slug": "/fleet",
+  "icon": "",
+  "on": true,
+  "inMenu": true,
+  "inFooter": false,
+  "root": {
+    "id": "n2",
+    "kind": "column",
+    "name": "Page",
+    "slot": {},
+    "children": [
+      {
+        "id": "fl",
+        "kind": "column",
+        "style": {
+          "base": {
+            "gap": 16,
+            "padding": [
+              20,
+              24,
+              32,
+              24
+            ],
+            "width": "fill"
+          },
+          "phone": {
+            "padding": [
+              16,
+              14,
+              84,
+              14
+            ]
+          }
+        },
+        "slot": {
+          "grow": 0,
+          "align": "stretch"
+        },
+        "name": "Stack",
+        "children": [
+          {
+            "id": "flhead",
+            "kind": "row",
+            "style": {
+              "base": {
+                "align": "end",
+                "gap": 12,
+                "justify": "between",
+                "width": "fill",
+                "wrap": true
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Side by side",
+            "children": [
+              {
+                "id": "fltitles",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 2
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "flh",
+                    "kind": "text",
+                    "props": {
+                      "level": "h1",
+                      "runs": [
+                        {
+                          "text": "Fleet"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "lineHeight": 1.2,
+                        "size": 26,
+                        "weight": 600
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  },
+                  {
+                    "id": "flsub",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "8 units on the board: 5 moving, 2 held, 1 in the workshop."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "muted"
+                        },
+                        "lineHeight": 1.45,
+                        "size": 13
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  }
+                ]
+              },
+              {
+                "id": "flacts",
+                "kind": "row",
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "gap": 8,
+                    "wrap": true
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Side by side",
+                "children": [
+                  {
+                    "id": "flassign",
+                    "kind": "button",
+                    "props": {
+                      "disabled": true,
+                      "icon": "users",
+                      "label": "Assign driver",
+                      "tip": "Pick a unit first"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "#00000000",
+                        "border": {
+                          "color": {
+                            "style": "line"
+                          },
+                          "width": 1
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "font": "up:barlow",
+                        "gap": 8,
+                        "minHeight": {
+                          "n": 36,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          9,
+                          12,
+                          9,
+                          12
+                        ],
+                        "radius": 5,
+                        "size": 13,
+                        "weight": 500
+                      },
+                      "disabled": {
+                        "opacity": 0.45
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": "brand",
+                          "offset": 2,
+                          "width": 2
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "color": "ink"
+                      },
+                      "phone": {
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "minWidth": {
+                          "n": 44,
+                          "unit": "px"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Button"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fltabs",
+            "kind": "column",
+            "state": [
+              {
+                "initial": "road",
+                "name": "mode",
+                "values": [
+                  "road",
+                  "rail",
+                  "barge",
+                  "air"
+                ]
+              }
+            ],
+            "style": {
+              "base": {
+                "gap": 12,
+                "width": "fill"
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Stack",
+            "children": [
+              {
+                "id": "fltablist",
+                "kind": "row",
+                "props": {
+                  "tabs": "list"
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "panel"
+                    },
+                    "border": {
+                      "color": {
+                        "style": "line"
+                      },
+                      "width": 1
+                    },
+                    "gap": 4,
+                    "padding": 4,
+                    "radius": 6,
+                    "width": "fit"
+                  },
+                  "phone": {
+                    "direction": "row"
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Side by side",
+                "children": [
+                  {
+                    "id": "ftroad",
+                    "kind": "button",
+                    "on": [
+                      {
+                        "do": {
+                          "set": "mode",
+                          "to": "road"
+                        },
+                        "on": "click"
+                      }
+                    ],
+                    "props": {
+                      "label": "Road",
+                      "tabs": "tab"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "#00000000",
+                        "border": {
+                          "color": "ink",
+                          "width": 0
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "font": "up:barlow",
+                        "gap": 8,
+                        "minHeight": {
+                          "n": 36,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          9,
+                          12,
+                          9,
+                          12
+                        ],
+                        "radius": 5,
+                        "size": 13,
+                        "weight": 500
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": "brand",
+                          "offset": 2,
+                          "width": 2
+                        }
+                      },
+                      "hover": {
+                        "color": "ink"
+                      },
+                      "phone": {
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "minWidth": {
+                          "n": 44,
+                          "unit": "px"
+                        }
+                      },
+                      "when": [
+                        {
+                          "decl": {
+                            "bg": {
+                              "style": "raised"
+                            },
+                            "color": "ink"
+                          },
+                          "is": "road",
+                          "state": "mode"
+                        }
+                      ]
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Button"
+                  },
+                  {
+                    "id": "ftrail",
+                    "kind": "button",
+                    "on": [
+                      {
+                        "do": {
+                          "set": "mode",
+                          "to": "rail"
+                        },
+                        "on": "click"
+                      }
+                    ],
+                    "props": {
+                      "label": "Rail",
+                      "tabs": "tab"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "#00000000",
+                        "border": {
+                          "color": "ink",
+                          "width": 0
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "font": "up:barlow",
+                        "gap": 8,
+                        "minHeight": {
+                          "n": 36,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          9,
+                          12,
+                          9,
+                          12
+                        ],
+                        "radius": 5,
+                        "size": 13,
+                        "weight": 500
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": "brand",
+                          "offset": 2,
+                          "width": 2
+                        }
+                      },
+                      "hover": {
+                        "color": "ink"
+                      },
+                      "phone": {
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "minWidth": {
+                          "n": 44,
+                          "unit": "px"
+                        }
+                      },
+                      "when": [
+                        {
+                          "decl": {
+                            "bg": {
+                              "style": "raised"
+                            },
+                            "color": "ink"
+                          },
+                          "is": "rail",
+                          "state": "mode"
+                        }
+                      ]
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Button"
+                  },
+                  {
+                    "id": "ftbarge",
+                    "kind": "button",
+                    "on": [
+                      {
+                        "do": {
+                          "set": "mode",
+                          "to": "barge"
+                        },
+                        "on": "click"
+                      }
+                    ],
+                    "props": {
+                      "label": "Barge",
+                      "tabs": "tab"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "#00000000",
+                        "border": {
+                          "color": "ink",
+                          "width": 0
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "font": "up:barlow",
+                        "gap": 8,
+                        "minHeight": {
+                          "n": 36,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          9,
+                          12,
+                          9,
+                          12
+                        ],
+                        "radius": 5,
+                        "size": 13,
+                        "weight": 500
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": "brand",
+                          "offset": 2,
+                          "width": 2
+                        }
+                      },
+                      "hover": {
+                        "color": "ink"
+                      },
+                      "phone": {
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "minWidth": {
+                          "n": 44,
+                          "unit": "px"
+                        }
+                      },
+                      "when": [
+                        {
+                          "decl": {
+                            "bg": {
+                              "style": "raised"
+                            },
+                            "color": "ink"
+                          },
+                          "is": "barge",
+                          "state": "mode"
+                        }
+                      ]
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Button"
+                  },
+                  {
+                    "id": "ftair",
+                    "kind": "button",
+                    "on": [
+                      {
+                        "do": {
+                          "set": "mode",
+                          "to": "air"
+                        },
+                        "on": "click"
+                      }
+                    ],
+                    "props": {
+                      "disabled": true,
+                      "label": "Air",
+                      "tabs": "tab"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "#00000000",
+                        "border": {
+                          "color": "ink",
+                          "width": 0
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "font": "up:barlow",
+                        "gap": 8,
+                        "minHeight": {
+                          "n": 36,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          9,
+                          12,
+                          9,
+                          12
+                        ],
+                        "radius": 5,
+                        "size": 13,
+                        "weight": 500
+                      },
+                      "disabled": {
+                        "opacity": 0.45
+                      },
+                      "phone": {
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "minWidth": {
+                          "n": 44,
+                          "unit": "px"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Button"
+                  }
+                ]
+              },
+              {
+                "id": "fproad",
+                "kind": "column",
+                "props": {
+                  "tabs": "panel"
+                },
+                "style": {
+                  "base": {
+                    "hidden": true,
+                    "width": "fill"
+                  },
+                  "when": [
+                    {
+                      "decl": {
+                        "hidden": false
+                      },
+                      "is": "road",
+                      "state": "mode"
+                    }
+                  ]
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "fgroad",
+                    "kind": "grid",
+                    "props": {
+                      "cols": 4,
+                      "phoneCols": 1,
+                      "tabletCols": 2
+                    },
+                    "style": {
+                      "base": {
+                        "gap": 12,
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Grid",
+                    "children": [
+                      {
+                        "id": "road0",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "panel"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "line"
+                              },
+                              "width": 1
+                            },
+                            "gap": 8,
+                            "padding": 14,
+                            "radius": 6
+                          },
+                          "hover": {
+                            "border": {
+                              "color": {
+                                "style": "muted"
+                              },
+                              "width": 1
+                            }
+                          }
+                        },
+                        "slot": {
+                          "cols": 1,
+                          "rows": 1
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "road0a",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "road0n",
+                                "kind": "text",
+                                "props": {
+                                  "level": "h3",
+                                  "runs": [
+                                    {
+                                      "text": "HLY-Road 12"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.3,
+                                    "size": 15,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "road0s",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Rolling"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "size": 12,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "road0p",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "A3 near Limburg"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "lineHeight": 1.4,
+                                "size": 13
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "road0b",
+                            "kind": "box",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "line"
+                                },
+                                "height": {
+                                  "n": 6,
+                                  "unit": "px"
+                                },
+                                "overflow": "clip",
+                                "radius": 3,
+                                "width": "fill"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Box",
+                            "children": [
+                              {
+                                "id": "road0f",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "ok"
+                                    },
+                                    "height": {
+                                      "n": 6,
+                                      "unit": "px"
+                                    },
+                                    "width": {
+                                      "n": 61,
+                                      "unit": "%"
+                                    }
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Box"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "road0c",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "road0l",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "61% full"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "road0d",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "4 h 10 left"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "road0w",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "M. Okafor"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "size": 12
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "road1",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "panel"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "line"
+                              },
+                              "width": 1
+                            },
+                            "gap": 8,
+                            "padding": 14,
+                            "radius": 6
+                          },
+                          "hover": {
+                            "border": {
+                              "color": {
+                                "style": "muted"
+                              },
+                              "width": 1
+                            }
+                          }
+                        },
+                        "slot": {
+                          "cols": 1,
+                          "rows": 1
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "road1a",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "road1n",
+                                "kind": "text",
+                                "props": {
+                                  "level": "h3",
+                                  "runs": [
+                                    {
+                                      "text": "HLY-Road 27"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.3,
+                                    "size": 15,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "road1s",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Waiting"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "warn"
+                                    },
+                                    "size": 12,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "road1p",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Venlo border queue"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "lineHeight": 1.4,
+                                "size": 13
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "road1b",
+                            "kind": "box",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "line"
+                                },
+                                "height": {
+                                  "n": 6,
+                                  "unit": "px"
+                                },
+                                "overflow": "clip",
+                                "radius": 3,
+                                "width": "fill"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Box",
+                            "children": [
+                              {
+                                "id": "road1f",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "warn"
+                                    },
+                                    "height": {
+                                      "n": 6,
+                                      "unit": "px"
+                                    },
+                                    "width": {
+                                      "n": 38,
+                                      "unit": "%"
+                                    }
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Box"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "road1c",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "road1l",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "38% full"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "road1d",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "0 h 40 left"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "road1w",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "J. Lindqvist"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "size": 12
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "road2",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "panel"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "line"
+                              },
+                              "width": 1
+                            },
+                            "gap": 8,
+                            "padding": 14,
+                            "radius": 6
+                          },
+                          "hover": {
+                            "border": {
+                              "color": {
+                                "style": "muted"
+                              },
+                              "width": 1
+                            }
+                          }
+                        },
+                        "slot": {
+                          "cols": 1,
+                          "rows": 1
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "road2a",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "road2n",
+                                "kind": "text",
+                                "props": {
+                                  "level": "h3",
+                                  "runs": [
+                                    {
+                                      "text": "HLY-Road 31"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.3,
+                                    "size": 15,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "road2s",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Loading"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "size": 12,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "road2p",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Lyon depot, bay 6"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "lineHeight": 1.4,
+                                "size": 13
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "road2b",
+                            "kind": "box",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "line"
+                                },
+                                "height": {
+                                  "n": 6,
+                                  "unit": "px"
+                                },
+                                "overflow": "clip",
+                                "radius": 3,
+                                "width": "fill"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Box",
+                            "children": [
+                              {
+                                "id": "road2f",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "ok"
+                                    },
+                                    "height": {
+                                      "n": 6,
+                                      "unit": "px"
+                                    },
+                                    "width": {
+                                      "n": 92,
+                                      "unit": "%"
+                                    }
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Box"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "road2c",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "road2l",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "92% full"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "road2d",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "7 h 55 left"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "road2w",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "S. Moreau"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "size": 12
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "road3",
+                        "kind": "column",
+                        "props": {
+                          "disabled": true
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "panel"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "line"
+                              },
+                              "width": 1
+                            },
+                            "gap": 8,
+                            "padding": 14,
+                            "radius": 6
+                          },
+                          "disabled": {
+                            "opacity": 0.5
+                          }
+                        },
+                        "slot": {
+                          "cols": 1,
+                          "rows": 1
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "road3a",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "road3n",
+                                "kind": "text",
+                                "props": {
+                                  "level": "h3",
+                                  "runs": [
+                                    {
+                                      "text": "HLY-Road 08"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.3,
+                                    "size": 15,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "road3s",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Off road"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "bad"
+                                    },
+                                    "size": 12,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "road3p",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Workshop, Duisburg"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "lineHeight": 1.4,
+                                "size": 13
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "road3b",
+                            "kind": "box",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "line"
+                                },
+                                "height": {
+                                  "n": 6,
+                                  "unit": "px"
+                                },
+                                "overflow": "clip",
+                                "radius": 3,
+                                "width": "fill"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Box",
+                            "children": [
+                              {
+                                "id": "road3f",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "bad"
+                                    },
+                                    "height": {
+                                      "n": 6,
+                                      "unit": "px"
+                                    },
+                                    "width": {
+                                      "n": 0,
+                                      "unit": "%"
+                                    }
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Box"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "road3c",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "road3l",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "0% full"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "road3d",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "0 h 00 left"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "road3w",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Unassigned"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "size": 12
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fprail",
+                "kind": "column",
+                "props": {
+                  "tabs": "panel"
+                },
+                "style": {
+                  "base": {
+                    "hidden": true,
+                    "width": "fill"
+                  },
+                  "when": [
+                    {
+                      "decl": {
+                        "hidden": false
+                      },
+                      "is": "rail",
+                      "state": "mode"
+                    }
+                  ]
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "fgrail",
+                    "kind": "grid",
+                    "props": {
+                      "cols": 4,
+                      "phoneCols": 1,
+                      "tabletCols": 2
+                    },
+                    "style": {
+                      "base": {
+                        "gap": 12,
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Grid",
+                    "children": [
+                      {
+                        "id": "rail0",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "panel"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "line"
+                              },
+                              "width": 1
+                            },
+                            "gap": 8,
+                            "padding": 14,
+                            "radius": 6
+                          },
+                          "hover": {
+                            "border": {
+                              "color": {
+                                "style": "muted"
+                              },
+                              "width": 1
+                            }
+                          }
+                        },
+                        "slot": {
+                          "cols": 1,
+                          "rows": 1
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "rail0a",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "rail0n",
+                                "kind": "text",
+                                "props": {
+                                  "level": "h3",
+                                  "runs": [
+                                    {
+                                      "text": "Rail Shuttle 4"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.3,
+                                    "size": 15,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "rail0s",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Rolling"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "size": 12,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "rail0p",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Hannover yard"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "lineHeight": 1.4,
+                                "size": 13
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "rail0b",
+                            "kind": "box",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "line"
+                                },
+                                "height": {
+                                  "n": 6,
+                                  "unit": "px"
+                                },
+                                "overflow": "clip",
+                                "radius": 3,
+                                "width": "fill"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Box",
+                            "children": [
+                              {
+                                "id": "rail0f",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "ok"
+                                    },
+                                    "height": {
+                                      "n": 6,
+                                      "unit": "px"
+                                    },
+                                    "width": {
+                                      "n": 84,
+                                      "unit": "%"
+                                    }
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Box"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "rail0c",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "rail0l",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "84% full"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "rail0d",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "2 h 20 left"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "rail0w",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "38 of 44 slots"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "size": 12
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rail1",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "panel"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "line"
+                              },
+                              "width": 1
+                            },
+                            "gap": 8,
+                            "padding": 14,
+                            "radius": 6
+                          },
+                          "hover": {
+                            "border": {
+                              "color": {
+                                "style": "muted"
+                              },
+                              "width": 1
+                            }
+                          }
+                        },
+                        "slot": {
+                          "cols": 1,
+                          "rows": 1
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "rail1a",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "rail1n",
+                                "kind": "text",
+                                "props": {
+                                  "level": "h3",
+                                  "runs": [
+                                    {
+                                      "text": "Rail Shuttle 9"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.3,
+                                    "size": 15,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "rail1s",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Rolling"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "size": 12,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "rail1p",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Left Hamburg 06:22"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "lineHeight": 1.4,
+                                "size": 13
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "rail1b",
+                            "kind": "box",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "line"
+                                },
+                                "height": {
+                                  "n": 6,
+                                  "unit": "px"
+                                },
+                                "overflow": "clip",
+                                "radius": 3,
+                                "width": "fill"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Box",
+                            "children": [
+                              {
+                                "id": "rail1f",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "ok"
+                                    },
+                                    "height": {
+                                      "n": 6,
+                                      "unit": "px"
+                                    },
+                                    "width": {
+                                      "n": 95,
+                                      "unit": "%"
+                                    }
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Box"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "rail1c",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "rail1l",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "95% full"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "rail1d",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "6 h 05 left"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "rail1w",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "42 of 44 slots"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "size": 12
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fpbarge",
+                "kind": "column",
+                "props": {
+                  "tabs": "panel"
+                },
+                "style": {
+                  "base": {
+                    "hidden": true,
+                    "width": "fill"
+                  },
+                  "when": [
+                    {
+                      "decl": {
+                        "hidden": false
+                      },
+                      "is": "barge",
+                      "state": "mode"
+                    }
+                  ]
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "fgbarge",
+                    "kind": "grid",
+                    "props": {
+                      "cols": 4,
+                      "phoneCols": 1,
+                      "tabletCols": 2
+                    },
+                    "style": {
+                      "base": {
+                        "gap": 12,
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Grid",
+                    "children": [
+                      {
+                        "id": "barge0",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "panel"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "line"
+                              },
+                              "width": 1
+                            },
+                            "gap": 8,
+                            "padding": 14,
+                            "radius": 6
+                          },
+                          "hover": {
+                            "border": {
+                              "color": {
+                                "style": "muted"
+                              },
+                              "width": 1
+                            }
+                          }
+                        },
+                        "slot": {
+                          "cols": 1,
+                          "rows": 1
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "barge0a",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "barge0n",
+                                "kind": "text",
+                                "props": {
+                                  "level": "h3",
+                                  "runs": [
+                                    {
+                                      "text": "Barge Meuse"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.3,
+                                    "size": 15,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "barge0s",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Rolling"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "size": 12,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "barge0p",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Maas, km 142"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "lineHeight": 1.4,
+                                "size": 13
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "barge0b",
+                            "kind": "box",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "line"
+                                },
+                                "height": {
+                                  "n": 6,
+                                  "unit": "px"
+                                },
+                                "overflow": "clip",
+                                "radius": 3,
+                                "width": "fill"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Box",
+                            "children": [
+                              {
+                                "id": "barge0f",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "ok"
+                                    },
+                                    "height": {
+                                      "n": 6,
+                                      "unit": "px"
+                                    },
+                                    "width": {
+                                      "n": 77,
+                                      "unit": "%"
+                                    }
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Box"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "barge0c",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "barge0l",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "77% full"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "barge0d",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "9 h 30 left"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "barge0w",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "188 of 208 TEU"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "size": 12
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "barge1",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "panel"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "line"
+                              },
+                              "width": 1
+                            },
+                            "gap": 8,
+                            "padding": 14,
+                            "radius": 6
+                          },
+                          "hover": {
+                            "border": {
+                              "color": {
+                                "style": "muted"
+                              },
+                              "width": 1
+                            }
+                          }
+                        },
+                        "slot": {
+                          "cols": 1,
+                          "rows": 1
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "barge1a",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "align": "center",
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "barge1n",
+                                "kind": "text",
+                                "props": {
+                                  "level": "h3",
+                                  "runs": [
+                                    {
+                                      "text": "Barge Elbe"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.3,
+                                    "size": 15,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "barge1s",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Held"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "warn"
+                                    },
+                                    "size": 12,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "barge1p",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Lock Geesthacht"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "lineHeight": 1.4,
+                                "size": 13
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "barge1b",
+                            "kind": "box",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "line"
+                                },
+                                "height": {
+                                  "n": 6,
+                                  "unit": "px"
+                                },
+                                "overflow": "clip",
+                                "radius": 3,
+                                "width": "fill"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Box",
+                            "children": [
+                              {
+                                "id": "barge1f",
+                                "kind": "box",
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "warn"
+                                    },
+                                    "height": {
+                                      "n": 6,
+                                      "unit": "px"
+                                    },
+                                    "width": {
+                                      "n": 54,
+                                      "unit": "%"
+                                    }
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Box"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "barge1c",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "justify": "between"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "barge1l",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "54% full"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "barge1d",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "3 h 15 left"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "barge1w",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "96 of 156 TEU"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "size": 12
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "fpair",
+                "kind": "column",
+                "props": {
+                  "tabs": "panel"
+                },
+                "style": {
+                  "base": {
+                    "hidden": true
+                  },
+                  "when": [
+                    {
+                      "decl": {
+                        "hidden": false
+                      },
+                      "is": "air",
+                      "state": "mode"
+                    }
+                  ]
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "fpairt",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "No air units this shift."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 13
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fllow",
+            "kind": "grid",
+            "style": {
+              "base": {
+                "columns": [
+                  {
+                    "fr": 3
+                  },
+                  {
+                    "fr": 2
+                  }
+                ],
+                "gap": 12,
+                "width": "fill"
+              },
+              "tablet": {
+                "columns": [
+                  {
+                    "n": 100,
+                    "unit": "%"
+                  }
+                ]
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Grid",
+            "children": [
+              {
+                "id": "flnet",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "panel"
+                    },
+                    "border": {
+                      "color": {
+                        "style": "line"
+                      },
+                      "width": 1
+                    },
+                    "gap": 12,
+                    "padding": 16,
+                    "radius": 6
+                  }
+                },
+                "slot": {
+                  "cols": 1,
+                  "rows": 1
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "flneth",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "align": "baseline",
+                        "gap": 8,
+                        "justify": "between",
+                        "wrap": true
+                      },
+                      "phone": {
+                        "direction": "row"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "flnett",
+                        "kind": "text",
+                        "props": {
+                          "level": "h2",
+                          "runs": [
+                            {
+                              "text": "Corridor map"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "lineHeight": 1.3,
+                            "size": 15,
+                            "weight": 600
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      },
+                      {
+                        "id": "flnetn",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "loads now on each leg"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "color": {
+                              "style": "muted"
+                            },
+                            "font": "up:jetbrains-mono",
+                            "lineHeight": 1.4,
+                            "size": 11,
+                            "weight": 500
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "flnetb",
+                    "kind": "box",
+                    "style": {
+                      "base": {
+                        "overflow": "scroll-x",
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Box",
+                    "children": [
+                      {
+                        "id": "fldia",
+                        "kind": "shape",
+                        "props": {
+                          "geometry": {
+                            "dir": "LR",
+                            "edges": [
+                              [
+                                "rtm",
+                                "dui",
+                                "96"
+                              ],
+                              [
+                                "ham",
+                                "dui",
+                                "52"
+                              ],
+                              [
+                                "dui",
+                                "bas",
+                                "41"
+                              ],
+                              [
+                                "dui",
+                                "prg",
+                                "29"
+                              ],
+                              [
+                                "ham",
+                                "vie",
+                                "18"
+                              ]
+                            ],
+                            "nodes": [
+                              {
+                                "fill": "bg",
+                                "id": "rtm",
+                                "label": "Rotterdam",
+                                "sub": "214 moves"
+                              },
+                              {
+                                "fill": "bg",
+                                "id": "ham",
+                                "label": "Hamburg",
+                                "sub": "167 moves"
+                              },
+                              {
+                                "fill": "brand",
+                                "id": "dui",
+                                "label": "Duisburg",
+                                "sub": "hub"
+                              },
+                              {
+                                "fill": "bg",
+                                "id": "bas",
+                                "label": "Basel",
+                                "sub": "41 due"
+                              },
+                              {
+                                "fill": "bg",
+                                "id": "prg",
+                                "label": "Prague",
+                                "sub": "29 due"
+                              },
+                              {
+                                "fill": "bg",
+                                "id": "vie",
+                                "label": "Vienna",
+                                "sub": "18 due"
+                              }
+                            ],
+                            "type": "diagram"
+                          },
+                          "label": "Corridor map: Rotterdam feeds Duisburg, Duisburg feeds Basel and Prague, Hamburg feeds Duisburg and Vienna"
+                        },
+                        "style": {
+                          "base": {
+                            "height": {
+                              "n": 260,
+                              "unit": "px"
+                            },
+                            "minWidth": {
+                              "n": 520,
+                              "unit": "px"
+                            },
+                            "width": "fill"
+                          }
+                        },
+                        "slot": {},
+                        "name": "Shape"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "flplan",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "panel"
+                    },
+                    "border": {
+                      "color": {
+                        "style": "line"
+                      },
+                      "width": 1
+                    },
+                    "gap": 12,
+                    "padding": 16,
+                    "radius": 6
+                  }
+                },
+                "slot": {
+                  "cols": 1,
+                  "rows": 1
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "flplant",
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Capacity planner"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "lineHeight": 1.3,
+                        "size": 15,
+                        "weight": 600
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  },
+                  {
+                    "id": "flplans",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Pick a lane and a load count. The planner works out units, cost and lead time from the lane table."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "muted"
+                        },
+                        "lineHeight": 1.45,
+                        "size": 13
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  },
+                  {
+                    "id": "planner",
+                    "kind": "island",
+                    "props": {
+                      "island": "planner",
+                      "settings": {}
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Island",
+                    "children": [
+                      {
+                        "id": "plbody",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "gap": 12,
+                            "width": "fill"
+                          }
+                        },
+                        "slot": {},
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "plload",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Reading the lane table"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "animate": "shimmer",
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "size": 13
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "plout",
+                            "kind": "grid",
+                            "props": {
+                              "cols": 3,
+                              "phoneCols": 3
+                            },
+                            "style": {
+                              "base": {
+                                "gap": 10
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Grid",
+                            "children": [
+                              {
+                                "id": "plounits",
+                                "kind": "column",
+                                "style": {
+                                  "base": {
+                                    "gap": 2
+                                  }
+                                },
+                                "slot": {
+                                  "cols": 1,
+                                  "rows": 1
+                                },
+                                "name": "Stack",
+                                "children": [
+                                  {
+                                    "id": "pllunits",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Units"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "font": "up:jetbrains-mono",
+                                        "lineHeight": 1.4,
+                                        "size": 11,
+                                        "weight": 500
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text"
+                                  },
+                                  {
+                                    "id": "plvunits",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "3"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "font": "up:jetbrains-mono",
+                                        "lineHeight": 1.2,
+                                        "size": 18,
+                                        "weight": 600
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text"
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "plocost",
+                                "kind": "column",
+                                "style": {
+                                  "base": {
+                                    "gap": 2
+                                  }
+                                },
+                                "slot": {
+                                  "cols": 1,
+                                  "rows": 1
+                                },
+                                "name": "Stack",
+                                "children": [
+                                  {
+                                    "id": "pllcost",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Cost"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "font": "up:jetbrains-mono",
+                                        "lineHeight": 1.4,
+                                        "size": 11,
+                                        "weight": 500
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text"
+                                  },
+                                  {
+                                    "id": "plvcost",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "4,860 EUR"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "font": "up:jetbrains-mono",
+                                        "lineHeight": 1.2,
+                                        "size": 18,
+                                        "weight": 600
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text"
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "plolead",
+                                "kind": "column",
+                                "style": {
+                                  "base": {
+                                    "gap": 2
+                                  }
+                                },
+                                "slot": {
+                                  "cols": 1,
+                                  "rows": 1
+                                },
+                                "name": "Stack",
+                                "children": [
+                                  {
+                                    "id": "plllead",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Lead time"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "font": "up:jetbrains-mono",
+                                        "lineHeight": 1.4,
+                                        "size": 11,
+                                        "weight": 500
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text"
+                                  },
+                                  {
+                                    "id": "plvlead",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "9 h"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "font": "up:jetbrains-mono",
+                                        "lineHeight": 1.2,
+                                        "size": 18,
+                                        "weight": 600
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fltab",
+            "kind": "row",
+            "props": {
+              "as": "nav",
+              "keys": "arrows"
+            },
+            "style": {
+              "base": {
+                "hidden": true
+              },
+              "phone": {
+                "bg": {
+                  "style": "panel"
+                },
+                "borderTop": {
+                  "color": {
+                    "style": "line"
+                  },
+                  "width": 1
+                },
+                "direction": "row",
+                "gap": 2,
+                "hidden": false,
+                "padding": [
+                  4,
+                  6,
+                  4,
+                  6
+                ],
+                "pin": "bottom",
+                "wrap": false,
+                "z": 20
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Side by side",
+            "children": [
+              {
+                "id": "fltab0",
+                "kind": "button",
+                "props": {
+                  "icon": "lucide:layout-dashboard",
+                  "label": "Overview",
+                  "link": {
+                    "page": "/"
+                  }
+                },
+                "slot": {
+                  "grow": 1
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "color": {
+                      "style": "muted"
+                    },
+                    "gap": 4,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      6,
+                      2,
+                      6,
+                      2
+                    ],
+                    "radius": 4,
+                    "size": 11,
+                    "weight": 500
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  }
+                },
+                "name": "Button"
+              },
+              {
+                "id": "fltab1",
+                "kind": "button",
+                "props": {
+                  "icon": "lucide:package",
+                  "label": "Shipments",
+                  "link": {
+                    "page": "/shipments"
+                  }
+                },
+                "slot": {
+                  "grow": 1
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "color": {
+                      "style": "muted"
+                    },
+                    "gap": 4,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      6,
+                      2,
+                      6,
+                      2
+                    ],
+                    "radius": 4,
+                    "size": 11,
+                    "weight": 500
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  }
+                },
+                "name": "Button"
+              },
+              {
+                "id": "fltab2",
+                "kind": "button",
+                "props": {
+                  "current": true,
+                  "icon": "lucide:truck",
+                  "label": "Fleet",
+                  "link": {
+                    "page": "/fleet"
+                  }
+                },
+                "slot": {
+                  "grow": 1
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "color": {
+                      "style": "muted"
+                    },
+                    "gap": 4,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      6,
+                      2,
+                      6,
+                      2
+                    ],
+                    "radius": 4,
+                    "size": 11,
+                    "weight": 500
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  }
+                },
+                "name": "Button"
+              },
+              {
+                "id": "fltab3",
+                "kind": "button",
+                "props": {
+                  "icon": "bell",
+                  "label": "Alerts",
+                  "link": {
+                    "page": "/alerts"
+                  }
+                },
+                "slot": {
+                  "grow": 1
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "color": {
+                      "style": "muted"
+                    },
+                    "gap": 4,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      6,
+                      2,
+                      6,
+                      2
+                    ],
+                    "radius": 4,
+                    "size": 11,
+                    "weight": 500
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  }
+                },
+                "name": "Button"
+              },
+              {
+                "id": "fltab4",
+                "kind": "button",
+                "props": {
+                  "icon": "settings",
+                  "label": "Settings",
+                  "link": {
+                    "page": "/settings"
+                  }
+                },
+                "slot": {
+                  "grow": 1
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "color": {
+                      "style": "muted"
+                    },
+                    "gap": 4,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      6,
+                      2,
+                      6,
+                      2
+                    ],
+                    "radius": 4,
+                    "size": 11,
+                    "weight": 500
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  }
+                },
+                "name": "Button"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

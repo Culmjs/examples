@@ -1,0 +1,856 @@
+// Modules page — filterable Eurorack module catalogue & skiff systems.
+// A filtered list with a load-more button, a carousel, copy buttons and a colour scheme toggle.
+{
+  "$schema": "../culm.schema.json",
+  "id": "modules",
+  "title": "Eurorack Modules & Rack Systems",
+  "navLabel": "Modules",
+  "slug": "/modules",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "modroot",
+    "kind": "column",
+    "name": "Modules Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "padding": [44, 24, 64, 24],
+        "gap": 40
+      },
+      "phone": {
+        "padding": [28, 16, 44, 16],
+        "gap": 28
+      }
+    },
+    "children": [
+      {
+        "id": "modhero",
+        "kind": "grid",
+        "name": "Modules Header and Rack Finish Control",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "columns": [{ "fr": 7 }, { "fr": 5 }],
+            "gap": 24
+          },
+          "tablet": {
+            "columns": [{ "fr": 1 }]
+          }
+        },
+        "children": [
+          {
+            "id": "modtitlecol",
+            "kind": "column",
+            "name": "Catalogue Heading",
+            "style": {
+              "base": { "gap": 10 }
+            },
+            "children": [
+              {
+                "id": "modh1",
+                "kind": "text",
+                "name": "Modules Heading",
+                "required": true,
+                "props": {
+                  "level": "h1",
+                  "textStyle": "h1",
+                  "runs": [{ "text": "3U Eurorack System Modules" }]
+                },
+                "style": {
+                  "base": {
+                    "size": 44,
+                    "balance": true
+                  },
+                  "phone": { "size": 32 }
+                }
+              },
+              {
+                "id": "modlead",
+                "kind": "text",
+                "name": "Modules Lead",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    { "text": "Ten discrete analog voice, filter, modulation, and utility circuits in 2 mm anodized aluminum or matte-black studio rack faceplates." }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "finishpanel",
+            "kind": "column",
+            "name": "Rack Faceplate Finish Switcher",
+            "style": {
+              "base": {
+                "padding": [16, 18, 16, 18],
+                "bg": { "style": "panel" },
+                "border": { "width": 1, "color": { "style": "hairline" } },
+                "radius": 4,
+                "gap": 10
+              }
+            },
+            "children": [
+              {
+                "id": "finishlbl",
+                "kind": "text",
+                "name": "Faceplate Finish Label",
+                "props": {
+                  "level": "p",
+                  "textStyle": "tech",
+                  "runs": [{ "text": "FACEPLATE FINISH PREVIEW · LOCAL SCHEME" }]
+                },
+                "style": {
+                  "base": { "color": { "style": "signal-ink" } }
+                }
+              },
+              {
+                "id": "schemerow",
+                "kind": "row",
+                "name": "Scheme Toggle Buttons",
+                "style": {
+                  "base": {
+                    "gap": 8,
+                    "wrap": true
+                  }
+                },
+                "children": [
+                  {
+                    "id": "schlight",
+                    "kind": "button",
+                    "name": "Aluminum Light Scheme",
+                    "props": { "label": "Aluminum" },
+                    "on": [{ "on": "click", "do": { "scheme": "light" } }],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [12, 16, 12, 16],
+                        "bg": { "style": "well" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "hairline" } },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "radius": 4
+                      },
+                      "current": {
+                        "bg": { "style": "signal" },
+                        "color": { "style": "on-signal" },
+                        "borderColor": { "style": "signal" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "schdark",
+                    "kind": "button",
+                    "name": "Black Rack Dark Scheme",
+                    "props": { "label": "Black Rack" },
+                    "on": [{ "on": "click", "do": { "scheme": "dark" } }],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [12, 16, 12, 16],
+                        "bg": { "style": "well" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "hairline" } },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "radius": 4
+                      },
+                      "current": {
+                        "bg": { "style": "signal" },
+                        "color": { "style": "on-signal" },
+                        "borderColor": { "style": "signal" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "schauto",
+                    "kind": "button",
+                    "name": "Auto Scheme",
+                    "props": { "label": "System" },
+                    "on": [{ "on": "click", "do": { "scheme": "auto" } }],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [12, 16, 12, 16],
+                        "bg": { "style": "well" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "hairline" } },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "radius": 4
+                      },
+                      "current": {
+                        "bg": { "style": "signal" },
+                        "color": { "style": "on-signal" },
+                        "borderColor": { "style": "signal" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catsec",
+        "kind": "column",
+        "name": "Filterable Module Catalogue",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "gap": 20
+          }
+        },
+        "children": [
+          {
+            "id": "filterbar",
+            "kind": "row",
+            "name": "Module Category Filter Bar",
+            "style": {
+              "base": {
+                "width": "fill",
+                "gap": 10,
+                "wrap": true,
+                "align": "center"
+              }
+            },
+            "children": [
+              {
+                "id": "fltall",
+                "kind": "button",
+                "name": "Filter All Modules",
+                "props": { "label": "All (10)" },
+                "on": [{ "on": "click", "do": { "filter": "modlist" } }],
+                "style": {
+                  "base": {
+                    "width": "fit",
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "padding": [12, 16, 12, 16],
+                    "bg": { "style": "panel" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "upper": true,
+                    "letterSpacing": 0.05,
+                    "radius": 4
+                  },
+                  "current": {
+                    "bg": { "style": "signal" },
+                    "color": { "style": "on-signal" },
+                    "borderColor": { "style": "signal" }
+                  }
+                }
+              },
+              {
+                "id": "fltosc",
+                "kind": "button",
+                "name": "Filter Oscillators",
+                "props": { "label": "Oscillators", "tag": "osc" },
+                "on": [{ "on": "click", "do": { "filter": "modlist" } }],
+                "style": {
+                  "base": {
+                    "width": "fit",
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "padding": [12, 16, 12, 16],
+                    "bg": { "style": "panel" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "upper": true,
+                    "letterSpacing": 0.05,
+                    "radius": 4
+                  },
+                  "current": {
+                    "bg": { "style": "signal" },
+                    "color": { "style": "on-signal" },
+                    "borderColor": { "style": "signal" }
+                  }
+                }
+              },
+              {
+                "id": "fltfilter",
+                "kind": "button",
+                "name": "Filter VCFs",
+                "props": { "label": "Filters", "tag": "filter" },
+                "on": [{ "on": "click", "do": { "filter": "modlist" } }],
+                "style": {
+                  "base": {
+                    "width": "fit",
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "padding": [12, 16, 12, 16],
+                    "bg": { "style": "panel" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "upper": true,
+                    "letterSpacing": 0.05,
+                    "radius": 4
+                  },
+                  "current": {
+                    "bg": { "style": "signal" },
+                    "color": { "style": "on-signal" },
+                    "borderColor": { "style": "signal" }
+                  }
+                }
+              },
+              {
+                "id": "fltmod",
+                "kind": "button",
+                "name": "Filter Modulation",
+                "props": { "label": "Modulation", "tag": "mod" },
+                "on": [{ "on": "click", "do": { "filter": "modlist" } }],
+                "style": {
+                  "base": {
+                    "width": "fit",
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "padding": [12, 16, 12, 16],
+                    "bg": { "style": "panel" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "upper": true,
+                    "letterSpacing": 0.05,
+                    "radius": 4
+                  },
+                  "current": {
+                    "bg": { "style": "signal" },
+                    "color": { "style": "on-signal" },
+                    "borderColor": { "style": "signal" }
+                  }
+                }
+              },
+              {
+                "id": "fltutil",
+                "kind": "button",
+                "name": "Filter Utilities",
+                "props": { "label": "Utility", "tag": "util" },
+                "on": [{ "on": "click", "do": { "filter": "modlist" } }],
+                "style": {
+                  "base": {
+                    "width": "fit",
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "padding": [12, 16, 12, 16],
+                    "bg": { "style": "panel" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "upper": true,
+                    "letterSpacing": 0.05,
+                    "radius": 4
+                  },
+                  "current": {
+                    "bg": { "style": "signal" },
+                    "color": { "style": "on-signal" },
+                    "borderColor": { "style": "signal" }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "modlist",
+            "kind": "list",
+            "name": "Eurorack Module List",
+            "props": {
+              "marker": "none",
+              "chunk": 4,
+              "showFirst": true
+            },
+            "repeat": {
+              "source": "modules"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "direction": "row",
+                "wrap": true,
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "modcard",
+                "kind": "column",
+                "name": "Module Specification Card",
+                "bind": {
+                  "tag": { "from": "item", "field": "tag" }
+                },
+                "slot": {
+                  "grow": 1,
+                  "basis": { "n": 460, "unit": "px" }
+                },
+                "style": {
+                  "base": {
+                    "padding": [20, 22, 20, 22],
+                    "bg": { "style": "panel" },
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "radius": 4,
+                    "gap": 10
+                  }
+                },
+                "children": [
+                  {
+                    "id": "modtop",
+                    "kind": "row",
+                    "name": "Module Code and Price",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "align": "center",
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "modcode",
+                        "kind": "text",
+                        "name": "Module Code",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "tech",
+                          "runs": [
+                            { "text": "", "bind": { "from": "item", "field": "code" } },
+                            { "text": " · " },
+                            { "text": "", "bind": { "from": "item", "field": "category" } }
+                          ]
+                        },
+                        "style": {
+                          "base": { "color": { "style": "signal-ink" } }
+                        }
+                      },
+                      {
+                        "id": "modprice",
+                        "kind": "text",
+                        "name": "Module Price",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "price" } }]
+                        },
+                        "style": {
+                          "base": { "weight": 600 }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "modname",
+                    "kind": "text",
+                    "name": "Module Title",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h3",
+                      "runs": [{ "text": "", "bind": { "from": "item", "field": "name" } }]
+                    }
+                  },
+                  {
+                    "id": "modsum",
+                    "kind": "text",
+                    "name": "Module Summary",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [{ "text": "", "bind": { "from": "item", "field": "summary" } }]
+                    }
+                  },
+                  {
+                    "id": "modspec",
+                    "kind": "text",
+                    "name": "Module Dimensions and Power",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "tech",
+                      "runs": [
+                        { "text": "", "bind": { "from": "item", "field": "hp" } },
+                        { "text": " · " },
+                        { "text": "", "bind": { "from": "item", "field": "power" } }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "morewrap",
+            "kind": "row",
+            "name": "Load More Controls",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "start"
+              }
+            },
+            "children": [
+              {
+                "id": "btnmore",
+                "kind": "button",
+                "name": "Load More Modules Button",
+                "props": {
+                  "label": "Load 4 More Modules",
+                  "busy": "Loading next bank...",
+                  "done": "All matching modules displayed"
+                },
+                "on": [{ "on": "click", "do": { "more": "modlist" } }],
+                "style": {
+                  "base": {
+                    "width": "fit",
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "padding": [13, 20, 13, 20],
+                    "bg": { "style": "signal" },
+                    "color": { "style": "on-signal" },
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "upper": true,
+                    "letterSpacing": 0.06,
+                    "radius": 4
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "racksec",
+        "kind": "column",
+        "name": "Turnable Reference Skiff Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "padding": [28, 24, 28, 24],
+            "bg": { "style": "panel" },
+            "border": { "width": 1, "color": { "style": "hairline" } },
+            "radius": 6,
+            "gap": 20
+          },
+          "phone": {
+            "padding": [20, 16, 20, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "rackhead",
+            "kind": "row",
+            "name": "Skiff Carousel Header",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "racktitle",
+                "kind": "column",
+                "name": "Skiff Section Title",
+                "style": { "base": { "gap": 4 } },
+                "children": [
+                  {
+                    "id": "rackh2",
+                    "kind": "text",
+                    "name": "Pre-Configured Skiff Systems",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "Pre-configured Stockholm skiffs" }]
+                    },
+                    "style": { "base": { "size": 28, "balance": true } }
+                  },
+                  {
+                    "id": "racksub",
+                    "kind": "text",
+                    "name": "Skiff Subtitle",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [{ "text": "Wired, bus-calibrated 3U and 6U aluminum cases shipped with linear PSU." }]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "turnbtns",
+                "kind": "row",
+                "name": "Skiff Turn Controls",
+                "style": { "base": { "gap": 8 } },
+                "children": [
+                  {
+                    "id": "turnprev",
+                    "kind": "button",
+                    "name": "Previous Skiff Pair",
+                    "props": { "label": "Prev" },
+                    "on": [{ "on": "click", "do": { "turn": "racklist", "by": -1 } }],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [12, 16, 12, 16],
+                        "bg": { "style": "well" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "hairline" } },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "radius": 4
+                      }
+                    }
+                  },
+                  {
+                    "id": "turnnext",
+                    "kind": "button",
+                    "name": "Next Skiff Pair",
+                    "props": { "label": "Next" },
+                    "on": [{ "on": "click", "do": { "turn": "racklist", "by": 1 } }],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [12, 16, 12, 16],
+                        "bg": { "style": "well" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "hairline" } },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "radius": 4
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "racklist",
+            "kind": "list",
+            "name": "Reference Skiff Systems List",
+            "props": {
+              "marker": "none",
+              "chunk": 2,
+              "showFirst": true
+            },
+            "repeat": {
+              "source": "racks"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "direction": "row",
+                "wrap": true,
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "rackcard",
+                "kind": "column",
+                "name": "Skiff Configuration Card",
+                "slot": {
+                  "grow": 1,
+                  "basis": { "n": 420, "unit": "px" }
+                },
+                "style": {
+                  "base": {
+                    "padding": [18, 20, 18, 20],
+                    "bg": { "style": "chassis" },
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "radius": 4,
+                    "gap": 8
+                  }
+                },
+                "children": [
+                  {
+                    "id": "rkmeta",
+                    "kind": "row",
+                    "name": "Skiff Code and Price",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "align": "center"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "rkcode",
+                        "kind": "text",
+                        "name": "Skiff Code",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "tech",
+                          "runs": [
+                            { "text": "", "bind": { "from": "item", "field": "code" } },
+                            { "text": " · " },
+                            { "text": "", "bind": { "from": "item", "field": "width" } }
+                          ]
+                        },
+                        "style": { "base": { "color": { "style": "signal-ink" } } }
+                      },
+                      {
+                        "id": "rkprice",
+                        "kind": "text",
+                        "name": "Skiff Price",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "price" } }]
+                        },
+                        "style": { "base": { "weight": 600 } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "rktitle",
+                    "kind": "text",
+                    "name": "Skiff Name",
+                    "props": {
+                      "level": "h3",
+                      "textStyle": "h3",
+                      "runs": [{ "text": "", "bind": { "from": "item", "field": "title" } }]
+                    }
+                  },
+                  {
+                    "id": "rkrole",
+                    "kind": "text",
+                    "name": "Skiff Role",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [{ "text": "", "bind": { "from": "item", "field": "role" } }]
+                    }
+                  },
+                  {
+                    "id": "rkmods",
+                    "kind": "text",
+                    "name": "Included Modules",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "mono",
+                      "runs": [{ "text": "", "bind": { "from": "item", "field": "modules" } }]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bomsec",
+        "kind": "grid",
+        "name": "Rack Power Spec Copy Strip",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "padding": [20, 22, 20, 22],
+            "bg": { "style": "well" },
+            "border": { "width": 1, "color": { "style": "hairline" } },
+            "radius": 4,
+            "columns": [{ "fr": 8 }, { "fr": 4 }],
+            "gap": 18
+          },
+          "tablet": {
+            "columns": [{ "fr": 1 }]
+          }
+        },
+        "children": [
+          {
+            "id": "bomsheet",
+            "kind": "text",
+            "name": "Full 104HP Power Spec Text",
+            "props": {
+              "level": "code",
+              "runs": [
+                { "text": "TAKT-104C FULL BUS DRAW: 114 HP TOTAL · +12V 532 mA · -12V 410 mA · +5V 0 mA · DEPTH 34 MM SKIFF-FRIENDLY" }
+              ]
+            },
+            "style": {
+              "base": {
+                "font": "up:ibm-plex-mono",
+                "size": 12,
+                "color": "ink"
+              }
+            }
+          },
+          {
+            "id": "copywrap",
+            "kind": "row",
+            "name": "Copy Spec Action",
+            "style": {
+              "base": {
+                "justify": "end"
+              },
+              "tablet": {
+                "justify": "start"
+              }
+            },
+            "children": [
+              {
+                "id": "btncopybom",
+                "kind": "button",
+                "name": "Copy Power Spec",
+                "props": {
+                  "label": "Copy Bus Spec",
+                  "done": "Bus Spec Copied"
+                },
+                "on": [{ "on": "click", "do": { "copy": "bomsheet" } }],
+                "style": {
+                  "base": {
+                    "width": "fit",
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "padding": [12, 16, 12, 16],
+                    "bg": { "style": "panel" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "upper": true,
+                    "radius": 4
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

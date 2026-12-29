@@ -1,0 +1,356 @@
+// Logs page: Wide 140+ char <pre> (level: "code") telemetry & FITS headers WITHOUT wrapper box + copy + llms
+{
+  "$schema": "../culm.schema.json",
+  "id": "logs",
+  "title": "Correlator Telemetry & FITS Logs — Kepler Array",
+  "navLabel": "Logs",
+  "slug": "/logs",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "logsroot",
+    "kind": "column",
+    "name": "Logs Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "padding": [48, 24, 72, 24],
+        "align": "center",
+        "gap": 36
+      },
+      "phone": {
+        "padding": [32, 16, 48, 16],
+        "gap": 24
+      }
+    },
+    "children": [
+      {
+        "id": "loghead",
+        "kind": "column",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 12
+          }
+        },
+        "children": [
+          {
+            "id": "logeye",
+            "kind": "text",
+            "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "RAW VLBI FRINGE RESIDUALS & FITS 4.0 HEADERS" }] }
+          },
+          {
+            "id": "logh1",
+            "kind": "text",
+            "required": true,
+            "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Correlator Telemetry Logs" }] },
+            "style": {
+              "base": { "balance": true },
+              "phone": { "size": 34 }
+            }
+          },
+          {
+            "id": "loglead",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "textStyle": "lead",
+              "runs": [
+                { "text": "Unwrapped 140-character correlator diagnostics and canonical FITS observation headers published alongside machine-readable Markdown twins at /logs/index.html.md and /llms.txt." }
+              ]
+            },
+            "style": { "base": { "maxWidth": { "n": 780, "unit": "px" } } }
+          }
+        ]
+      },
+      {
+        "id": "corrsec",
+        "kind": "column",
+        "name": "Correlator Stream Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 12
+          }
+        },
+        "children": [
+          {
+            "id": "corrhdr",
+            "kind": "row",
+            "style": { "base": { "width": "fill", "justify": "between", "align": "center", "wrap": true, "gap": 12 } },
+            "children": [
+              {
+                "id": "corrh2",
+                "kind": "text",
+                "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "FX Correlator Fringe-Fit Stream (KPL-442c · MJD 61386)" }] }
+              },
+              {
+                "id": "copycorr",
+                "kind": "button",
+                "name": "Copy Correlator Log",
+                "props": {
+                  "label": "Copy Correlator Log",
+                  "icon": "copy",
+                  "done": "Correlator log copied"
+                },
+                "on": [{ "on": "click", "do": { "copy": "corrlog" } }],
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "color": { "style": "on-cyan" },
+                    "bg": { "style": "cyan" },
+                    "border": { "width": 1, "color": { "style": "cyan" } },
+                    "radius": 4,
+                    "padding": [11, 14, 11, 14],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "cursor": "pointer"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "corrlog",
+            "kind": "text",
+            "name": "Wide Correlator Pre Block",
+            "props": {
+              "level": "code",
+              "runs": [
+                {
+                  "text": "2026-12-12T04:12:00.125Z [FX-CORE-01] SRC=KPL-442c RA=19h01m27.98s DEC=+39d16m48.2s BASELINE=ANT01-ANT64(16.412km) FREQ=8420.00MHz DELAY=+412.084ns RATE=-0.018mHz SNR=19.42 LOCK=OK"
+                },
+                { "br": true },
+                {
+                  "text": "2026-12-12T04:12:04.125Z [FX-CORE-02] SRC=KPL-442c RA=19h01m27.98s DEC=+39d16m48.2s BASELINE=ANT04-ANT58(14.887km) FREQ=8420.00MHz DELAY=+378.912ns RATE=-0.015mHz SNR=18.96 LOCK=OK"
+                },
+                { "br": true },
+                {
+                  "text": "2026-12-12T04:12:08.125Z [FX-CORE-03] SRC=KPL-442c RA=19h01m27.98s DEC=+39d16m48.2s BASELINE=ANT09-ANT44(11.204km) FREQ=8420.00MHz DELAY=+284.510ns RATE=-0.011mHz SNR=21.14 LOCK=OK"
+                },
+                { "br": true },
+                {
+                  "text": "2026-12-12T04:12:12.125Z [RFI-EXCISE] BAND=X-8.4GHz CHANNELS=4096 FLAGGED=0.41% TSYS_MEDIAN=21.38K PWV=0.62mm PHASE_RMS=8.7deg STOKES=RR,LL,RL,LR INTEGRATED_FLUX=0.184mJy/beam"
+                },
+                { "br": true },
+                {
+                  "text": "2026-12-12T04:12:16.125Z [TRANSIT-DET] TARGET=KPL-442c PHASE=-0.0004 INGRESS_RESIDUAL=+0.8s DEPTH=418.2ppm SIGMA=19.44 EPHEMERIS_HASH=sha256:8f41c09e2a7d ARCHIVE_STATUS=PUBLISHED"
+                }
+              ]
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "font": "up:jetbrains-mono",
+                "size": 12,
+                "lineHeight": 1.65,
+                "color": { "style": "code-ink" },
+                "bg": { "style": "surface-deep" },
+                "border": { "width": 2, "color": "brand" },
+                "radius": 4,
+                "padding": [20, 20, 20, 20]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "fitssec",
+        "kind": "column",
+        "name": "FITS Header Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 12
+          }
+        },
+        "children": [
+          {
+            "id": "fitshdr",
+            "kind": "row",
+            "style": { "base": { "width": "fill", "justify": "between", "align": "center", "wrap": true, "gap": 12 } },
+            "children": [
+              {
+                "id": "fitsh2",
+                "kind": "text",
+                "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "FITS 4.0 Visibility Header" }] },
+                "style": { "base": { "balance": true } }
+              },
+              {
+                "id": "copyfits",
+                "kind": "button",
+                "name": "Copy FITS Header",
+                "props": {
+                  "label": "Copy FITS Header",
+                  "icon": "copy",
+                  "done": "FITS header copied"
+                },
+                "on": [{ "on": "click", "do": { "copy": "fitshead" } }],
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "color": { "style": "on-cyan" },
+                    "bg": { "style": "cyan" },
+                    "border": { "width": 1, "color": { "style": "cyan" } },
+                    "radius": 4,
+                    "padding": [11, 14, 11, 14],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "cursor": "pointer"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "fitshead",
+            "kind": "text",
+            "name": "Wide FITS Header Pre Block",
+            "props": {
+              "level": "code",
+              "runs": [
+                {
+                  "text": "SIMPLE  =                    T / Standard FITS 4.0 visibility cube emitted by Kepler Array Chajnantor FX Correlator Pipeline v4.8.2 (IAU Station X94)"
+                },
+                { "br": true },
+                {
+                  "text": "BITPIX  =                  -32 / IEEE 32-bit floating-point calibrated visibility amplitudes and phase residuals across 2016 active baselines"
+                },
+                { "br": true },
+                {
+                  "text": "TELESCOP= 'KEPLER-ARRAY-64'    / 64 x 12m cryogenic phased radio interferometer on Chajnantor Plateau (Alt 5058.4 m, Lat -23.0234, Lon -67.7538)"
+                },
+                { "br": true },
+                {
+                  "text": "OBJECT  = 'KPL-442c'           / Phase-referenced habitable-zone K-dwarf exoplanet transit campaign; 14 stacked epochs, continuum subtracted"
+                },
+                { "br": true },
+                {
+                  "text": "CRVAL1  =     285.366583333333 / Right Ascension J2000.0 phase center in decimal degrees (19h 01m 27.98s) tied to ICRF3 quasar J1905+3948"
+                },
+                { "br": true },
+                {
+                  "text": "BUNIT   = 'JY/BEAM '           / Synthesized beam 0.45 x 0.41 arcsec PA +14.2 deg; Briggs robust=0.5 weighting; RMS noise 0.000184 Jy/beam"
+                }
+              ]
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "font": "up:jetbrains-mono",
+                "size": 12,
+                "lineHeight": 1.65,
+                "color": { "style": "code-ink" },
+                "bg": { "style": "surface-deep" },
+                "border": { "width": 1, "color": { "style": "line-amber" } },
+                "radius": 4,
+                "padding": [20, 20, 20, 20]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "caltblsec",
+        "kind": "column",
+        "name": "Bandpass Calibration Table Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 14
+          }
+        },
+        "children": [
+          {
+            "id": "calh2",
+            "kind": "text",
+            "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Recent Bandpass & Atmospheric Calibration Scans" }] }
+          },
+          {
+            "id": "calscroll",
+            "kind": "box",
+            "style": {
+              "base": {
+                "width": "fill",
+                "overflow": "scroll-x",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": { "style": "line-hair" } },
+                "radius": 4
+              }
+            },
+            "children": [
+              {
+                "id": "caltable",
+                "kind": "table",
+                "props": { "header": true },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "minWidth": { "n": 640, "unit": "px" },
+                    "font": "up:jetbrains-mono",
+                    "size": 13
+                  }
+                },
+                "children": [
+                  {
+                    "id": "ctr0",
+                    "kind": "table-row",
+                    "style": { "base": { "bg": { "style": "surface-raised" } } },
+                    "children": [
+                      { "id": "ct00", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16], "color": { "style": "ink" }, "weight": 600 } }, "children": [{ "id": "ct00t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "SCAN ID" }] } }] },
+                      { "id": "ct01", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16], "color": { "style": "ink" }, "weight": 600 } }, "children": [{ "id": "ct01t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "CALIBRATOR" }] } }] },
+                      { "id": "ct02", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16], "color": { "style": "ink" }, "weight": 600 } }, "children": [{ "id": "ct02t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "BAND" }] } }] },
+                      { "id": "ct03", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16], "color": { "style": "ink" }, "weight": 600 } }, "children": [{ "id": "ct03t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "PHASE RMS" }] } }] },
+                      { "id": "ct04", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16], "color": { "style": "ink" }, "weight": 600 } }, "children": [{ "id": "ct04t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "RFI FLAGGED" }] } }] }
+                    ]
+                  },
+                  {
+                    "id": "ctr1",
+                    "kind": "table-row",
+                    "children": [
+                      { "id": "ct10", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16], "color": { "style": "cyan" } } }, "children": [{ "id": "ct10t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "KA-261212-01" }] } }] },
+                      { "id": "ct11", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16] } }, "children": [{ "id": "ct11t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "J1905+3948" }] } }] },
+                      { "id": "ct12", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16] } }, "children": [{ "id": "ct12t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "X-Band 8.4 GHz" }] } }] },
+                      { "id": "ct13", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16], "color": { "style": "emerald" } } }, "children": [{ "id": "ct13t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "8.7 deg" }] } }] },
+                      { "id": "ct14", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16] } }, "children": [{ "id": "ct14t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "0.41%" }] } }] }
+                    ]
+                  },
+                  {
+                    "id": "ctr2",
+                    "kind": "table-row",
+                    "children": [
+                      { "id": "ct20", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16], "color": { "style": "cyan" } } }, "children": [{ "id": "ct20t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "KA-261212-02" }] } }] },
+                      { "id": "ct21", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16] } }, "children": [{ "id": "ct21t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "3C 286" }] } }] },
+                      { "id": "ct22", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16] } }, "children": [{ "id": "ct22t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "L-Band 1.42 GHz" }] } }] },
+                      { "id": "ct23", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16], "color": { "style": "emerald" } } }, "children": [{ "id": "ct23t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "5.2 deg" }] } }] },
+                      { "id": "ct24", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16] } }, "children": [{ "id": "ct24t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "1.18%" }] } }] }
+                    ]
+                  },
+                  {
+                    "id": "ctr3",
+                    "kind": "table-row",
+                    "children": [
+                      { "id": "ct30", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16], "color": { "style": "cyan" } } }, "children": [{ "id": "ct30t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "KA-261212-03" }] } }] },
+                      { "id": "ct31", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16] } }, "children": [{ "id": "ct31t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "J1427-4206" }] } }] },
+                      { "id": "ct32", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16] } }, "children": [{ "id": "ct32t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Ka-Band 32.0 GHz" }] } }] },
+                      { "id": "ct33", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16], "color": { "style": "amber" } } }, "children": [{ "id": "ct33t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "13.4 deg" }] } }] },
+                      { "id": "ct34", "kind": "table-cell", "style": { "base": { "padding": [12, 16, 12, 16] } }, "children": [{ "id": "ct34t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "0.09%" }] } }] }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

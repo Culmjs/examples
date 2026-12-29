@@ -1,0 +1,775 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "collection",
+  "title": "Permanent Collection",
+  "navLabel": "Collection",
+  "slug": "/collection",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "colroot",
+    "kind": "column",
+    "name": "Collection Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "bg": { "style": "obsidian" },
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "colhero",
+        "kind": "column",
+        "name": "Collection Hero",
+        "props": {
+          "as": "section",
+          "track": true,
+          "pattern": {
+            "tile": "grid",
+            "color": "brand",
+            "strength": 5,
+            "size": 36,
+            "fade": "bottom",
+            "drift": "x",
+            "driftMs": 72000
+          }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "obsidian" },
+            "padding": [84, 32, 84, 32],
+            "align": "center",
+            "spotlight": { "size": 520, "color": { "style": "gold" }, "strength": 0.15 },
+            "border": {
+              "width": 1,
+              "color": { "style": "caseedge" },
+              "sides": ["bottom"]
+            }
+          },
+          "tablet": { "padding": [64, 32, 64, 32] },
+          "phone": { "padding": [44, 20, 48, 20] }
+        },
+        "children": [
+          {
+            "id": "colherogrid",
+            "kind": "grid",
+            "name": "Collection Hero Grid",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "columns": [{ "fr": 1.1 }, { "fr": 0.9 }],
+                "gap": 52
+              },
+              "tablet": { "columns": [{ "fr": 1 }], "gap": 36 },
+              "phone": { "columns": [{ "fr": 1 }], "gap": 28 }
+            },
+            "children": [
+              {
+                "id": "colherocopy",
+                "kind": "column",
+                "name": "Collection Intro",
+                "style": { "base": { "justify": "center", "align": "start", "gap": 22 } },
+                "children": [
+                  {
+                    "id": "colh1",
+                    "kind": "text",
+                    "name": "Collection Heading",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [{ "text": "Permanent Timepiece Collection" }]
+                    },
+                    "style": {
+                      "base": {
+                        "fluidSize": { "min": 36, "max": 64 },
+                        "lineHeight": 1.02,
+                        "balance": true
+                      },
+                      "phone": { "size": 34 }
+                    },
+                    "motion": {
+                      "trigger": "load",
+                      "steps": [
+                        {
+                          "target": "self",
+                          "from": { "opacity": 0, "yPx": 14, "blur": 12 },
+                          "to": { "opacity": 1, "yPx": 0, "blur": 0 },
+                          "durationMs": 720,
+                          "ease": "expo-out"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "collead",
+                    "kind": "text",
+                    "name": "Collection Lead",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        {
+                          "text": "Six permanent mechanical references spanning hand-burnished Kyoto lacquer, observatory chronometry, and acoustic complications. Production never exceeds fifty-eight movements per calendar year."
+                        }
+                      ]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 50, "unit": "ch" } } }
+                  },
+                  {
+                    "id": "colactions",
+                    "kind": "row",
+                    "name": "Collection Utility Row",
+                    "style": { "base": { "gap": 14, "wrap": true, "align": "center" } },
+                    "children": [
+                      {
+                        "id": "copycatbtn",
+                        "kind": "button",
+                        "name": "Copy Catalogue Address",
+                        "slot": { "align": "start" },
+                        "props": {
+                          "label": "Copy Catalogue Link",
+                          "done": "Catalogue Link Copied"
+                        },
+                        "on": [{ "on": "click", "do": { "copy": "address" } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "chamber" },
+                            "color": "brand",
+                            "border": { "width": 1, "color": { "style": "golddim" } },
+                            "padding": [12, 22, 12, 22],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 2,
+                            "font": "up:ibm-plex-mono",
+                            "size": 11,
+                            "upper": true,
+                            "letterSpacing": 0.14,
+                            "transition": { "what": "colour", "ms": 200, "ease": "smooth" }
+                          },
+                          "hover": {
+                            "bg": "brand",
+                            "color": { "style": "obsidian" },
+                            "borderColor": "brand"
+                          }
+                        }
+                      },
+                      {
+                        "id": "colallocnote",
+                        "kind": "text",
+                        "name": "Annual Yield Note",
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "6 REFERENCES · 58 PIECES / YEAR" }] },
+                        "style": { "base": { "size": 11, "color": { "style": "ash" }, "letterSpacing": 0.14 } }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "colprofilebox",
+                "kind": "box",
+                "name": "Case Profile Blueprint Vitrine",
+                "props": { "track": "page" },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "void" },
+                    "border": { "width": 1, "color": { "style": "caseedge" } },
+                    "radius": 2,
+                    "padding": 20,
+                    "spotlight": { "size": 300, "color": { "style": "gold" }, "strength": 0.15 }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "colblueprint",
+                    "kind": "shape",
+                    "name": "Case Proportions Comparison",
+                    "props": {
+                      "label": "Technical blueprint comparing KURO 38.5 mm dress case and 40.0 mm tourbillon case dimensions",
+                      "geometry": { "type": "scene", "view": [480, 310] },
+                      "fill": "none",
+                      "marks": [
+                        { "grid": { "cols": 12, "rows": 8 }, "stroke": { "color": { "style": "caseedge" }, "width": 0.5 }, "opacity": 0.45 },
+                        { "circle": [146, 146, 86], "fill": { "style": "obsidian" }, "stroke": { "color": "brand", "width": 1.6 } },
+                        { "circle": [146, 146, 76], "fill": "none", "stroke": { "color": { "style": "golddim" }, "width": 0.8 } },
+                        { "line": [146, 72, 146, 80], "stroke": { "color": "brand", "width": 1.1 }, "repeat": { "count": 12, "rotate": [30, 146, 146] } },
+                        { "line": [146, 146, 110, 122], "stroke": { "color": "ink", "width": 2 } },
+                        { "line": [146, 146, 192, 112], "stroke": { "color": "brand", "width": 1.4 } },
+                        { "line": [60, 250, 232, 250], "stroke": { "color": { "style": "golddim" }, "width": 0.9 } },
+                        { "label": "38.5 MM · K-01 DRESS", "at": [146, 272], "anchor": "middle", "size": 9, "font": "up:ibm-plex-mono", "fill": "brand" },
+                        { "circle": [340, 146, 94], "fill": { "style": "obsidian" }, "stroke": { "color": { "style": "silver" }, "width": 1.6 } },
+                        { "circle": [340, 146, 84], "fill": "none", "stroke": { "color": { "style": "caseedge" }, "width": 0.8 } },
+                        { "circle": [340, 174, 28], "fill": { "style": "void" }, "stroke": { "color": "brand", "width": 1.4 } },
+                        { "line": [340, 174, 340, 148], "stroke": { "color": "brand", "width": 1.1 }, "repeat": { "count": 3, "rotate": [120, 340, 174] } },
+                        { "circle": [340, 174, 4], "fill": { "style": "ruby" } },
+                        { "line": [246, 250, 434, 250], "stroke": { "color": { "style": "silver" }, "width": 0.9 } },
+                        { "label": "40.0 MM · K-02T TOURBILLON", "at": [340, 272], "anchor": "middle", "size": 9, "font": "up:ibm-plex-mono", "fill": { "style": "stone" } }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "follow": { "x": 10, "y": 6, "lag": 0.28 }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catsec",
+        "kind": "column",
+        "name": "Interactive Catalogue Section",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "chamber" },
+            "padding": [88, 32, 96, 32],
+            "align": "center",
+            "border": {
+              "width": 1,
+              "color": { "style": "caseedge" },
+              "sides": ["bottom"]
+            }
+          },
+          "tablet": { "padding": [64, 32, 72, 32] },
+          "phone": { "padding": [48, 20, 56, 20] }
+        },
+        "children": [
+          {
+            "id": "catinner",
+            "kind": "column",
+            "name": "Catalogue Container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 36
+              }
+            },
+            "children": [
+              {
+                "id": "cathead",
+                "kind": "row",
+                "name": "Catalogue Filter Header",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "end",
+                    "wrap": true,
+                    "gap": 24
+                  },
+                  "phone": { "direction": "column", "align": "start" }
+                },
+                "children": [
+                  {
+                    "id": "cath2",
+                    "kind": "text",
+                    "name": "Catalogue Ledger Heading",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Reference Ledger" }] },
+                    "style": { "base": { "balance": true }, "phone": { "size": 34 } }
+                  },
+                  {
+                    "id": "filterrow",
+                    "kind": "row",
+                    "name": "Discipline Filters",
+                    "style": { "base": { "gap": 8, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "fltall",
+                        "kind": "button",
+                        "name": "Filter All",
+                        "props": { "label": "All (6)" },
+                        "on": [{ "on": "click", "do": { "filter": "watchcatalogue" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "font": "up:ibm-plex-mono",
+                            "size": 11,
+                            "upper": true,
+                            "letterSpacing": 0.14,
+                            "color": { "style": "stone" },
+                            "bg": { "style": "obsidian" },
+                            "border": { "width": 1, "color": { "style": "caseedge" } },
+                            "radius": 2
+                          },
+                          "hover": { "borderColor": "brand", "color": "brand" },
+                          "current": { "bg": { "style": "goldfaint" }, "borderColor": "brand", "color": "brand" }
+                        }
+                      },
+                      {
+                        "id": "flturushi",
+                        "kind": "button",
+                        "name": "Filter Urushi",
+                        "props": { "label": "Urushi & Dress", "tag": "urushi" },
+                        "on": [{ "on": "click", "do": { "filter": "watchcatalogue" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "font": "up:ibm-plex-mono",
+                            "size": 11,
+                            "upper": true,
+                            "letterSpacing": 0.14,
+                            "color": { "style": "stone" },
+                            "bg": { "style": "obsidian" },
+                            "border": { "width": 1, "color": { "style": "caseedge" } },
+                            "radius": 2
+                          },
+                          "hover": { "borderColor": "brand", "color": "brand" },
+                          "current": { "bg": { "style": "goldfaint" }, "borderColor": "brand", "color": "brand" }
+                        }
+                      },
+                      {
+                        "id": "fltchrono",
+                        "kind": "button",
+                        "name": "Filter Chronometer",
+                        "props": { "label": "Chronometer", "tag": "chronometer" },
+                        "on": [{ "on": "click", "do": { "filter": "watchcatalogue" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "font": "up:ibm-plex-mono",
+                            "size": 11,
+                            "upper": true,
+                            "letterSpacing": 0.14,
+                            "color": { "style": "stone" },
+                            "bg": { "style": "obsidian" },
+                            "border": { "width": 1, "color": { "style": "caseedge" } },
+                            "radius": 2
+                          },
+                          "hover": { "borderColor": "brand", "color": "brand" },
+                          "current": { "bg": { "style": "goldfaint" }, "borderColor": "brand", "color": "brand" }
+                        }
+                      },
+                      {
+                        "id": "flttourb",
+                        "kind": "button",
+                        "name": "Filter High Complication",
+                        "props": { "label": "Tourbillon & Strike", "tag": "tourbillon" },
+                        "on": [{ "on": "click", "do": { "filter": "watchcatalogue" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "font": "up:ibm-plex-mono",
+                            "size": 11,
+                            "upper": true,
+                            "letterSpacing": 0.14,
+                            "color": { "style": "stone" },
+                            "bg": { "style": "obsidian" },
+                            "border": { "width": 1, "color": { "style": "caseedge" } },
+                            "radius": 2
+                          },
+                          "hover": { "borderColor": "brand", "color": "brand" },
+                          "current": { "bg": { "style": "goldfaint" }, "borderColor": "brand", "color": "brand" }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "watchcatalogue",
+                "kind": "list",
+                "name": "Timepieces Catalogue List",
+                "repeat": { "source": "timepieces" },
+                "props": {
+                  "marker": "none",
+                  "chunk": 4,
+                  "showFirst": true
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 24
+                  }
+                },
+                "children": [
+                  {
+                    "id": "watchrow",
+                    "kind": "grid",
+                    "name": "Timepiece Ledger Row",
+                    "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1, "track": true },
+                    "bind": { "tag": { "from": "item", "field": "tags" } },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "columns": [{ "fr": 1.15 }, { "fr": 0.85 }],
+                        "gap": 36,
+                        "padding": 32,
+                        "bg": { "style": "obsidian" },
+                        "border": { "width": 1, "color": { "style": "caseedge" } },
+                        "radius": 2,
+                        "spotlight": { "size": 420, "color": { "style": "gold" }, "strength": 0.1 },
+                        "transition": { "what": "colour", "ms": 220, "ease": "smooth" }
+                      },
+                      "hover": { "borderColor": { "style": "golddim" } },
+                      "tablet": { "columns": [{ "fr": 1 }], "padding": 26, "gap": 24 },
+                      "phone": { "columns": [{ "fr": 1 }], "padding": 22, "gap": 20 }
+                    },
+                    "children": [
+                      {
+                        "id": "wrowleft",
+                        "kind": "column",
+                        "name": "Timepiece Overview",
+                        "style": { "base": { "gap": 12, "align": "start" } },
+                        "children": [
+                          {
+                            "id": "wrowref",
+                            "kind": "text",
+                            "name": "Row Reference Code",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "mono",
+                              "runs": [
+                                { "text": "", "bind": { "from": "item", "field": "ref" } },
+                                { "text": " · " },
+                                { "text": "", "bind": { "from": "item", "field": "discipline" } }
+                              ]
+                            },
+                            "style": { "base": { "size": 11, "color": "brand", "upper": true, "letterSpacing": 0.16 } }
+                          },
+                          {
+                            "id": "wrowtitle",
+                            "kind": "text",
+                            "name": "Row Timepiece Name",
+                            "props": {
+                              "level": "h3",
+                              "textStyle": "h3",
+                              "runs": [{ "text": "", "bind": { "from": "item", "field": "name" } }]
+                            },
+                            "style": { "base": { "size": 32 } }
+                          },
+                          {
+                            "id": "wrowsub",
+                            "kind": "text",
+                            "name": "Row Subtitle",
+                            "props": {
+                              "level": "p",
+                              "runs": [{ "text": "", "bind": { "from": "item", "field": "subtitle" } }]
+                            },
+                            "style": { "base": { "font": "up:cormorant-garamond", "italic": true, "size": 19, "color": "ink" } }
+                          },
+                          {
+                            "id": "wrowdial",
+                            "kind": "text",
+                            "name": "Row Dial Craft Note",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "body",
+                              "runs": [{ "text": "", "bind": { "from": "item", "field": "dialNote" } }]
+                            },
+                            "style": { "base": { "maxWidth": { "n": 54, "unit": "ch" } } }
+                          },
+                          {
+                            "id": "wrowfoot",
+                            "kind": "row",
+                            "name": "Row Price and Inquiry",
+                            "style": { "base": { "gap": 20, "align": "center", "wrap": true, "padding": [8, 0, 0, 0] } },
+                            "children": [
+                              {
+                                "id": "wrowprice",
+                                "kind": "text",
+                                "name": "Row Price",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "mono",
+                                  "runs": [
+                                    { "text": "", "bind": { "from": "item", "field": "price" } },
+                                    { "text": " · " },
+                                    { "text": "", "bind": { "from": "item", "field": "edition" } }
+                                  ]
+                                },
+                                "style": { "base": { "size": 12, "color": "ink" } }
+                              },
+                              {
+                                "id": "wrowbtn",
+                                "kind": "button",
+                                "name": "Inquire Button",
+                                "slot": { "align": "start" },
+                                "props": {
+                                  "label": "Inquire",
+                                  "link": { "page": "/atelier" }
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": "brand",
+                                    "border": { "width": 1, "color": { "style": "golddim" } },
+                                    "padding": [9, 18, 9, 18],
+                                    "minHeight": { "n": 44, "unit": "px" },
+                                    "radius": 2,
+                                    "font": "up:inter",
+                                    "size": 11,
+                                    "upper": true,
+                                    "letterSpacing": 0.16
+                                  },
+                                  "hover": { "bg": "brand", "color": { "style": "obsidian" }, "borderColor": "brand" }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "wrowright",
+                        "kind": "column",
+                        "name": "Timepiece Technical Dossier",
+                        "props": { "divide": true },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "chamber" },
+                            "border": { "width": 1, "color": { "style": "caseedge" } },
+                            "radius": 2,
+                            "padding": [4, 20, 4, 20],
+                            "justify": "center"
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "ws1",
+                            "kind": "column",
+                            "name": "Caliber Field",
+                            "style": { "base": { "padding": [12, 0, 12, 0], "gap": 4 } },
+                            "children": [
+                              {
+                                "id": "ws1l",
+                                "kind": "text",
+                                "name": "Caliber Label",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "CALIBRE" }] },
+                                "style": { "base": { "size": 11, "color": { "style": "ash" } } }
+                              },
+                              {
+                                "id": "ws1v",
+                                "kind": "text",
+                                "name": "Caliber Value",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "caliber" } }] },
+                                "style": { "base": { "size": 12, "color": "ink" } }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "ws2",
+                            "kind": "column",
+                            "name": "Case Field",
+                            "style": { "base": { "padding": [12, 0, 12, 0], "gap": 4 } },
+                            "children": [
+                              {
+                                "id": "ws2l",
+                                "kind": "text",
+                                "name": "Case Label",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "CASE & DIMENSIONS" }] },
+                                "style": { "base": { "size": 11, "color": { "style": "ash" } } }
+                              },
+                              {
+                                "id": "ws2v",
+                                "kind": "text",
+                                "name": "Case Value",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "mono",
+                                  "runs": [
+                                    { "text": "", "bind": { "from": "item", "field": "caseMaterial" } },
+                                    { "text": " · " },
+                                    { "text": "", "bind": { "from": "item", "field": "dimensions" } }
+                                  ]
+                                },
+                                "style": { "base": { "size": 12, "color": "ink" } }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "ws3",
+                            "kind": "column",
+                            "name": "Reserve Field",
+                            "style": { "base": { "padding": [12, 0, 12, 0], "gap": 4 } },
+                            "children": [
+                              {
+                                "id": "ws3l",
+                                "kind": "text",
+                                "name": "Reserve Label",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "AUTONOMY & FREQUENCY" }] },
+                                "style": { "base": { "size": 11, "color": { "style": "ash" } } }
+                              },
+                              {
+                                "id": "ws3v",
+                                "kind": "text",
+                                "name": "Reserve Value",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "mono",
+                                  "runs": [
+                                    { "text": "", "bind": { "from": "item", "field": "reserve" } },
+                                    { "text": " · " },
+                                    { "text": "", "bind": { "from": "item", "field": "frequency" } }
+                                  ]
+                                },
+                                "style": { "base": { "size": 12, "color": "brand" } }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "morebar",
+                "kind": "row",
+                "name": "Catalogue Pagination Bar",
+                "style": { "base": { "width": "fill", "justify": "center", "padding": [8, 0, 0, 0] } },
+                "children": [
+                  {
+                    "id": "morebtn",
+                    "kind": "button",
+                    "name": "Show More References",
+                    "slot": { "align": "center" },
+                    "props": {
+                      "label": "Reveal Remaining References",
+                      "busy": "Opening Archive...",
+                      "done": "All Matching References Displayed"
+                    },
+                    "on": [{ "on": "click", "do": { "more": "watchcatalogue" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "obsidian" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "golddim" } },
+                        "padding": [14, 32, 14, 32],
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "radius": 2,
+                        "font": "up:ibm-plex-mono",
+                        "size": 11,
+                        "upper": true,
+                        "letterSpacing": 0.16,
+                        "transition": { "what": "colour", "ms": 200, "ease": "smooth" }
+                      },
+                      "hover": {
+                        "bg": "brand",
+                        "color": { "style": "obsidian" },
+                        "borderColor": "brand"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bespokesec",
+        "kind": "column",
+        "name": "Bespoke Commission Band",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "obsidian" },
+            "padding": [84, 32, 84, 32],
+            "align": "center"
+          },
+          "tablet": { "padding": [64, 32, 64, 32] },
+          "phone": { "padding": [48, 20, 48, 20] }
+        },
+        "children": [
+          {
+            "id": "bespokegrid",
+            "kind": "grid",
+            "name": "Commission Split",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "columns": [{ "fr": 1.2 }, { "fr": 0.8 }],
+                "gap": 44
+              },
+              "tablet": { "columns": [{ "fr": 1 }], "gap": 28 },
+              "phone": { "columns": [{ "fr": 1 }], "gap": 24 }
+            },
+            "children": [
+              {
+                "id": "bespokecopy",
+                "kind": "column",
+                "name": "Bespoke Narrative",
+                "style": { "base": { "gap": 16 } },
+                "children": [
+                  {
+                    "id": "bespokeh2",
+                    "kind": "text",
+                    "name": "Bespoke Heading",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Bespoke Dial & Bridge Commissions" }] },
+                    "style": { "base": { "balance": true }, "phone": { "size": 34 } }
+                  },
+                  {
+                    "id": "bespokep",
+                    "kind": "text",
+                    "name": "Bespoke Description",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "Collectors may specify custom pigment blends in Kyoto urushi, bespoke chapter typography, or hand-engraved balance cocks executed to archival drawings."
+                        }
+                      ]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 54, "unit": "ch" } } }
+                  }
+                ]
+              },
+              {
+                "id": "bespokeact",
+                "kind": "column",
+                "name": "Bespoke Action",
+                "style": { "base": { "justify": "center", "align": "start", "gap": 16 } },
+                "children": [
+                  {
+                    "id": "bespokecta",
+                    "kind": "button",
+                    "name": "Request Commission Dossier",
+                    "slot": { "align": "start" },
+                    "props": {
+                      "label": "Consult the Atelier",
+                      "link": { "page": "/atelier" }
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": { "style": "obsidian" },
+                        "padding": [14, 28, 14, 28],
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "radius": 2,
+                        "font": "up:inter",
+                        "size": 12,
+                        "weight": 500,
+                        "upper": true,
+                        "letterSpacing": 0.16
+                      },
+                      "hover": { "bg": { "style": "ivory" }, "color": { "style": "obsidian" } }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

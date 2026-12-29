@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CareFlow — Generative Patient Triage &amp; Intake Surface</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+              <rect x="1.5" y="1.5" width="25" height="25" rx="7" stroke="#0F4C5C" stroke-width="1.8" fill="#E9F4F5" />
+              <path d="M5.5 14.5H10.2L12.3 9.2L15.4 19.2L17.6 14.5H22.5" stroke="#0F4C5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="21.5" cy="7.5" r="2.2" fill="#D95D39" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">CareFlow</span>
+            <span class="brand-subtitle">Clinical Triage &amp; MCP Apps Workbench</span>
+          </div>
+        </div>
+
+        <nav class="case-tabs" id="case-tabs" aria-label="Patient triage queue"></nav>
+
+        <div class="topbar-controls">
+          <div class="segmented" role="group" aria-label="Surface layout">
+            <button type="button" class="seg-btn is-active" data-layout-btn="desktop">Desktop</button>
+            <button type="button" class="seg-btn" data-layout-btn="tablet">Tablet</button>
+            <button type="button" class="seg-btn" data-layout-btn="phone">Phone</button>
+          </div>
+          <span class="meta-pill mono" id="rev-pill" title="Surface document revision and patch version">rev 0 · v 1</span>
+          <span class="csp-pill" id="csp-pill" title="Policy violations seen on this page">
+            <span class="status-dot is-ok" id="csp-dot"></span>
+            <span id="csp-label">style-src 'self' · 0 CSP</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="workbench">
+      <section class="panel panel-primary" aria-labelledby="primary-heading">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <h1 class="panel-heading" id="primary-heading">Generative Patient Triage Surface</h1>
+            <p class="panel-sub" id="stream-summary">Streaming outline v2</p>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="btn-subtle" id="add-symptom-btn">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                <path d="M8 3.2v9.6M3.2 8h9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              Log Symptom Row
+            </button>
+          </div>
+        </div>
+
+        <div class="surface-stage" id="surface-stage" data-layout="desktop">
+          <div id="primary-surface-mount" class="surface-host"></div>
+        </div>
+      </section>
+
+      <aside class="panel panel-side" aria-label="Live MCP Apps view">
+        <div class="side-pane" id="pane-mcp">
+          <div class="mcp-meta-bar">
+            <div class="mcp-meta-row">
+              <span class="mcp-badge">
+                <span class="status-dot" id="mcp-status-dot"></span>
+                <span id="mcp-status-text">Handshaking SEP-1865…</span>
+              </span>
+              <span class="mono mcp-uri" id="mcp-uri">ui://culm/surface</span>
+            </div>
+            <div class="mcp-budget-row">
+              <span class="mono" id="mcp-size-text">size: —</span>
+            </div>
+            <div class="mcp-toolbar">
+              <span class="mono sandbox-tag">sandbox="allow-scripts allow-same-origin allow-forms"</span>
+              <div class="mcp-btn-row">
+                <button type="button" class="btn-mini" id="mcp-ping-btn">Ping</button>
+                <button type="button" class="btn-mini" id="mcp-unknown-btn">Unknown method</button>
+                <button type="button" class="btn-mini" id="mcp-reload-btn">Teardown &amp; Reload</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mcp-frame-shell">
+            <iframe
+              id="mcp-apps-frame"
+              title="CareFlow Live MCP Apps Sandboxed View"
+              class="mcp-frame"
+              sandbox="allow-scripts allow-same-origin allow-forms"
+            ></iframe>
+          </div>
+
+          <div class="log-section">
+            <div class="log-head">
+              <h2 class="log-title">JSON-RPC Bridge &amp; Clinical Event Log</h2>
+              <span class="mono log-count" id="rpc-count">0 frames</span>
+            </div>
+            <ul class="event-feed" id="event-feed" aria-live="polite"></ul>
+          </div>
+        </div>
+
+      </aside>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

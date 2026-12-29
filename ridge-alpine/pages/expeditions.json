@@ -1,0 +1,630 @@
+// RIDGE Field Lab (Expeditions) page: hydro-head area chart, elevation profile, full-bleed scroll-x table, telemetry code log.
+{
+  "$schema": "../culm.schema.json",
+  "id": "expeditions",
+  "title": "RIDGE Field Lab & Alpine Telemetry",
+  "navLabel": "Field Lab",
+  "slug": "/expeditions",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "flask-conical",
+  "root": {
+    "id": "exproot",
+    "kind": "column",
+    "name": "Field Lab Page",
+    "slot": {},
+    "style": {
+      "base": {
+        "width": "fill",
+        "align": "stretch",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "labhero",
+        "kind": "column",
+        "name": "Field Lab Hero",
+        "slot": {},
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [56, 56, 56, 56],
+            "align": "center",
+            "bg": "bg",
+            "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+          },
+          "tablet": { "padding": [44, 28, 44, 28] },
+          "phone": { "padding": [28, 16, 32, 16] }
+        },
+        "children": [
+          {
+            "id": "lhgrid",
+            "kind": "grid",
+            "name": "Field Lab Hero Split",
+            "slot": {},
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 36
+              }
+            },
+            "children": [
+              {
+                "id": "lhcopy",
+                "kind": "column",
+                "name": "Field Lab Intro",
+                "slot": {},
+                "style": { "base": { "gap": 14 } },
+                "children": [
+                  {
+                    "id": "labeyeb",
+                    "kind": "text",
+                    "name": "Lab Eyebrow",
+                    "slot": {},
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CHAMONIX STORM & ELEVATION LAB" }] }
+                  },
+                  {
+                    "id": "labh1",
+                    "kind": "text",
+                    "name": "Field Lab Headline",
+                    "slot": {},
+                    "required": true,
+                    "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Measured under 72-hour Chamonix storm loads." }] },
+                    "style": { "base": { "balance": true, "size": 44 }, "phone": { "size": 32 } }
+                  },
+                  {
+                    "id": "lablead",
+                    "kind": "text",
+                    "name": "Field Lab Lead",
+                    "slot": {},
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [{ "text": "Every shell membrane and Dyneema pack lot passes ISO 811 hydrostatic testing, RET vapour-resistance checks, and summit wind-tunnel telemetry between 3,600 m and 4,808 m." }]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 56, "unit": "ch" } }, "phone": { "size": 17 } }
+                  }
+                ]
+              },
+              {
+                "id": "topocard",
+                "kind": "column",
+                "name": "Topographic Contour Card",
+                "slot": {},
+                "style": {
+                  "base": {
+                    "bg": { "style": "granite" },
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": 20,
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "topocap",
+                    "kind": "row",
+                    "name": "Contour Header",
+                    "slot": {},
+                    "style": { "base": { "width": "fill", "justify": "between", "align": "center" } },
+                    "children": [
+                      {
+                        "id": "topolbl",
+                        "kind": "text",
+                        "name": "Contour Label",
+                        "slot": {},
+                        "props": { "level": "p", "runs": [{ "text": "TOPOGRAPHIC CONTOUR GRID · SECTOR 45.9°N" }] },
+                        "style": { "base": { "font": "up:ibm-plex-mono", "size": 11, "color": { "style": "granite-muted" } } }
+                      },
+                      {
+                        "id": "topobadge",
+                        "kind": "text",
+                        "name": "Contour Step",
+                        "slot": {},
+                        "props": { "level": "span", "runs": [{ "text": "250M BANDS" }] },
+                        "style": { "base": { "font": "up:ibm-plex-mono", "size": 11, "weight": 700, "color": { "style": "signal-dark" } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "topomap",
+                    "kind": "shape",
+                    "name": "Alpine Contours SVG",
+                    "slot": {},
+                    "props": {
+                      "geometry": {
+                        "type": "contours",
+                        "seed": 3842,
+                        "bands": 8,
+                        "scale": 1.1,
+                        "view": [480, 220]
+                      },
+                      "stroke": { "color": { "style": "signal-dark" }, "width": 1.3 },
+                      "fill": "none",
+                      "label": "Procedural topographic elevation contours of the Chamonix Mont Blanc test basin"
+                    },
+                    "style": { "base": { "width": "fill" } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "chartssec",
+        "kind": "column",
+        "name": "Hydrostatic & Elevation Charts Section",
+        "slot": {},
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [56, 56, 56, 56],
+            "align": "center",
+            "bg": { "style": "surface" },
+            "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+          },
+          "tablet": { "padding": [44, 28, 44, 28] },
+          "phone": { "padding": [32, 16, 32, 16] }
+        },
+        "children": [
+          {
+            "id": "chartswrap",
+            "kind": "column",
+            "name": "Charts Container",
+            "slot": {},
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "chartsh2",
+                "kind": "text",
+                "name": "Charts Heading",
+                "slot": {},
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Waterproof-Column Retention & Massif Wind Profile" }] },
+                "style": { "base": { "balance": true }, "phone": { "size": 26 } }
+              },
+              {
+                "id": "chartsgrid",
+                "kind": "grid",
+                "name": "Two Telemetry Charts Grid",
+                "slot": {},
+                "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 24 } },
+                "children": [
+                  {
+                    "id": "hydrocard",
+                    "kind": "column",
+                    "name": "Hydrostatic Head Area Chart Card",
+                    "slot": {},
+                    "style": {
+                      "base": {
+                        "bg": "bg",
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 3,
+                        "padding": 24,
+                        "gap": 12
+                      },
+                      "phone": { "padding": 16 }
+                    },
+                    "children": [
+                      {
+                        "id": "hydroh3",
+                        "kind": "text",
+                        "name": "Hydrostatic Chart Title",
+                        "slot": {},
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Hydrostatic Head Under Storm Cycles" }] }
+                      },
+                      {
+                        "id": "hydrosub",
+                        "kind": "text",
+                        "name": "Hydrostatic Chart Note",
+                        "slot": {},
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "ISO 811 column (×100 mm H2O) across 72h sleet & granite abrasion" }] }
+                      },
+                      {
+                        "id": "hydrochart",
+                        "kind": "shape",
+                        "name": "Hydrostatic Head Area Chart",
+                        "slot": {},
+                        "props": {
+                          "geometry": {
+                            "type": "chart",
+                            "chart": "area",
+                            "view": [520, 260],
+                            "grid": true,
+                            "legend": true,
+                            "labels": ["0h Dry", "12h Sleet", "24h Wind", "36h Granite", "48h Ridge", "72h Chamonix Storm"],
+                            "series": [
+                              { "name": "Arête 3L 40D", "values": [280, 276, 271, 266, 262, 258], "color": "brand" },
+                              { "name": "Tête Rousse 20D", "values": [240, 232, 224, 214, 206, 198], "color": { "style": "alpine" } }
+                            ]
+                          },
+                          "label": "Area chart showing hydrostatic waterproof column retention across 72 hours of Chamonix storm testing"
+                        },
+                        "style": { "base": { "width": "fill" } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "elevcard",
+                    "kind": "column",
+                    "name": "Massif Elevation Line Chart Card",
+                    "slot": {},
+                    "style": {
+                      "base": {
+                        "bg": "bg",
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 3,
+                        "padding": 24,
+                        "gap": 12
+                      },
+                      "phone": { "padding": 16 }
+                    },
+                    "children": [
+                      {
+                        "id": "elevh3",
+                        "kind": "text",
+                        "name": "Elevation Chart Title",
+                        "slot": {},
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Mont Blanc Transect & Peak Wind Gusts" }] }
+                      },
+                      {
+                        "id": "elevsub",
+                        "kind": "text",
+                        "name": "Elevation Chart Note",
+                        "slot": {},
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Altitude (×10 m) vs. anemometer gusts (km/h) along Chamonix test line" }] }
+                      },
+                      {
+                        "id": "elevchart",
+                        "kind": "shape",
+                        "name": "Massif Elevation Line Chart",
+                        "slot": {},
+                        "props": {
+                          "geometry": {
+                            "type": "chart",
+                            "chart": "line",
+                            "view": [520, 260],
+                            "grid": true,
+                            "legend": true,
+                            "labels": ["Chamonix", "Plan 2317m", "Cosmiques", "Midi 3842m", "Mont Blanc 4808m"],
+                            "series": [
+                              { "name": "Elevation (×10m)", "values": [104, 232, 361, 384, 481], "color": { "style": "alpine" } },
+                              { "name": "Peak Gust (km/h)", "values": [28, 54, 88, 102, 124], "color": "brand" }
+                            ]
+                          },
+                          "label": "Line chart comparing elevation and peak wind gusts from Chamonix to Mont Blanc 4,808m"
+                        },
+                        "style": { "base": { "width": "fill" } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "specbleed",
+        "kind": "column",
+        "name": "Full-Bleed Crampon & Pack Weight Matrix",
+        "slot": {},
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [64, 64, 64, 64],
+            "align": "center",
+            "bg": { "style": "mist" },
+            "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+          },
+          "tablet": { "padding": [48, 32, 48, 32] },
+          "phone": { "padding": [36, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "specinner",
+            "kind": "column",
+            "name": "Spec Table Inner Container",
+            "slot": {},
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "spechead",
+                "kind": "column",
+                "name": "Spec Matrix Header",
+                "slot": {},
+                "style": { "base": { "gap": 8 } },
+                "children": [
+                  {
+                    "id": "speceye",
+                    "kind": "text",
+                    "name": "Spec Eyebrow",
+                    "slot": {},
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "FULL-BLEED SCROLLER TELEMETRY · EN & ISO CERTIFIED" }] }
+                  },
+                  {
+                    "id": "spech2",
+                    "kind": "text",
+                    "name": "Spec Table Heading",
+                    "slot": {},
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Crampon, Ice Tool & Pack Weight Table" }] },
+                    "style": { "base": { "balance": true }, "phone": { "size": 26 } }
+                  },
+                  {
+                    "id": "specintro",
+                    "kind": "text",
+                    "name": "Spec Table Intro",
+                    "slot": {},
+                    "props": { "level": "p", "runs": [{ "text": "Scroll horizontally to compare bare vs. stripped expedition weights, Dyneema denier grades, crampon steel alloy specs, and Chamonix repair service windows." }] },
+                    "style": { "base": { "size": 15, "color": { "style": "muted" }, "maxWidth": { "n": 68, "unit": "ch" } } }
+                  }
+                ]
+              },
+              {
+                "id": "specscroller",
+                "kind": "box",
+                "name": "Horizontal Table Scroller",
+                "slot": {},
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "overflow": "scroll-x",
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 3
+                  }
+                },
+                "children": [
+                  {
+                    "id": "spectable",
+                    "kind": "table",
+                    "name": "Crampon & Pack Weight Spec Table",
+                    "slot": {},
+                    "props": { "header": true },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "minWidth": { "n": 1380, "unit": "px" },
+                        "size": 14
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "tr0",
+                        "kind": "table-row",
+                        "name": "Header Row",
+                        "slot": {},
+                        "style": { "base": { "bg": { "style": "surface" }, "border": { "width": 1, "color": "line", "sides": ["bottom"] } } },
+                        "children": [
+                          { "id": "th0", "kind": "table-cell", "name": "Model Col", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 12, "weight": 700, "upper": true, "textAlign": "start", "nowrap": true } }, "children": [{ "id": "th0t", "kind": "text", "name": "H", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Model" }] } }] },
+                          { "id": "th1", "kind": "table-cell", "name": "SKU Col", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 12, "weight": 700, "upper": true, "textAlign": "start", "nowrap": true } }, "children": [{ "id": "th1t", "kind": "text", "name": "H", "slot": {}, "props": { "level": "span", "runs": [{ "text": "SKU" }] } }] },
+                          { "id": "th2", "kind": "table-cell", "name": "Full Wt Col", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 12, "weight": 700, "upper": true, "textAlign": "start", "nowrap": true } }, "children": [{ "id": "th2t", "kind": "text", "name": "H", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Full Weight" }] } }] },
+                          { "id": "th3", "kind": "table-cell", "name": "Stripped Col", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 12, "weight": 700, "upper": true, "textAlign": "start", "nowrap": true } }, "children": [{ "id": "th3t", "kind": "text", "name": "H", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Stripped" }] } }] },
+                          { "id": "th4", "kind": "table-cell", "name": "Primary Material", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 12, "weight": 700, "upper": true, "textAlign": "start", "nowrap": true } }, "children": [{ "id": "th4t", "kind": "text", "name": "H", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Primary Material" }] } }] },
+                          { "id": "th5", "kind": "table-cell", "name": "Load Rating", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 12, "weight": 700, "upper": true, "textAlign": "start", "nowrap": true } }, "children": [{ "id": "th5t", "kind": "text", "name": "H", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Cert / Load" }] } }] },
+                          { "id": "th6", "kind": "table-cell", "name": "Crampon Interface", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 12, "weight": 700, "upper": true, "textAlign": "start", "nowrap": true } }, "children": [{ "id": "th6t", "kind": "text", "name": "H", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Interface / Fit" }] } }] },
+                          { "id": "th7", "kind": "table-cell", "name": "Field Sector", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 12, "weight": 700, "upper": true, "textAlign": "start", "nowrap": true } }, "children": [{ "id": "th7t", "kind": "text", "name": "H", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Validation Sector" }] } }] },
+                          { "id": "th8", "kind": "table-cell", "name": "Atelier SLA", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 12, "weight": 700, "upper": true, "textAlign": "start", "nowrap": true } }, "children": [{ "id": "th8t", "kind": "text", "name": "H", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Repair SLA" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "tr1",
+                        "kind": "table-row",
+                        "name": "Row 1 Cosmiques 38L",
+                        "slot": {},
+                        "style": { "base": { "border": { "width": 1, "color": "line", "sides": ["bottom"] } } },
+                        "children": [
+                          { "id": "r1c0", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "weight": 600, "nowrap": true } }, "children": [{ "id": "r1c0t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Cosmiques 38L Pack" }] } }] },
+                          { "id": "r1c1", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "nowrap": true } }, "children": [{ "id": "r1c1t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "RDG-PK38" }] } }] },
+                          { "id": "r1c2", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "nowrap": true } }, "children": [{ "id": "r1c2t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "540 g" }] } }] },
+                          { "id": "r1c3", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "color": "brand", "weight": 700, "nowrap": true } }, "children": [{ "id": "r1c3t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "385 g" }] } }] },
+                          { "id": "r1c4", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r1c4t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "200D Woven Dyneema" }] } }] },
+                          { "id": "r1c5", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r1c5t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "18 kg Carry" }] } }] },
+                          { "id": "r1c6", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r1c6t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Twin Crampon Lash + Dual Pick" }] } }] },
+                          { "id": "r1c7", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r1c7t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Arête des Cosmiques" }] } }] },
+                          { "id": "r1c8", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "nowrap": true } }, "children": [{ "id": "r1c8t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "48h Chamonix" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "tr2",
+                        "kind": "table-row",
+                        "name": "Row 2 Vallee 24L",
+                        "slot": {},
+                        "style": { "base": { "border": { "width": 1, "color": "line", "sides": ["bottom"] } } },
+                        "children": [
+                          { "id": "r2c0", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "weight": 600, "nowrap": true } }, "children": [{ "id": "r2c0t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Vallée 24L Fast-Mount" }] } }] },
+                          { "id": "r2c1", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "nowrap": true } }, "children": [{ "id": "r2c1t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "RDG-PK24" }] } }] },
+                          { "id": "r2c2", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "nowrap": true } }, "children": [{ "id": "r2c2t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "345 g" }] } }] },
+                          { "id": "r2c3", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "color": "brand", "weight": 700, "nowrap": true } }, "children": [{ "id": "r2c3t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "270 g" }] } }] },
+                          { "id": "r2c4", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r2c4t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "100D UHMWPE Gridstop" }] } }] },
+                          { "id": "r2c5", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r2c5t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "11 kg Carry" }] } }] },
+                          { "id": "r2c6", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r2c6t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Side-Access Crampon Tunnel" }] } }] },
+                          { "id": "r2c7", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r2c7t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Vallée Blanche Skimo" }] } }] },
+                          { "id": "r2c8", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "nowrap": true } }, "children": [{ "id": "r2c8t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "48h Chamonix" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "tr3",
+                        "kind": "table-row",
+                        "name": "Row 3 Jorasses 55L",
+                        "slot": {},
+                        "style": { "base": { "border": { "width": 1, "color": "line", "sides": ["bottom"] } } },
+                        "children": [
+                          { "id": "r3c0", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "weight": 600, "nowrap": true } }, "children": [{ "id": "r3c0t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Jorasses 55L Hauler" }] } }] },
+                          { "id": "r3c1", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "nowrap": true } }, "children": [{ "id": "r3c1t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "RDG-PK55" }] } }] },
+                          { "id": "r3c2", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "nowrap": true } }, "children": [{ "id": "r3c2t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "890 g" }] } }] },
+                          { "id": "r3c3", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "color": "brand", "weight": 700, "nowrap": true } }, "children": [{ "id": "r3c3t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "640 g" }] } }] },
+                          { "id": "r3c4", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r3c4t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "400D Dyneema + Carbon Stays" }] } }] },
+                          { "id": "r3c5", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r3c5t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "24 kg Haul" }] } }] },
+                          { "id": "r3c6", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r3c6t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Reinforced Crampon Shield" }] } }] },
+                          { "id": "r3c7", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r3c7t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Grandes Jorasses NF" }] } }] },
+                          { "id": "r3c8", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "nowrap": true } }, "children": [{ "id": "r3c8t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "72h Atelier" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "tr4",
+                        "kind": "table-row",
+                        "name": "Row 4 Grands Montets Crampon",
+                        "slot": {},
+                        "style": { "base": { "border": { "width": 1, "color": "line", "sides": ["bottom"] } } },
+                        "children": [
+                          { "id": "r4c0", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "weight": 600, "nowrap": true } }, "children": [{ "id": "r4c0t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Grands Montets 12-Pt Crampon" }] } }] },
+                          { "id": "r4c1", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "nowrap": true } }, "children": [{ "id": "r4c1t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "RDG-HW12" }] } }] },
+                          { "id": "r4c2", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "nowrap": true } }, "children": [{ "id": "r4c2t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "510 g/pair" }] } }] },
+                          { "id": "r4c3", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "color": "brand", "weight": 700, "nowrap": true } }, "children": [{ "id": "r4c3t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "465 g/pair" }] } }] },
+                          { "id": "r4c4", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r4c4t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Chromoly Front + 7075 Heel" }] } }] },
+                          { "id": "r4c5", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r4c5t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "CE EN 893" }] } }] },
+                          { "id": "r4c6", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r4c6t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Auto / Semi-Auto Wire Bail" }] } }] },
+                          { "id": "r4c7", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r4c7t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Argentière Couloir" }] } }] },
+                          { "id": "r4c8", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "nowrap": true } }, "children": [{ "id": "r4c8t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "24h Re-point" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "tr5",
+                        "kind": "table-row",
+                        "name": "Row 5 Drus Ice Tool",
+                        "slot": {},
+                        "children": [
+                          { "id": "r5c0", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "weight": 600, "nowrap": true } }, "children": [{ "id": "r5c0t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Drus Carbon-Ti Ice Tool" }] } }] },
+                          { "id": "r5c1", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "nowrap": true } }, "children": [{ "id": "r5c1t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "RDG-HW04" }] } }] },
+                          { "id": "r5c2", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "nowrap": true } }, "children": [{ "id": "r5c2t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "390 g" }] } }] },
+                          { "id": "r5c3", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "color": "brand", "weight": 700, "nowrap": true } }, "children": [{ "id": "r5c3t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "355 g" }] } }] },
+                          { "id": "r5c4", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r5c4t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "T-Carbon + 3.2 mm Chromoly" }] } }] },
+                          { "id": "r5c5", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r5c5t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "EN 13089 Type 2" }] } }] },
+                          { "id": "r5c6", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r5c6t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Modular Hammer / Adze" }] } }] },
+                          { "id": "r5c7", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "nowrap": true } }, "children": [{ "id": "r5c7t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "Aiguille du Dru West" }] } }] },
+                          { "id": "r5c8", "kind": "table-cell", "name": "C", "slot": {}, "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "nowrap": true } }, "children": [{ "id": "r5c8t", "kind": "text", "name": "T", "slot": {}, "props": { "level": "span", "runs": [{ "text": "24h Pick Swap" }] } }] }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "logsec",
+        "kind": "column",
+        "name": "Storm Chamber Telemetry Log",
+        "slot": {},
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [56, 56, 64, 56],
+            "align": "center",
+            "bg": "bg"
+          },
+          "tablet": { "padding": [44, 28, 48, 28] },
+          "phone": { "padding": [32, 16, 40, 16] }
+        },
+        "children": [
+          {
+            "id": "logwrap",
+            "kind": "column",
+            "name": "Log Container",
+            "slot": {},
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "loghead",
+                "kind": "row",
+                "name": "Log Header Row",
+                "slot": {},
+                "style": { "base": { "width": "fill", "justify": "between", "align": "center", "wrap": true, "gap": 12 } },
+                "children": [
+                  {
+                    "id": "logh2",
+                    "kind": "text",
+                    "name": "Chamber Log Heading",
+                    "slot": {},
+                    "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Chamonix Storm-Chamber Raw Sensor Frame" }] }
+                  },
+                  {
+                    "id": "copylogbtn",
+                    "kind": "button",
+                    "name": "Copy Sensor Log",
+                    "slot": {},
+                    "props": {
+                      "label": "Copy Sensor Frame",
+                      "icon": "copy",
+                      "done": "Telemetry copied"
+                    },
+                    "on": [{ "on": "click", "do": { "copy": "sensorlog" } }],
+                    "style": {
+                      "base": {
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [10, 16, 10, 16],
+                        "bg": { "style": "surface" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 3,
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.06
+                      },
+                      "hover": {
+                        "border": { "width": 1, "color": "brand" },
+                        "color": "brand"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "sensorlog",
+                "kind": "text",
+                "name": "Chamber Telemetry Code Block",
+                "slot": {},
+                "props": {
+                  "level": "code",
+                  "runs": [
+                    { "text": "CHAMONIX-LAB-2026-11-18T04:15:00Z | LOT=RDG-SH01-40D | ELEV=3842m | TEMP=-14.2C | WIND=112km/h | HYDRO_HEAD=28140mm_H2O | RET=4.18_m2Pa/W | SEAM_TAPE=8mm_PASS | ABRASION_CYCLES=50000_MARTINDALE_PASS" }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "granite" },
+                    "color": { "style": "snow" },
+                    "size": 13,
+                    "border": { "width": 1, "color": "line" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

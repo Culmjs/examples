@@ -1,0 +1,1904 @@
+// The client area: animals, visits, a question to the nurses. Shown when the value `signed` is yes.
+{
+  "$schema": "../culm.schema.json",
+  "id": "mine",
+  "title": "Your animals",
+  "slug": "/my-animals",
+  "on": true,
+  "inMenu": false,
+  "inFooter": false,
+  "icon": "",
+  "cache": false,
+  "root": {
+    "id": "mineroot",
+    "kind": "column",
+    "name": "Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "bg": {
+          "style": "chalk"
+        }
+      }
+    },
+    "children": [
+      {
+        "id": "mineout",
+        "kind": "column",
+        "style": {
+          "base": {},
+          "when": [
+            {
+              "state": "site.signed",
+              "is": "yes",
+              "decl": {
+                "hidden": true
+              }
+            }
+          ]
+        },
+        "children": [
+          {
+            "id": "mg",
+            "kind": "column",
+            "props": {
+              "as": "section"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": {
+                  "style": "sun"
+                },
+                "padding": [
+                  96,
+                  56,
+                  0,
+                  56
+                ],
+                "align": "center",
+                "minHeight": {
+                  "n": 70,
+                  "unit": "vh"
+                },
+                "justify": "end"
+              },
+              "tablet": {
+                "padding": [
+                  76,
+                  32,
+                  0,
+                  32
+                ]
+              },
+              "phone": {
+                "padding": [
+                  56,
+                  20,
+                  0,
+                  20
+                ]
+              }
+            },
+            "children": [
+              {
+                "id": "mgin",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "maxWidth": {
+                      "n": 1160,
+                      "unit": "px"
+                    },
+                    "gap": 40
+                  },
+                  "phone": {
+                    "gap": 28
+                  }
+                },
+                "children": [
+                  {
+                    "id": "mgrow",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "align": "end",
+                        "gap": 40
+                      },
+                      "phone": {
+                        "direction": "column",
+                        "align": "start"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "mgwords",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "gap": 24,
+                            "padding": [
+                              0,
+                              0,
+                              88,
+                              0
+                            ]
+                          },
+                          "phone": {
+                            "padding": 0
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "mgh",
+                            "kind": "text",
+                            "props": {
+                              "level": "h1",
+                              "textStyle": "h1",
+                              "runs": [
+                                {
+                                  "text": "Sign in first."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "fluidSize": {
+                                  "min": 44,
+                                  "max": 80
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "mge",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "lead",
+                              "runs": [
+                                {
+                                  "text": "You were signed out after a quiet spell. Sign in again and carry on."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "hidden": true,
+                                "maxWidth": {
+                                  "n": 520,
+                                  "unit": "px"
+                                }
+                              },
+                              "when": [
+                                {
+                                  "state": "site.signed",
+                                  "is": "ended",
+                                  "decl": {
+                                    "hidden": false
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "mgl",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "lead",
+                              "runs": [
+                                {
+                                  "text": "This page holds your animals and what is booked."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "maxWidth": {
+                                  "n": 520,
+                                  "unit": "px"
+                                }
+                              },
+                              "when": [
+                                {
+                                  "state": "site.signed",
+                                  "is": "ended",
+                                  "decl": {
+                                    "hidden": true
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "mgr",
+                            "kind": "row",
+                            "style": {},
+                            "children": [
+                              {
+                                "id": "mgb",
+                                "kind": "button",
+                                "props": {
+                                  "label": "Sign in",
+                                  "link": {
+                                    "page": "/sign-in"
+                                  }
+                                },
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      14,
+                                      24,
+                                      14,
+                                      24
+                                    ],
+                                    "radius": 28,
+                                    "size": 18,
+                                    "weight": 700,
+                                    "font": "up:gabarito",
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 160,
+                                      "ease": "out"
+                                    },
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "chalk"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "fern"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "mgcat",
+                        "kind": "image",
+                        "props": {
+                          "assetId": "cat.svg",
+                          "alt": "",
+                          "width": 200,
+                          "height": 250
+                        },
+                        "style": {
+                          "base": {
+                            "width": {
+                              "n": 288,
+                              "unit": "px"
+                            },
+                            "height": {
+                              "n": 360,
+                              "unit": "px"
+                            }
+                          },
+                          "phone": {
+                            "width": {
+                              "n": 160,
+                              "unit": "px"
+                            },
+                            "height": {
+                              "n": 200,
+                              "unit": "px"
+                            },
+                            "place": "end"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "minein",
+        "kind": "column",
+        "style": {
+          "base": {
+            "hidden": true,
+            "width": "fill"
+          },
+          "when": [
+            {
+              "state": "site.signed",
+              "is": "yes",
+              "decl": {
+                "hidden": false
+              }
+            }
+          ]
+        },
+        "children": [
+          {
+            "id": "mhead",
+            "kind": "column",
+            "props": {
+              "as": "section"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": {
+                  "style": "sky"
+                },
+                "padding": [
+                  64,
+                  56,
+                  72,
+                  56
+                ],
+                "align": "center"
+              },
+              "tablet": {
+                "padding": [
+                  76,
+                  32,
+                  76,
+                  32
+                ]
+              },
+              "phone": {
+                "padding": [
+                  56,
+                  20,
+                  56,
+                  20
+                ]
+              }
+            },
+            "children": [
+              {
+                "id": "mheadin",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "maxWidth": {
+                      "n": 1160,
+                      "unit": "px"
+                    },
+                    "gap": 40
+                  },
+                  "phone": {
+                    "gap": 28
+                  }
+                },
+                "children": [
+                  {
+                    "id": "mtop",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "justify": "between",
+                        "align": "end",
+                        "wrap": true,
+                        "gap": 24
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "mh",
+                        "kind": "text",
+                        "props": {
+                          "level": "h1",
+                          "textStyle": "h1",
+                          "runs": [
+                            {
+                              "text": "Hello, "
+                            },
+                            {
+                              "text": "",
+                              "bind": {
+                                "from": "value",
+                                "field": "who"
+                              }
+                            },
+                            {
+                              "text": "."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "fluidSize": {
+                              "min": 44,
+                              "max": 80
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "mact",
+                        "kind": "row",
+                        "style": {
+                          "base": {
+                            "gap": 12,
+                            "wrap": true
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "mbook",
+                            "kind": "button",
+                            "props": {
+                              "label": "Book a visit",
+                              "link": {
+                                "page": "/book"
+                              }
+                            },
+                            "style": {
+                              "base": {
+                                "padding": [
+                                  14,
+                                  24,
+                                  14,
+                                  24
+                                ],
+                                "radius": 28,
+                                "size": 18,
+                                "weight": 700,
+                                "font": "up:gabarito",
+                                "transition": {
+                                  "what": "colour",
+                                  "ms": 160,
+                                  "ease": "out"
+                                },
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "chalk"
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "fern"
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "signout",
+                            "kind": "form",
+                            "style": {
+                              "base": {}
+                            },
+                            "required": false,
+                            "live": {
+                              "source": "logout",
+                              "load": "submit",
+                              "then": [
+                                {
+                                  "store": "signed",
+                                  "field": "signed"
+                                },
+                                {
+                                  "clear": "who"
+                                },
+                                {
+                                  "goTo": "signin"
+                                }
+                              ]
+                            },
+                            "children": [
+                              {
+                                "id": "signoutbtn",
+                                "kind": "button",
+                                "props": {
+                                  "label": "Sign out"
+                                },
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      14,
+                                      24,
+                                      14,
+                                      24
+                                    ],
+                                    "radius": 28,
+                                    "size": 18,
+                                    "weight": 700,
+                                    "font": "up:gabarito",
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 160,
+                                      "ease": "out"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    },
+                                    "border": {
+                                      "width": 2,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "chalk"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "petsbox",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "gap": 16
+                      }
+                    },
+                    "state": [
+                      {
+                        "name": "petsbad",
+                        "values": "on-off",
+                        "initial": "off"
+                      }
+                    ],
+                    "children": [
+                      {
+                        "id": "pets",
+                        "kind": "list",
+                        "props": {
+                          "marker": "none"
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "gap": 20,
+                            "direction": "row",
+                            "align": "stretch",
+                            "overflow": "scroll-x"
+                          }
+                        },
+                        "repeat": {
+                          "source": "pets",
+                          "max": 20
+                        },
+                        "live": {
+                          "source": "pets",
+                          "load": "enter-view",
+                          "rows": "rows",
+                          "then": [
+                            {
+                              "store": "petsn",
+                              "field": "n"
+                            },
+                            {
+                              "store": "signed",
+                              "field": "signed"
+                            },
+                            {
+                              "show": "petsbad",
+                              "is": "off"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "show": "petsbad",
+                              "is": "on"
+                            }
+                          ]
+                        },
+                        "children": [
+                          {
+                            "id": "petrow",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "lilac"
+                                },
+                                "radius": 32,
+                                "padding": [
+                                  28,
+                                  28,
+                                  0,
+                                  28
+                                ],
+                                "gap": 4,
+                                "overflow": "clip",
+                                "minWidth": {
+                                  "n": 270,
+                                  "unit": "px"
+                                }
+                              },
+                              "phone": {
+                                "minWidth": {
+                                  "n": 250,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  22,
+                                  22,
+                                  0,
+                                  22
+                                ]
+                              }
+                            },
+                            "slot": {
+                              "grow": 1,
+                              "basis": {
+                                "n": 0,
+                                "unit": "px"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "petname",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "h2",
+                                  "runs": [
+                                    {
+                                      "text": "",
+                                      "bind": {
+                                        "from": "item",
+                                        "field": "name"
+                                      }
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 36
+                                  }
+                                }
+                              },
+                              {
+                                "id": "petkind",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "body",
+                                  "runs": [
+                                    {
+                                      "text": "",
+                                      "bind": {
+                                        "from": "item",
+                                        "field": "kind"
+                                      }
+                                    }
+                                  ]
+                                },
+                                "style": {}
+                              },
+                              {
+                                "id": "petnote",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "small",
+                                  "runs": [
+                                    {
+                                      "text": "",
+                                      "bind": {
+                                        "from": "item",
+                                        "field": "note"
+                                      }
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "minHeight": {
+                                      "n": 44,
+                                      "unit": "px"
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "id": "petpic",
+                                "kind": "image",
+                                "props": {
+                                  "alt": "",
+                                  "width": 200,
+                                  "height": 220
+                                },
+                                "style": {
+                                  "base": {
+                                    "width": {
+                                      "n": 180,
+                                      "unit": "px"
+                                    },
+                                    "height": {
+                                      "n": 200,
+                                      "unit": "px"
+                                    },
+                                    "fit": "contain",
+                                    "place": "end",
+                                    "margin": [
+                                      8,
+                                      0,
+                                      -10,
+                                      0
+                                    ]
+                                  }
+                                },
+                                "bind": {
+                                  "src": {
+                                    "from": "item",
+                                    "field": "photo"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "petswait",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "Calling them in…"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "color": {
+                              "style": "soft"
+                            }
+                          },
+                          "when": [
+                            {
+                              "state": "site.petsn",
+                              "is": "none",
+                              "decl": {
+                                "hidden": true
+                              }
+                            },
+                            {
+                              "state": "site.petsn",
+                              "is": "some",
+                              "decl": {
+                                "hidden": true
+                              }
+                            },
+                            {
+                              "state": "petsbad",
+                              "is": "on",
+                              "decl": {
+                                "hidden": true
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "petsnone",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "No animals on your page yet. Ring us and we will add them."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "hidden": true
+                          },
+                          "when": [
+                            {
+                              "state": "site.petsn",
+                              "is": "none",
+                              "decl": {
+                                "hidden": false
+                              }
+                            },
+                            {
+                              "state": "petsbad",
+                              "is": "on",
+                              "decl": {
+                                "hidden": true
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "petsfail",
+                        "kind": "row",
+                        "style": {
+                          "base": {
+                            "hidden": true,
+                            "gap": 16,
+                            "align": "center",
+                            "wrap": true
+                          },
+                          "when": [
+                            {
+                              "state": "petsbad",
+                              "is": "on",
+                              "decl": {
+                                "hidden": false
+                              }
+                            }
+                          ]
+                        },
+                        "children": [
+                          {
+                            "id": "petsfailt",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "body",
+                              "runs": [
+                                {
+                                  "text": "We cannot reach the practice just now. Your animals are fine."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {}
+                            }
+                          },
+                          {
+                            "id": "petsagain",
+                            "kind": "button",
+                            "props": {
+                              "label": "Try again"
+                            },
+                            "style": {
+                              "base": {
+                                "padding": [
+                                  8,
+                                  18,
+                                  8,
+                                  18
+                                ],
+                                "radius": 28,
+                                "size": 16,
+                                "weight": 700,
+                                "font": "up:gabarito",
+                                "transition": {
+                                  "what": "colour",
+                                  "ms": 160,
+                                  "ease": "out"
+                                },
+                                "color": {
+                                  "style": "ink"
+                                },
+                                "border": {
+                                  "width": 2,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "chalk"
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              }
+                            },
+                            "on": [
+                              {
+                                "on": "click",
+                                "do": {
+                                  "load": "pets"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "mappt",
+            "kind": "column",
+            "props": {
+              "as": "section"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": {
+                  "style": "chalk"
+                },
+                "padding": [
+                  104,
+                  56,
+                  104,
+                  56
+                ],
+                "align": "center"
+              },
+              "tablet": {
+                "padding": [
+                  76,
+                  32,
+                  76,
+                  32
+                ]
+              },
+              "phone": {
+                "padding": [
+                  56,
+                  20,
+                  56,
+                  20
+                ]
+              }
+            },
+            "children": [
+              {
+                "id": "mapptin",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "maxWidth": {
+                      "n": 1160,
+                      "unit": "px"
+                    },
+                    "gap": 40
+                  },
+                  "phone": {
+                    "gap": 28
+                  }
+                },
+                "children": [
+                  {
+                    "id": "mgrid",
+                    "kind": "grid",
+                    "style": {
+                      "base": {
+                        "columns": [
+                          {
+                            "fr": 7
+                          },
+                          {
+                            "fr": 5
+                          }
+                        ],
+                        "gap": 64
+                      },
+                      "tablet": {
+                        "columns": [
+                          {
+                            "fr": 1
+                          }
+                        ],
+                        "gap": 56
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "mleft",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "gap": 20
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "mah",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "justify": "between",
+                                "align": "center",
+                                "gap": 16,
+                                "wrap": true
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "ma",
+                                "kind": "text",
+                                "props": {
+                                  "level": "h2",
+                                  "textStyle": "h2",
+                                  "runs": [
+                                    {
+                                      "text": "What is booked"
+                                    }
+                                  ]
+                                },
+                                "style": {}
+                              },
+                              {
+                                "id": "mref",
+                                "kind": "button",
+                                "props": {
+                                  "label": "Refresh"
+                                },
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      8,
+                                      18,
+                                      8,
+                                      18
+                                    ],
+                                    "radius": 28,
+                                    "size": 16,
+                                    "weight": 700,
+                                    "font": "up:gabarito",
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 160,
+                                      "ease": "out"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    },
+                                    "border": {
+                                      "width": 2,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "chalk"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  }
+                                },
+                                "on": [
+                                  {
+                                    "on": "click",
+                                    "do": {
+                                      "load": "appts"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "apptsbox",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "gap": 16
+                              }
+                            },
+                            "state": [
+                              {
+                                "name": "apptsbad",
+                                "values": "on-off",
+                                "initial": "off"
+                              }
+                            ],
+                            "children": [
+                              {
+                                "id": "appts",
+                                "kind": "list",
+                                "props": {
+                                  "marker": "none"
+                                },
+                                "style": {
+                                  "base": {
+                                    "width": "fill",
+                                    "gap": 0
+                                  }
+                                },
+                                "repeat": {
+                                  "source": "appointments",
+                                  "max": 20
+                                },
+                                "live": {
+                                  "source": "appointments",
+                                  "load": "enter-view",
+                                  "rows": "rows",
+                                  "then": [
+                                    {
+                                      "store": "apptsn",
+                                      "field": "n"
+                                    },
+                                    {
+                                      "store": "signed",
+                                      "field": "signed"
+                                    },
+                                    {
+                                      "show": "apptsbad",
+                                      "is": "off"
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "show": "apptsbad",
+                                      "is": "on"
+                                    }
+                                  ]
+                                },
+                                "children": [
+                                  {
+                                    "id": "apptrow",
+                                    "kind": "row",
+                                    "style": {
+                                      "base": {
+                                        "width": "fill",
+                                        "justify": "between",
+                                        "align": "center",
+                                        "gap": 20,
+                                        "padding": [
+                                          20,
+                                          0,
+                                          20,
+                                          0
+                                        ],
+                                        "border": {
+                                          "width": 2,
+                                          "color": {
+                                            "style": "mist"
+                                          },
+                                          "sides": [
+                                            "bottom"
+                                          ]
+                                        }
+                                      },
+                                      "phone": {
+                                        "direction": "column",
+                                        "align": "start",
+                                        "gap": 12
+                                      }
+                                    },
+                                    "children": [
+                                      {
+                                        "id": "apptc",
+                                        "kind": "column",
+                                        "style": {
+                                          "base": {
+                                            "gap": 2
+                                          }
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "apptwhen",
+                                            "kind": "text",
+                                            "props": {
+                                              "level": "p",
+                                              "textStyle": "h3",
+                                              "runs": [
+                                                {
+                                                  "text": "",
+                                                  "bind": {
+                                                    "from": "item",
+                                                    "field": "when"
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            "style": {
+                                              "phone": {
+                                                "size": 20
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "id": "apptwhy",
+                                            "kind": "text",
+                                            "props": {
+                                              "level": "p",
+                                              "textStyle": "body",
+                                              "runs": [
+                                                {
+                                                  "text": "",
+                                                  "bind": {
+                                                    "from": "item",
+                                                    "field": "pet"
+                                                  }
+                                                },
+                                                {
+                                                  "text": ": "
+                                                },
+                                                {
+                                                  "text": "",
+                                                  "bind": {
+                                                    "from": "item",
+                                                    "field": "why"
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            "style": {
+                                              "base": {
+                                                "color": {
+                                                  "style": "soft"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "id": "apptmove",
+                                        "kind": "button",
+                                        "props": {
+                                          "label": "Move or cancel"
+                                        },
+                                        "style": {
+                                          "base": {
+                                            "padding": [
+                                              10,
+                                              18,
+                                              10,
+                                              18
+                                            ],
+                                            "radius": 24,
+                                            "size": 16,
+                                            "weight": 700,
+                                            "font": "up:gabarito",
+                                            "color": {
+                                              "style": "ink"
+                                            },
+                                            "border": {
+                                              "width": 2,
+                                              "color": {
+                                                "style": "ink"
+                                              }
+                                            },
+                                            "nowrap": true
+                                          },
+                                          "hover": {
+                                            "bg": {
+                                              "style": "ink"
+                                            },
+                                            "color": {
+                                              "style": "chalk"
+                                            }
+                                          },
+                                          "focus": {
+                                            "outline": {
+                                              "color": {
+                                                "style": "ink"
+                                              },
+                                              "width": 3,
+                                              "offset": 3
+                                            }
+                                          }
+                                        },
+                                        "bind": {
+                                          "link": {
+                                            "from": "item",
+                                            "field": "move"
+                                          },
+                                          "label": {
+                                            "from": "item",
+                                            "field": "act"
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "apptswait",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "body",
+                                  "runs": [
+                                    {
+                                      "text": "Looking in the diary…"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "soft"
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "site.apptsn",
+                                      "is": "none",
+                                      "decl": {
+                                        "hidden": true
+                                      }
+                                    },
+                                    {
+                                      "state": "site.apptsn",
+                                      "is": "some",
+                                      "decl": {
+                                        "hidden": true
+                                      }
+                                    },
+                                    {
+                                      "state": "apptsbad",
+                                      "is": "on",
+                                      "decl": {
+                                        "hidden": true
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "id": "apptsnone",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "body",
+                                  "runs": [
+                                    {
+                                      "text": "Nothing booked. Enjoy it while it lasts."
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "hidden": true
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "site.apptsn",
+                                      "is": "none",
+                                      "decl": {
+                                        "hidden": false
+                                      }
+                                    },
+                                    {
+                                      "state": "apptsbad",
+                                      "is": "on",
+                                      "decl": {
+                                        "hidden": true
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "id": "apptsfail",
+                                "kind": "row",
+                                "style": {
+                                  "base": {
+                                    "hidden": true,
+                                    "gap": 16,
+                                    "align": "center",
+                                    "wrap": true
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "apptsbad",
+                                      "is": "on",
+                                      "decl": {
+                                        "hidden": false
+                                      }
+                                    }
+                                  ]
+                                },
+                                "children": [
+                                  {
+                                    "id": "apptsfailt",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "textStyle": "body",
+                                      "runs": [
+                                        {
+                                          "text": "The diary did not answer. Your visits still stand."
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {}
+                                    }
+                                  },
+                                  {
+                                    "id": "apptsagain",
+                                    "kind": "button",
+                                    "props": {
+                                      "label": "Try again"
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "padding": [
+                                          8,
+                                          18,
+                                          8,
+                                          18
+                                        ],
+                                        "radius": 28,
+                                        "size": 16,
+                                        "weight": 700,
+                                        "font": "up:gabarito",
+                                        "transition": {
+                                          "what": "colour",
+                                          "ms": 160,
+                                          "ease": "out"
+                                        },
+                                        "color": {
+                                          "style": "ink"
+                                        },
+                                        "border": {
+                                          "width": 2,
+                                          "color": {
+                                            "style": "ink"
+                                          }
+                                        }
+                                      },
+                                      "hover": {
+                                        "bg": {
+                                          "style": "ink"
+                                        },
+                                        "color": {
+                                          "style": "chalk"
+                                        }
+                                      },
+                                      "focus": {
+                                        "outline": {
+                                          "color": {
+                                            "style": "ink"
+                                          },
+                                          "width": 3,
+                                          "offset": 3
+                                        }
+                                      }
+                                    },
+                                    "on": [
+                                      {
+                                        "on": "click",
+                                        "do": {
+                                          "load": "appts"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "mrec",
+                            "kind": "row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "id": "mrecb",
+                                "kind": "button",
+                                "props": {
+                                  "label": "Vaccination records",
+                                  "link": {
+                                    "page": "/records"
+                                  }
+                                },
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      14,
+                                      24,
+                                      14,
+                                      24
+                                    ],
+                                    "radius": 28,
+                                    "size": 18,
+                                    "weight": 700,
+                                    "font": "up:gabarito",
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 160,
+                                      "ease": "out"
+                                    },
+                                    "color": {
+                                      "style": "ink"
+                                    },
+                                    "border": {
+                                      "width": 2,
+                                      "color": {
+                                        "style": "ink"
+                                      }
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "chalk"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "mright",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "lilac"
+                            },
+                            "radius": 36,
+                            "padding": 36,
+                            "gap": 18
+                          },
+                          "phone": {
+                            "padding": 24,
+                            "radius": 28
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "mm",
+                            "kind": "text",
+                            "props": {
+                              "level": "h2",
+                              "textStyle": "h2",
+                              "runs": [
+                                {
+                                  "text": "Ask a nurse"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 40
+                              },
+                              "phone": {
+                                "size": 32
+                              }
+                            }
+                          },
+                          {
+                            "id": "mml",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "body",
+                              "runs": [
+                                {
+                                  "text": "Free, and quicker than the phone. If it is bleeding or cannot stand, ring instead."
+                                }
+                              ]
+                            },
+                            "style": {}
+                          },
+                          {
+                            "id": "ask",
+                            "kind": "form",
+                            "style": {
+                              "base": {
+                                "gap": 16,
+                                "width": "fill"
+                              }
+                            },
+                            "required": false,
+                            "state": [
+                              {
+                                "name": "askbad",
+                                "values": "on-off",
+                                "initial": "off"
+                              }
+                            ],
+                            "tool": {
+                              "name": "askNurse",
+                              "description": "Write a question to the Fernhill nurses about one of the visitor's animals. The visitor reads it and presses send.",
+                              "confirm": "visitor"
+                            },
+                            "live": {
+                              "source": "message",
+                              "load": "submit",
+                              "send": {
+                                "pet": {
+                                  "field": "pet"
+                                },
+                                "words": {
+                                  "field": "words"
+                                }
+                              },
+                              "then": [
+                                {
+                                  "store": "signed",
+                                  "field": "signed"
+                                },
+                                {
+                                  "store": "sent",
+                                  "field": "sent"
+                                },
+                                {
+                                  "show": "askbad",
+                                  "is": "off"
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "clear": "sent"
+                                },
+                                {
+                                  "show": "askbad",
+                                  "is": "on"
+                                }
+                              ]
+                            },
+                            "children": [
+                              {
+                                "id": "askpet",
+                                "kind": "field",
+                                "props": {
+                                  "key": "pet",
+                                  "label": "Which animal",
+                                  "name": "subject",
+                                  "required": true,
+                                  "placeholder": "Pickle"
+                                },
+                                "style": {
+                                  "base": {
+                                    "width": "fill",
+                                    "size": 17,
+                                    "weight": 700,
+                                    "input": {
+                                      "bg": {
+                                        "style": "white"
+                                      },
+                                      "border": {
+                                        "style": "ink"
+                                      },
+                                      "radius": 14
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 2
+                                    }
+                                  }
+                                },
+                                "required": false
+                              },
+                              {
+                                "id": "askwords",
+                                "kind": "field",
+                                "props": {
+                                  "key": "words",
+                                  "label": "What have you noticed?",
+                                  "name": "message",
+                                  "required": true,
+                                  "rows": 4
+                                },
+                                "style": {
+                                  "base": {
+                                    "width": "fill",
+                                    "size": 17,
+                                    "weight": 700,
+                                    "input": {
+                                      "bg": {
+                                        "style": "white"
+                                      },
+                                      "border": {
+                                        "style": "ink"
+                                      },
+                                      "radius": 14
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 2
+                                    }
+                                  }
+                                },
+                                "required": false
+                              },
+                              {
+                                "id": "askbtn",
+                                "kind": "button",
+                                "props": {
+                                  "label": "Send to the nurses"
+                                },
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      14,
+                                      24,
+                                      14,
+                                      24
+                                    ],
+                                    "radius": 28,
+                                    "size": 18,
+                                    "weight": 700,
+                                    "font": "up:gabarito",
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 160,
+                                      "ease": "out"
+                                    },
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "chalk"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "fern"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "id": "asksent",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "body",
+                                  "runs": [
+                                    {
+                                      "text": "",
+                                      "bind": {
+                                        "from": "value",
+                                        "field": "sent"
+                                      }
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "weight": 700
+                                  }
+                                }
+                              },
+                              {
+                                "id": "askbad",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "body",
+                                  "runs": [
+                                    {
+                                      "text": "Not sent. Your words are still here, so try again."
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "hidden": true,
+                                    "weight": 700,
+                                    "color": {
+                                      "style": "alarm"
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "state": "askbad",
+                                      "is": "on",
+                                      "decl": {
+                                        "hidden": false
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

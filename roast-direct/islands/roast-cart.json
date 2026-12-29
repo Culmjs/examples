@@ -1,0 +1,98 @@
+{
+  "budget": 9000,
+  "size": { "h": 260 },
+  "load": "now",
+  "keep": true,
+  "acts": [
+    {
+      "name": "add_bag",
+      "description": "Add bags of a single-origin coffee or espresso blend to the Tide & Ember cart with grind, quantity, subscription toggle, and optional gift note.",
+      "class": "page",
+      "input": [
+        {
+          "key": "coffee",
+          "label": "Coffee SKU to add to the roast bag",
+          "type": "select",
+          "options": [
+            { "value": "huila-pink", "label": "Huila Pink Bourbon ($22)" },
+            { "value": "worka-sakaro", "label": "Yirgacheffe Worka Sakaro ($24)" },
+            { "value": "tide-line", "label": "Tide Line Espresso ($19)" },
+            { "value": "nyeri-kamwangi", "label": "Nyeri Kamwangi AA ($25)" },
+            { "value": "el-injerto", "label": "Huehuetenango El Injerto ($21)" },
+            { "value": "tarrazu-honey", "label": "Tarrazu La Minita Honey ($22)" }
+          ]
+        },
+        {
+          "key": "grind",
+          "label": "Grind setting for the coffee bag",
+          "type": "select",
+          "options": [
+            { "value": "whole-bean", "label": "Whole Bean" },
+            { "value": "pour-over", "label": "Pour-Over (V60/Chemex)" },
+            { "value": "espresso", "label": "Espresso Fine" },
+            { "value": "french-press", "label": "French Press Coarse" }
+          ]
+        },
+        {
+          "key": "bags",
+          "label": "Number of 340g bags to add",
+          "type": "number",
+          "min": 1,
+          "max": 12
+        },
+        {
+          "key": "subscribe",
+          "label": "Enable bi-weekly subscription for 12% savings",
+          "type": "switch"
+        },
+        {
+          "key": "note",
+          "label": "Optional gift or roast dispatch note",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "set_grind",
+      "description": "Update the grind setting for a coffee already in the cart (or all bags if coffee is omitted).",
+      "class": "page",
+      "input": [
+        {
+          "key": "coffee",
+          "label": "Coffee SKU in cart to update (optional; omit to update all items)",
+          "type": "select",
+          "options": [
+            { "value": "huila-pink", "label": "Huila Pink Bourbon" },
+            { "value": "worka-sakaro", "label": "Yirgacheffe Worka Sakaro" },
+            { "value": "tide-line", "label": "Tide Line Espresso" },
+            { "value": "nyeri-kamwangi", "label": "Nyeri Kamwangi AA" },
+            { "value": "el-injerto", "label": "Huehuetenango El Injerto" },
+            { "value": "tarrazu-honey", "label": "Tarrazu La Minita Honey" }
+          ]
+        },
+        {
+          "key": "grind",
+          "label": "New grind setting",
+          "type": "select",
+          "options": [
+            { "value": "whole-bean", "label": "Whole Bean" },
+            { "value": "pour-over", "label": "Pour-Over" },
+            { "value": "espresso", "label": "Espresso Fine" },
+            { "value": "french-press", "label": "French Press Coarse" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "get_cart",
+      "description": "Read the current coffee bags, grind settings, subscription savings, and shipping status in the cart.",
+      "class": "read"
+    },
+    {
+      "name": "clear_cart",
+      "description": "Remove every bag from the Tide & Ember shopping cart.",
+      "class": "send"
+    }
+  ],
+  "guide": "Interactive coffee bag builder & dispatch cart with WebMCP acts."
+}

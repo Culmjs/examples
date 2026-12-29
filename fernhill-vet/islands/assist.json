@@ -1,0 +1,20 @@
+{
+  "$schema": "../culm.schema.json",
+  "budget": 600,
+  "size": { "h": 27 },
+  "load": "now",
+  "keep": true,
+  "acts": [
+    {
+      "name": "bookVisit",
+      "description": "Prepare a visit for one of the signed-in visitor's animals. Nothing is booked until the visitor presses the button on the page.",
+      "class": "send",
+      "input": [
+        { "key": "time", "label": "The id of a free time, from listFreeTimes", "type": "text" },
+        { "key": "pet", "label": "The animal's name", "type": "text" },
+        { "key": "why", "label": "The reason for the visit, a few words", "type": "text" }
+      ]
+    }
+  ],
+  "guide": "Carries bookVisit in a block only a signed-in visitor sees, so the tool is not offered to anyone else. The booker does the work."
+}

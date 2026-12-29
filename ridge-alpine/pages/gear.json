@@ -1,0 +1,780 @@
+// RIDGE Equipment page: data-driven 12-item filterable expedition catalog (filter + more + turn + 0-match filter) + unchunked field sector strip.
+{
+  "$schema": "../culm.schema.json",
+  "id": "gear",
+  "title": "RIDGE Expedition Equipment Catalog",
+  "navLabel": "Equipment",
+  "slug": "/gear",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "briefcase",
+  "root": {
+    "id": "gearroot",
+    "kind": "column",
+    "name": "Equipment Page",
+    "slot": {},
+    "style": {
+      "base": {
+        "width": "fill",
+        "align": "stretch",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "gearhero",
+        "kind": "column",
+        "name": "Catalog Hero Section",
+        "slot": {},
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [56, 56, 48, 56],
+            "align": "center",
+            "bg": { "style": "mist" },
+            "border": {
+              "width": 1,
+              "color": "line",
+              "sides": ["bottom"]
+            }
+          },
+          "tablet": { "padding": [40, 28, 40, 28] },
+          "phone": { "padding": [28, 16, 28, 16] }
+        },
+        "children": [
+          {
+            "id": "gherogrid",
+            "kind": "grid",
+            "name": "Catalog Hero Split",
+            "slot": {},
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 32
+              }
+            },
+            "children": [
+              {
+                "id": "gherocopy",
+                "kind": "column",
+                "name": "Catalog Intro",
+                "slot": {},
+                "style": { "base": { "gap": 14, "justify": "center" } },
+                "children": [
+                  {
+                    "id": "geareyebrow",
+                    "kind": "text",
+                    "name": "Catalog Eyebrow",
+                    "slot": {},
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "EXPEDITION CATALOG · 12 FIELD PIECES" }] }
+                  },
+                  {
+                    "id": "gearh1",
+                    "kind": "text",
+                    "name": "Catalog Headline",
+                    "slot": {},
+                    "required": true,
+                    "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "High-altitude shells, packs, and cold-belay systems." }] },
+                    "style": { "base": { "balance": true, "size": 44 }, "phone": { "size": 32 } }
+                  },
+                  {
+                    "id": "gearlead",
+                    "kind": "text",
+                    "name": "Catalog Lead",
+                    "slot": {},
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [{ "text": "Filter by alpine discipline, step through our 4-item inspection window, or load every specification below." }]
+                    },
+                    "style": { "base": { "color": { "style": "muted" }, "maxWidth": { "n": 54, "unit": "ch" } }, "phone": { "size": 17 } }
+                  }
+                ]
+              },
+              {
+                "id": "gchartbox",
+                "kind": "column",
+                "name": "Kit Weight Class Chart Panel",
+                "slot": {},
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 3,
+                    "padding": 20,
+                    "gap": 10
+                  }
+                },
+                "children": [
+                  {
+                    "id": "gchartttl",
+                    "kind": "text",
+                    "name": "Kit Weight Chart Label",
+                    "slot": {},
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SYSTEM PACK WEIGHT BY OBJECTIVE (GRAMS)" }] }
+                  },
+                  {
+                    "id": "gchart",
+                    "kind": "shape",
+                    "name": "Kit Weight Bar Chart",
+                    "slot": {},
+                    "props": {
+                      "geometry": {
+                        "type": "chart",
+                        "chart": "bar",
+                        "view": [480, 190],
+                        "grid": true,
+                        "legend": true,
+                        "labels": ["Day Ridge", "North Face", "4,000m Bivy", "Winter Traverse"],
+                        "series": [
+                          { "name": "RIDGE System (g)", "values": [1420, 2180, 2940, 3680], "color": "brand" },
+                          { "name": "Alpine Avg (g)", "values": [2240, 3290, 4420, 5350], "color": { "style": "alpine" } }
+                        ]
+                      },
+                      "label": "Bar chart comparing RIDGE ultralight alpine kit weights in grams against alpine industry averages"
+                    },
+                    "style": { "base": { "width": "fill" } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catsec",
+        "kind": "column",
+        "name": "Filterable Expedition Catalog",
+        "slot": {},
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [56, 56, 56, 56],
+            "align": "center",
+            "bg": "bg",
+            "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+          },
+          "tablet": { "padding": [40, 28, 40, 28] },
+          "phone": { "padding": [32, 16, 32, 16] }
+        },
+        "children": [
+          {
+            "id": "catwrap",
+            "kind": "column",
+            "name": "Catalog Inner Column",
+            "slot": {},
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "cathead",
+                "kind": "row",
+                "name": "Catalog Controls Header",
+                "slot": {},
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "end",
+                    "wrap": true,
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "cathtxt",
+                    "kind": "column",
+                    "name": "Catalog Heading Group",
+                    "slot": {},
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      {
+                        "id": "cath2",
+                        "kind": "text",
+                        "name": "Equipment Index Heading",
+                        "slot": {},
+                        "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "2026 Chamonix Equipment Index" }] },
+                        "style": { "base": { "balance": true }, "phone": { "size": 26 } }
+                      },
+                      {
+                        "id": "catsub",
+                        "kind": "text",
+                        "name": "Index Subtitle",
+                        "slot": {},
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "4-piece rolling window · Shift Prev/Next wraps around active filter · Load More expands window" }] }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "turnbar",
+                    "kind": "row",
+                    "name": "Window Turn Controls",
+                    "slot": {},
+                    "style": { "base": { "gap": 8, "align": "center" } },
+                    "children": [
+                      {
+                        "id": "turnprev",
+                        "kind": "button",
+                        "name": "Shift Window Previous",
+                        "slot": {},
+                        "props": {
+                          "label": "Shift Prev",
+                          "icon": "chevron-left"
+                        },
+                        "on": [
+                          { "on": "click", "do": { "turn": "gearcatalog", "by": -1 } }
+                        ],
+                        "style": {
+                          "base": {
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "padding": [10, 14, 10, 14],
+                            "bg": { "style": "surface" },
+                            "color": "ink",
+                            "border": { "width": 1, "color": "line" },
+                            "radius": 3,
+                            "size": 13,
+                            "weight": 600
+                          },
+                          "hover": {
+                            "border": { "width": 1, "color": "brand" },
+                            "color": "brand"
+                          }
+                        }
+                      },
+                      {
+                        "id": "turnnext",
+                        "kind": "button",
+                        "name": "Shift Window Next",
+                        "slot": {},
+                        "props": {
+                          "label": "Shift Next",
+                          "icon": "chevron-right",
+                          "iconAfter": true
+                        },
+                        "on": [
+                          { "on": "click", "do": { "turn": "gearcatalog", "by": 1 } }
+                        ],
+                        "style": {
+                          "base": {
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "padding": [10, 14, 10, 14],
+                            "bg": { "style": "surface" },
+                            "color": "ink",
+                            "border": { "width": 1, "color": "line" },
+                            "radius": 3,
+                            "size": 13,
+                            "weight": 600
+                          },
+                          "hover": {
+                            "border": { "width": 1, "color": "brand" },
+                            "color": "brand"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "filterbar",
+                "kind": "row",
+                "name": "Equipment Filter Buttons",
+                "slot": {},
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "wrap": true,
+                    "gap": 8,
+                    "padding": [0, 0, 8, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "filterall",
+                    "kind": "button",
+                    "name": "Filter All Gear",
+                    "slot": {},
+                    "props": { "label": "All" },
+                    "on": [{ "on": "click", "do": { "filter": "gearcatalog" } }],
+                    "style": {
+                      "base": {
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "minWidth": { "n": 44, "unit": "px" },
+                        "padding": [10, 16, 10, 16],
+                        "bg": { "style": "surface" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 3,
+                        "size": 13,
+                        "weight": 600
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "border": { "width": 1, "color": "brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "filtershells",
+                    "kind": "button",
+                    "name": "Filter Shells",
+                    "slot": {},
+                    "props": { "label": "Shells (4)", "tag": "shells" },
+                    "on": [{ "on": "click", "do": { "filter": "gearcatalog" } }],
+                    "style": {
+                      "base": {
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [10, 16, 10, 16],
+                        "bg": { "style": "surface" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 3,
+                        "size": 13,
+                        "weight": 600
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "border": { "width": 1, "color": "brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "filterpacks",
+                    "kind": "button",
+                    "name": "Filter Packs",
+                    "slot": {},
+                    "props": { "label": "Packs (3)", "tag": "packs" },
+                    "on": [{ "on": "click", "do": { "filter": "gearcatalog" } }],
+                    "style": {
+                      "base": {
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [10, 16, 10, 16],
+                        "bg": { "style": "surface" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 3,
+                        "size": 13,
+                        "weight": 600
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "border": { "width": 1, "color": "brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "filterinsul",
+                    "kind": "button",
+                    "name": "Filter Insulation",
+                    "slot": {},
+                    "props": { "label": "Insulation (3)", "tag": "insulation" },
+                    "on": [{ "on": "click", "do": { "filter": "gearcatalog" } }],
+                    "style": {
+                      "base": {
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [10, 16, 10, 16],
+                        "bg": { "style": "surface" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 3,
+                        "size": 13,
+                        "weight": 600
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "border": { "width": 1, "color": "brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "filterhw",
+                    "kind": "button",
+                    "name": "Filter Hardware",
+                    "slot": {},
+                    "props": { "label": "Hardware (2)", "tag": "hardware" },
+                    "on": [{ "on": "click", "do": { "filter": "gearcatalog" } }],
+                    "style": {
+                      "base": {
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [10, 16, 10, 16],
+                        "bg": { "style": "surface" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 3,
+                        "size": 13,
+                        "weight": 600
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "border": { "width": 1, "color": "brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "filterbiv",
+                    "kind": "button",
+                    "name": "Filter Bivouac Tents (0 Matches)",
+                    "slot": {},
+                    "props": { "label": "Bivouac Tents (0)", "tag": "bivouac" },
+                    "on": [{ "on": "click", "do": { "filter": "gearcatalog" } }],
+                    "style": {
+                      "base": {
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [10, 16, 10, 16],
+                        "bg": { "style": "surface" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 3,
+                        "size": 13,
+                        "weight": 600
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "border": { "width": 1, "color": "brand" }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "gearcatalog",
+                "kind": "list",
+                "name": "12-Item Expedition Catalog",
+                "slot": {},
+                "repeat": {
+                  "source": "gear"
+                },
+                "props": {
+                  "marker": "none",
+                  "chunk": 4,
+                  "showFirst": true
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 14
+                  }
+                },
+                "children": [
+                  {
+                    "id": "gearitem",
+                    "kind": "row",
+                    "name": "Gear Catalog Row",
+                    "slot": {},
+                    "bind": {
+                      "tag": { "from": "item", "field": "tag" }
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "padding": 20,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 3,
+                        "justify": "between",
+                        "align": "center",
+                        "gap": 20,
+                        "wrap": true
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "gimain",
+                        "kind": "column",
+                        "name": "Item Details",
+                        "slot": { "grow": 1 },
+                        "style": { "base": { "gap": 6, "minWidth": { "n": 240, "unit": "px" } } },
+                        "children": [
+                          {
+                            "id": "gibadge",
+                            "kind": "text",
+                            "name": "Badge",
+                            "slot": {},
+                            "props": {
+                              "level": "p",
+                              "textStyle": "eyebrow",
+                              "runs": [{ "text": "", "bind": { "from": "item", "field": "badge" } }]
+                            }
+                          },
+                          {
+                            "id": "giname",
+                            "kind": "text",
+                            "name": "Name",
+                            "slot": {},
+                            "props": {
+                              "level": "h3",
+                              "textStyle": "h3",
+                              "runs": [{ "text": "", "bind": { "from": "item", "field": "name" } }]
+                            }
+                          },
+                          {
+                            "id": "gidesc",
+                            "kind": "text",
+                            "name": "Description",
+                            "slot": {},
+                            "props": {
+                              "level": "p",
+                              "runs": [{ "text": "", "bind": { "from": "item", "field": "desc" } }]
+                            },
+                            "style": { "base": { "size": 15, "color": "muted", "maxWidth": { "n": 64, "unit": "ch" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "gimeta",
+                        "kind": "column",
+                        "name": "Item Telemetry",
+                        "slot": {},
+                        "style": { "base": { "gap": 4, "align": "end" }, "phone": { "align": "start" } },
+                        "children": [
+                          {
+                            "id": "gispec",
+                            "kind": "text",
+                            "name": "Spec",
+                            "slot": {},
+                            "props": {
+                              "level": "p",
+                              "textStyle": "mono",
+                              "runs": [{ "text": "", "bind": { "from": "item", "field": "spec" } }]
+                            }
+                          },
+                          {
+                            "id": "giprice",
+                            "kind": "text",
+                            "name": "Price",
+                            "slot": {},
+                            "props": {
+                              "level": "p",
+                              "runs": [{ "text": "", "bind": { "from": "item", "field": "price" } }]
+                            },
+                            "style": { "base": { "font": "up:ibm-plex-mono", "size": 18, "weight": 700, "color": "brand" } }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "morewrap",
+                "kind": "row",
+                "name": "Load More Bar",
+                "slot": {},
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "center",
+                    "padding": [8, 0, 0, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "moregear",
+                    "kind": "button",
+                    "name": "Load 4 More Pieces",
+                    "slot": { "align": "center" },
+                    "props": {
+                      "label": "Load 4 More Pieces",
+                      "busy": "Loading gear…",
+                      "done": "All matching pieces shown"
+                    },
+                    "on": [
+                      { "on": "click", "do": { "more": "gearcatalog" } }
+                    ],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [12, 24, 12, 24],
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "radius": 3,
+                        "size": 13,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.08
+                      },
+                      "hover": {
+                        "opacity": 0.9
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stripsec",
+        "kind": "column",
+        "name": "Alpine Field Stations Strip Section",
+        "slot": {},
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [56, 56, 64, 56],
+            "align": "center",
+            "bg": { "style": "surface" }
+          },
+          "tablet": { "padding": [40, 28, 48, 28] },
+          "phone": { "padding": [32, 16, 40, 16] }
+        },
+        "children": [
+          {
+            "id": "stripwrap",
+            "kind": "column",
+            "name": "Field Stations Inner",
+            "slot": {},
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "striphead",
+                "kind": "row",
+                "name": "Stations Header",
+                "slot": {},
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "end",
+                    "wrap": true,
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "stripttlcol",
+                    "kind": "column",
+                    "name": "Stations Title",
+                    "slot": {},
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      { "id": "stripeye", "kind": "text", "name": "Eyebrow", "slot": {}, "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "UNCHUNKED HORIZONTAL SCROLL STRIP" }] } },
+                      { "id": "striph2", "kind": "text", "name": "Stations Heading", "slot": {}, "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Chamonix Prototype Testing Sectors" }] }, "style": { "base": { "balance": true }, "phone": { "size": 26 } } }
+                    ]
+                  },
+                  {
+                    "id": "stripctrls",
+                    "kind": "row",
+                    "name": "Station Filter & Turn Controls",
+                    "slot": {},
+                    "style": { "base": { "gap": 8, "wrap": true, "align": "center" } },
+                    "children": [
+                      {
+                        "id": "stfall",
+                        "kind": "button",
+                        "name": "All Sectors",
+                        "slot": {},
+                        "props": { "label": "All Sectors" },
+                        "on": [{ "on": "click", "do": { "filter": "stationstrip" } }],
+                        "style": {
+                          "base": { "minHeight": { "n": 44, "unit": "px" }, "padding": [8, 14, 8, 14], "bg": "bg", "color": "ink", "border": { "width": 1, "color": "line" }, "radius": 3, "size": 12, "weight": 600 },
+                          "current": { "bg": "brand", "color": { "style": "on-brand" }, "border": { "width": 1, "color": "brand" } }
+                        }
+                      },
+                      {
+                        "id": "stfice",
+                        "kind": "button",
+                        "name": "Ice Sectors",
+                        "slot": {},
+                        "props": { "label": "Ice", "tag": "ice" },
+                        "on": [{ "on": "click", "do": { "filter": "stationstrip" } }],
+                        "style": {
+                          "base": { "minHeight": { "n": 44, "unit": "px" }, "padding": [8, 14, 8, 14], "bg": "bg", "color": "ink", "border": { "width": 1, "color": "line" }, "radius": 3, "size": 12, "weight": 600 },
+                          "current": { "bg": "brand", "color": { "style": "on-brand" }, "border": { "width": 1, "color": "brand" } }
+                        }
+                      },
+                      {
+                        "id": "stprev",
+                        "kind": "button",
+                        "name": "Scroll Sectors Left",
+                        "slot": {},
+                        "props": { "label": "Prev Sector", "icon": "chevron-left", "iconOnly": true },
+                        "on": [{ "on": "click", "do": { "turn": "stationstrip", "by": -1 } }],
+                        "style": {
+                          "base": { "minWidth": { "n": 44, "unit": "px" }, "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 12, 10, 12], "bg": "bg", "color": "ink", "border": { "width": 1, "color": "line" }, "radius": 3 }
+                        }
+                      },
+                      {
+                        "id": "stnext",
+                        "kind": "button",
+                        "name": "Scroll Sectors Right",
+                        "slot": {},
+                        "props": { "label": "Next Sector", "icon": "chevron-right", "iconOnly": true },
+                        "on": [{ "on": "click", "do": { "turn": "stationstrip", "by": 1 } }],
+                        "style": {
+                          "base": { "minWidth": { "n": 44, "unit": "px" }, "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 12, 10, 12], "bg": "bg", "color": "ink", "border": { "width": 1, "color": "line" }, "radius": 3 }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "stationstrip",
+                "kind": "list",
+                "name": "Field Testing Sectors Strip",
+                "slot": {},
+                "repeat": {
+                  "source": "sectors"
+                },
+                "props": { "marker": "none" },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "direction": "row",
+                    "overflow": "scroll-x",
+                    "snap": true,
+                    "gap": 20,
+                    "padding": [4, 0, 8, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "sectorcard",
+                    "kind": "column",
+                    "name": "Sector Card",
+                    "slot": { "basis": { "n": 320, "unit": "px" } },
+                    "bind": {
+                      "tag": { "from": "item", "field": "tag" }
+                    },
+                    "style": { "base": { "minWidth": { "n": 300, "unit": "px" }, "bg": "bg", "border": { "width": 1, "color": "line" }, "radius": 3, "padding": 20, "gap": 8 } },
+                    "children": [
+                      { "id": "secelev", "kind": "text", "name": "Elev", "slot": {}, "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "", "bind": { "from": "item", "field": "elev" } }] } },
+                      { "id": "secname", "kind": "text", "name": "Name", "slot": {}, "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "name" } }] } },
+                      { "id": "secnotes", "kind": "text", "name": "Notes", "slot": {}, "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "notes" } }] }, "style": { "base": { "size": 14, "color": "muted" } } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

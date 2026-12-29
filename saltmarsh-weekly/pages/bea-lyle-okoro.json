@@ -1,0 +1,51 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "bealyleokoro",
+  "title": "Bea Lyle-Okoro",
+  "slug": "/bea-lyle-okoro",
+  "on": true,
+  "inMenu": false,
+  "inFooter": true,
+  "root": {
+    "id": "bealyleokororoot",
+    "kind": "column",
+    "children": [
+      {
+        "use": "../pieces/author.json",
+        "id": "bealyleokoroa",
+        "name": "Bea Lyle-Okoro",
+        "role": "Staff writer",
+        "bio": "Bea Lyle-Okoro came to the coast to write one story about salt and forgot to leave. She writes about work: how it is done, what it is worth and what people sing while they do it."
+      },
+      {
+        "id": "bealyleokorol",
+        "kind": "list",
+        "style": { "base": {"padding": [8, 40, 88, 40], "gap": 44}, "phone": {"padding": [8, 20, 56, 20], "gap": 36} },
+        "repeat": { "source": "articles", "filter": {"field": "author", "is": "Bea Lyle-Okoro"}, "sort": {"field": "date", "dir": "desc"} },
+        "children": [
+          {
+            "id": "bealyleokoroi",
+            "kind": "box",
+            "children": [
+              {
+                "use": "../pieces/card.json",
+                "id": "bealyleokoroc",
+                "size": "row",
+                "bind": {
+                  "src": { "from": "item", "field": "img" },
+                  "alt": { "from": "item", "field": "alt" },
+                  "section": { "from": "item", "field": "section" },
+                  "title": { "from": "item", "field": "title" },
+                  "link": { "from": "item", "field": "href" },
+                  "dek": { "from": "item", "field": "dek" },
+                  "author": { "from": "item", "field": "author" },
+                  "day": { "from": "item", "field": "day" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

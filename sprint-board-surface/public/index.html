@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cadence — Browser-Local Sprint &amp; Capacity Planner</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="workspace-shell">
+      <header class="topbar" aria-label="Cadence workspace toolbar">
+        <div class="topbar-left">
+          <div class="brand-lockup">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="currentColor" stroke-width="1.8" />
+                <path d="M7 15.5L10.5 11.5L13.5 13.8L17.2 8.5" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="17.2" cy="8.5" r="1.8" fill="#D97706" />
+              </svg>
+            </span>
+            <span class="brand-name">Cadence</span>
+          </div>
+          <span class="sprint-pill">Sprint 42 · Local Client</span>
+          <span class="csp-badge" id="csp-badge" title="Policy violations seen on this page">
+            <span class="status-dot is-ok" id="csp-dot"></span>
+            <span id="csp-text">style-src 'self' · 0 CSP</span>
+          </span>
+        </div>
+
+        <div class="topbar-center">
+          <div class="segmented" role="group" aria-label="Surface responsive layout">
+            <button type="button" class="seg-btn is-active" data-layout="desktop" aria-pressed="true">
+              <span>Desktop</span>
+              <span class="seg-meta">1200</span>
+            </button>
+            <button type="button" class="seg-btn" data-layout="tablet" aria-pressed="false">
+              <span>Tablet</span>
+              <span class="seg-meta">800</span>
+            </button>
+            <button type="button" class="seg-btn" data-layout="phone" aria-pressed="false">
+              <span>Phone</span>
+              <span class="seg-meta">390</span>
+            </button>
+          </div>
+
+          <div class="telemetry-bar" aria-label="Live surface telemetry">
+            <span class="tel-pair"><span class="tel-k">rev</span><strong class="tel-v" id="stat-rev">0</strong></span>
+            <span class="tel-div" aria-hidden="true"></span>
+            <span class="tel-pair"><span class="tel-k">v</span><strong class="tel-v" id="stat-v">1</strong></span>
+            <span class="tel-div" aria-hidden="true"></span>
+            <span class="tel-pair"><span class="tel-k">els</span><strong class="tel-v" id="stat-els">0/160</strong></span>
+            <span class="tel-div" aria-hidden="true"></span>
+            <span class="tel-pair"><span class="tel-k">s-at</span><strong class="tel-v" id="stat-sat">0</strong></span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="btn-outline" id="btn-theme" aria-pressed="false" title="Toggle look.darkBg / darkInk / darkBrand scheme">
+            <svg class="ico-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+              <path d="M12 2V4.5M12 19.5V22M4.9 4.9L6.7 6.7M17.3 17.3L19.1 19.1M2 12H4.5M19.5 12H22M4.9 19.1L6.7 17.3M17.3 6.7L19.1 4.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span id="theme-label">Dark</span>
+          </button>
+          <button type="button" class="btn-outline" id="btn-save" title="Capture surface.state() snapshot">Save</button>
+          <button type="button" class="btn-outline" id="btn-restore" title="Restore from saved state() + pieces" disabled>Restore</button>
+        </div>
+      </header>
+
+      <div class="workspace-body">
+        <main class="canvas-pane" aria-label="Cadence live Culm Surface">
+          <div class="canvas-frame layout-desktop" id="canvas-frame">
+            <div class="canvas-bar">
+              <div class="canvas-bar-left">
+                <span class="canvas-path">cadence / sprint-42 / client-surface</span>
+                <span class="canvas-meta" id="boot-timing">loading client.js…</span>
+              </div>
+              <div class="canvas-bar-right">
+                <span class="canvas-chip" id="chip-scheme">look.dark: light</span>
+              </div>
+            </div>
+            <div id="surface-host" class="surface-host"></div>
+          </div>
+        </main>
+
+        <aside class="inspector-pane" aria-label="Sprint operations">
+          <section class="tab-panel is-active" id="panel-ops">
+            <div class="panel-block">
+              <h2 class="panel-title">Add Keyed Sprint Task</h2>
+              <form id="add-task-form" class="host-form">
+                <label class="host-field">
+                  <span class="host-label">Task summary</span>
+                  <input type="text" id="new-task-title" placeholder="Harden IndexedDB checkpoint compaction" required maxlength="90" />
+                </label>
+                <div class="host-row">
+                  <label class="host-field host-grow">
+                    <span class="host-label">Owner</span>
+                    <input type="text" id="new-task-owner" value="Samir Patel" required maxlength="32" />
+                  </label>
+                  <label class="host-field host-pts">
+                    <span class="host-label">Pts</span>
+                    <input type="number" id="new-task-pts" value="5" min="1" max="21" required />
+                  </label>
+                </div>
+                <div class="host-actions">
+                  <button type="submit" class="btn-primary" id="btn-add-task">Add to Queue</button>
+                  <button type="button" class="btn-outline" id="btn-reset-board">Reset Sprint</button>
+                </div>
+              </form>
+              <p class="panel-note" id="queue-capacity-note">5 of 7 keyed slots used · setData() updates live rows without losing focus.</p>
+            </div>
+
+            <div class="panel-block">
+              <div class="panel-head-row">
+                <h2 class="panel-title">Action &amp; Patch Event Log</h2>
+                <span class="mono-badge" id="event-count">0 events</span>
+              </div>
+              <ol class="event-log" id="event-log" aria-live="polite"></ol>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

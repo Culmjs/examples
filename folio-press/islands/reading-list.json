@@ -1,0 +1,68 @@
+{
+  "budget": 4800,
+  "size": {
+    "h": 380,
+    "maxH": 780
+  },
+  "load": "visible",
+  "keep": true,
+  "guide": "Interactive Folio & Spine risograph reading stack builder with Redchurch Street hold notes, ink-drum filter, and copyable list export.",
+  "settings": [
+    {
+      "key": "maxBooks",
+      "label": "Maximum titles in stack",
+      "type": "number",
+      "min": 1,
+      "max": 12
+    },
+    {
+      "key": "defaultFilter",
+      "label": "Default ink drum filter",
+      "type": "select",
+      "options": [
+        { "value": "all", "label": "All drums" },
+        { "value": "cobalt", "label": "Cobalt drum" },
+        { "value": "coral", "label": "Fluo Coral drum" },
+        { "value": "ochre", "label": "Sunflower Ochre" }
+      ]
+    },
+    {
+      "key": "pickupNote",
+      "label": "Shop collection notice",
+      "type": "text"
+    }
+  ],
+  "acts": [
+    {
+      "name": "list_reading_stack",
+      "description": "Return the books currently saved in the visitor reading stack and total GBP price.",
+      "class": "read"
+    },
+    {
+      "name": "add_to_reading_stack",
+      "description": "Add a Folio and Spine edition to the visitor reading stack.",
+      "class": "page",
+      "input": [
+        {
+          "key": "edition",
+          "label": "Edition slug",
+          "type": "select",
+          "options": [
+            { "value": "chromatic-halftones", "label": "Chromatic Halftones" },
+            { "value": "concrete-and-paper", "label": "Concrete & Paper: Brutalist London" },
+            { "value": "nocturne-flora", "label": "Nocturne Flora" },
+            { "value": "zurich-grids", "label": "Zürich Modular Grids" },
+            { "value": "lodz-textiles", "label": "Łódź Loom Studies" }
+          ]
+        },
+        {
+          "key": "copies",
+          "label": "Copies to reserve",
+          "type": "number",
+          "min": 1,
+          "max": 5
+        }
+      ]
+    }
+  ]
+}

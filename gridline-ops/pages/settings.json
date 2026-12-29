@@ -1,0 +1,749 @@
+// The Settings page.
+{
+ "$schema": "../culm.schema.json",
+ "id": "settings",
+ "title": "Settings",
+ "slug": "/settings",
+ "on": true,
+ "inMenu": true,
+ "inFooter": false,
+ "icon": "",
+ "root": {
+  "id": "settingsroot",
+  "kind": "row",
+  "style": {"base": {"align": "stretch", "gap": 0, "minHeight": {"n": 100, "unit": "vh"}}, "phone": {"direction": "row"}},
+  "state": [{"name": "saved", "values": ["none", "ok", "fail"], "initial": "none"}],
+  "children": [
+   {
+    "id": "settingsgap",
+    "kind": "box",
+    "style": {
+     "base": {"width": {"n": 216, "unit": "px"}},
+     "tablet": {"width": {"n": 64, "unit": "px"}},
+     "phone": {"hidden": true},
+     "when": [{"state": "site.nav", "is": "rail", "decl": {"width": {"n": 64, "unit": "px"}}}]
+    }
+   },
+   {
+    "id": "settingsmain",
+    "kind": "column",
+    "style": {"base": {"padding": [22, 28, 48, 28]}, "tablet": {"padding": [20, 20, 40, 20]}, "phone": {"padding": [68, 16, 88, 16]}},
+    "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}},
+    "children": [
+     {
+      "id": "settingsq",
+      "kind": "column",
+      "style": {"base": {"queryWidth": true, "width": "fill", "gap": 20, "maxWidth": {"n": 1480, "unit": "px"}}},
+      "children": [
+       {
+        "id": "sethead",
+        "kind": "row",
+        "style": {"base": {"align": "end", "gap": 16, "wrap": true}, "phone": {"direction": "row"}},
+        "children": [
+         {
+          "id": "setht",
+          "kind": "column",
+          "style": {"base": {"gap": 4}},
+          "slot": {"grow": 1, "basis": {"n": 280, "unit": "px"}},
+          "children": [
+           {"id": "seth1", "kind": "text", "props": {"level": "h1", "runs": [{"text": "Settings"}], "textStyle": "h1"}},
+           {
+            "id": "setsub",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "Rules for the desk, the chargers and the alerts."}], "textStyle": "body"},
+            "style": {"base": {"color": {"style": "muted"}, "maxWidth": {"n": 72, "unit": "ch"}}}
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "setis",
+        "kind": "island",
+        "props": {"island": "readout"},
+        "style": {"base": {"width": "fill"}},
+        "children": [
+         {
+          "id": "setc",
+          "kind": "column",
+          "style": {"base": {"gap": 8, "width": "fill"}},
+          "children": [
+           {
+            "id": "setf",
+            "kind": "form",
+            "style": {"base": {"direction": "column", "gap": 0, "width": "fill", "maxWidth": {"n": 980, "unit": "px"}}},
+            "live": {
+             "source": "settings",
+             "load": "submit",
+             "send": {
+              "fleet": {"field": "fleet"},
+              "desk": {"field": "desk"},
+              "floor": {"field": "floor"},
+              "capd": {"field": "capd"},
+              "warm": {"field": "warm"},
+              "swap": {"field": "swap"},
+              "lat": {"field": "lat"},
+              "sms": {"field": "sms"},
+              "level": {"field": "level"},
+              "nite": {"field": "nite"}
+             },
+             "then": [{"show": "saved", "is": "ok"}],
+             "else": [{"show": "saved", "is": "fail"}]
+            },
+            "required": false,
+            "children": [
+             {
+              "id": "sg",
+              "kind": "grid",
+              "style": {
+               "base": {"gap": 16, "padding": [20, 0, 24, 0], "borderTop": {"width": 1, "color": {"style": "line"}}},
+               "atWidth": [{"min": 820, "decl": {"columns": [{"fr": 1}, {"fr": 2}]}}]
+              },
+              "children": [
+               {
+                "id": "shg",
+                "kind": "column",
+                "style": {"base": {"gap": 4}},
+                "children": [
+                 {"id": "stg", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Desk"}], "textStyle": "h2"}},
+                 {
+                  "id": "ssg",
+                  "kind": "text",
+                  "props": {"level": "p", "runs": [{"text": "Shown on every handover sheet and on the depot screens."}], "textStyle": "small"},
+                  "style": {"base": {"maxWidth": {"n": 40, "unit": "ch"}}}
+                 }
+                ]
+               },
+               {
+                "id": "scg",
+                "kind": "column",
+                "style": {"base": {"gap": 18}},
+                "children": [
+                 {
+                  "id": "sar",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 16, "wrap": true}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "fleet",
+                    "kind": "field",
+                    "props": {"input": "text", "key": "fleet", "label": "Fleet name", "value": "Gridline Regional", "required": true},
+                    "style": {
+                     "base": {
+                      "size": 13,
+                      "weight": 500,
+                      "gap": 6,
+                      "height": {"n": 36, "unit": "px"},
+                      "padding": [0, 10, 0, 10],
+                      "input": {"size": 14, "bg": {"style": "panel"}, "color": {"style": "ink"}, "border": {"style": "field"}, "radius": 6},
+                      "width": "fill"
+                     },
+                     "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 0}},
+                     "invalid": {"input": {"border": {"style": "crit"}}}
+                    },
+                    "slot": {"grow": 1, "basis": {"n": 180, "unit": "px"}}
+                   },
+                   {
+                    "id": "desk",
+                    "kind": "field",
+                    "props": {"input": "email", "key": "desk", "label": "Desk address", "value": "desk@gridline.example", "required": true},
+                    "style": {
+                     "base": {
+                      "size": 13,
+                      "weight": 500,
+                      "gap": 6,
+                      "height": {"n": 36, "unit": "px"},
+                      "padding": [0, 10, 0, 10],
+                      "input": {"size": 14, "bg": {"style": "panel"}, "color": {"style": "ink"}, "border": {"style": "field"}, "radius": 6},
+                      "width": "fill"
+                     },
+                     "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 0}},
+                     "invalid": {"input": {"border": {"style": "crit"}}}
+                    },
+                    "slot": {"grow": 1, "basis": {"n": 180, "unit": "px"}}
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "id": "sr",
+              "kind": "grid",
+              "style": {
+               "base": {"gap": 16, "padding": [20, 0, 24, 0], "borderTop": {"width": 1, "color": {"style": "line"}}},
+               "atWidth": [{"min": 820, "decl": {"columns": [{"fr": 1}, {"fr": 2}]}}]
+              },
+              "children": [
+               {
+                "id": "shr",
+                "kind": "column",
+                "style": {"base": {"gap": 4}},
+                "children": [
+                 {"id": "str", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Charging rules"}], "textStyle": "h2"}},
+                 {
+                  "id": "ssr",
+                  "kind": "text",
+                  "props": {"level": "p", "runs": [{"text": "The plan is worked out again when you save."}], "textStyle": "small"},
+                  "style": {"base": {"maxWidth": {"n": 40, "unit": "ch"}}}
+                 }
+                ]
+               },
+               {
+                "id": "scr",
+                "kind": "column",
+                "style": {"base": {"gap": 18}},
+                "children": [
+                 {
+                  "id": "floorw",
+                  "kind": "box",
+                  "style": {"base": {"position": "relative", "width": "fill"}},
+                  "children": [
+                   {
+                    "id": "floor",
+                    "kind": "field",
+                    "props": {"input": "range", "key": "floor", "label": "Lowest charge when a bus leaves", "min": 50, "max": 100, "step": 5, "value": 70},
+                    "style": {
+                     "base": {
+                      "appearance": "none",
+                      "size": 13,
+                      "weight": 500,
+                      "gap": 12,
+                      "input": {"height": 6},
+                      "bg": {"style": "line"},
+                      "radius": 99,
+                      "mark": {"color": {"style": "panel"}, "size": 18}
+                     },
+                     "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                    }
+                   },
+                   {
+                    "id": "floorv",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "70%"}], "textStyle": "num"},
+                    "style": {"base": {"position": "absolute", "inset": {"right": {"n": 0, "unit": "px"}, "top": {"n": 0, "unit": "px"}}}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "capdw",
+                  "kind": "box",
+                  "style": {"base": {"position": "relative", "width": "fill"}},
+                  "children": [
+                   {
+                    "id": "capd",
+                    "kind": "field",
+                    "props": {"input": "range", "key": "capd", "label": "Stop charging at", "min": 50, "max": 100, "step": 5, "value": 95},
+                    "style": {
+                     "base": {
+                      "appearance": "none",
+                      "size": 13,
+                      "weight": 500,
+                      "gap": 12,
+                      "input": {"height": 6},
+                      "bg": {"style": "line"},
+                      "radius": 99,
+                      "mark": {"color": {"style": "panel"}, "size": 18}
+                     },
+                     "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                    }
+                   },
+                   {
+                    "id": "capdv",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "95%"}], "textStyle": "num"},
+                    "style": {"base": {"position": "absolute", "inset": {"right": {"n": 0, "unit": "px"}, "top": {"n": 0, "unit": "px"}}}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "warm",
+                  "kind": "field",
+                  "props": {
+                   "input": "switch",
+                   "key": "warm",
+                   "label": "Warm batteries before departure",
+                   "checked": true,
+                   "description": "Uses about 4 kWh a bus"
+                  },
+                  "style": {
+                   "base": {
+                    "input": {"width": 36, "height": 20},
+                    "bg": {"style": "field"},
+                    "radius": 99,
+                    "border": {"width": 0, "color": {"style": "line"}},
+                    "mark": {"color": {"style": "panel"}},
+                    "gap": 10,
+                    "size": 14,
+                    "transition": {"what": "all", "ms": 140, "ease": "out"}
+                   },
+                   "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                   "checked": {"bg": {"style": "primary"}},
+                   "disabled": {"opacity": 0.5}
+                  },
+                  "required": false
+                 },
+                 {
+                  "id": "swap",
+                  "kind": "field",
+                  "props": {"input": "switch", "key": "swap", "label": "Let the plan move buses between depots", "checked": false},
+                  "style": {
+                   "base": {
+                    "input": {"width": 36, "height": 20},
+                    "bg": {"style": "field"},
+                    "radius": 99,
+                    "border": {"width": 0, "color": {"style": "line"}},
+                    "mark": {"color": {"style": "panel"}},
+                    "gap": 10,
+                    "size": 14,
+                    "transition": {"what": "all", "ms": 140, "ease": "out"}
+                   },
+                   "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                   "checked": {"bg": {"style": "primary"}},
+                   "disabled": {"opacity": 0.5}
+                  },
+                  "required": false
+                 },
+                 {
+                  "id": "v2g",
+                  "kind": "field",
+                  "props": {"input": "switch", "key": "v2g", "label": "Sell power back to the grid (needs a new contract)", "checked": false, "disabled": true},
+                  "style": {
+                   "base": {
+                    "input": {"width": 36, "height": 20},
+                    "bg": {"style": "field"},
+                    "radius": 99,
+                    "border": {"width": 0, "color": {"style": "line"}},
+                    "mark": {"color": {"style": "panel"}},
+                    "gap": 10,
+                    "size": 14,
+                    "transition": {"what": "all", "ms": 140, "ease": "out"}
+                   },
+                   "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                   "checked": {"bg": {"style": "primary"}},
+                   "disabled": {"opacity": 0.5}
+                  },
+                  "required": false
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "id": "sw",
+              "kind": "grid",
+              "style": {
+               "base": {"gap": 16, "padding": [20, 0, 24, 0], "borderTop": {"width": 1, "color": {"style": "line"}}},
+               "atWidth": [{"min": 820, "decl": {"columns": [{"fr": 1}, {"fr": 2}]}}]
+              },
+              "children": [
+               {
+                "id": "shw",
+                "kind": "column",
+                "style": {"base": {"gap": 4}},
+                "children": [
+                 {"id": "stw", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Who hears about it"}], "textStyle": "h2"}},
+                 {
+                  "id": "ssw",
+                  "kind": "text",
+                  "props": {"level": "p", "runs": [{"text": "Critical alerts always ring on this desk."}], "textStyle": "small"},
+                  "style": {"base": {"maxWidth": {"n": 40, "unit": "ch"}}}
+                 }
+                ]
+               },
+               {
+                "id": "scw",
+                "kind": "column",
+                "style": {"base": {"gap": 18}},
+                "children": [
+                 {
+                  "id": "lat",
+                  "kind": "field",
+                  "props": {"input": "checkbox", "key": "lat", "label": "A bus leaves more than 5 minutes late", "checked": true},
+                  "style": {
+                   "base": {
+                    "appearance": "none",
+                    "input": {"width": 18, "height": 18},
+                    "border": {"width": 1, "color": {"style": "field"}},
+                    "radius": 4,
+                    "bg": {"style": "panel"},
+                    "mark": {"color": {"style": "onprimary"}, "size": 13},
+                    "gap": 10,
+                    "size": 14
+                   },
+                   "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                   "checked": {"bg": {"style": "primary"}, "borderColor": {"style": "primary"}}
+                  },
+                  "required": false
+                 },
+                 {
+                  "id": "sms",
+                  "kind": "field",
+                  "props": {"input": "checkbox", "key": "sms", "label": "A charger is out of contact for 10 minutes"},
+                  "style": {
+                   "base": {
+                    "appearance": "none",
+                    "input": {"width": 18, "height": 18},
+                    "border": {"width": 1, "color": {"style": "field"}},
+                    "radius": 4,
+                    "bg": {"style": "panel"},
+                    "mark": {"color": {"style": "onprimary"}, "size": 13},
+                    "gap": 10,
+                    "size": 14
+                   },
+                   "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                   "checked": {"bg": {"style": "primary"}, "borderColor": {"style": "primary"}}
+                  },
+                  "required": false
+                 },
+                 {
+                  "id": "level",
+                  "kind": "field",
+                  "props": {
+                   "input": "select",
+                   "key": "level",
+                   "label": "Text the duty engineer for",
+                   "icon": "chevron-down",
+                   "options": [
+                    {"value": "crit", "label": "Critical alerts only"},
+                    {"value": "warn", "label": "Warnings and critical alerts"},
+                    {"value": "none", "label": "Nothing"}
+                   ],
+                   "value": "crit"
+                  },
+                  "style": {
+                   "base": {
+                    "size": 13,
+                    "weight": 500,
+                    "gap": 6,
+                    "height": {"n": 36, "unit": "px"},
+                    "padding": [0, 10, 0, 10],
+                    "input": {"size": 14, "bg": {"style": "panel"}, "color": {"style": "ink"}, "border": {"style": "field"}, "radius": 6},
+                    "appearance": "none",
+                    "mark": {"color": {"style": "muted"}, "size": 14},
+                    "width": "fill"
+                   },
+                   "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 0}}
+                  }
+                 },
+                 {
+                  "id": "nite",
+                  "kind": "field",
+                  "props": {"name": "message", "key": "nite", "label": "Note for the night shift", "rows": 3, "placeholder": "Anything they should know"},
+                  "style": {
+                   "base": {
+                    "size": 13,
+                    "weight": 500,
+                    "gap": 6,
+                    "padding": [8, 10, 8, 10],
+                    "resize": "vertical",
+                    "placeholder": {"style": "muted"},
+                    "input": {"size": 14, "bg": {"style": "panel"}, "color": {"style": "ink"}, "border": {"style": "field"}, "radius": 6}
+                   },
+                   "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 0}}
+                  },
+                  "required": false
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "id": "setb",
+              "kind": "row",
+              "style": {"base": {"align": "center", "gap": 14, "padding": [4, 0, 0, 0]}, "phone": {"direction": "row"}},
+              "children": [
+               {
+                "id": "sets",
+                "kind": "button",
+                "props": {"label": "Save changes"},
+                "style": {
+                 "base": {
+                  "height": {"n": 32, "unit": "px"},
+                  "padding": [0, 12, 0, 12],
+                  "radius": 6,
+                  "size": 13.5,
+                  "weight": 600,
+                  "gap": 7,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "bg": {"style": "primary"},
+                  "color": {"style": "onprimary"},
+                  "minHeight": {"n": 0, "unit": "px"}
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "primary", "alpha": 0.88}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                }
+               },
+               {"id": "setp", "kind": "text", "props": {"level": "p", "runs": [{"text": "Changes apply to all three depots."}], "textStyle": "small"}}
+              ]
+             }
+            ],
+            "slot": {"align": "start"}
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "setapp",
+        "kind": "column",
+        "style": {"base": {"width": "fill", "maxWidth": {"n": 980, "unit": "px"}}},
+        "slot": {"align": "start"},
+        "children": [
+         {
+          "id": "sk",
+          "kind": "grid",
+          "style": {
+           "base": {"gap": 16, "padding": [20, 0, 24, 0], "borderTop": {"width": 1, "color": {"style": "line"}}},
+           "atWidth": [{"min": 820, "decl": {"columns": [{"fr": 1}, {"fr": 2}]}}]
+          },
+          "children": [
+           {
+            "id": "shk",
+            "kind": "column",
+            "style": {"base": {"gap": 4}},
+            "children": [
+             {"id": "stk", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Appearance"}], "textStyle": "h2"}},
+             {
+              "id": "ssk",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "Kept on this computer only."}], "textStyle": "small"},
+              "style": {"base": {"maxWidth": {"n": 40, "unit": "ch"}}}
+             }
+            ]
+           },
+           {
+            "id": "sck",
+            "kind": "column",
+            "style": {"base": {"gap": 18}},
+            "children": [
+             {
+              "id": "schr",
+              "kind": "row",
+              "props": {"keys": "arrows"},
+              "style": {"base": {"align": "center", "gap": 8, "wrap": true}, "phone": {"direction": "row"}},
+              "children": [
+               {
+                "id": "schl",
+                "kind": "button",
+                "props": {"label": "Light", "icon": "sun"},
+                "style": {
+                 "base": {
+                  "height": {"n": 32, "unit": "px"},
+                  "padding": [0, 12, 0, 12],
+                  "radius": 6,
+                  "size": 13.5,
+                  "weight": 600,
+                  "gap": 7,
+                  "iconSize": 15,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "bg": {"style": "panel"},
+                  "color": {"style": "ink"},
+                  "border": {"width": 1, "color": {"style": "line"}}
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "sunk"}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                 "current": {"bg": {"style": "sunk"}, "borderColor": {"style": "brand"}, "weight": 600}
+                },
+                "on": [{"on": "click", "do": {"scheme": "light"}}]
+               },
+               {
+                "id": "schd",
+                "kind": "button",
+                "props": {"label": "Dark", "icon": "moon"},
+                "style": {
+                 "base": {
+                  "height": {"n": 32, "unit": "px"},
+                  "padding": [0, 12, 0, 12],
+                  "radius": 6,
+                  "size": 13.5,
+                  "weight": 600,
+                  "gap": 7,
+                  "iconSize": 15,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "bg": {"style": "panel"},
+                  "color": {"style": "ink"},
+                  "border": {"width": 1, "color": {"style": "line"}}
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "sunk"}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                 "current": {"bg": {"style": "sunk"}, "borderColor": {"style": "brand"}, "weight": 600}
+                },
+                "on": [{"on": "click", "do": {"scheme": "dark"}}]
+               },
+               {
+                "id": "scha",
+                "kind": "button",
+                "props": {"label": "Match system", "icon": "lucide:monitor"},
+                "style": {
+                 "base": {
+                  "height": {"n": 32, "unit": "px"},
+                  "padding": [0, 12, 0, 12],
+                  "radius": 6,
+                  "size": 13.5,
+                  "weight": 600,
+                  "gap": 7,
+                  "iconSize": 15,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "bg": {"style": "panel"},
+                  "color": {"style": "ink"},
+                  "border": {"width": 1, "color": {"style": "line"}}
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "sunk"}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+                 "current": {"bg": {"style": "sunk"}, "borderColor": {"style": "brand"}, "weight": 600}
+                },
+                "on": [{"on": "click", "do": {"scheme": "auto"}}]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "stok",
+        "kind": "row",
+        "style": {
+         "base": {
+          "align": "center",
+          "gap": 10,
+          "position": "fixed",
+          "inset": {"right": {"n": 24, "unit": "px"}, "bottom": {"n": 24, "unit": "px"}},
+          "z": 50,
+          "hidden": true,
+          "width": {"n": 340, "unit": "px"},
+          "padding": [8, 8, 8, 14],
+          "radius": 8,
+          "bg": {"style": "ink"},
+          "shadow": {"style": "dialog"},
+          "opacity": 0,
+          "move": {"x": {"n": 0, "unit": "px"}, "y": {"n": 12, "unit": "px"}},
+          "transition": {"what": "all", "ms": 180, "ease": "out", "opening": true}
+         },
+         "phone": {"inset": {"right": {"n": 12, "unit": "px"}, "bottom": {"n": 68, "unit": "px"}}, "direction": "row"},
+         "when": [{"state": "saved", "is": "ok", "decl": {"hidden": false, "opacity": 1, "move": {"x": {"n": 0, "unit": "px"}, "y": {"n": 0, "unit": "px"}}}}]
+        },
+        "children": [
+         {"id": "stoki", "kind": "icon", "props": {"name": "lucide:circle-check"}, "style": {"base": {"size": 17, "color": {"style": "charge"}}}},
+         {
+          "id": "stokt",
+          "kind": "text",
+          "props": {"level": "p", "runs": [{"text": "Settings saved"}], "textStyle": "body"},
+          "style": {"base": {"weight": 500, "color": {"style": "canvas"}}},
+          "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}}
+         },
+         {
+          "id": "stokx",
+          "kind": "button",
+          "props": {"label": "Dismiss", "icon": "close", "iconOnly": true},
+          "style": {
+           "base": {
+            "height": {"n": 28, "unit": "px"},
+            "padding": 0,
+            "radius": 6,
+            "size": 13.5,
+            "weight": 600,
+            "gap": 7,
+            "iconSize": 15,
+            "nowrap": true,
+            "justify": "center",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "color": {"style": "canvas"},
+            "width": {"n": 28, "unit": "px"}
+           },
+           "phone": {"height": {"n": 44, "unit": "px"}, "width": {"n": 44, "unit": "px"}},
+           "hover": {"bg": {"style": "muted"}},
+           "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+          },
+          "on": [{"on": "click", "do": {"set": "saved", "to": "none"}}]
+         }
+        ]
+       },
+       {
+        "id": "stno",
+        "kind": "row",
+        "style": {
+         "base": {
+          "align": "center",
+          "gap": 10,
+          "position": "fixed",
+          "inset": {"right": {"n": 24, "unit": "px"}, "bottom": {"n": 24, "unit": "px"}},
+          "z": 50,
+          "hidden": true,
+          "width": {"n": 340, "unit": "px"},
+          "padding": [8, 8, 8, 14],
+          "radius": 8,
+          "bg": {"style": "ink"},
+          "shadow": {"style": "dialog"},
+          "opacity": 0,
+          "move": {"x": {"n": 0, "unit": "px"}, "y": {"n": 12, "unit": "px"}},
+          "transition": {"what": "all", "ms": 180, "ease": "out", "opening": true}
+         },
+         "phone": {"inset": {"right": {"n": 12, "unit": "px"}, "bottom": {"n": 68, "unit": "px"}}, "direction": "row"},
+         "when": [
+          {
+           "state": "saved",
+           "is": "fail",
+           "decl": {"hidden": false, "opacity": 1, "move": {"x": {"n": 0, "unit": "px"}, "y": {"n": 0, "unit": "px"}}}
+          }
+         ]
+        },
+        "children": [
+         {"id": "stnoi", "kind": "icon", "props": {"name": "lucide:unplug"}, "style": {"base": {"size": 17, "color": {"style": "amber"}}}},
+         {
+          "id": "stnot",
+          "kind": "text",
+          "props": {"level": "p", "runs": [{"text": "Not saved. The depot computer did not answer."}], "textStyle": "body"},
+          "style": {"base": {"weight": 500, "color": {"style": "canvas"}}},
+          "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}}
+         },
+         {
+          "id": "stnox",
+          "kind": "button",
+          "props": {"label": "Dismiss", "icon": "close", "iconOnly": true},
+          "style": {
+           "base": {
+            "height": {"n": 28, "unit": "px"},
+            "padding": 0,
+            "radius": 6,
+            "size": 13.5,
+            "weight": 600,
+            "gap": 7,
+            "iconSize": 15,
+            "nowrap": true,
+            "justify": "center",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "color": {"style": "canvas"},
+            "width": {"n": 28, "unit": "px"}
+           },
+           "phone": {"height": {"n": 44, "unit": "px"}, "width": {"n": 44, "unit": "px"}},
+           "hover": {"bg": {"style": "muted"}},
+           "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+          },
+          "on": [{"on": "click", "do": {"set": "saved", "to": "none"}}]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

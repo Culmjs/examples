@@ -1,0 +1,14 @@
+// بخشی از جستار با یادداشتی در حاشیه
+{
+  "$schema": "../culm.schema.json", "id": "passage", "name": "Passage with a margin note",
+  "settings": [
+    { "key": "body", "label": "Body", "type": "slot", "part": "body" },
+    { "key": "note", "label": "Note", "type": "text", "part": "note", "field": "text", "default": "یادداشت" }
+  ],
+  "root": { "id": "passage", "kind": "row", "style": { "base": { "gap": 56, "align": "start" }, "tablet": { "direction": "column", "gap": 20 }, "phone": { "direction": "column", "gap": 18 } }, "children": [
+    { "id": "body", "kind": "column", "style": { "base": { "width": { "n": 640, "unit": "px" }, "maxWidth": "fill", "gap": 20 }, "tablet": { "width": "fill" } } },
+    { "id": "side", "kind": "box", "props": { "as": "aside" }, "slot": { "grow": 1, "basis": { "n": 0, "unit": "px" } }, "style": { "base": { "padding": [6, 0, 0, 0] }, "tablet": { "borderLeft": { "width": 2, "color": "brand" }, "padding": [0, 0, 0, 16] } }, "children": [
+      { "id": "note", "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "یادداشت" }] } }
+    ] }
+  ] }
+}

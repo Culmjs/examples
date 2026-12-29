@@ -1,0 +1,271 @@
+// Booking and moving a visit: a kept island with two acts, and a small one that offers bookVisit to signed-in visitors only.
+{
+  "$schema": "../culm.schema.json",
+  "id": "book",
+  "title": "Book a visit",
+  "navLabel": "Book",
+  "slug": "/book",
+  "on": true,
+  "inMenu": true,
+  "inFooter": false,
+  "icon": "",
+  "cache": false,
+  "root": {
+    "id": "bookroot",
+    "kind": "column",
+    "name": "Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "bg": {
+          "style": "chalk"
+        }
+      }
+    },
+    "children": [
+      {
+        "id": "bhead",
+        "kind": "column",
+        "props": {
+          "as": "section"
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": {
+              "style": "sky"
+            },
+            "padding": [
+              64,
+              56,
+              56,
+              56
+            ],
+            "align": "center"
+          },
+          "tablet": {
+            "padding": [
+              76,
+              32,
+              76,
+              32
+            ]
+          },
+          "phone": {
+            "padding": [
+              56,
+              20,
+              56,
+              20
+            ]
+          }
+        },
+        "children": [
+          {
+            "id": "bheadin",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": {
+                  "n": 1160,
+                  "unit": "px"
+                },
+                "gap": 40
+              },
+              "phone": {
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "bh",
+                "kind": "text",
+                "props": {
+                  "level": "h1",
+                  "textStyle": "h1",
+                  "runs": [
+                    {
+                      "text": "Pick a time. Bring the basket."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "fluidSize": {
+                      "min": 44,
+                      "max": 80
+                    },
+                    "maxWidth": {
+                      "n": 860,
+                      "unit": "px"
+                    },
+                    "balance": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bbody",
+        "kind": "column",
+        "props": {
+          "as": "section"
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": {
+              "style": "chalk"
+            },
+            "padding": [
+              56,
+              56,
+              104,
+              56
+            ],
+            "align": "center"
+          },
+          "tablet": {
+            "padding": [
+              76,
+              32,
+              76,
+              32
+            ]
+          },
+          "phone": {
+            "padding": [
+              56,
+              20,
+              56,
+              20
+            ]
+          }
+        },
+        "children": [
+          {
+            "id": "bbodyin",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": {
+                  "n": 1160,
+                  "unit": "px"
+                },
+                "gap": 40
+              },
+              "phone": {
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "booker",
+                "kind": "island",
+                "props": {
+                  "island": "booker",
+                  "settings": {}
+                },
+                "style": {
+                  "base": {
+                    "width": "fill"
+                  }
+                },
+                "acts": [
+                  "listFreeTimes",
+                  "chooseTime"
+                ],
+                "children": [
+                  {
+                    "id": "bfall",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        {
+                          "text": "You can always ring us on 01632 960 210, or walk in before eleven."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "maxWidth": {
+                          "n": 620,
+                          "unit": "px"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "bassist",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "hidden": true,
+                    "width": "fill"
+                  },
+                  "when": [
+                    {
+                      "state": "site.signed",
+                      "is": "yes",
+                      "decl": {
+                        "hidden": false
+                      }
+                    }
+                  ]
+                },
+                "children": [
+                  {
+                    "id": "assist",
+                    "kind": "island",
+                    "props": {
+                      "island": "assist",
+                      "settings": {}
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill"
+                      }
+                    },
+                    "acts": [
+                      "bookVisit"
+                    ],
+                    "children": [
+                      {
+                        "id": "bassistt",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "Using an assistant? It can fill this in for you. Only you can press the button."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "color": {
+                              "style": "soft"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

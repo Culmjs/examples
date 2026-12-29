@@ -1,0 +1,169 @@
+{
+  "fields": {
+    "code": "text",
+    "title": "text",
+    "category": "text",
+    "categoryLabel": "text",
+    "severity": "text",
+    "readTime": "text",
+    "summary": "text",
+    "command": "text",
+    "updated": "text"
+  },
+  "rows": [
+    {
+      "code": "KB-101",
+      "title": "Diagnose TLS 1.3 handshake timeouts on Edge Gateway",
+      "category": "networking",
+      "categoryLabel": "Networking",
+      "severity": "SEV-1 / SEV-2",
+      "readTime": "4 min",
+      "summary": "Verify SNI certificate chain ordering, OCSP stapling freshness, and regional PoP fallback when clients report TLS alert 40 or 525.",
+      "command": "beacon net tls-probe --host api.example.dev --region eu-west-1 --trace",
+      "updated": "2026-12-09"
+    },
+    {
+      "code": "KB-102",
+      "title": "Verify BGP Anycast failover and route convergence",
+      "category": "networking",
+      "categoryLabel": "Networking",
+      "severity": "SEV-2",
+      "readTime": "5 min",
+      "summary": "Inspect prefix withdrawal timing and traceroute paths across Beacon edge PoPs during scheduled carrier drains.",
+      "command": "beacon net anycast-status --prefix 198.51.100.0/24 --verbose",
+      "updated": "2026-12-08"
+    },
+    {
+      "code": "KB-103",
+      "title": "Tune WebSocket idle keepalive timeouts behind Edge Proxy",
+      "category": "networking",
+      "categoryLabel": "Networking",
+      "severity": "SEV-3",
+      "readTime": "3 min",
+      "summary": "Prevent unexpected code 1006 disconnects by aligning application ping frames with the 90-second edge idle window.",
+      "command": "beacon edge config set --ws-ping-interval 30s --ws-idle-timeout 120s",
+      "updated": "2026-12-06"
+    },
+    {
+      "code": "KB-104",
+      "title": "Debug PrivateLink VPC peering DNS split-horizon resolution",
+      "category": "networking",
+      "categoryLabel": "Networking",
+      "severity": "SEV-2",
+      "readTime": "6 min",
+      "summary": "Confirm internal .beacon.internal CNAME forwarding rules and security-group egress on TCP/UDP port 53.",
+      "command": "beacon net dns-check --vpc vpc-09ab4f --record db.prod.beacon.internal",
+      "updated": "2026-12-04"
+    },
+    {
+      "code": "KB-201",
+      "title": "Resolve Managed Postgres connection pool saturation (53300)",
+      "category": "database",
+      "categoryLabel": "Database",
+      "severity": "SEV-1",
+      "readTime": "5 min",
+      "summary": "Identify idle-in-transaction sessions exhausting PgBouncer slots and switch serverless workers to transaction pooling mode.",
+      "command": "beacon db pool-stats --cluster pg-prod-eu1 --top-waiters 10",
+      "updated": "2026-12-10"
+    },
+    {
+      "code": "KB-202",
+      "title": "Investigate read-replica WAL replication lag spikes",
+      "category": "database",
+      "categoryLabel": "Database",
+      "severity": "SEV-2",
+      "readTime": "6 min",
+      "summary": "Correlate bulk VACUUM or large analytical joins with WAL replay delay and configure max_standby_streaming_delay safely.",
+      "command": "beacon db repl-lag --cluster pg-prod-us1 --window 30m",
+      "updated": "2026-12-09"
+    },
+    {
+      "code": "KB-203",
+      "title": "Run zero-downtime schema migrations without lock queues",
+      "category": "database",
+      "categoryLabel": "Database",
+      "severity": "SEV-3",
+      "readTime": "7 min",
+      "summary": "Use lock_timeout guards, CONCURRENTLY index builds, and two-phase column drops to avoid blocking live traffic.",
+      "command": "beacon db migrate --cluster pg-prod-us1 --lock-timeout 2s --dry-run",
+      "updated": "2026-12-07"
+    },
+    {
+      "code": "KB-204",
+      "title": "Execute point-in-time recovery (PITR) to an isolated branch",
+      "category": "database",
+      "categoryLabel": "Database",
+      "severity": "SEV-1",
+      "readTime": "4 min",
+      "summary": "Clone a production Postgres cluster to an exact UTC second before destructive DML to extract or verify table rows.",
+      "command": "beacon db restore --source pg-prod-eu1 --target pg-pitr-verify --at 2026-12-10T11:42:00Z",
+      "updated": "2026-12-05"
+    },
+    {
+      "code": "KB-301",
+      "title": "Fix OIDC JWT clock-skew and nbf validation rejections",
+      "category": "auth",
+      "categoryLabel": "Auth & IAM",
+      "severity": "SEV-2",
+      "readTime": "4 min",
+      "summary": "Inspect token iat/nbf claims against Beacon NTP drift thresholds and allow a bounded 30-second leeway on custom verifiers.",
+      "command": "beacon iam verify-jwt --issuer https://auth.beacon.example --leeway 30s",
+      "updated": "2026-12-09"
+    },
+    {
+      "code": "KB-302",
+      "title": "Rotate short-lived workload identity credentials zero-downtime",
+      "category": "auth",
+      "categoryLabel": "Auth & IAM",
+      "severity": "SEV-3",
+      "readTime": "5 min",
+      "summary": "Configure dual-key JWKS overlap windows so Kubernetes and Worker workloads refresh OIDC tokens without 401 bursts.",
+      "command": "beacon iam keys rotate --pool prod-workers --overlap 15m",
+      "updated": "2026-12-06"
+    },
+    {
+      "code": "KB-303",
+      "title": "Audit and revoke compromised scoped API tokens immediately",
+      "category": "auth",
+      "categoryLabel": "Auth & IAM",
+      "severity": "SEV-1",
+      "readTime": "3 min",
+      "summary": "Query recent edge authorization logs by token prefix, revoke globally across all PoPs within 500 ms, and export an audit bundle.",
+      "command": "beacon iam token revoke --prefix bcn_live_9f --export-audit ./revoke-log.json",
+      "updated": "2026-12-08"
+    },
+    {
+      "code": "KB-401",
+      "title": "Diagnose Worker isolate memory ceiling exceeded (ERR_MEM_128)",
+      "category": "workers",
+      "categoryLabel": "Workers",
+      "severity": "SEV-2",
+      "readTime": "5 min",
+      "summary": "Stream large response payloads instead of buffering entire blobs in heap memory, and inspect isolate V8 heap snapshots.",
+      "command": "beacon workers heap-profile --service billing-hook --region us-east-1",
+      "updated": "2026-12-10"
+    },
+    {
+      "code": "KB-402",
+      "title": "Replay durable queue dead-letter batches safely with idempotency",
+      "category": "workers",
+      "categoryLabel": "Workers",
+      "severity": "SEV-2",
+      "readTime": "4 min",
+      "summary": "Filter poison messages out of a DLQ by error code, rate-limit replay throughput, and verify consumer idempotency keys.",
+      "command": "beacon queues dlq replay --queue webhook-dispatch --rate 50/s --dry-run",
+      "updated": "2026-12-07"
+    },
+    {
+      "code": "KB-403",
+      "title": "Pin outbound mTLS client certificates for upstream partner APIs",
+      "category": "workers",
+      "categoryLabel": "Workers",
+      "severity": "SEV-3",
+      "readTime": "4 min",
+      "summary": "Bind an encrypted client certificate bundle to a Worker egress policy and test mutual TLS handshake negotiation.",
+      "command": "beacon workers mtls test --service settlements-egress --cert-id cert_44b2",
+      "updated": "2026-12-03"
+    }
+  ]
+}

@@ -1,0 +1,2711 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "pricing",
+  "title": "Pricing",
+  "navLabel": "Pricing",
+  "slug": "/pricing",
+  "on": true,
+  "inMenu": false,
+  "inFooter": false,
+  "icon": "",
+  "root": {
+    "id": "pricingroot",
+    "kind": "column",
+    "name": "Page",
+    "style": {
+      "base": {
+        "align": "center"
+      }
+    },
+    "state": [
+      {
+        "name": "billing",
+        "values": [
+          "monthly",
+          "yearly"
+        ],
+        "initial": "monthly"
+      }
+    ],
+    "children": [
+      {
+        "id": "pricehead",
+        "kind": "column",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [
+              88,
+              24,
+              72,
+              24
+            ],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [
+              48,
+              16,
+              44,
+              16
+            ]
+          }
+        },
+        "children": [
+          {
+            "id": "priceheadg",
+            "kind": "row",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": {
+                  "n": 1200,
+                  "unit": "px"
+                },
+                "justify": "between",
+                "align": "end",
+                "gap": 64
+              },
+              "tablet": {
+                "direction": "column",
+                "align": "start",
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "priceh",
+                "kind": "text",
+                "props": {
+                  "level": "h1",
+                  "textStyle": "h1",
+                  "runs": [
+                    {
+                      "text": "Pay for events, not for retries"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "balance": true,
+                    "fluidSize": {
+                      "min": 38,
+                      "max": 60
+                    },
+                    "maxWidth": {
+                      "n": 660,
+                      "unit": "px"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "pricelead",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    {
+                      "text": "An event costs the same whether it lands first time or on the twelfth attempt. Every plan has signing, the event log and all four SDKs."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "width": {
+                      "n": 420,
+                      "unit": "px"
+                    }
+                  },
+                  "tablet": {
+                    "width": "fill"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plans",
+        "kind": "column",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [
+              0,
+              24,
+              128,
+              24
+            ],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [
+              0,
+              16,
+              80,
+              16
+            ]
+          }
+        },
+        "children": [
+          {
+            "id": "plansin",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": {
+                  "n": 1200,
+                  "unit": "px"
+                },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "billrow",
+                "kind": "row",
+                "style": {
+                  "base": {
+                    "gap": 14,
+                    "align": "center",
+                    "wrap": true
+                  },
+                  "phone": {
+                    "direction": "row"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "bill",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "gap": 2,
+                        "padding": 4,
+                        "radius": 9,
+                        "bg": {
+                          "style": "sunk"
+                        }
+                      },
+                      "phone": {
+                        "direction": "row"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "billm",
+                        "kind": "button",
+                        "props": {
+                          "label": "Monthly"
+                        },
+                        "on": [
+                          {
+                            "on": "click",
+                            "do": {
+                              "set": "billing",
+                              "to": "monthly"
+                            }
+                          }
+                        ],
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "ink",
+                              "alpha": 0
+                            },
+                            "color": {
+                              "style": "muted"
+                            },
+                            "size": 15,
+                            "weight": 500,
+                            "minHeight": {
+                              "n": 44,
+                              "unit": "px"
+                            },
+                            "padding": [
+                              9,
+                              18,
+                              9,
+                              18
+                            ],
+                            "radius": 6,
+                            "transition": {
+                              "what": "colour",
+                              "ms": 140,
+                              "ease": "out"
+                            }
+                          },
+                          "hover": {
+                            "color": {
+                              "style": "ink"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "brand"
+                              },
+                              "width": 2,
+                              "offset": -2
+                            }
+                          },
+                          "when": [
+                            {
+                              "state": "billing",
+                              "is": "monthly",
+                              "decl": {
+                                "bg": {
+                                  "style": "raised"
+                                },
+                                "color": {
+                                  "style": "ink"
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "mix": [
+                                    {
+                                      "style": "raised"
+                                    },
+                                    {
+                                      "style": "ink"
+                                    },
+                                    7
+                                  ]
+                                }
+                              },
+                              "dark": {
+                                "bg": {
+                                  "style": "ink",
+                                  "alpha": 0.14
+                                }
+                              },
+                              "darkHover": {
+                                "bg": {
+                                  "style": "ink",
+                                  "alpha": 0.2
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "billy",
+                        "kind": "button",
+                        "props": {
+                          "label": "Yearly"
+                        },
+                        "on": [
+                          {
+                            "on": "click",
+                            "do": {
+                              "set": "billing",
+                              "to": "yearly"
+                            }
+                          }
+                        ],
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "ink",
+                              "alpha": 0
+                            },
+                            "color": {
+                              "style": "muted"
+                            },
+                            "size": 15,
+                            "weight": 500,
+                            "minHeight": {
+                              "n": 44,
+                              "unit": "px"
+                            },
+                            "padding": [
+                              9,
+                              18,
+                              9,
+                              18
+                            ],
+                            "radius": 6,
+                            "transition": {
+                              "what": "colour",
+                              "ms": 140,
+                              "ease": "out"
+                            }
+                          },
+                          "hover": {
+                            "color": {
+                              "style": "ink"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "brand"
+                              },
+                              "width": 2,
+                              "offset": -2
+                            }
+                          },
+                          "when": [
+                            {
+                              "state": "billing",
+                              "is": "yearly",
+                              "decl": {
+                                "bg": {
+                                  "style": "raised"
+                                },
+                                "color": {
+                                  "style": "ink"
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "mix": [
+                                    {
+                                      "style": "raised"
+                                    },
+                                    {
+                                      "style": "ink"
+                                    },
+                                    7
+                                  ]
+                                }
+                              },
+                              "dark": {
+                                "bg": {
+                                  "style": "ink",
+                                  "alpha": 0.14
+                                }
+                              },
+                              "darkHover": {
+                                "bg": {
+                                  "style": "ink",
+                                  "alpha": 0.2
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "billnote",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "small",
+                      "runs": [
+                        {
+                          "text": "Yearly is two months free."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 15
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "plangrid",
+                "kind": "grid",
+                "props": {
+                  "cols": 3,
+                  "tabletCols": 1,
+                  "phoneCols": 1
+                },
+                "style": {
+                  "base": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      },
+                      {
+                        "fr": 1
+                      },
+                      {
+                        "fr": 1
+                      }
+                    ],
+                    "gap": 0,
+                    "border": {
+                      "width": 1,
+                      "color": {
+                        "style": "line"
+                      },
+                      "sides": [
+                        "top"
+                      ]
+                    }
+                  },
+                  "tablet": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      }
+                    ],
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "pfree",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": [
+                          32,
+                          32,
+                          32,
+                          0
+                        ],
+                        "gap": 22
+                      },
+                      "tablet": {
+                        "padding": [
+                          28,
+                          0,
+                          32,
+                          0
+                        ],
+                        "borderTop": {
+                          "width": 1,
+                          "color": {
+                            "style": "line"
+                          }
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "pfreet",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "gap": 6
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "pfreen",
+                            "kind": "text",
+                            "props": {
+                              "level": "h2",
+                              "textStyle": "h3",
+                              "runs": [
+                                {
+                                  "text": "Build"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 22
+                              }
+                            }
+                          },
+                          {
+                            "id": "pfreew",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "small",
+                              "runs": [
+                                {
+                                  "text": "For the first integration"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 15
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "pfreepr",
+                        "kind": "row",
+                        "style": {
+                          "base": {
+                            "gap": 6,
+                            "align": "baseline"
+                          },
+                          "phone": {
+                            "direction": "row"
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "pfreeprm",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "$0"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 44,
+                                "weight": 500,
+                                "letterSpacing": -0.04,
+                                "hidden": true
+                              },
+                              "when": [
+                                {
+                                  "state": "billing",
+                                  "is": "monthly",
+                                  "decl": {
+                                    "hidden": false
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "pfreepry",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "$0"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 44,
+                                "weight": 500,
+                                "letterSpacing": -0.04,
+                                "hidden": true
+                              },
+                              "when": [
+                                {
+                                  "state": "billing",
+                                  "is": "yearly",
+                                  "decl": {
+                                    "hidden": false
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "pfreepru",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "small",
+                              "runs": [
+                                {
+                                  "text": "a month"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "use": "../pieces/secondary.json",
+                        "id": "pfreecta",
+                        "label": "Start free",
+                        "link": {
+                          "page": "/sign-in"
+                        },
+                        "overrides": {
+                          "btn": {
+                            "style": {
+                              "tablet": {
+                                "maxWidth": {
+                                  "n": 320,
+                                  "unit": "px"
+                                }
+                              },
+                              "phone": {
+                                "maxWidth": "none"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "pfreel",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "gap": 10
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "pfreei0",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "gap": 10,
+                                "align": "start"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "pfreek0",
+                                "kind": "icon",
+                                "props": {
+                                  "name": "check"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 16,
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "margin": [
+                                      4,
+                                      0,
+                                      0,
+                                      0
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "pfreex0",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "small",
+                                  "runs": [
+                                    {
+                                      "text": "10,000 events a month"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 15,
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "pfreei1",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "gap": 10,
+                                "align": "start"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "pfreek1",
+                                "kind": "icon",
+                                "props": {
+                                  "name": "check"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 16,
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "margin": [
+                                      4,
+                                      0,
+                                      0,
+                                      0
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "pfreex1",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "small",
+                                  "runs": [
+                                    {
+                                      "text": "3 days of event log"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 15,
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "pfreei2",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "gap": 10,
+                                "align": "start"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "pfreek2",
+                                "kind": "icon",
+                                "props": {
+                                  "name": "check"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 16,
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "margin": [
+                                      4,
+                                      0,
+                                      0,
+                                      0
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "pfreex2",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "small",
+                                  "runs": [
+                                    {
+                                      "text": "2 endpoints for each customer"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 15,
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "pscale",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": 32,
+                        "gap": 22,
+                        "borderLeft": {
+                          "width": 1,
+                          "color": {
+                            "style": "line"
+                          }
+                        }
+                      },
+                      "tablet": {
+                        "padding": [
+                          28,
+                          0,
+                          32,
+                          0
+                        ],
+                        "borderTop": {
+                          "width": 1,
+                          "color": {
+                            "style": "line"
+                          }
+                        },
+                        "borderLeft": {
+                          "width": 0,
+                          "color": {
+                            "style": "line"
+                          }
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "pscalet",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "gap": 6
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "pscalen",
+                            "kind": "text",
+                            "props": {
+                              "level": "h2",
+                              "textStyle": "h3",
+                              "runs": [
+                                {
+                                  "text": "Scale"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 22
+                              }
+                            }
+                          },
+                          {
+                            "id": "pscalew",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "small",
+                              "runs": [
+                                {
+                                  "text": "For a product with paying customers"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 15
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "pscalepr",
+                        "kind": "row",
+                        "style": {
+                          "base": {
+                            "gap": 6,
+                            "align": "baseline"
+                          },
+                          "phone": {
+                            "direction": "row"
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "pscaleprm",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "$90"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 44,
+                                "weight": 500,
+                                "letterSpacing": -0.04,
+                                "hidden": true
+                              },
+                              "when": [
+                                {
+                                  "state": "billing",
+                                  "is": "monthly",
+                                  "decl": {
+                                    "hidden": false
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "pscalepry",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "$75"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 44,
+                                "weight": 500,
+                                "letterSpacing": -0.04,
+                                "hidden": true
+                              },
+                              "when": [
+                                {
+                                  "state": "billing",
+                                  "is": "yearly",
+                                  "decl": {
+                                    "hidden": false
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "pscalepru",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "small",
+                              "runs": [
+                                {
+                                  "text": "a month"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "use": "../pieces/primary.json",
+                        "id": "pscalecta",
+                        "label": "Try Scale for 14 days",
+                        "link": {
+                          "page": "/sign-in"
+                        },
+                        "overrides": {
+                          "btn": {
+                            "style": {
+                              "tablet": {
+                                "maxWidth": {
+                                  "n": 320,
+                                  "unit": "px"
+                                }
+                              },
+                              "phone": {
+                                "maxWidth": "none"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "pscalel",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "gap": 10
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "pscalei0",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "gap": 10,
+                                "align": "start"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "pscalek0",
+                                "kind": "icon",
+                                "props": {
+                                  "name": "check"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 16,
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "margin": [
+                                      4,
+                                      0,
+                                      0,
+                                      0
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "pscalex0",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "small",
+                                  "runs": [
+                                    {
+                                      "text": "500,000 events, then $0.12 per 1,000"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 15,
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "pscalei1",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "gap": 10,
+                                "align": "start"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "pscalek1",
+                                "kind": "icon",
+                                "props": {
+                                  "name": "check"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 16,
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "margin": [
+                                      4,
+                                      0,
+                                      0,
+                                      0
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "pscalex1",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "small",
+                                  "runs": [
+                                    {
+                                      "text": "30 days of event log"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 15,
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "pscalei2",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "gap": 10,
+                                "align": "start"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "pscalek2",
+                                "kind": "icon",
+                                "props": {
+                                  "name": "check"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 16,
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "margin": [
+                                      4,
+                                      0,
+                                      0,
+                                      0
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "pscalex2",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "small",
+                                  "runs": [
+                                    {
+                                      "text": "Unlimited endpoints and replays"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 15,
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "pscalei3",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "gap": 10,
+                                "align": "start"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "pscalek3",
+                                "kind": "icon",
+                                "props": {
+                                  "name": "check"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 16,
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "margin": [
+                                      4,
+                                      0,
+                                      0,
+                                      0
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "pscalex3",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "small",
+                                  "runs": [
+                                    {
+                                      "text": "Alerts by email and chat"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 15,
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "pent",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": 32,
+                        "gap": 22,
+                        "borderLeft": {
+                          "width": 1,
+                          "color": {
+                            "style": "line"
+                          }
+                        }
+                      },
+                      "tablet": {
+                        "padding": [
+                          28,
+                          0,
+                          32,
+                          0
+                        ],
+                        "borderTop": {
+                          "width": 1,
+                          "color": {
+                            "style": "line"
+                          }
+                        },
+                        "borderLeft": {
+                          "width": 0,
+                          "color": {
+                            "style": "line"
+                          }
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "pentt",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "gap": 6
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "pentn",
+                            "kind": "text",
+                            "props": {
+                              "level": "h2",
+                              "textStyle": "h3",
+                              "runs": [
+                                {
+                                  "text": "Contract"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 22
+                              }
+                            }
+                          },
+                          {
+                            "id": "pentw",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "small",
+                              "runs": [
+                                {
+                                  "text": "For high volume or strict rules"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 15
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "pentpr",
+                        "kind": "row",
+                        "style": {
+                          "base": {
+                            "gap": 6,
+                            "align": "baseline"
+                          },
+                          "phone": {
+                            "direction": "row"
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "pentprm",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "From $900"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 44,
+                                "weight": 500,
+                                "letterSpacing": -0.04,
+                                "hidden": true
+                              },
+                              "when": [
+                                {
+                                  "state": "billing",
+                                  "is": "monthly",
+                                  "decl": {
+                                    "hidden": false
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "pentpry",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "From $750"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 44,
+                                "weight": 500,
+                                "letterSpacing": -0.04,
+                                "hidden": true
+                              },
+                              "when": [
+                                {
+                                  "state": "billing",
+                                  "is": "yearly",
+                                  "decl": {
+                                    "hidden": false
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "pentpru",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "small",
+                              "runs": [
+                                {
+                                  "text": "a month"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "opensales",
+                        "kind": "button",
+                        "props": {
+                          "label": "Talk to sales",
+                          "opens": "salesdialog",
+                          "command": "show-modal"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "raised"
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "border": {
+                              "width": 1,
+                              "color": {
+                                "mix": [
+                                  {
+                                    "style": "line"
+                                  },
+                                  {
+                                    "style": "ink"
+                                  },
+                                  14
+                                ]
+                              }
+                            },
+                            "size": 16,
+                            "weight": 500,
+                            "letterSpacing": -0.01,
+                            "minHeight": {
+                              "n": 48,
+                              "unit": "px"
+                            },
+                            "padding": [
+                              11,
+                              20,
+                              11,
+                              20
+                            ],
+                            "radius": 7,
+                            "justify": "center"
+                          },
+                          "tablet": {
+                            "maxWidth": {
+                              "n": 320,
+                              "unit": "px"
+                            }
+                          },
+                          "phone": {
+                            "maxWidth": "none"
+                          },
+                          "hover": {
+                            "bg": {
+                              "style": "sunk"
+                            }
+                          },
+                          "expanded": {
+                            "bg": {
+                              "style": "sunk"
+                            }
+                          },
+                          "dark": {
+                            "bg": {
+                              "style": "ink",
+                              "alpha": 0.05
+                            }
+                          },
+                          "darkHover": {
+                            "bg": {
+                              "style": "ink",
+                              "alpha": 0.12
+                            }
+                          },
+                          "focus": {
+                            "outline": "none",
+                            "shadow": {
+                              "x": 0,
+                              "y": 0,
+                              "blur": 0,
+                              "spread": 3,
+                              "color": {
+                                "style": "signal",
+                                "alpha": 0.55
+                              }
+                            }
+                          },
+                          "darkFocus": {
+                            "shadow": {
+                              "x": 0,
+                              "y": 0,
+                              "blur": 0,
+                              "spread": 3,
+                              "color": {
+                                "style": "signal",
+                                "alpha": 0.8
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "pentl",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "gap": 10
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "penti0",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "gap": 10,
+                                "align": "start"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "pentk0",
+                                "kind": "icon",
+                                "props": {
+                                  "name": "check"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 16,
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "margin": [
+                                      4,
+                                      0,
+                                      0,
+                                      0
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "pentx0",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "small",
+                                  "runs": [
+                                    {
+                                      "text": "Volume price from 10 million events"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 15,
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "penti1",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "gap": 10,
+                                "align": "start"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "pentk1",
+                                "kind": "icon",
+                                "props": {
+                                  "name": "check"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 16,
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "margin": [
+                                      4,
+                                      0,
+                                      0,
+                                      0
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "pentx1",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "small",
+                                  "runs": [
+                                    {
+                                      "text": "One year of event log"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 15,
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "penti2",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "gap": 10,
+                                "align": "start"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "pentk2",
+                                "kind": "icon",
+                                "props": {
+                                  "name": "check"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 16,
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "margin": [
+                                      4,
+                                      0,
+                                      0,
+                                      0
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "pentx2",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "small",
+                                  "runs": [
+                                    {
+                                      "text": "EU or US storage, fixed source addresses"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 15,
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "penti3",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "gap": 10,
+                                "align": "start"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "pentk3",
+                                "kind": "icon",
+                                "props": {
+                                  "name": "check"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 16,
+                                    "color": {
+                                      "style": "ok"
+                                    },
+                                    "margin": [
+                                      4,
+                                      0,
+                                      0,
+                                      0
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "pentx3",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "small",
+                                  "runs": [
+                                    {
+                                      "text": "99.99% uptime with credits"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 15,
+                                    "color": {
+                                      "style": "ink"
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "faq",
+        "kind": "column",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [
+              0,
+              24,
+              128,
+              24
+            ],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [
+              0,
+              16,
+              80,
+              16
+            ]
+          }
+        },
+        "children": [
+          {
+            "id": "faqg",
+            "kind": "grid",
+            "props": {
+              "cols": 2,
+              "tabletCols": 1,
+              "phoneCols": 1
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": {
+                  "n": 1200,
+                  "unit": "px"
+                },
+                "columns": [
+                  {
+                    "fr": 5
+                  },
+                  {
+                    "fr": 7
+                  }
+                ],
+                "gap": 64
+              },
+              "tablet": {
+                "columns": [
+                  {
+                    "fr": 1
+                  }
+                ],
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "faqh",
+                "kind": "text",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h2",
+                  "runs": [
+                    {
+                      "text": "Before you pick"
+                    }
+                  ]
+                },
+                "style": {
+                  "phone": {
+                    "size": 30
+                  }
+                }
+              },
+              {
+                "id": "faql",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "border": {
+                      "width": 1,
+                      "color": {
+                        "style": "line"
+                      },
+                      "sides": [
+                        "bottom"
+                      ]
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "q1",
+                    "kind": "details",
+                    "props": {
+                      "name": "pricingfaq",
+                      "summary": "What counts as an event?",
+                      "marker": "none",
+                      "markerMs": 200,
+                      "summaryIcon": {
+                        "name": "chevron-down",
+                        "size": 18,
+                        "color": {
+                          "style": "muted"
+                        },
+                        "turn": true
+                      },
+                      "open": true
+                    },
+                    "style": {
+                      "base": {
+                        "border": {
+                          "width": 1,
+                          "color": {
+                            "style": "line"
+                          },
+                          "sides": [
+                            "top"
+                          ]
+                        },
+                        "size": 18,
+                        "weight": 500,
+                        "letterSpacing": -0.012,
+                        "transition": {
+                          "what": "all",
+                          "ms": 220,
+                          "ease": "out",
+                          "opening": true
+                        },
+                        "summary": {
+                          "padding": [
+                            20,
+                            4,
+                            20,
+                            4
+                          ],
+                          "gap": 24,
+                          "color": {
+                            "style": "ink"
+                          },
+                          "radius": 6,
+                          "transition": {
+                            "what": "colour",
+                            "ms": 140,
+                            "ease": "out"
+                          }
+                        }
+                      },
+                      "hover": {
+                        "summary": {
+                          "color": {
+                            "style": "brand"
+                          }
+                        }
+                      },
+                      "open": {
+                        "summary": {
+                          "color": {
+                            "style": "ink"
+                          }
+                        }
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": {
+                            "style": "brand"
+                          },
+                          "width": 2,
+                          "offset": 2
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "q1a",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "One call to send. If it goes to three endpoints and one of them needs six attempts, that is still one event."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "padding": [
+                              0,
+                              48,
+                              24,
+                              4
+                            ],
+                            "maxWidth": {
+                              "n": 660,
+                              "unit": "px"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "q2",
+                    "kind": "details",
+                    "props": {
+                      "name": "pricingfaq",
+                      "summary": "What happens when I pass my limit?",
+                      "marker": "none",
+                      "markerMs": 200,
+                      "summaryIcon": {
+                        "name": "chevron-down",
+                        "size": 18,
+                        "color": {
+                          "style": "muted"
+                        },
+                        "turn": true
+                      }
+                    },
+                    "style": {
+                      "base": {
+                        "border": {
+                          "width": 1,
+                          "color": {
+                            "style": "line"
+                          },
+                          "sides": [
+                            "top"
+                          ]
+                        },
+                        "size": 18,
+                        "weight": 500,
+                        "letterSpacing": -0.012,
+                        "transition": {
+                          "what": "all",
+                          "ms": 220,
+                          "ease": "out",
+                          "opening": true
+                        },
+                        "summary": {
+                          "padding": [
+                            20,
+                            4,
+                            20,
+                            4
+                          ],
+                          "gap": 24,
+                          "color": {
+                            "style": "ink"
+                          },
+                          "radius": 6,
+                          "transition": {
+                            "what": "colour",
+                            "ms": 140,
+                            "ease": "out"
+                          }
+                        }
+                      },
+                      "hover": {
+                        "summary": {
+                          "color": {
+                            "style": "brand"
+                          }
+                        }
+                      },
+                      "open": {
+                        "summary": {
+                          "color": {
+                            "style": "ink"
+                          }
+                        }
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": {
+                            "style": "brand"
+                          },
+                          "width": 2,
+                          "offset": 2
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "q2a",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "Nothing stops. On Build we email you and keep delivering for the rest of the month. On Scale the extra events are added to the next invoice."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "padding": [
+                              0,
+                              48,
+                              24,
+                              4
+                            ],
+                            "maxWidth": {
+                              "n": 660,
+                              "unit": "px"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "q3",
+                    "kind": "details",
+                    "props": {
+                      "name": "pricingfaq",
+                      "summary": "Can my customers see their own deliveries?",
+                      "marker": "none",
+                      "markerMs": 200,
+                      "summaryIcon": {
+                        "name": "chevron-down",
+                        "size": 18,
+                        "color": {
+                          "style": "muted"
+                        },
+                        "turn": true
+                      }
+                    },
+                    "style": {
+                      "base": {
+                        "border": {
+                          "width": 1,
+                          "color": {
+                            "style": "line"
+                          },
+                          "sides": [
+                            "top"
+                          ]
+                        },
+                        "size": 18,
+                        "weight": 500,
+                        "letterSpacing": -0.012,
+                        "transition": {
+                          "what": "all",
+                          "ms": 220,
+                          "ease": "out",
+                          "opening": true
+                        },
+                        "summary": {
+                          "padding": [
+                            20,
+                            4,
+                            20,
+                            4
+                          ],
+                          "gap": 24,
+                          "color": {
+                            "style": "ink"
+                          },
+                          "radius": 6,
+                          "transition": {
+                            "what": "colour",
+                            "ms": 140,
+                            "ease": "out"
+                          }
+                        }
+                      },
+                      "hover": {
+                        "summary": {
+                          "color": {
+                            "style": "brand"
+                          }
+                        }
+                      },
+                      "open": {
+                        "summary": {
+                          "color": {
+                            "style": "ink"
+                          }
+                        }
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": {
+                            "style": "brand"
+                          },
+                          "width": 2,
+                          "offset": 2
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "q3a",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "Yes. Embed the endpoint portal with one link: they add addresses, read attempts and replay events without writing to your support team."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "padding": [
+                              0,
+                              48,
+                              24,
+                              4
+                            ],
+                            "maxWidth": {
+                              "n": 660,
+                              "unit": "px"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "q4",
+                    "kind": "details",
+                    "props": {
+                      "name": "pricingfaq",
+                      "summary": "How do I leave?",
+                      "marker": "none",
+                      "markerMs": 200,
+                      "summaryIcon": {
+                        "name": "chevron-down",
+                        "size": 18,
+                        "color": {
+                          "style": "muted"
+                        },
+                        "turn": true
+                      }
+                    },
+                    "style": {
+                      "base": {
+                        "border": {
+                          "width": 1,
+                          "color": {
+                            "style": "line"
+                          },
+                          "sides": [
+                            "top"
+                          ]
+                        },
+                        "size": 18,
+                        "weight": 500,
+                        "letterSpacing": -0.012,
+                        "transition": {
+                          "what": "all",
+                          "ms": 220,
+                          "ease": "out",
+                          "opening": true
+                        },
+                        "summary": {
+                          "padding": [
+                            20,
+                            4,
+                            20,
+                            4
+                          ],
+                          "gap": 24,
+                          "color": {
+                            "style": "ink"
+                          },
+                          "radius": 6,
+                          "transition": {
+                            "what": "colour",
+                            "ms": 140,
+                            "ease": "out"
+                          }
+                        }
+                      },
+                      "hover": {
+                        "summary": {
+                          "color": {
+                            "style": "brand"
+                          }
+                        }
+                      },
+                      "open": {
+                        "summary": {
+                          "color": {
+                            "style": "ink"
+                          }
+                        }
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": {
+                            "style": "brand"
+                          },
+                          "width": 2,
+                          "offset": 2
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "q4a",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "Export endpoints and secrets as JSON at any time. Signatures follow a public format, so your customers do not have to change their code."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "padding": [
+                              0,
+                              48,
+                              24,
+                              4
+                            ],
+                            "maxWidth": {
+                              "n": 660,
+                              "unit": "px"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "salesdialog",
+        "kind": "column",
+        "props": {
+          "layer": "dialog",
+          "closedBy": "any",
+          "labelledBy": "salesh"
+        },
+        "style": {
+          "base": {
+            "width": {
+              "n": 460,
+              "unit": "px"
+            },
+            "maxWidth": {
+              "fillLess": 32
+            },
+            "maxHeight": {
+              "n": 86,
+              "unit": "vh"
+            },
+            "padding": 28,
+            "gap": 18,
+            "radius": 12,
+            "bg": {
+              "style": "raised"
+            },
+            "color": {
+              "style": "ink"
+            },
+            "border": {
+              "width": 1,
+              "color": {
+                "style": "line"
+              }
+            },
+            "backdrop": {
+              "style": "onsignal",
+              "alpha": 0.55
+            },
+            "opacity": 0,
+            "scale": 0.97,
+            "transition": {
+              "what": "all",
+              "ms": 180,
+              "ease": "out",
+              "opening": true
+            }
+          },
+          "open": {
+            "opacity": 1,
+            "scale": 1
+          },
+          "phone": {
+            "padding": 20
+          }
+        },
+        "children": [
+          {
+            "id": "salesdialogtop",
+            "kind": "row",
+            "style": {
+              "base": {
+                "justify": "between",
+                "align": "start",
+                "gap": 12
+              },
+              "phone": {
+                "direction": "row"
+              }
+            },
+            "children": [
+              {
+                "id": "salesh",
+                "kind": "text",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [
+                    {
+                      "text": "Talk to sales"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "size": 22
+                  }
+                }
+              },
+              {
+                "id": "salesdialogx",
+                "kind": "button",
+                "props": {
+                  "iconOnly": true,
+                  "label": "Close",
+                  "icon": "close",
+                  "opens": "salesdialog",
+                  "command": "close"
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "ink",
+                      "alpha": 0
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "iconSize": 18,
+                    "width": {
+                      "n": 44,
+                      "unit": "px"
+                    },
+                    "height": {
+                      "n": 44,
+                      "unit": "px"
+                    },
+                    "padding": 0,
+                    "radius": 6,
+                    "justify": "center",
+                    "align": "center",
+                    "margin": [
+                      -10,
+                      -10,
+                      -10,
+                      0
+                    ]
+                  },
+                  "hover": {
+                    "bg": {
+                      "style": "ink",
+                      "alpha": 0.06
+                    },
+                    "color": {
+                      "style": "ink"
+                    }
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": {
+                        "style": "brand"
+                      },
+                      "width": 2,
+                      "offset": -2
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "salesp",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "textStyle": "small",
+              "runs": [
+                {
+                  "text": "An engineer answers within one working day."
+                }
+              ]
+            },
+            "style": {
+              "base": {
+                "size": 15
+              }
+            }
+          },
+          {
+            "id": "salesform",
+            "kind": "form",
+            "props": {
+              "formId": "sales"
+            },
+            "required": false,
+            "style": {
+              "base": {
+                "gap": 16,
+                "width": "fill"
+              }
+            },
+            "children": [
+              {
+                "id": "salesn",
+                "kind": "field",
+                "props": {
+                  "name": "name",
+                  "label": "Name",
+                  "required": true
+                },
+                "style": {
+                  "base": {
+                    "size": 14,
+                    "weight": 500,
+                    "gap": 7,
+                    "input": {
+                      "bg": {
+                        "style": "raised"
+                      },
+                      "color": {
+                        "style": "ink"
+                      },
+                      "border": {
+                        "mix": [
+                          {
+                            "style": "line"
+                          },
+                          {
+                            "style": "ink"
+                          },
+                          35
+                        ]
+                      },
+                      "radius": 7
+                    }
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": {
+                        "style": "brand"
+                      },
+                      "width": 2,
+                      "offset": 1
+                    }
+                  }
+                }
+              },
+              {
+                "id": "salese",
+                "kind": "field",
+                "props": {
+                  "name": "email",
+                  "input": "email",
+                  "label": "Work email",
+                  "required": true
+                },
+                "style": {
+                  "base": {
+                    "size": 14,
+                    "weight": 500,
+                    "gap": 7,
+                    "input": {
+                      "bg": {
+                        "style": "raised"
+                      },
+                      "color": {
+                        "style": "ink"
+                      },
+                      "border": {
+                        "mix": [
+                          {
+                            "style": "line"
+                          },
+                          {
+                            "style": "ink"
+                          },
+                          35
+                        ]
+                      },
+                      "radius": 7
+                    }
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": {
+                        "style": "brand"
+                      },
+                      "width": 2,
+                      "offset": 1
+                    }
+                  }
+                }
+              },
+              {
+                "id": "salesm",
+                "kind": "field",
+                "props": {
+                  "name": "message",
+                  "label": "Events a month, and anything unusual",
+                  "rows": 4
+                },
+                "style": {
+                  "base": {
+                    "size": 14,
+                    "weight": 500,
+                    "gap": 7,
+                    "input": {
+                      "bg": {
+                        "style": "raised"
+                      },
+                      "color": {
+                        "style": "ink"
+                      },
+                      "border": {
+                        "mix": [
+                          {
+                            "style": "line"
+                          },
+                          {
+                            "style": "ink"
+                          },
+                          35
+                        ]
+                      },
+                      "radius": 7
+                    }
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": {
+                        "style": "brand"
+                      },
+                      "width": 2,
+                      "offset": 1
+                    }
+                  }
+                }
+              },
+              {
+                "id": "salessend",
+                "kind": "button",
+                "props": {
+                  "label": "Send"
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "signal"
+                    },
+                    "color": {
+                      "style": "onsignal"
+                    },
+                    "size": 16,
+                    "weight": 600,
+                    "letterSpacing": -0.01,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      12,
+                      22,
+                      12,
+                      22
+                    ],
+                    "radius": 7,
+                    "justify": "center",
+                    "transition": {
+                      "what": "colour",
+                      "ms": 140,
+                      "ease": "out"
+                    }
+                  },
+                  "hover": {
+                    "bg": {
+                      "mix": [
+                        {
+                          "style": "signal"
+                        },
+                        {
+                          "style": "onsignal"
+                        },
+                        12
+                      ]
+                    }
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": {
+                        "style": "ink"
+                      },
+                      "width": 2,
+                      "offset": 3
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

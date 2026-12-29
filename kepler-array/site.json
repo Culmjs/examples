@@ -1,0 +1,462 @@
+// Kepler Array — Atacama Deep-Sky Interferometer site configuration
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "Kepler Array",
+  "centreMaxWidth": true,
+  "customEffects": [
+    "effects/interferometer_sky.json"
+  ],
+  "look": {
+    "id": "kepler-telemetry",
+    "name": "Kepler Telemetry",
+    "family": "Instrument",
+    "brand": "#0c647d",
+    "ink": "#0b1120",
+    "bg": "#f4f6f9",
+    "accent": "#f59e0b",
+    "darkBg": "#06080d",
+    "darkInk": "#f1f5f9",
+    "darkBrand": "#22d3ee",
+    "headingFont": "up:space-grotesk",
+    "bodyFont": "up:ibm-plex-sans",
+    "labelFont": "up:jetbrains-mono",
+    "corners": 4,
+    "dark": "dark",
+    "headingWeight": 600,
+    "headingTracking": -0.025
+  },
+  "styles": {
+    "colors": [
+      { "id": "ink", "name": "Polar Ink", "value": "#0b1120", "darkValue": "#f1f5f9" },
+      { "id": "ink-soft", "name": "Telemetry Slate", "value": "#334155", "darkValue": "#a8b8ce" },
+      { "id": "ink-mute", "name": "Muted Instrument", "value": "#475569", "darkValue": "#8fa3be" },
+      { "id": "canvas", "name": "Void Canvas", "value": "#f4f6f9", "darkValue": "#06080d" },
+      { "id": "surface", "name": "Instrument Panel", "value": "#ffffff", "darkValue": "#0c111b" },
+      { "id": "surface-raised", "name": "Elevated Console", "value": "#e8eef5", "darkValue": "#121a28" },
+      { "id": "surface-deep", "name": "Correlator Scope", "value": "#0c111b", "darkValue": "#04060a" },
+      { "id": "code-ink", "name": "Phosphor Code Ink", "value": "#e2e8f0", "darkValue": "#e2e8f0" },
+      { "id": "cyan", "name": "Phosphor Cyan", "value": "#0c647d", "darkValue": "#22d3ee" },
+      { "id": "cyan-wash", "name": "Cyan Tint", "value": "#e0f2fe", "darkValue": "#09222c" },
+      { "id": "on-cyan", "name": "On Cyan", "value": "#ffffff", "darkValue": "#06080d" },
+      { "id": "amber", "name": "Telemetry Amber", "value": "#92400e", "darkValue": "#f59e0b" },
+      { "id": "amber-wash", "name": "Amber Tint", "value": "#fef3c7", "darkValue": "#221808" },
+      { "id": "emerald", "name": "Phase Lock Green", "value": "#047857", "darkValue": "#34d399" },
+      { "id": "emerald-wash", "name": "Lock Tint", "value": "#d1fae5", "darkValue": "#07241c" },
+      { "id": "line-hair", "name": "Hairline Rule", "value": "#cbd5e1", "darkValue": "#1e293b" },
+      { "id": "line-cyan", "name": "Cyan Rule", "value": "#0c647d", "darkValue": "#164e63" },
+      { "id": "line-amber", "name": "Amber Rule", "value": "#b45309", "darkValue": "#78350f" },
+      { "id": "hero-void", "name": "Zenith Scope Void", "value": "#07101c", "darkValue": "#06080d" },
+      { "id": "hero-panel", "name": "Scope Readout", "value": "#0d1726", "darkValue": "#0b111d" },
+      { "id": "hero-ink", "name": "Scope Polar Ink", "value": "#f1f5f9", "darkValue": "#f1f5f9" },
+      { "id": "hero-soft", "name": "Scope Secondary", "value": "#cbd5e1", "darkValue": "#cbd5e1" },
+      { "id": "hero-cyan", "name": "Scope Cyan", "value": "#22d3ee", "darkValue": "#22d3ee" },
+      { "id": "hero-amber", "name": "Scope Amber", "value": "#f59e0b", "darkValue": "#f59e0b" },
+      { "id": "hero-on-cyan", "name": "Scope On Cyan", "value": "#06080d", "darkValue": "#06080d" },
+      { "id": "hero-line", "name": "Scope Hairline", "value": "#1e3a5f", "darkValue": "#1e293b" }
+    ],
+    "text": [
+      {
+        "id": "eyebrow",
+        "name": "Telemetry Eyebrow",
+        "decl": {
+          "font": "up:jetbrains-mono",
+          "size": 12,
+          "color": { "style": "cyan" },
+          "weight": 600,
+          "upper": true,
+          "letterSpacing": 0.12,
+          "lineHeight": 1.3
+        }
+      },
+      {
+        "id": "mono",
+        "name": "Instrument Mono",
+        "decl": {
+          "font": "up:jetbrains-mono",
+          "size": 13,
+          "color": { "style": "ink-soft" },
+          "weight": 500,
+          "lineHeight": 1.5
+        }
+      },
+      {
+        "id": "body",
+        "name": "Body",
+        "decl": {
+          "font": "up:ibm-plex-sans",
+          "size": 16,
+          "color": { "style": "ink-soft" },
+          "weight": 400,
+          "lineHeight": 1.62
+        }
+      },
+      {
+        "id": "lead",
+        "name": "Lead",
+        "decl": {
+          "font": "up:ibm-plex-sans",
+          "size": 19,
+          "color": { "style": "ink-soft" },
+          "weight": 400,
+          "lineHeight": 1.55
+        }
+      },
+      {
+        "id": "h3",
+        "name": "H3",
+        "decl": {
+          "font": "up:space-grotesk",
+          "size": 22,
+          "color": { "style": "ink" },
+          "weight": 600,
+          "lineHeight": 1.25
+        }
+      },
+      {
+        "id": "h2",
+        "name": "H2",
+        "decl": {
+          "font": "up:space-grotesk",
+          "size": 34,
+          "color": { "style": "ink" },
+          "weight": 600,
+          "lineHeight": 1.15,
+          "letterSpacing": -0.02
+        }
+      },
+      {
+        "id": "h1",
+        "name": "H1",
+        "decl": {
+          "font": "up:space-grotesk",
+          "size": 54,
+          "color": { "style": "ink" },
+          "weight": 700,
+          "lineHeight": 1.05,
+          "letterSpacing": -0.03
+        }
+      }
+    ],
+    "space": {
+      "xs": 4,
+      "s": 8,
+      "m": 16,
+      "l": 24,
+      "xl": 40,
+      "2xl": 64
+    },
+    "shadows": [
+      {
+        "id": "panel",
+        "name": "Panel",
+        "value": "soft"
+      }
+    ],
+    "textRange": {
+      "min": 11,
+      "max": 96,
+      "displayMax": 240
+    }
+  },
+  "fonts": [
+    "up:space-grotesk",
+    "up:ibm-plex-sans",
+    "up:jetbrains-mono"
+  ],
+  "languages": [
+    {
+      "code": "en"
+    }
+  ],
+  "pages": [
+    "home.json",
+    "signals.json",
+    "logs.json",
+    "propose.json"
+  ],
+  "header": {
+    "id": "header",
+    "kind": "column",
+    "name": "Header",
+    "style": {
+      "base": {
+        "height": { "n": 64, "unit": "px" },
+        "padding": [0, 24, 0, 24],
+        "justify": "center",
+        "align": "center",
+        "bg": { "style": "canvas" },
+        "border": {
+          "width": 1,
+          "color": { "style": "line-hair" },
+          "sides": ["bottom"]
+        }
+      },
+      "phone": {
+        "height": "fit",
+        "padding": [12, 16, 12, 16]
+      }
+    },
+    "children": [
+      {
+        "id": "hrow",
+        "kind": "row",
+        "name": "Header Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "align": "center",
+            "justify": "between",
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "brandwrap",
+            "kind": "row",
+            "name": "Brand Lockup",
+            "style": {
+              "base": {
+                "align": "center",
+                "gap": 10
+              }
+            },
+            "children": [
+              {
+                "id": "brandmark",
+                "kind": "shape",
+                "name": "Array Reticle",
+                "props": {
+                  "geometry": { "type": "scene", "view": [28, 28] },
+                  "marks": [
+                    { "circle": [14, 14, 12], "fill": "none", "stroke": { "color": { "style": "line-cyan" }, "width": 1.4 } },
+                    { "circle": [14, 14, 7], "fill": "none", "stroke": { "color": { "style": "cyan" }, "width": 1.4, "dash": [3, 2] } },
+                    { "line": [14, 14, 21, 7], "stroke": { "color": { "style": "amber" }, "width": 1.6 } },
+                    { "circle": [14, 14, 2.2], "fill": { "style": "cyan" } },
+                    { "circle": [21, 7, 2], "fill": { "style": "amber" } }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "width": { "n": 28, "unit": "px" },
+                    "height": { "n": 28, "unit": "px" }
+                  }
+                }
+              },
+              {
+                "id": "brandlink",
+                "kind": "button",
+                "name": "Site Name",
+                "props": {
+                  "label": "KEPLER ARRAY",
+                  "link": { "page": "/" }
+                },
+                "style": {
+                  "base": {
+                    "font": "up:space-grotesk",
+                    "size": 15,
+                    "weight": 700,
+                    "letterSpacing": 0.12,
+                    "color": { "style": "ink" },
+                    "padding": [8, 2, 8, 2],
+                    "nowrap": true
+                  },
+                  "phone": {
+                    "minHeight": { "n": 44, "unit": "px" }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "hright",
+            "kind": "row",
+            "name": "Nav Controls",
+            "style": {
+              "base": {
+                "align": "center",
+                "gap": 20
+              },
+              "phone": {
+                "gap": 10
+              }
+            },
+            "children": [
+              {
+                "id": "hnav",
+                "kind": "menu",
+                "name": "Primary Menu",
+                "props": {
+                  "which": "menu",
+                  "foldOn": "phone",
+                  "toggle": "outline",
+                  "links": "inherit",
+                  "currentMark": "dot"
+                },
+                "style": {
+                  "base": {
+                    "gap": 24,
+                    "font": "up:jetbrains-mono",
+                    "size": 13,
+                    "weight": 500,
+                    "color": { "style": "ink-soft" }
+                  },
+                  "current": {
+                    "color": { "style": "cyan" },
+                    "weight": 700
+                  }
+                }
+              },
+              {
+                "id": "schemetog",
+                "kind": "button",
+                "name": "Scheme Toggle",
+                "props": {
+                  "label": "Scheme",
+                  "icon": "sun"
+                },
+                "on": [
+                  {
+                    "on": "click",
+                    "do": { "scheme": "toggle" }
+                  }
+                ],
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "color": { "style": "ink" },
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line-hair" } },
+                    "radius": 4,
+                    "padding": [7, 12, 7, 12],
+                    "cursor": "pointer",
+                    "nowrap": true
+                  },
+                  "phone": {
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "padding": [10, 12, 10, 12]
+                  },
+                  "hover": {
+                    "border": { "width": 1, "color": { "style": "cyan" } },
+                    "color": { "style": "cyan" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer",
+    "kind": "column",
+    "name": "Footer",
+    "style": {
+      "base": {
+        "padding": [32, 24, 32, 24],
+        "align": "center",
+        "bg": { "style": "canvas" },
+        "border": {
+          "width": 1,
+          "color": { "style": "line-hair" },
+          "sides": ["top"]
+        }
+      }
+    },
+    "children": [
+      {
+        "id": "frow",
+        "kind": "row",
+        "name": "Footer Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "align": "center",
+            "justify": "between",
+            "wrap": true,
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "fleft",
+            "kind": "column",
+            "name": "Station Credits",
+            "style": {
+              "base": {
+                "gap": 4
+              }
+            },
+            "children": [
+              {
+                "id": "fbrand",
+                "kind": "text",
+                "name": "Observatory Name",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    { "text": "KEPLER ARRAY — ATACAMA DEEP-SKY INTERFEROMETER (IAU STATION X94)" }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "letterSpacing": 0.06,
+                    "color": { "style": "ink" }
+                  }
+                }
+              },
+              {
+                "id": "fcoords",
+                "kind": "text",
+                "name": "Coordinates",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    { "text": "Chajnantor Plateau, 5,058 m · 23°01'S 67°45'W · Open FITS & LLMs Telemetry Archive (CC-BY-4.0)" }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:ibm-plex-sans",
+                    "size": 13,
+                    "color": { "style": "ink-mute" }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "fnav",
+            "kind": "menu",
+            "name": "Footer Menu",
+            "props": {
+              "which": "footer",
+              "links": "inherit"
+            },
+            "style": {
+              "base": {
+                "gap": 20,
+                "font": "up:jetbrains-mono",
+                "size": 12,
+                "weight": 500,
+                "color": { "style": "ink-soft" }
+              },
+              "current": {
+                "color": { "style": "cyan" },
+                "weight": 700
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

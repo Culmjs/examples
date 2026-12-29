@@ -1,0 +1,39 @@
+// The end of every article: the six newest stories, from data/articles.json.
+{
+  "id": "latest",
+  "name": "Latest stories",
+  "settings": [],
+  "root": {
+    "id": "latest",
+    "kind": "column",
+    "props": { "as": "section" },
+    "style": { "base": {"padding": [36, 40, 88, 40], "gap": 28, "borderTop": {"width": 1, "color": {"style": "ink"}}}, "phone": {"padding": [28, 20, 56, 20]} },
+    "children": [
+      { "id": "lath", "kind": "text", "props": {"level": "h2", "textStyle": "h2", "runs": [{"text": "Also on the shore"}]} },
+      {
+        "id": "latl",
+        "kind": "list",
+        "style": { "base": {"direction": "row", "wrap": true, "gap": 32}, "phone": {"direction": "column", "gap": 18} },
+        "repeat": { "source": "articles", "sort": {"field": "date", "dir": "desc"}, "max": 6 },
+        "children": [
+          {
+            "id": "lati",
+            "kind": "box",
+            "style": { "base": {"width": {"n": 31, "unit": "%"}}, "tablet": {"width": {"n": 47, "unit": "%"}}, "phone": {"width": {"n": 100, "unit": "%"}} },
+            "children": [
+              {
+                "use": "brief.json",
+                "id": "latc",
+                "bind": {
+                  "section": { "from": "item", "field": "section" },
+                  "title": { "from": "item", "field": "title" },
+                  "link": { "from": "item", "field": "href" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

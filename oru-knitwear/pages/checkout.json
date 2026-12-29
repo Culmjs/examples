@@ -1,0 +1,439 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "checkout",
+  "title": "Check out",
+  "slug": "/checkout",
+  "icon": "",
+  "on": true,
+  "inMenu": true,
+  "inFooter": false,
+  "root": {
+    "id": "n7",
+    "kind": "column",
+    "name": "Page",
+    "slot": {},
+    "children": [
+      {
+        "id": "ckroot",
+        "kind": "grid",
+        "style": {
+          "base": {
+            "columns": [
+              {
+                "fr": 6
+              },
+              {
+                "fr": 5
+              }
+            ],
+            "gap": 0,
+            "width": "fill"
+          },
+          "phone": {
+            "columns": [
+              {
+                "fr": 1
+              }
+            ]
+          }
+        },
+        "slot": {
+          "grow": 0,
+          "align": "stretch"
+        },
+        "name": "Grid",
+        "children": [
+          {
+            "id": "cka",
+            "kind": "column",
+            "style": {
+              "base": {
+                "gap": 32,
+                "padding": [
+                  56,
+                  72,
+                  110,
+                  40
+                ]
+              },
+              "phone": {
+                "gap": 24,
+                "padding": [
+                  32,
+                  20,
+                  48,
+                  20
+                ]
+              }
+            },
+            "slot": {
+              "cols": 1,
+              "rows": 1
+            },
+            "name": "Stack",
+            "children": [
+              {
+                "id": "ckh",
+                "kind": "text",
+                "props": {
+                  "level": "h1",
+                  "runs": [
+                    {
+                      "text": "Where should it go?"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "balance": true,
+                    "font": "up:afacad",
+                    "letterSpacing": -0.02,
+                    "lineHeight": 0.98,
+                    "size": 64,
+                    "weight": 500
+                  },
+                  "phone": {
+                    "size": 44
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Text"
+              },
+              {
+                "id": "ckp",
+                "kind": "text",
+                "props": {
+                  "runs": [
+                    {
+                      "text": "This shop is a demonstration. There is no payment step, and what you type stays in this page."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "size": 19
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Text"
+              },
+              {
+                "id": "ckf",
+                "kind": "form",
+                "on": [
+                  {
+                    "do": {
+                      "goTo": {
+                        "page": "/thanks"
+                      }
+                    },
+                    "on": "submit"
+                  }
+                ],
+                "style": {
+                  "base": {
+                    "gap": 20,
+                    "width": "fill"
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Form",
+                "children": [
+                  {
+                    "id": "ckn",
+                    "kind": "field",
+                    "props": {
+                      "label": "Full name",
+                      "name": "name",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {},
+                    "name": "Field"
+                  },
+                  {
+                    "id": "cke",
+                    "kind": "field",
+                    "props": {
+                      "input": "email",
+                      "label": "Email",
+                      "name": "email",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {},
+                    "name": "Field"
+                  },
+                  {
+                    "id": "ckad",
+                    "kind": "field",
+                    "props": {
+                      "label": "Address",
+                      "post": "address",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {},
+                    "name": "Field"
+                  },
+                  {
+                    "id": "ckrow",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "gap": 16,
+                        "width": "fill"
+                      },
+                      "phone": {
+                        "direction": "row"
+                      }
+                    },
+                    "slot": {},
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "ckt",
+                        "kind": "field",
+                        "props": {
+                          "label": "Town",
+                          "post": "town",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill"
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Field"
+                      },
+                      {
+                        "id": "ckz",
+                        "kind": "field",
+                        "props": {
+                          "label": "Postcode",
+                          "post": "postcode",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill"
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Field"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ckc",
+                    "kind": "field",
+                    "props": {
+                      "input": "radio",
+                      "label": "Post it by",
+                      "options": [
+                        {
+                          "label": "Tuesday, tracked, free",
+                          "value": "tue"
+                        },
+                        {
+                          "label": "Friday, tracked, free",
+                          "value": "fri"
+                        }
+                      ],
+                      "post": "posting",
+                      "value": "tue"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {},
+                    "name": "Field"
+                  },
+                  {
+                    "id": "ckg",
+                    "kind": "field",
+                    "props": {
+                      "input": "checkbox",
+                      "label": "Wrap it, it is a present",
+                      "post": "gift"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {},
+                    "name": "Field"
+                  },
+                  {
+                    "id": "ckm",
+                    "kind": "field",
+                    "props": {
+                      "label": "Anything we should know",
+                      "name": "message",
+                      "rows": 3
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {},
+                    "name": "Field"
+                  },
+                  {
+                    "id": "cks",
+                    "kind": "button",
+                    "props": {
+                      "label": "Place the pretend order",
+                      "type": "submit"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "ink",
+                        "color": "bg",
+                        "justify": "center",
+                        "padding": [
+                          16,
+                          24,
+                          16,
+                          24
+                        ],
+                        "size": 18
+                      }
+                    },
+                    "slot": {},
+                    "name": "Button"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ckb",
+            "kind": "column",
+            "style": {
+              "base": {
+                "bg": {
+                  "style": "fog"
+                },
+                "gap": 24,
+                "padding": [
+                  64,
+                  40,
+                  64,
+                  40
+                ]
+              },
+              "phone": {
+                "order": -1,
+                "padding": [
+                  32,
+                  20,
+                  40,
+                  20
+                ]
+              }
+            },
+            "slot": {
+              "cols": 1,
+              "rows": 1
+            },
+            "name": "Stack",
+            "children": [
+              {
+                "id": "ckbh",
+                "kind": "text",
+                "props": {
+                  "level": "h2",
+                  "runs": [
+                    {
+                      "text": "In the bag"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:afacad",
+                    "size": 28,
+                    "weight": 500
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Text"
+              },
+              {
+                "id": "cki",
+                "kind": "island",
+                "props": {
+                  "island": "bag",
+                  "settings": {
+                    "view": "summary"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "width": "fill"
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Island",
+                "children": [
+                  {
+                    "id": "ckin",
+                    "kind": "text",
+                    "props": {
+                      "runs": [
+                        {
+                          "text": "The bag needs JavaScript."
+                        }
+                      ]
+                    },
+                    "slot": {},
+                    "name": "Text"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,300 @@
+// One bus in the vehicles table, with its own actions menu.
+{
+ "$schema": "../culm.schema.json",
+ "id": "busrow",
+ "name": "Bus row",
+ "settings": [
+  {"key": "bus", "label": "Bus number", "type": "text", "part": "see", "field": "label", "default": "100"},
+  {"key": "model", "label": "Model", "type": "text", "part": "mod", "field": "text", "default": "Volta 12"},
+  {"key": "depot", "label": "Depot", "type": "text", "part": "dep", "field": "text", "default": "Northgate"},
+  {"key": "route", "label": "Route", "type": "text", "part": "rou", "field": "text", "default": "7 Riverside"},
+  {"key": "soc", "label": "Charge", "type": "text", "part": "socn", "field": "text", "default": "80%"},
+  {"key": "range", "label": "Range", "type": "text", "part": "rng", "field": "text", "default": "240 km"},
+  {"key": "out", "label": "Next out", "type": "text", "part": "out", "field": "text", "default": "14:00"},
+  {"key": "status", "label": "Status", "type": "choice", "options": ["road", "charge", "shop", "issue"], "default": "road"}
+ ],
+ "variants": [
+  {
+   "when": {"status": "charge"},
+   "patch": {"sta": {"props": {"runs": [{"text": "Charging"}]}, "style": {"base": {"color": {"style": "ink"}, "bg": {"style": "amber", "alpha": 0.3}}}}}
+  },
+  {
+   "when": {"status": "shop"},
+   "patch": {"sta": {"props": {"runs": [{"text": "Workshop"}]}, "style": {"base": {"color": {"style": "muted"}, "bg": {"style": "muted", "alpha": 0.12}}}}}
+  },
+  {
+   "when": {"status": "issue"},
+   "patch": {
+    "sta": {"props": {"runs": [{"text": "Fault"}]}, "style": {"base": {"color": {"style": "crit"}, "bg": {"style": "crit", "alpha": 0.12}}}},
+    "socf": {"style": {"base": {"bg": {"style": "crit"}}}}
+   }
+  }
+ ],
+ "root": {
+  "id": "tr",
+  "kind": "table-row",
+  "style": {"base": {"borderTop": {"width": 1, "color": {"style": "line"}}}, "hover": {"bg": {"style": "sunk", "alpha": 0.55}}},
+  "children": [
+   {
+    "id": "c1",
+    "kind": "table-cell",
+    "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start", "width": {"n": 118, "unit": "px"}}},
+    "children": [
+     {
+      "id": "see",
+      "kind": "button",
+      "props": {"label": "100"},
+      "style": {
+       "base": {
+        "height": {"n": 24, "unit": "px"},
+        "padding": [0, 6, 0, 6],
+        "radius": 4,
+        "size": 14,
+        "weight": 600,
+        "gap": 7,
+        "nowrap": true,
+        "justify": "center",
+        "transition": {"what": "colour", "ms": 120, "ease": "out"},
+        "color": {"style": "ink"},
+        "margin": [0, -6, 0, -6]
+       },
+       "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+       "hover": {"bg": {"style": "sunk"}},
+       "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+      }
+     },
+     {
+      "id": "mod",
+      "kind": "text",
+      "props": {"level": "p", "runs": [{"text": "Volta 12"}], "textStyle": "small"},
+      "style": {"base": {"nowrap": true}, "phone": {"hidden": true}}
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "kind": "table-cell",
+    "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}},
+    "children": [
+     {
+      "id": "sta",
+      "kind": "text",
+      "props": {"level": "span", "runs": [{"text": "On the road"}]},
+      "style": {
+       "base": {
+        "font": "up:barlow",
+        "size": 12.5,
+        "weight": 600,
+        "color": {"style": "ok"},
+        "bg": {"style": "ok", "alpha": 0.12},
+        "padding": [2, 8, 2, 8],
+        "radius": 99,
+        "nowrap": true,
+        "lineHeight": 1.35
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "kind": "table-cell",
+    "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}},
+    "children": [
+     {
+      "id": "soc",
+      "kind": "row",
+      "style": {"base": {"align": "center", "gap": 8}, "phone": {"direction": "row"}},
+      "children": [
+       {
+        "id": "soct",
+        "kind": "box",
+        "style": {
+         "base": {"width": {"n": 72, "unit": "px"}, "height": {"n": 8, "unit": "px"}, "radius": 2, "bg": {"style": "sunk"}, "overflow": "clip"},
+         "phone": {"width": {"n": 44, "unit": "px"}}
+        },
+        "children": [
+         {
+          "id": "socf",
+          "kind": "box",
+          "style": {"base": {"width": {"n": 80, "unit": "%"}, "height": {"n": 8, "unit": "px"}, "bg": {"style": "charge"}}}
+         }
+        ]
+       },
+       {
+        "id": "socn",
+        "kind": "text",
+        "props": {"level": "p", "runs": [{"text": "80%"}], "textStyle": "num"},
+        "style": {"base": {"width": {"n": 36, "unit": "px"}}}
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c4",
+    "kind": "table-cell",
+    "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"hidden": true}},
+    "children": [{"id": "dep", "kind": "text", "props": {"level": "p", "runs": [{"text": "Northgate"}], "textStyle": "body"}}]
+   },
+   {
+    "id": "c5",
+    "kind": "table-cell",
+    "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"hidden": true}},
+    "children": [
+     {
+      "id": "rou",
+      "kind": "text",
+      "props": {"level": "p", "runs": [{"text": "7 Riverside"}], "textStyle": "body"},
+      "style": {"base": {"nowrap": true}}
+     }
+    ]
+   },
+   {
+    "id": "c6",
+    "kind": "table-cell",
+    "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "end"}, "phone": {"hidden": true}},
+    "children": [{"id": "rng", "kind": "text", "props": {"level": "p", "runs": [{"text": "240 km"}], "textStyle": "num"}, "style": {"base": {"nowrap": true}}}]
+   },
+   {
+    "id": "c7",
+    "kind": "table-cell",
+    "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "end"}, "phone": {"hidden": true}},
+    "children": [{"id": "out", "kind": "text", "props": {"level": "p", "runs": [{"text": "14:00"}], "textStyle": "num"}, "style": {"base": {"nowrap": true}}}]
+   },
+   {
+    "id": "c8",
+    "kind": "table-cell",
+    "style": {"base": {"padding": [0, 8, 0, 0], "height": {"n": 44, "unit": "px"}, "textAlign": "end"}},
+    "children": [
+     {
+      "id": "act",
+      "kind": "row",
+      "style": {"base": {"align": "center", "gap": 4, "justify": "end"}, "phone": {"direction": "row"}},
+      "children": [
+       {
+        "id": "more",
+        "kind": "button",
+        "props": {"label": "Actions", "icon": "lucide:ellipsis", "iconOnly": true, "opens": "menu", "command": "toggle-popover"},
+        "style": {
+         "base": {
+          "height": {"n": 28, "unit": "px"},
+          "padding": 0,
+          "radius": 6,
+          "size": 13.5,
+          "weight": 600,
+          "gap": 7,
+          "iconSize": 15,
+          "nowrap": true,
+          "justify": "center",
+          "transition": {"what": "colour", "ms": 120, "ease": "out"},
+          "color": {"style": "ink"},
+          "width": {"n": 28, "unit": "px"}
+         },
+         "phone": {"width": {"n": 44, "unit": "px"}, "height": {"n": 44, "unit": "px"}},
+         "hover": {"bg": {"style": "sunk"}},
+         "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+        }
+       }
+      ]
+     },
+     {
+      "id": "menu",
+      "kind": "column",
+      "props": {"layer": "popover-auto", "keys": "arrows"},
+      "style": {
+       "base": {
+        "padding": 4,
+        "gap": 1,
+        "bg": {"style": "panel"},
+        "radius": 8,
+        "border": {"width": 1, "color": {"style": "line"}},
+        "shadow": {"style": "pop"},
+        "opacity": 0,
+        "scale": 0.97,
+        "transition": {"what": "all", "ms": 120, "ease": "out", "opening": true},
+        "width": {"n": 196, "unit": "px"},
+        "anchor": {"side": "bottom", "align": "end", "gap": 4}
+       },
+       "open": {"opacity": 1, "scale": 1}
+      },
+      "children": [
+       {
+        "id": "msee",
+        "kind": "button",
+        "props": {"label": "Open details", "icon": "eye"},
+        "style": {
+         "base": {
+          "height": {"n": 30, "unit": "px"},
+          "padding": [0, 8, 0, 8],
+          "radius": 4,
+          "size": 13.5,
+          "weight": 500,
+          "gap": 7,
+          "iconSize": 15,
+          "nowrap": true,
+          "justify": "start",
+          "transition": {"what": "colour", "ms": 120, "ease": "out"},
+          "color": {"style": "ink"},
+          "width": "fill"
+         },
+         "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+         "hover": {"bg": {"style": "sunk"}},
+         "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+        }
+       },
+       {
+        "id": "mcopy",
+        "kind": "button",
+        "props": {"label": "Copy bus number", "icon": "copy"},
+        "style": {
+         "base": {
+          "height": {"n": 30, "unit": "px"},
+          "padding": [0, 8, 0, 8],
+          "radius": 4,
+          "size": 13.5,
+          "weight": 500,
+          "gap": 7,
+          "iconSize": 15,
+          "nowrap": true,
+          "justify": "start",
+          "transition": {"what": "colour", "ms": 120, "ease": "out"},
+          "color": {"style": "ink"},
+          "width": "fill"
+         },
+         "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+         "hover": {"bg": {"style": "sunk"}},
+         "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+        }
+       },
+       {
+        "id": "mzap",
+        "kind": "button",
+        "props": {"label": "Send to charge", "icon": "lucide:zap"},
+        "style": {
+         "base": {
+          "height": {"n": 30, "unit": "px"},
+          "padding": [0, 8, 0, 8],
+          "radius": 4,
+          "size": 13.5,
+          "weight": 500,
+          "gap": 7,
+          "iconSize": 15,
+          "nowrap": true,
+          "justify": "start",
+          "transition": {"what": "colour", "ms": 120, "ease": "out"},
+          "color": {"style": "ink"},
+          "width": "fill"
+         },
+         "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+         "hover": {"bg": {"style": "sunk"}},
+         "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

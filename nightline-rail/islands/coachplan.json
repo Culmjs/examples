@@ -1,0 +1,12 @@
+{
+  "$schema": "../culm.schema.json",
+  "budget": 5000,
+  "size": { "h": 200 },
+  "load": "now",
+  "sources": ["berths", "berth"],
+  "acts": [
+    { "name": "read_coach_plan", "description": "Read which of the 24 berths in coach 7 are free, taken or yours. Odd numbers are lower berths, even numbers are upper.", "class": "read" },
+    { "name": "pick_berth", "description": "Reserve one free berth in coach 7 for this trip. Optional: without it you get any free berth.", "class": "send",
+      "input": [{ "key": "berth", "label": "Berth number, 1 to 24", "type": "number", "min": 1, "max": 24 }] }
+  ]
+}

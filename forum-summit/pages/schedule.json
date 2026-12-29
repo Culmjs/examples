@@ -1,0 +1,546 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "schedule",
+  "title": "Technical Program & Track Schedule",
+  "navLabel": "Schedule",
+  "slug": "/schedule",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "schedroot",
+    "kind": "column",
+    "name": "Schedule Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "padding": [44, 24, 64, 24],
+        "gap": 28
+      },
+      "phone": {
+        "padding": [28, 16, 48, 16],
+        "gap": 22
+      }
+    },
+    "children": [
+      {
+        "id": "schedhead",
+        "kind": "column",
+        "name": "Schedule Header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 10,
+            "padding": [0, 0, 20, 0],
+            "borderBottom": { "width": 1, "color": "line" }
+          }
+        },
+        "children": [
+          {
+            "id": "schedeye",
+            "kind": "text",
+            "name": "Schedule Eyebrow",
+            "props": {
+              "level": "p",
+              "textStyle": "eyebrow",
+              "runs": [{ "text": "MAY 19–21, 2027 · 14 PEER-REVIEWED SESSIONS · BEURS VAN BERLAGE" }]
+            }
+          },
+          {
+            "id": "schedh1",
+            "kind": "text",
+            "name": "Schedule Heading",
+            "required": true,
+            "props": {
+              "level": "h1",
+              "textStyle": "h1",
+              "runs": [{ "text": "Technical Program & Track Schedule" }]
+            },
+            "style": {
+              "base": { "balance": true },
+              "phone": { "size": 36 }
+            }
+          },
+          {
+            "id": "schedlead",
+            "kind": "text",
+            "name": "Schedule Lead",
+            "props": {
+              "level": "p",
+              "textStyle": "lead",
+              "runs": [
+                {
+                  "text": "Filter talks by systems track, step through 4-talk schedule windows, or load additional sessions. Every control is exposed as a WebMCP page tool."
+                }
+              ]
+            },
+            "style": {
+              "base": { "maxWidth": { "n": 760, "unit": "px" } }
+            }
+          }
+        ]
+      },
+      {
+        "id": "ctrlbar",
+        "kind": "row",
+        "name": "Track Filters and Window Turn Controls",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "justify": "between",
+            "align": "center",
+            "wrap": true,
+            "gap": 14
+          }
+        },
+        "children": [
+          {
+            "id": "filterrow",
+            "kind": "row",
+            "name": "Track Filter Buttons",
+            "style": {
+              "base": {
+                "gap": 8,
+                "wrap": true,
+                "align": "center"
+              }
+            },
+            "children": [
+              {
+                "id": "falltalks",
+                "kind": "button",
+                "name": "All 14 Talks",
+                "props": { "label": "All 14 Talks" },
+                "on": [{ "on": "click", "do": { "filter": "talklist" } }],
+                "tool": {
+                  "name": "filterAllTalks",
+                  "description": "Clear any active track filter and show all 14 Systems Summit '27 talks."
+                },
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [10, 14, 10, 14],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 13,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  },
+                  "current": {
+                    "bg": "brand",
+                    "color": "bg",
+                    "border": { "width": 1, "color": "brand" }
+                  }
+                }
+              },
+              {
+                "id": "fconsensus",
+                "kind": "button",
+                "name": "Consensus Track",
+                "props": { "label": "Consensus (4)", "tag": "consensus" },
+                "on": [{ "on": "click", "do": { "filter": "talklist" } }],
+                "tool": {
+                  "name": "filterConsensusTrack",
+                  "description": "Filter the Summit schedule to the 4 Consensus & Formal Methods talks."
+                },
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [10, 14, 10, 14],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 13,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  },
+                  "current": {
+                    "bg": "brand",
+                    "color": "bg",
+                    "border": { "width": 1, "color": "brand" }
+                  }
+                }
+              },
+              {
+                "id": "fcompilers",
+                "kind": "button",
+                "name": "Compilers Track",
+                "props": { "label": "Compilers (4)", "tag": "compilers" },
+                "on": [{ "on": "click", "do": { "filter": "talklist" } }],
+                "tool": {
+                  "name": "filterCompilersTrack",
+                  "description": "Filter the Summit schedule to the 4 Optimizing Compilers talks."
+                },
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [10, 14, 10, 14],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 13,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  },
+                  "current": {
+                    "bg": "brand",
+                    "color": "bg",
+                    "border": { "width": 1, "color": "brand" }
+                  }
+                }
+              },
+              {
+                "id": "fstorage",
+                "kind": "button",
+                "name": "Storage Track",
+                "props": { "label": "Storage (3)", "tag": "storage" },
+                "on": [{ "on": "click", "do": { "filter": "talklist" } }],
+                "tool": {
+                  "name": "filterStorageTrack",
+                  "description": "Filter the Summit schedule to the 3 Storage Engines talks."
+                },
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [10, 14, 10, 14],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 13,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  },
+                  "current": {
+                    "bg": "brand",
+                    "color": "bg",
+                    "border": { "width": 1, "color": "brand" }
+                  }
+                }
+              },
+              {
+                "id": "fruntime",
+                "kind": "button",
+                "name": "Runtime Track",
+                "props": { "label": "Runtime (3)", "tag": "runtime" },
+                "on": [{ "on": "click", "do": { "filter": "talklist" } }],
+                "tool": {
+                  "name": "filterRuntimeTrack",
+                  "description": "Filter the Summit schedule to the 3 Kernels & Runtimes talks."
+                },
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [10, 14, 10, 14],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 13,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  },
+                  "current": {
+                    "bg": "brand",
+                    "color": "bg",
+                    "border": { "width": 1, "color": "brand" }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "turnrow",
+            "kind": "row",
+            "name": "Schedule Window Turn Controls",
+            "style": {
+              "base": {
+                "gap": 8,
+                "align": "center"
+              }
+            },
+            "children": [
+              {
+                "id": "prevwin",
+                "kind": "button",
+                "name": "Previous Schedule Window",
+                "props": { "label": "Prev Window" },
+                "on": [{ "on": "click", "do": { "turn": "talklist", "by": -1 } }],
+                "tool": {
+                  "name": "prevScheduleWindow",
+                  "description": "Rotate the visible 4-talk schedule window backward by one session."
+                },
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "bg": "bg",
+                    "color": "ink",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [10, 14, 10, 14],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 13,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  }
+                }
+              },
+              {
+                "id": "nextwin",
+                "kind": "button",
+                "name": "Next Schedule Window",
+                "props": { "label": "Next Window" },
+                "on": [{ "on": "click", "do": { "turn": "talklist", "by": 1 } }],
+                "tool": {
+                  "name": "nextScheduleWindow",
+                  "description": "Rotate the visible 4-talk schedule window forward by one session."
+                },
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "bg": "bg",
+                    "color": "ink",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [10, 14, 10, 14],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 13,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "talklist",
+        "kind": "list",
+        "name": "Summit Talk Schedule",
+        "props": {
+          "marker": "none",
+          "chunk": 4,
+          "showFirst": true
+        },
+        "repeat": { "source": "schedule" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "direction": "column",
+            "gap": 14
+          }
+        },
+        "children": [
+          {
+            "id": "talkcard",
+            "kind": "column",
+            "name": "Talk Card",
+            "bind": {
+              "tag": { "from": "item", "field": "track" }
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": "line" },
+                "borderLeft": { "width": 4, "color": "brand" },
+                "radius": 6,
+                "padding": [20, 24, 20, 24],
+                "gap": 8
+              },
+              "phone": {
+                "padding": [16, 16, 16, 16]
+              }
+            },
+            "children": [
+              {
+                "id": "talkmeta",
+                "kind": "row",
+                "name": "Talk Track and Time Metadata",
+                "style": {
+                  "base": {
+                    "gap": 12,
+                    "wrap": true,
+                    "align": "center"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "talkid",
+                    "kind": "text",
+                    "name": "Talk Code",
+                    "props": {
+                      "level": "span",
+                      "runs": [{ "text": "", "bind": { "from": "item", "field": "id" } }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 700,
+                        "color": "ink",
+                        "bg": { "style": "surfacealt" },
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 3,
+                        "padding": [3, 8, 3, 8]
+                      }
+                    }
+                  },
+                  {
+                    "id": "talktrack",
+                    "kind": "text",
+                    "name": "Track Badge",
+                    "props": {
+                      "level": "span",
+                      "runs": [{ "text": "", "bind": { "from": "item", "field": "trackBadge" } }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 700,
+                        "color": "brand",
+                        "bg": { "style": "indigosoft" },
+                        "border": { "width": 1, "color": { "style": "indigoborder" } },
+                        "radius": 3,
+                        "padding": [3, 8, 3, 8]
+                      }
+                    }
+                  },
+                  {
+                    "id": "talkslot",
+                    "kind": "text",
+                    "name": "Time Slot",
+                    "props": {
+                      "level": "span",
+                      "runs": [{ "text": "", "bind": { "from": "item", "field": "slot" } }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "color": { "style": "emeraldtext" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "talkroom",
+                    "kind": "text",
+                    "name": "Room Location",
+                    "props": {
+                      "level": "span",
+                      "runs": [{ "text": "", "bind": { "from": "item", "field": "room" } }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "color": "muted"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "talktitle",
+                "kind": "text",
+                "name": "Talk Title",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [{ "text": "", "bind": { "from": "item", "field": "title" } }]
+                }
+              },
+              {
+                "id": "talkspeaker",
+                "kind": "text",
+                "name": "Speaker",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "", "bind": { "from": "item", "field": "speaker" } }]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "size": 13,
+                    "weight": 600,
+                    "color": "ink"
+                  }
+                }
+              },
+              {
+                "id": "talkabs",
+                "kind": "text",
+                "name": "Abstract",
+                "props": {
+                  "level": "p",
+                  "textStyle": "body",
+                  "runs": [{ "text": "", "bind": { "from": "item", "field": "abstract" } }]
+                },
+                "style": {
+                  "base": { "size": 15, "color": "muted" }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "morewrap",
+        "kind": "row",
+        "name": "Load More Talks Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "justify": "center",
+            "padding": [8, 0, 0, 0]
+          }
+        },
+        "children": [
+          {
+            "id": "moretalksbtn",
+            "kind": "button",
+            "name": "Load More Talks",
+            "props": {
+              "label": "Load 4 More Talks",
+              "busy": "Loading talks..."
+            },
+            "on": [{ "on": "click", "do": { "more": "talklist" } }],
+            "tool": {
+              "name": "loadMoreTalks",
+              "description": "Reveal the next 4 scheduled talks in the Systems Summit '27 program until all matching sessions are displayed."
+            },
+            "style": {
+              "base": {
+                "bg": "brand",
+                "color": "bg",
+                "radius": 4,
+                "padding": [12, 24, 12, 24],
+                "minHeight": { "n": 46, "unit": "px" },
+                "size": 15,
+                "weight": 600,
+                "cursor": "pointer"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

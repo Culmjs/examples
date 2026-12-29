@@ -1,0 +1,1090 @@
+// Review. book_trip waits for the visitor: the agent can only bring them to the button.
+{
+ "$schema": "../culm.schema.json",
+ "id": "review",
+ "title": "Check and book",
+ "slug": "/review",
+ "on": true,
+ "inMenu": false,
+ "inFooter": false,
+ "icon": "",
+ "root": {
+  "id": "reviewroot",
+  "kind": "column",
+  "style": {
+   "base": { "gap": 0 }
+  },
+  "children": [
+   {
+    "id": "rev",
+    "kind": "column",
+    "style": {
+     "base": {
+      "padding": [64, 32, 80, 32],
+      "align": "center",
+      "width": "fill"
+     },
+     "phone": {
+      "padding": [36, 18, 52, 18]
+     }
+    },
+    "children": [
+     {
+      "id": "revin",
+      "kind": "column",
+      "style": {
+       "base": {
+        "width": "fill",
+        "maxWidth": { "n": 1240, "unit": "px" },
+        "gap": 28
+       }
+      },
+      "children": [
+       {
+        "id": "x117",
+        "kind": "row",
+        "style": {
+         "base": { "gap": 10, "width": "fill" }
+        },
+        "children": [
+         {
+          "id": "x113",
+          "kind": "text",
+          "props": {
+           "level": "p",
+           "textStyle": "body",
+           "runs": [
+            { "text": "1 Train" }
+           ]
+          },
+          "style": {
+           "base": {
+            "size": 16,
+            "weight": 400,
+            "color": { "style": "quiet" },
+            "borderTop": { "width": 4, "color": "brand" },
+            "padding": [8, 0, 0, 0]
+           }
+          },
+          "slot": {
+           "grow": 1,
+           "basis": { "n": 60, "unit": "px" }
+          }
+         },
+         {
+          "id": "x114",
+          "kind": "text",
+          "props": {
+           "level": "p",
+           "textStyle": "body",
+           "runs": [
+            { "text": "2 Cabin" }
+           ]
+          },
+          "style": {
+           "base": {
+            "size": 16,
+            "weight": 400,
+            "color": { "style": "quiet" },
+            "borderTop": { "width": 4, "color": "brand" },
+            "padding": [8, 0, 0, 0]
+           }
+          },
+          "slot": {
+           "grow": 1,
+           "basis": { "n": 60, "unit": "px" }
+          }
+         },
+         {
+          "id": "x115",
+          "kind": "text",
+          "props": {
+           "level": "p",
+           "textStyle": "body",
+           "runs": [
+            { "text": "3 Traveller" }
+           ]
+          },
+          "style": {
+           "base": {
+            "size": 16,
+            "weight": 400,
+            "color": { "style": "quiet" },
+            "borderTop": { "width": 4, "color": "brand" },
+            "padding": [8, 0, 0, 0]
+           }
+          },
+          "slot": {
+           "grow": 1,
+           "basis": { "n": 60, "unit": "px" }
+          }
+         },
+         {
+          "id": "x116",
+          "kind": "text",
+          "props": {
+           "level": "p",
+           "textStyle": "body",
+           "runs": [
+            { "text": "4 Book" }
+           ]
+          },
+          "style": {
+           "base": {
+            "size": 16,
+            "weight": 700,
+            "color": "ink",
+            "borderTop": { "width": 4, "color": "brand" },
+            "padding": [8, 0, 0, 0]
+           }
+          },
+          "slot": {
+           "grow": 1,
+           "basis": { "n": 60, "unit": "px" }
+          }
+         }
+        ]
+       },
+       {
+        "id": "x118",
+        "kind": "text",
+        "props": {
+         "level": "h1",
+         "textStyle": "h1",
+         "runs": [
+          { "text": "One last look" }
+         ]
+        },
+        "style": {
+         "phone": { "size": 40 }
+        },
+        "required": true
+       },
+       {
+        "id": "x157",
+        "kind": "row",
+        "style": {
+         "base": { "gap": 36, "align": "start", "width": "fill" },
+         "tablet": { "direction": "column", "align": "stretch", "gap": 24 }
+        },
+        "children": [
+         {
+          "id": "sumc",
+          "kind": "column",
+          "style": {
+           "base": {
+            "bg": { "style": "panel" },
+            "radius": 10,
+            "padding": [28, 28, 28, 28],
+            "gap": 18,
+            "border": {
+             "width": 1,
+             "color": { "style": "rule" }
+            }
+           }
+          },
+          "on": [
+           {
+            "on": "enter-view",
+            "do": { "load": "sum" }
+           }
+          ],
+          "children": [
+           {
+            "id": "x154",
+            "kind": "row",
+            "style": {
+             "base": { "justify": "between", "align": "center", "gap": 10 }
+            },
+            "children": [
+             {
+              "id": "x153",
+              "kind": "text",
+              "props": {
+               "level": "h2",
+               "textStyle": "h3",
+               "runs": [
+                { "text": "The whole night" }
+               ]
+              }
+             },
+             {
+              "id": "sumb",
+              "kind": "button",
+              "props": { "label": "Refresh" },
+              "style": {
+               "base": {
+                "size": 14,
+                "weight": 700,
+                "padding": [
+                 8,
+                 12,
+                 8,
+                 12
+                ],
+                "height": { "n": 44, "unit": "px" },
+                "radius": 6,
+                "bg": "#00000000",
+                "color": "ink",
+                "border": { "width": 0, "color": "ink" },
+                "underline": true
+               }
+              },
+              "on": [
+               {
+                "on": "click",
+                "do": { "load": "sum" }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "id": "sum",
+            "kind": "list",
+            "props": { "marker": "none" },
+            "style": {
+             "base": { "width": "fill" }
+            },
+            "repeat": { "source": "journey", "max": 1 },
+            "live": { "source": "journey", "load": "trigger", "rows": "rows" },
+            "tool": {
+             "name": "read_summary",
+             "description": "Read everything that is about to be booked, with the total price.",
+             "returns": "text"
+            },
+            "children": [
+             {
+              "id": "sumr",
+              "kind": "column",
+              "style": {
+               "base": { "gap": 0 }
+              },
+              "children": [
+               {
+                "id": "x121",
+                "kind": "row",
+                "style": {
+                 "base": {
+                  "gap": 14,
+                  "padding": [
+                   9,
+                   0,
+                   9,
+                   0
+                  ],
+                  "borderTop": {
+                   "width": 1,
+                   "color": { "style": "rule" }
+                  },
+                  "align": "baseline"
+                 }
+                },
+                "children": [
+                 {
+                  "id": "x119",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "small",
+                   "runs": [
+                    { "text": "Train" }
+                   ]
+                  },
+                  "style": {
+                   "base": {
+                    "minWidth": { "n": 96, "unit": "px" }
+                   }
+                  }
+                 },
+                 {
+                  "id": "x120",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "body",
+                   "runs": [
+                    {
+                     "text": "",
+                     "bind": { "from": "item", "field": "train" }
+                    }
+                   ]
+                  },
+                  "style": {
+                   "base": { "weight": 600, "size": 16 }
+                  }
+                 }
+                ]
+               },
+               {
+                "id": "x124",
+                "kind": "row",
+                "style": {
+                 "base": {
+                  "gap": 14,
+                  "padding": [
+                   9,
+                   0,
+                   9,
+                   0
+                  ],
+                  "borderTop": {
+                   "width": 1,
+                   "color": { "style": "rule" }
+                  },
+                  "align": "baseline"
+                 }
+                },
+                "children": [
+                 {
+                  "id": "x122",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "small",
+                   "runs": [
+                    { "text": "Route" }
+                   ]
+                  },
+                  "style": {
+                   "base": {
+                    "minWidth": { "n": 96, "unit": "px" }
+                   }
+                  }
+                 },
+                 {
+                  "id": "x123",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "body",
+                   "runs": [
+                    {
+                     "text": "",
+                     "bind": { "from": "item", "field": "route" }
+                    }
+                   ]
+                  },
+                  "style": {
+                   "base": { "weight": 600, "size": 16 }
+                  }
+                 }
+                ]
+               },
+               {
+                "id": "x127",
+                "kind": "row",
+                "style": {
+                 "base": {
+                  "gap": 14,
+                  "padding": [
+                   9,
+                   0,
+                   9,
+                   0
+                  ],
+                  "borderTop": {
+                   "width": 1,
+                   "color": { "style": "rule" }
+                  },
+                  "align": "baseline"
+                 }
+                },
+                "children": [
+                 {
+                  "id": "x125",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "small",
+                   "runs": [
+                    { "text": "When" }
+                   ]
+                  },
+                  "style": {
+                   "base": {
+                    "minWidth": { "n": 96, "unit": "px" }
+                   }
+                  }
+                 },
+                 {
+                  "id": "x126",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "body",
+                   "runs": [
+                    {
+                     "text": "",
+                     "bind": { "from": "item", "field": "when" }
+                    }
+                   ]
+                  },
+                  "style": {
+                   "base": { "weight": 600, "size": 16 }
+                  }
+                 }
+                ]
+               },
+               {
+                "id": "x130",
+                "kind": "row",
+                "style": {
+                 "base": {
+                  "gap": 14,
+                  "padding": [
+                   9,
+                   0,
+                   9,
+                   0
+                  ],
+                  "borderTop": {
+                   "width": 1,
+                   "color": { "style": "rule" }
+                  },
+                  "align": "baseline"
+                 }
+                },
+                "children": [
+                 {
+                  "id": "x128",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "small",
+                   "runs": [
+                    { "text": "Travelling" }
+                   ]
+                  },
+                  "style": {
+                   "base": {
+                    "minWidth": { "n": 96, "unit": "px" }
+                   }
+                  }
+                 },
+                 {
+                  "id": "x129",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "body",
+                   "runs": [
+                    {
+                     "text": "",
+                     "bind": { "from": "item", "field": "party" }
+                    }
+                   ]
+                  },
+                  "style": {
+                   "base": { "weight": 600, "size": 16 }
+                  }
+                 }
+                ]
+               },
+               {
+                "id": "x133",
+                "kind": "row",
+                "style": {
+                 "base": {
+                  "gap": 14,
+                  "padding": [
+                   9,
+                   0,
+                   9,
+                   0
+                  ],
+                  "borderTop": {
+                   "width": 1,
+                   "color": { "style": "rule" }
+                  },
+                  "align": "baseline"
+                 }
+                },
+                "children": [
+                 {
+                  "id": "x131",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "small",
+                   "runs": [
+                    { "text": "Cabin" }
+                   ]
+                  },
+                  "style": {
+                   "base": {
+                    "minWidth": { "n": 96, "unit": "px" }
+                   }
+                  }
+                 },
+                 {
+                  "id": "x132",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "body",
+                   "runs": [
+                    {
+                     "text": "",
+                     "bind": { "from": "item", "field": "cabin" }
+                    }
+                   ]
+                  },
+                  "style": {
+                   "base": { "weight": 600, "size": 16 }
+                  }
+                 }
+                ]
+               },
+               {
+                "id": "x136",
+                "kind": "row",
+                "style": {
+                 "base": {
+                  "gap": 14,
+                  "padding": [
+                   9,
+                   0,
+                   9,
+                   0
+                  ],
+                  "borderTop": {
+                   "width": 1,
+                   "color": { "style": "rule" }
+                  },
+                  "align": "baseline"
+                 }
+                },
+                "children": [
+                 {
+                  "id": "x134",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "small",
+                   "runs": [
+                    { "text": "Berth" }
+                   ]
+                  },
+                  "style": {
+                   "base": {
+                    "minWidth": { "n": 96, "unit": "px" }
+                   }
+                  }
+                 },
+                 {
+                  "id": "x135",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "body",
+                   "runs": [
+                    {
+                     "text": "",
+                     "bind": { "from": "item", "field": "berth" }
+                    }
+                   ]
+                  },
+                  "style": {
+                   "base": { "weight": 600, "size": 16 }
+                  }
+                 }
+                ]
+               },
+               {
+                "id": "x139",
+                "kind": "row",
+                "style": {
+                 "base": {
+                  "gap": 14,
+                  "padding": [
+                   9,
+                   0,
+                   9,
+                   0
+                  ],
+                  "borderTop": {
+                   "width": 1,
+                   "color": { "style": "rule" }
+                  },
+                  "align": "baseline"
+                 }
+                },
+                "children": [
+                 {
+                  "id": "x137",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "small",
+                   "runs": [
+                    { "text": "Wake-up" }
+                   ]
+                  },
+                  "style": {
+                   "base": {
+                    "minWidth": { "n": 96, "unit": "px" }
+                   }
+                  }
+                 },
+                 {
+                  "id": "x138",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "body",
+                   "runs": [
+                    {
+                     "text": "",
+                     "bind": { "from": "item", "field": "wake" }
+                    }
+                   ]
+                  },
+                  "style": {
+                   "base": { "weight": 600, "size": 16 }
+                  }
+                 }
+                ]
+               },
+               {
+                "id": "x142",
+                "kind": "row",
+                "style": {
+                 "base": {
+                  "gap": 14,
+                  "padding": [
+                   9,
+                   0,
+                   9,
+                   0
+                  ],
+                  "borderTop": {
+                   "width": 1,
+                   "color": { "style": "rule" }
+                  },
+                  "align": "baseline"
+                 }
+                },
+                "children": [
+                 {
+                  "id": "x140",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "small",
+                   "runs": [
+                    { "text": "Bicycles" }
+                   ]
+                  },
+                  "style": {
+                   "base": {
+                    "minWidth": { "n": 96, "unit": "px" }
+                   }
+                  }
+                 },
+                 {
+                  "id": "x141",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "body",
+                   "runs": [
+                    {
+                     "text": "",
+                     "bind": { "from": "item", "field": "bikes" }
+                    }
+                   ]
+                  },
+                  "style": {
+                   "base": { "weight": 600, "size": 16 }
+                  }
+                 }
+                ]
+               },
+               {
+                "id": "x145",
+                "kind": "row",
+                "style": {
+                 "base": {
+                  "gap": 14,
+                  "padding": [
+                   9,
+                   0,
+                   9,
+                   0
+                  ],
+                  "borderTop": {
+                   "width": 1,
+                   "color": { "style": "rule" }
+                  },
+                  "align": "baseline"
+                 }
+                },
+                "children": [
+                 {
+                  "id": "x143",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "small",
+                   "runs": [
+                    { "text": "Name" }
+                   ]
+                  },
+                  "style": {
+                   "base": {
+                    "minWidth": { "n": 96, "unit": "px" }
+                   }
+                  }
+                 },
+                 {
+                  "id": "x144",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "body",
+                   "runs": [
+                    {
+                     "text": "",
+                     "bind": { "from": "item", "field": "who" }
+                    }
+                   ]
+                  },
+                  "style": {
+                   "base": { "weight": 600, "size": 16 }
+                  }
+                 }
+                ]
+               },
+               {
+                "id": "x148",
+                "kind": "row",
+                "style": {
+                 "base": {
+                  "gap": 14,
+                  "padding": [
+                   9,
+                   0,
+                   9,
+                   0
+                  ],
+                  "borderTop": {
+                   "width": 1,
+                   "color": { "style": "rule" }
+                  },
+                  "align": "baseline"
+                 }
+                },
+                "children": [
+                 {
+                  "id": "x146",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "small",
+                   "runs": [
+                    { "text": "Email" }
+                   ]
+                  },
+                  "style": {
+                   "base": {
+                    "minWidth": { "n": 96, "unit": "px" }
+                   }
+                  }
+                 },
+                 {
+                  "id": "x147",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "body",
+                   "runs": [
+                    {
+                     "text": "",
+                     "bind": { "from": "item", "field": "email" }
+                    }
+                   ]
+                  },
+                  "style": {
+                   "base": { "weight": 600, "size": 16 }
+                  }
+                 }
+                ]
+               },
+               {
+                "id": "x151",
+                "kind": "row",
+                "style": {
+                 "base": {
+                  "gap": 14,
+                  "padding": [
+                   9,
+                   0,
+                   9,
+                   0
+                  ],
+                  "borderTop": {
+                   "width": 1,
+                   "color": { "style": "rule" }
+                  },
+                  "align": "baseline"
+                 }
+                },
+                "children": [
+                 {
+                  "id": "x149",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "small",
+                   "runs": [
+                    { "text": "Breakfast" }
+                   ]
+                  },
+                  "style": {
+                   "base": {
+                    "minWidth": { "n": 96, "unit": "px" }
+                   }
+                  }
+                 },
+                 {
+                  "id": "x150",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "textStyle": "body",
+                   "runs": [
+                    {
+                     "text": "",
+                     "bind": { "from": "item", "field": "breakfast" }
+                    }
+                   ]
+                  },
+                  "style": {
+                   "base": { "weight": 600, "size": 16 }
+                  }
+                 }
+                ]
+               },
+               {
+                "id": "x152",
+                "kind": "text",
+                "props": {
+                 "level": "p",
+                 "textStyle": "h2",
+                 "runs": [
+                  {
+                   "text": "",
+                   "bind": { "from": "item", "field": "total" }
+                  }
+                 ]
+                },
+                "style": {
+                 "base": {
+                  "padding": [
+                   14,
+                   0,
+                   0,
+                   0
+                  ],
+                  "borderTop": { "width": 2, "color": "ink" }
+                 }
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ],
+          "slot": {
+           "grow": 7,
+           "basis": { "n": 460, "unit": "px" }
+          }
+         },
+         {
+          "id": "bookform",
+          "kind": "form",
+          "style": {
+           "base": {
+            "bg": { "style": "panel" },
+            "radius": 10,
+            "padding": [28, 28, 28, 28],
+            "gap": 18,
+            "border": {
+             "width": 1,
+             "color": { "style": "rule" }
+            }
+           }
+          },
+          "live": {
+           "source": "confirm",
+           "load": "submit",
+           "send": {},
+           "then": [
+            { "goTo": "booked" }
+           ]
+          },
+          "tool": {
+           "name": "book_trip",
+           "description": "Get the booking ready for the visitor, who must press Book it themselves. After they do, the site opens the ticket page, where read_ticket gives the reference.",
+           "confirm": "visitor"
+          },
+          "children": [
+           {
+            "id": "x155",
+            "kind": "text",
+            "props": {
+             "level": "h2",
+             "textStyle": "h3",
+             "runs": [
+              { "text": "Book this night" }
+             ]
+            }
+           },
+           {
+            "id": "x156",
+            "kind": "text",
+            "props": {
+             "level": "p",
+             "textStyle": "body",
+             "runs": [
+              {
+               "text": "Pressing the button agrees to the conditions of carriage: free to cancel until noon on the day, half the fare after that. This demo takes no payment."
+              }
+             ]
+            }
+           },
+           {
+            "id": "bbox",
+            "kind": "row",
+            "name": "Problem",
+            "style": {
+             "base": {
+              "hidden": true,
+              "gap": 14,
+              "align": "center",
+              "justify": "between",
+              "padding": [12, 16, 12, 16],
+              "radius": 6,
+              "bg": { "style": "alarmbg" },
+              "border": {
+               "width": 2,
+               "color": { "style": "alarm" }
+              },
+              "width": "fill"
+             },
+             "when": [
+              {
+               "state": "live",
+               "is": "error",
+               "decl": { "hidden": false }
+              }
+             ]
+            },
+            "on": [
+             {
+              "on": "enter-view",
+              "do": { "load": "bwhy" }
+             }
+            ],
+            "children": [
+             {
+              "id": "bwhy",
+              "kind": "list",
+              "name": "Reason",
+              "slot": { "grow": 1 },
+              "props": { "marker": "none" },
+              "repeat": { "source": "problem", "max": 1 },
+              "live": { "source": "problem", "load": "trigger", "rows": "rows" },
+              "tool": {
+               "name": "read_problem",
+               "description": "Read why the booking was refused and what to change. Listed only after a refusal.",
+               "returns": "text"
+              },
+              "children": [
+               {
+                "id": "bwrow",
+                "kind": "row",
+                "children": [
+                 {
+                  "id": "bwt",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "runs": [
+                    {
+                     "text": "",
+                     "bind": { "from": "item", "field": "text" }
+                    }
+                   ]
+                  },
+                  "style": {
+                   "base": { "size": 16, "weight": 600, "color": "ink" }
+                  }
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "id": "bwbtn",
+              "kind": "button",
+              "props": { "label": "Say it again" },
+              "on": [
+               {
+                "on": "click",
+                "do": { "load": "bwhy" }
+               }
+              ],
+              "style": {
+               "base": {
+                "bg": "#00000000",
+                "color": { "style": "alarm" },
+                "size": 14,
+                "weight": 600,
+                "nowrap": true,
+                "padding": [
+                 8,
+                 6,
+                 8,
+                 6
+                ],
+                "underline": true
+               }
+              }
+             }
+            ]
+           },
+           {
+            "id": "bookgo",
+            "kind": "button",
+            "props": { "label": "Book it" },
+            "style": {
+             "base": {
+              "size": 17,
+              "weight": 700,
+              "padding": [13, 22, 13, 22],
+              "height": { "n": 50, "unit": "px" },
+              "radius": 6,
+              "bg": "brand",
+              "color": "on-accent",
+              "border": { "width": 0, "color": "brand" },
+              "width": "fill"
+             }
+            }
+           }
+          ],
+          "slot": {
+           "grow": 5,
+           "basis": { "n": 360, "unit": "px" }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

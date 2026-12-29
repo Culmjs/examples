@@ -1,0 +1,51 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "wynpascoe",
+  "title": "Wyn Pascoe",
+  "slug": "/wyn-pascoe",
+  "on": true,
+  "inMenu": false,
+  "inFooter": true,
+  "root": {
+    "id": "wynpascoeroot",
+    "kind": "column",
+    "children": [
+      {
+        "use": "../pieces/author.json",
+        "id": "wynpascoea",
+        "name": "Wyn Pascoe",
+        "role": "Photographer",
+        "bio": "Wyn Pascoe makes the Plates. He uses one camera and one lens, walks to everything, and has been moved on politely from most of the car parks between Marram and Fennick."
+      },
+      {
+        "id": "wynpascoel",
+        "kind": "list",
+        "style": { "base": {"padding": [8, 40, 88, 40], "gap": 44}, "phone": {"padding": [8, 20, 56, 20], "gap": 36} },
+        "repeat": { "source": "articles", "filter": {"field": "author", "is": "Wyn Pascoe"}, "sort": {"field": "date", "dir": "desc"} },
+        "children": [
+          {
+            "id": "wynpascoei",
+            "kind": "box",
+            "children": [
+              {
+                "use": "../pieces/card.json",
+                "id": "wynpascoec",
+                "size": "row",
+                "bind": {
+                  "src": { "from": "item", "field": "img" },
+                  "alt": { "from": "item", "field": "alt" },
+                  "section": { "from": "item", "field": "section" },
+                  "title": { "from": "item", "field": "title" },
+                  "link": { "from": "item", "field": "href" },
+                  "dek": { "from": "item", "field": "dek" },
+                  "author": { "from": "item", "field": "author" },
+                  "day": { "from": "item", "field": "day" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

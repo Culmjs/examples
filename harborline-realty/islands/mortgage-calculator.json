@@ -1,0 +1,88 @@
+{
+  "budget": 8500,
+  "size": { "h": 540 },
+  "load": "now",
+  "keep": true,
+  "fetch": "self",
+  "guide": "Interactive Pacific Northwest architectural mortgage & Washington county property tax estimator. Keeps SSR fallback (#w-<id>) and fetches /assets/mortgage-rates.json from self.",
+  "acts": [
+    {
+      "name": "calculate_mortgage",
+      "description": "Compute monthly principal, interest, Washington county property tax, and shoreline insurance for a Pacific Northwest architectural residence, updating the live calculator display.",
+      "class": "page",
+      "input": [
+        {
+          "key": "price",
+          "label": "Purchase price in USD (500000 to 15000000)",
+          "type": "number",
+          "min": 500000,
+          "max": 15000000
+        },
+        {
+          "key": "downPercent",
+          "label": "Down payment percentage (10 to 80)",
+          "type": "number",
+          "min": 10,
+          "max": 80
+        },
+        {
+          "key": "program",
+          "label": "Mortgage loan program",
+          "type": "select",
+          "options": [
+            { "value": "jumbo-30", "label": "30-Year Jumbo Fixed" },
+            { "value": "jumbo-15", "label": "15-Year Jumbo Fixed" },
+            { "value": "arm-7-6", "label": "7/6 SOFR Jumbo ARM" },
+            { "value": "conforming-30", "label": "30-Year Conforming Fixed" }
+          ]
+        },
+        {
+          "key": "county",
+          "label": "Washington county tax jurisdiction",
+          "type": "select",
+          "options": [
+            { "value": "king", "label": "King County (Seattle · 0.94%)" },
+            { "value": "kitsap", "label": "Kitsap County (Bainbridge · 0.88%)" },
+            { "value": "san-juan", "label": "San Juan County (Islands · 0.62%)" }
+          ]
+        },
+        {
+          "key": "includeShorelineInsurance",
+          "label": "Include waterfront flood and dock insurance rider",
+          "type": "switch"
+        }
+      ]
+    },
+    {
+      "name": "compare_loan_programs",
+      "description": "Compare monthly payments, APRs, and total 5-year interest across all available Harborline Private Banking loan programs for a given home price and down payment.",
+      "class": "read",
+      "input": [
+        {
+          "key": "price",
+          "label": "Purchase price in USD (500000 to 15000000)",
+          "type": "number",
+          "min": 500000,
+          "max": 15000000
+        },
+        {
+          "key": "downPercent",
+          "label": "Down payment percentage (10 to 80)",
+          "type": "number",
+          "min": 10,
+          "max": 80
+        },
+        {
+          "key": "county",
+          "label": "Washington county tax jurisdiction",
+          "type": "select",
+          "options": [
+            { "value": "king", "label": "King County (Seattle · 0.94%)" },
+            { "value": "kitsap", "label": "Kitsap County (Bainbridge · 0.88%)" },
+            { "value": "san-juan", "label": "San Juan County (Islands · 0.62%)" }
+          ]
+        }
+      ]
+    }
+  ]
+}

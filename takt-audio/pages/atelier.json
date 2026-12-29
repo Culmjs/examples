@@ -1,0 +1,359 @@
+// Stockholm Atelier page: static, so navigation swaps it in place.
+{
+  "$schema": "../culm.schema.json",
+  "id": "atelier",
+  "title": "Stockholm Atelier & Design Principles",
+  "navLabel": "Stockholm",
+  "slug": "/atelier",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "atroot",
+    "kind": "column",
+    "name": "Stockholm Atelier Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "padding": [44, 24, 64, 24],
+        "gap": 44
+      },
+      "phone": {
+        "padding": [28, 16, 44, 16],
+        "gap": 28
+      }
+    },
+    "children": [
+      {
+        "id": "athero",
+        "kind": "grid",
+        "name": "Atelier Hero and Acoustic Curve",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "columns": [{ "fr": 6 }, { "fr": 6 }],
+            "gap": 32
+          },
+          "tablet": {
+            "columns": [{ "fr": 1 }]
+          }
+        },
+        "children": [
+          {
+            "id": "atcopy",
+            "kind": "column",
+            "name": "Atelier Philosophy Copy",
+            "style": {
+              "base": { "gap": 16, "align": "start" }
+            },
+            "children": [
+              {
+                "id": "ath1",
+                "kind": "text",
+                "name": "Stockholm Atelier Heading",
+                "required": true,
+                "props": {
+                  "level": "h1",
+                  "textStyle": "h1",
+                  "runs": [{ "text": "Machined in Södermalm for fifty years of service" }]
+                },
+                "style": {
+                  "base": { "size": 44, "balance": true },
+                  "phone": { "size": 32 }
+                }
+              },
+              {
+                "id": "atlead",
+                "kind": "text",
+                "name": "Atelier Lead",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    { "text": "Every TAKT synthesizer is assembled by hand in small numbered batches along Katarinavägen. No glued enclosures, no opaque menus, no planned obsolescence." }
+                  ]
+                }
+              },
+              {
+                "id": "atbtns",
+                "kind": "row",
+                "name": "Atelier Cross Links",
+                "style": { "base": { "gap": 12, "wrap": true } },
+                "children": [
+                  {
+                    "id": "attoman",
+                    "kind": "button",
+                    "name": "Open Technical Manual",
+                    "props": {
+                      "label": "Technical Manual",
+                      "link": { "page": "/manual" }
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [12, 18, 12, 18],
+                        "bg": { "style": "signal" },
+                        "color": { "style": "on-signal" },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.05,
+                        "radius": 4
+                      }
+                    }
+                  },
+                  {
+                    "id": "attohome",
+                    "kind": "button",
+                    "name": "Inspect TAKT-8 Flagship",
+                    "props": {
+                      "label": "Inspect TAKT-8",
+                      "link": { "page": "/" }
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [12, 18, 12, 18],
+                        "bg": { "style": "panel" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "hairline" } },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.05,
+                        "radius": 4
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "chartpanel",
+            "kind": "column",
+            "name": "Ladder Filter Frequency Plot",
+            "style": {
+              "base": {
+                "padding": [20, 20, 18, 20],
+                "bg": { "style": "panel" },
+                "border": { "width": 1, "color": { "style": "hairline" } },
+                "radius": 6,
+                "gap": 10
+              }
+            },
+            "children": [
+              {
+                "id": "chartlbl",
+                "kind": "text",
+                "name": "Plot Title",
+                "props": {
+                  "level": "p",
+                  "textStyle": "tech",
+                  "runs": [{ "text": "MEASURED 24 DB LADDER ROLL-OFF · Q=1 VS Q=10 (DB)" }]
+                },
+                "style": { "base": { "color": { "style": "signal-ink" } } }
+              },
+              {
+                "id": "filterchart",
+                "kind": "shape",
+                "name": "Transistor Ladder Response Chart",
+                "props": {
+                  "label": "Line chart comparing TAKT-8 ladder filter response at low resonance and high resonance across audio octaves",
+                  "geometry": {
+                    "type": "chart",
+                    "chart": "line",
+                    "labels": ["60Hz", "250Hz", "1kHz", "2kHz", "4kHz", "8kHz", "16kHz"],
+                    "series": [
+                      { "name": "Q=10", "color": "brand", "values": [0, 0, 1, 9, -6, -24, -44] },
+                      { "name": "Q=1", "color": "ink", "values": [0, 0, -1, -3, -14, -30, -48] }
+                    ]
+                  }
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "height": { "n": 230, "unit": "px" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rulessec",
+        "kind": "column",
+        "name": "Six Hardware Design Principles",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "gap": 20
+          }
+        },
+        "children": [
+          {
+            "id": "rulesdiv",
+            "kind": "divider",
+            "name": "Atelier Section Accent Rule",
+            "style": {
+              "base": {
+                "width": "fill",
+                "border": {
+                  "width": 2,
+                  "color": { "style": "signal" }
+                }
+              }
+            }
+          },
+          {
+            "id": "rulesh2",
+            "kind": "text",
+            "name": "Design Principles Heading",
+            "props": {
+              "level": "h2",
+              "textStyle": "h2",
+              "runs": [{ "text": "Six rules for honest instruments" }]
+            },
+            "style": { "base": { "balance": true } }
+          },
+          {
+            "id": "rulesgrid",
+            "kind": "grid",
+            "name": "Principles Grid",
+            "style": {
+              "base": {
+                "width": "fill",
+                "columns": [{ "fr": 1 }, { "fr": 1 }, { "fr": 1 }],
+                "gap": 16
+              },
+              "tablet": {
+                "columns": [{ "fr": 1 }, { "fr": 1 }]
+              },
+              "phone": {
+                "columns": [{ "fr": 1 }]
+              }
+            },
+            "children": [
+              {
+                "id": "r1",
+                "kind": "column",
+                "name": "Rule 1",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "panel" },
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "radius": 4,
+                    "gap": 8
+                  }
+                },
+                "children": [
+                  { "id": "r1t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "One function per knob" }] } },
+                  { "id": "r1b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Performers build muscle memory from physical position. Every core voice parameter has a dedicated rotary shaft or fader." }] } }
+                ]
+              },
+              {
+                "id": "r2",
+                "kind": "column",
+                "name": "Rule 2",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "panel" },
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "radius": 4,
+                    "gap": 8
+                  }
+                },
+                "children": [
+                  { "id": "r2t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Honest anodized surfaces" }] } },
+                  { "id": "r2b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Bead-blasted aluminum and matte graphite resist studio glare and age cleanly under decades of touring." }] } }
+                ]
+              },
+              {
+                "id": "r3",
+                "kind": "column",
+                "name": "Rule 3",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "panel" },
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "radius": 4,
+                    "gap": 8
+                  }
+                },
+                "children": [
+                  { "id": "r3t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Color signals action" }] } },
+                  { "id": "r3b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Signal vermilion appears exclusively on active cutoff, modulation, and power controls—never as surface ornament." }] } }
+                ]
+              },
+              {
+                "id": "r4",
+                "kind": "column",
+                "name": "Rule 4",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "panel" },
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "radius": 4,
+                    "gap": 8
+                  }
+                },
+                "children": [
+                  { "id": "r4t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Repairable down to the resistor" }] } },
+                  { "id": "r4b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Socketed voice cards, standard M3 stainless fasteners, and silkscreened test points let any tech service TAKT-8." }] } }
+                ]
+              },
+              {
+                "id": "r5",
+                "kind": "column",
+                "name": "Rule 5",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "panel" },
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "radius": 4,
+                    "gap": 8
+                  }
+                },
+                "children": [
+                  { "id": "r5t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Linear low-ripple power" }] } },
+                  { "id": "r5b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Dual-rail linear power regulation isolates oscillators from switching hash, holding the noise floor below -102 dBu." }] } }
+                ]
+              },
+              {
+                "id": "r6",
+                "kind": "column",
+                "name": "Rule 6",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "panel" },
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "radius": 4,
+                    "gap": 8
+                  }
+                },
+                "children": [
+                  { "id": "r6t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Verified at 21 °C in Stockholm" }] } },
+                  { "id": "r6b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Every serial number ships with a signed thermal stability chart and a five-year bench calibration guarantee." }] } }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

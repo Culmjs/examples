@@ -1,0 +1,154 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "codeblock",
+  "name": "Code block",
+  "settings": [
+    {
+      "key": "file",
+      "label": "File name",
+      "type": "text",
+      "part": "file",
+      "field": "text",
+      "default": "Code"
+    },
+    {
+      "key": "code",
+      "label": "Code",
+      "type": "slot",
+      "part": "code"
+    }
+  ],
+  "root": {
+    "id": "box",
+    "kind": "column",
+    "style": {
+      "base": {
+        "border": {
+          "width": 1,
+          "color": {
+            "style": "line"
+          }
+        },
+        "radius": 8,
+        "overflow": "clip",
+        "width": "fill"
+      }
+    },
+    "children": [
+      {
+        "id": "bar",
+        "kind": "row",
+        "style": {
+          "base": {
+            "justify": "between",
+            "align": "center",
+            "padding": [
+              4,
+              6,
+              4,
+              16
+            ],
+            "borderBottom": {
+              "width": 1,
+              "color": {
+                "style": "line"
+              }
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "file",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "text": "Code"
+                }
+              ]
+            },
+            "style": {
+              "base": {
+                "font": "up:ibm-plex-mono",
+                "size": 13,
+                "color": {
+                  "style": "muted"
+                }
+              }
+            }
+          },
+          {
+            "id": "copy",
+            "kind": "button",
+            "props": {
+              "label": "Copy",
+              "done": "Copied",
+              "icon": "copy"
+            },
+            "style": {
+              "base": {
+                "bg": {
+                  "style": "clear"
+                },
+                "color": {
+                  "style": "muted"
+                },
+                "border": {
+                  "width": 0,
+                  "color": {
+                    "style": "line"
+                  }
+                },
+                "radius": 6,
+                "font": "up:ibm-plex-sans",
+                "weight": 500,
+                "size": 13,
+                "padding": [
+                  6,
+                  10,
+                  6,
+                  10
+                ],
+                "minHeight": {
+                  "n": 32,
+                  "unit": "px"
+                },
+                "gap": 6,
+                "iconSize": 14
+              },
+              "hover": {
+                "color": "ink",
+                "bg": {
+                  "style": "soft"
+                }
+              },
+              "phone": {
+                "minHeight": {
+                  "n": 44,
+                  "unit": "px"
+                }
+              }
+            },
+            "on": [
+              {
+                "on": "click",
+                "do": {
+                  "copy": "code"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "code",
+        "kind": "column",
+        "style": {
+          "base": {}
+        },
+        "children": []
+      }
+    ]
+  }
+}

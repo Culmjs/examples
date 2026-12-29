@@ -1,0 +1,632 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "commission",
+  "title": "करघा आदेश व संपर्क — Kala Looms | Custom Handloom Commission",
+  "navLabel": "आदेश",
+  "slug": "/commission",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "comroot",
+    "kind": "column",
+    "name": "Commission Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "comhero",
+        "kind": "column",
+        "name": "Commission Hero",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [56, 24, 48, 24],
+            "align": "center",
+            "bg": { "style": "khadi" },
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" },
+              "sides": ["bottom"]
+            }
+          },
+          "phone": { "padding": [36, 16, 32, 16] }
+        },
+        "children": [
+          {
+            "id": "comheroinner",
+            "kind": "column",
+            "name": "Commission Intro",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "comeye",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "eyebrow",
+                  "runs": [{ "text": "संपर्क व करघा आवंटन · BESPOKE LOOM COMMISSION DESK" }]
+                }
+              },
+              {
+                "id": "comh1",
+                "kind": "text",
+                "required": true,
+                "props": {
+                  "level": "h1",
+                  "textStyle": "h1",
+                  "runs": [{ "text": "करघा आदेश — अपनी बुनाई आरक्षित करें" }]
+                },
+                "style": {
+                  "base": { "balance": true, "size": 44 },
+                  "phone": { "size": 32 }
+                }
+              },
+              {
+                "id": "comlead",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    {
+                      "text": "हम प्रत्येक सोमवार को नए ताने (warp) करघे पर चढ़ाते हैं। बुनाई शैली और साप्ताहिक करघा स्लॉट आरक्षित करें, अथवा अपने प्रोजेक्ट के लिए प्राकृतिक रंग-नमूना किट (swatch kit) मँगाएँ।"
+                    }
+                  ]
+                },
+                "style": { "base": { "maxWidth": { "n": 64, "unit": "ch" } } }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "comband",
+        "kind": "column",
+        "name": "Commission Form Band",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [56, 24, 72, 24],
+            "align": "center",
+            "bg": "bg"
+          },
+          "phone": { "padding": [32, 16, 48, 16] }
+        },
+        "children": [
+          {
+            "id": "comgrid",
+            "kind": "grid",
+            "name": "Form and Swatch Desk Split",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 36
+              }
+            },
+            "children": [
+              {
+                "id": "comformcard",
+                "kind": "column",
+                "name": "Commission Form Card",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "ivory" },
+                    "padding": [32, 32, 32, 32],
+                    "radius": 14,
+                    "gap": 18,
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "shadow": { "style": "card" }
+                  },
+                  "phone": { "padding": [22, 16, 22, 16] }
+                },
+                "children": [
+                  {
+                    "id": "comformeye",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrow",
+                      "runs": [{ "text": "आदेश प्रपत्र · PIT-LOOM RESERVATION" }]
+                    }
+                  },
+                  {
+                    "id": "comformh2",
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "१. करघा व बुनाई आरक्षण" }]
+                    },
+                    "style": { "base": { "size": 26 } }
+                  },
+                  {
+                    "id": "comform",
+                    "kind": "form",
+                    "name": "Custom Loom Commission Form",
+                    "props": { "formId": "kala-commission" },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "gap": 16
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "comname",
+                        "kind": "field",
+                        "name": "Patron Full Name",
+                        "props": {
+                          "name": "name",
+                          "label": "आवेदक का नाम · Patron Full Name",
+                          "placeholder": "उदा. अनन्या राठौड़ / Ananya Rathore",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "color": "ink",
+                            "size": 14,
+                            "weight": 600,
+                            "bg": { "style": "khadi" },
+                            "input": {
+                              "bg": { "style": "ivory" },
+                              "color": "ink",
+                              "border": { "style": "hairline" },
+                              "radius": 6
+                            }
+                          },
+                          "invalid": {
+                            "color": { "style": "madder" },
+                            "bg": { "style": "madder-soft" },
+                            "border": { "width": 2, "color": { "style": "madder" } }
+                          }
+                        }
+                      },
+                      {
+                        "id": "comemail",
+                        "kind": "field",
+                        "name": "Correspondence Email",
+                        "props": {
+                          "name": "email",
+                          "input": "email",
+                          "label": "ईमेल पता · Studio Correspondence Email",
+                          "placeholder": "patron@kalalooms.example",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "color": "ink",
+                            "size": 14,
+                            "weight": 600,
+                            "bg": { "style": "khadi" },
+                            "input": {
+                              "bg": { "style": "ivory" },
+                              "color": "ink",
+                              "border": { "style": "hairline" },
+                              "radius": 6
+                            }
+                          },
+                          "invalid": {
+                            "color": { "style": "madder" },
+                            "bg": { "style": "madder-soft" },
+                            "border": { "width": 2, "color": { "style": "madder" } }
+                          }
+                        }
+                      },
+                      {
+                        "id": "comweave",
+                        "kind": "field",
+                        "name": "Weave Structure Radio Group",
+                        "props": {
+                          "name": "subject",
+                          "input": "radio",
+                          "label": "बुनाई शैली चुनें · Select Weave Structure",
+                          "required": true,
+                          "options": [
+                            { "value": "kadhua", "label": "बनारसी कढ़ुआ रेशम (Banārasī Kaḍhuā Silk)" },
+                            { "value": "dabu-indigo", "label": "सांगानेरी दाबू नील ख़ादी (Sanganer Nīla Dabu)" },
+                            { "value": "muslin-khadi", "label": "१००-काउंट मलमल ख़ादी (100s Muslin Khādī)" },
+                            { "value": "madder-check", "label": "मंजीष्ठा-हल्दी चौखटा (Maṅjiṣṭhā Woven Check)" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "color": "ink",
+                            "size": 14,
+                            "weight": 500,
+                            "bg": { "style": "khadi" },
+                            "border": { "width": 1, "color": { "style": "hairline" } },
+                            "radius": 10,
+                            "padding": [16, 18, 16, 18],
+                            "input": {
+                              "bg": { "style": "ivory" },
+                              "border": "brand",
+                              "color": "brand"
+                            }
+                          },
+                          "checked": {
+                            "border": { "width": 2, "color": "brand" }
+                          },
+                          "invalid": {
+                            "color": { "style": "madder" },
+                            "bg": { "style": "madder-soft" },
+                            "border": { "width": 2, "color": { "style": "madder" } }
+                          }
+                        }
+                      },
+                      {
+                        "id": "comdate",
+                        "kind": "field",
+                        "name": "Weekly Monday Loom Start Date",
+                        "props": {
+                          "name": "message",
+                          "input": "date",
+                          "label": "करघा आरंभ सोमवार · Weekly Loom Slot (step: 7 days)",
+                          "description": "नया ताना प्रति सोमवार (७ दिन के अंतराल पर) चढ़ाया जाता है।",
+                          "required": true,
+                          "min": "2026-12-14",
+                          "max": "2027-06-28",
+                          "step": 7
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "color": "ink",
+                            "size": 14,
+                            "weight": 600,
+                            "bg": { "style": "khadi" },
+                            "input": {
+                              "bg": { "style": "ivory" },
+                              "color": "ink",
+                              "border": { "style": "hairline" },
+                              "radius": 6
+                            }
+                          },
+                          "invalid": {
+                            "color": { "style": "madder" },
+                            "bg": { "style": "madder-soft" },
+                            "border": { "width": 2, "color": { "style": "madder" } }
+                          }
+                        }
+                      },
+                      {
+                        "id": "comsubmit",
+                        "kind": "button",
+                        "name": "Submit Loom Commission",
+                        "props": {
+                          "label": "करघा स्लॉट आरक्षित करें · Reserve Warp"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": "brand",
+                            "color": { "style": "onbrand" },
+                            "padding": [13, 24, 13, 24],
+                            "minHeight": { "n": 48, "unit": "px" },
+                            "size": 16,
+                            "weight": 600
+                          },
+                          "hover": { "opacity": 0.9 }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "comaside",
+                "kind": "column",
+                "name": "Swatch Kit Form and Jaipur Workshop",
+                "style": { "base": { "width": "fill", "gap": 24 } },
+                "children": [
+                  {
+                    "id": "comswatchcard",
+                    "kind": "column",
+                    "name": "Natural Dye Swatch Kit Form Card",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "bg": { "style": "ivory" },
+                        "padding": [28, 28, 28, 28],
+                        "radius": 14,
+                        "gap": 16,
+                        "border": { "width": 1, "color": { "style": "hairline" } },
+                        "shadow": { "style": "card" }
+                      },
+                      "phone": { "padding": [20, 16, 20, 16] }
+                    },
+                    "children": [
+                      {
+                        "id": "comsweye",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "eyebrow",
+                          "runs": [{ "text": "रंग-नमूना प्रपत्र · NATURAL DYE SWATCH KIT" }]
+                        }
+                      },
+                      {
+                        "id": "comswh2",
+                        "kind": "text",
+                        "props": {
+                          "level": "h2",
+                          "textStyle": "h2",
+                          "runs": [{ "text": "२. प्राकृतिक रंग-नमूना किट" }]
+                        },
+                        "style": { "base": { "size": 26 } }
+                      },
+                      {
+                        "id": "comswatchform",
+                        "kind": "form",
+                        "name": "Dye Swatch Kit Request Form",
+                        "props": { "formId": "kala-swatch-kit" },
+                        "style": { "base": { "width": "fill", "gap": 16 } },
+                        "children": [
+                          {
+                            "id": "compalette",
+                            "kind": "field",
+                            "name": "Natural Dye Palette Select",
+                            "props": {
+                              "name": "subject",
+                              "input": "select",
+                              "label": "प्राकृतिक रंग पैलेट · Natural Dye Palette",
+                              "placeholder": "रंग पैलेट चुनें…",
+                              "required": true,
+                              "options": [
+                                { "value": "nila-seven", "label": "सप्त-डुबकी गहरा नील (7-Dip Deep Nīla)" },
+                                { "value": "haldi-madder", "label": "हल्दी स्वर्ण व मंजीष्ठा लाल (Haldī & Maṅjiṣṭhā)" },
+                                { "value": "kora-ecru", "label": "कोरा कच्ची ख़ादी व कसीस (Unbleached Khādī & Kasīs)" },
+                                { "value": "anar-kattha", "label": "अनार छिलका व कत्था (Anār Olive & Katthā)" }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "color": "ink",
+                                "size": 14,
+                                "weight": 600,
+                                "bg": { "style": "khadi" },
+                                "input": {
+                                  "bg": { "style": "ivory" },
+                                  "color": "ink",
+                                  "border": { "style": "hairline" },
+                                  "radius": 6
+                                }
+                              },
+                              "invalid": {
+                                "color": { "style": "madder" },
+                                "bg": { "style": "madder-soft" },
+                                "border": { "width": 2, "color": { "style": "madder" } }
+                              }
+                            }
+                          },
+                          {
+                            "id": "comyards",
+                            "kind": "field",
+                            "name": "Commission Yardage Meters",
+                            "props": {
+                              "name": "name",
+                              "input": "number",
+                              "label": "अपेक्षित लंबाई (मीटर) · Warp Yardage (5–120 m, step 5)",
+                              "placeholder": "15",
+                              "required": true,
+                              "min": 5,
+                              "max": 120,
+                              "step": 5
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "color": "ink",
+                                "size": 14,
+                                "weight": 600,
+                                "bg": { "style": "khadi" },
+                                "input": {
+                                  "bg": { "style": "ivory" },
+                                  "color": "ink",
+                                  "border": { "style": "hairline" },
+                                  "radius": 6
+                                }
+                              },
+                              "invalid": {
+                                "color": { "style": "madder" },
+                                "bg": { "style": "madder-soft" },
+                                "border": { "width": 2, "color": { "style": "madder" } }
+                              }
+                            }
+                          },
+                          {
+                            "id": "comswemail",
+                            "kind": "field",
+                            "name": "Swatch Dispatch Email",
+                            "props": {
+                              "name": "email",
+                              "input": "email",
+                              "label": "संपर्क ईमेल · Swatch Card Dispatch Email",
+                              "placeholder": "studio@atelier.example",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "color": "ink",
+                                "size": 14,
+                                "weight": 600,
+                                "bg": { "style": "khadi" },
+                                "input": {
+                                  "bg": { "style": "ivory" },
+                                  "color": "ink",
+                                  "border": { "style": "hairline" },
+                                  "radius": 6
+                                }
+                              },
+                              "invalid": {
+                                "color": { "style": "madder" },
+                                "bg": { "style": "madder-soft" },
+                                "border": { "width": 2, "color": { "style": "madder" } }
+                              }
+                            }
+                          },
+                          {
+                            "id": "comconsent",
+                            "kind": "field",
+                            "name": "Natural Dye Variation Consent Checkbox",
+                            "props": {
+                              "name": "message",
+                              "input": "checkbox",
+                              "label": "प्राकृतिक रंग-भिन्नता स्वीकार है · I accept natural dye variation",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "color": "ink",
+                                "size": 14,
+                                "weight": 500,
+                                "bg": { "style": "khadi" },
+                                "border": { "width": 1, "color": { "style": "hairline" } },
+                                "radius": 10,
+                                "padding": [14, 16, 14, 16],
+                                "input": {
+                                  "bg": { "style": "ivory" },
+                                  "border": "brand",
+                                  "radius": 4
+                                }
+                              },
+                              "checked": {
+                                "border": { "width": 2, "color": "brand" },
+                                "bg": { "style": "ivory" }
+                              },
+                              "invalid": {
+                                "color": { "style": "madder" },
+                                "bg": { "style": "madder-soft" },
+                                "border": { "width": 2, "color": { "style": "madder" } }
+                              }
+                            }
+                          },
+                          {
+                            "id": "comswsubmit",
+                            "kind": "button",
+                            "name": "Request Dye Swatch Kit",
+                            "props": {
+                              "label": "रंग-नमूना किट मँगाएँ · Request Swatch Kit"
+                            },
+                            "style": {
+                              "base": {
+                                "bg": "brand",
+                                "color": { "style": "onbrand" },
+                                "padding": [13, 24, 13, 24],
+                                "minHeight": { "n": 48, "unit": "px" },
+                                "size": 16,
+                                "weight": 600
+                              },
+                              "hover": { "opacity": 0.9 }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "comstudio",
+                    "kind": "column",
+                    "name": "Jaipur Workshop Card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "indigo" },
+                        "padding": [28, 28, 28, 28],
+                        "radius": 14,
+                        "gap": 12,
+                        "border": { "width": 1, "color": { "style": "turmeric" } }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "comsteye",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "जयपुर कार्यशाला · JAIPUR WEAVING SHED" }]
+                        },
+                        "style": {
+                          "base": { "size": 13, "weight": 600, "color": { "style": "turmeric-glow" } }
+                        }
+                      },
+                      {
+                        "id": "comsth3",
+                        "kind": "text",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [{ "text": "बगरू-सांगानेर हस्तकरघा प्रांगण" }]
+                        },
+                        "style": { "base": { "color": { "style": "ecru-light" } } }
+                      },
+                      {
+                        "id": "comstp1",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "मंगलवार से रविवार · प्रातः ९:३० से सायं ६:०० बजे तक। प्रत्येक आदेश की पुष्टि के ७ दिनों में हाथ से रंगा सूत-नमूना डाक द्वारा भेजा जाता है।"
+                            }
+                          ]
+                        },
+                        "style": { "base": { "size": 15, "lineHeight": 1.68, "color": { "style": "ecru-soft" } } }
+                      },
+                      {
+                        "id": "comgaugesvg",
+                        "kind": "shape",
+                        "name": "Warp Preparation Timeline Visual",
+                        "props": {
+                          "label": "सूत कताई, प्राकृतिक रंगाई, ताना तानना और हस्तकरघा बुनाई की चार-सप्ताह समय-रेखा",
+                          "geometry": { "type": "scene", "view": [400, 108] },
+                          "fill": "none",
+                          "marks": [
+                            { "rect": [4, 4, 392, 100, 8], "fill": { "style": "indigo-deep" }, "stroke": { "color": { "style": "turmeric" }, "width": 1 } },
+                            { "line": [40, 50, 360, 50], "stroke": { "color": { "style": "turmeric-glow" }, "width": 2 } },
+                            { "circle": [56, 50, 9], "fill": { "style": "turmeric-glow" } },
+                            { "circle": [152, 50, 9], "fill": { "style": "ecru-light" } },
+                            { "circle": [248, 50, 9], "fill": { "style": "madder" } },
+                            { "circle": [344, 50, 9], "fill": { "style": "turmeric" } },
+                            { "label": "सूत", "at": [56, 82], "anchor": "middle", "size": 13, "weight": 600, "fill": { "style": "ecru-light" } },
+                            { "label": "रंगाई", "at": [152, 82], "anchor": "middle", "size": 13, "weight": 600, "fill": { "style": "ecru-light" } },
+                            { "label": "ताना", "at": [248, 82], "anchor": "middle", "size": 13, "weight": 600, "fill": { "style": "ecru-light" } },
+                            { "label": "बुनाई", "at": [344, 82], "anchor": "middle", "size": 13, "weight": 600, "fill": { "style": "ecru-light" } },
+                            { "label": "W1", "at": [56, 28], "anchor": "middle", "size": 11, "weight": 700, "fill": { "style": "turmeric-glow" } },
+                            { "label": "W2", "at": [152, 28], "anchor": "middle", "size": 11, "weight": 700, "fill": { "style": "turmeric-glow" } },
+                            { "label": "W3", "at": [248, 28], "anchor": "middle", "size": 11, "weight": 700, "fill": { "style": "turmeric-glow" } },
+                            { "label": "W4+", "at": [344, 28], "anchor": "middle", "size": 11, "weight": 700, "fill": { "style": "turmeric-glow" } }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

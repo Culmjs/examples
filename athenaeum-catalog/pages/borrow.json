@@ -1,0 +1,435 @@
+// Card & Holds page — Live Hold Reservation Form with select, date (step: 1), number, and confirm: "visitor"
+{
+  "$schema": "../culm.schema.json",
+  "id": "borrow",
+  "title": "Library Card & Volume Holds — Athenaeum Public Library",
+  "navLabel": "Borrow",
+  "slug": "/borrow",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "borroot",
+    "kind": "column",
+    "name": "Borrowing & Holds Page",
+    "style": { "base": { "width": "fill", "align": "center", "gap": 0 } },
+    "children": [
+      {
+        "id": "borhero",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 24, 36, 24],
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+          },
+          "phone": { "padding": [28, 16, 24, 16] }
+        },
+        "children": [
+          {
+            "id": "borhead",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 10 } },
+            "children": [
+              { "id": "boreye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Circulation & Study Holds · Municipal Cardholders" }] } },
+              { "id": "borh1", "kind": "text", "required": true, "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Library Card & Holds" }] }, "style": { "base": { "balance": true }, "phone": { "size": 36 } } },
+              { "id": "borlead", "kind": "text", "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Request a volume for branch pickup or Rare Room IV study. AI agents prepare fields while your click confirms." }] } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "borband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "state": [{ "name": "holdplaced", "values": "on-off", "initial": "off" }],
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [44, 24, 68, 24]
+          },
+          "phone": { "padding": [28, 16, 44, 16] }
+        },
+        "children": [
+          {
+            "id": "borinner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 24 } },
+            "children": [
+              {
+                "id": "borgrid",
+                "kind": "grid",
+                "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 28 } },
+                "children": [
+                  {
+                    "id": "holdcard",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": [28, 28, 28, 28],
+                        "radius": 10,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "gap": 18
+                      },
+                      "phone": { "padding": [20, 16, 20, 16] }
+                    },
+                    "children": [
+                      { "id": "hfeye", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "LIVE FORM · SELECT / DATE (STEP: 1) / NUMBER · CONFIRM: VISITOR" }] }, "style": { "base": { "color": { "style": "brasstext" }, "weight": 600 } } },
+                      { "id": "hfh2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Place a Volume Hold" }] }, "style": { "base": { "size": 30 } } },
+                      {
+                        "id": "holdform",
+                        "kind": "form",
+                        "name": "Library Hold Reservation Form",
+                        "live": {
+                          "source": "holds",
+                          "load": "submit",
+                          "send": {
+                            "patronName": { "field": "patronName" },
+                            "email": { "field": "email" },
+                            "cardNumber": { "field": "cardNumber" },
+                            "volume": { "field": "volume" },
+                            "pickupBranch": { "field": "pickupBranch" },
+                            "pickupDate": { "field": "pickupDate" },
+                            "loanDays": { "field": "loanDays" },
+                            "notes": { "field": "notes" }
+                          },
+                          "then": [{ "show": "holdplaced", "is": "on" }]
+                        },
+                        "tool": {
+                          "name": "place_library_hold",
+                          "description": "Prepare a municipal library volume hold request with branch, pickup date, and loan period; requires visitor click confirmation before posting.",
+                          "confirm": "visitor"
+                        },
+                        "style": { "base": { "width": "fill", "gap": 14 } },
+                        "children": [
+                          {
+                            "id": "fpatron",
+                            "kind": "field",
+                            "props": {
+                              "key": "patronName",
+                              "name": "name",
+                              "label": "Cardholder Full Name",
+                              "placeholder": "e.g. Eleanor Vance",
+                              "description": "Full name on the Athenaeum municipal library card.",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "color": { "style": "ink" },
+                                "size": 14,
+                                "weight": 500,
+                                "input": {
+                                  "bg": { "style": "paper" },
+                                  "color": { "style": "ink" },
+                                  "border": { "style": "line" },
+                                  "radius": 6
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "femail",
+                            "kind": "field",
+                            "props": {
+                              "key": "email",
+                              "name": "email",
+                              "input": "email",
+                              "label": "Notice Email Address",
+                              "placeholder": "eleanor@example.org",
+                              "description": "Email address for shelf pickup and reading room confirmation notices.",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "color": { "style": "ink" },
+                                "size": 14,
+                                "weight": 500,
+                                "input": {
+                                  "bg": { "style": "paper" },
+                                  "color": { "style": "ink" },
+                                  "border": { "style": "line" },
+                                  "radius": 6
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "fcard",
+                            "kind": "field",
+                            "props": {
+                              "key": "cardNumber",
+                              "label": "Municipal Card Number",
+                              "placeholder": "ATH-2026-0419",
+                              "description": "Thirteen-character municipal library card identifier.",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "color": { "style": "ink" },
+                                "size": 14,
+                                "weight": 500,
+                                "input": {
+                                  "bg": { "style": "paper" },
+                                  "color": { "style": "ink" },
+                                  "border": { "style": "line" },
+                                  "radius": 6
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "fvol",
+                            "kind": "field",
+                            "props": {
+                              "key": "volume",
+                              "input": "select",
+                              "label": "Requested Volume",
+                              "placeholder": "Choose a catalog volume...",
+                              "description": "Cataloged volume identifier to place on hold.",
+                              "required": true,
+                              "options": [
+                                { "value": "vol-01", "label": "MS. ATH. 1472.IV — Horae Florentinae" },
+                                { "value": "vol-02", "label": "MS. ATH. 1519.II — Codex Herbarius Apenninus" },
+                                { "value": "vol-03", "label": "MAP. MAR. 1564.I — Portolan Atlas" },
+                                { "value": "vol-04", "label": "CIV. ORD. 1884.I — Municipal Charter" },
+                                { "value": "vol-06", "label": "MAP. CEL. 1660.III — Harmonia Macrocosmica" },
+                                { "value": "vol-07", "label": "NAT. FLR. 1789.V — Flora Septentrionalis" },
+                                { "value": "vol-08", "label": "CIV. ARC. 1897.VII — Rotunda Elevations" },
+                                { "value": "vol-11", "label": "NAT. ORN. 1824.VIII — Ornithologia Borealis" }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "color": { "style": "ink" },
+                                "size": 14,
+                                "weight": 500,
+                                "input": {
+                                  "bg": { "style": "paper" },
+                                  "color": { "style": "ink" },
+                                  "border": { "style": "line" },
+                                  "radius": 6
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "fbranch",
+                            "kind": "field",
+                            "props": {
+                              "key": "pickupBranch",
+                              "input": "select",
+                              "label": "Pickup Desk or Reading Room",
+                              "placeholder": "Select branch...",
+                              "description": "Athenaeum branch or reading room desk where the volume will be held.",
+                              "required": true,
+                              "options": [
+                                { "value": "central-athenaeum", "label": "Central Athenaeum — Main Desk" },
+                                { "value": "rare-room-iv", "label": "Rare Room IV — Supervised Cradle" },
+                                { "value": "riverfront-carnegie", "label": "Riverfront Carnegie Branch" },
+                                { "value": "observatory-annex", "label": "Observatory Reading Annex" }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "color": { "style": "ink" },
+                                "size": 14,
+                                "weight": 500,
+                                "input": {
+                                  "bg": { "style": "paper" },
+                                  "color": { "style": "ink" },
+                                  "border": { "style": "line" },
+                                  "radius": 6
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "fdate",
+                            "kind": "field",
+                            "props": {
+                              "key": "pickupDate",
+                              "input": "date",
+                              "label": "Preferred Pickup Date",
+                              "description": "Desired hold pickup date in YYYY-MM-DD format (daily steps).",
+                              "min": "2026-12-13",
+                              "max": "2027-06-30",
+                              "step": 1,
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "color": { "style": "ink" },
+                                "size": 14,
+                                "weight": 500,
+                                "input": {
+                                  "bg": { "style": "paper" },
+                                  "color": { "style": "ink" },
+                                  "border": { "style": "line" },
+                                  "radius": 6
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "fdays",
+                            "kind": "field",
+                            "props": {
+                              "key": "loanDays",
+                              "input": "number",
+                              "label": "Loan Duration (Days, 7 to 28)",
+                              "placeholder": "14",
+                              "description": "Requested circulation duration in whole days (7 to 28 in weekly steps of 7).",
+                              "min": 7,
+                              "max": 28,
+                              "step": 7,
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "color": { "style": "ink" },
+                                "size": 14,
+                                "weight": 500,
+                                "input": {
+                                  "bg": { "style": "paper" },
+                                  "color": { "style": "ink" },
+                                  "border": { "style": "line" },
+                                  "radius": 6
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "fnotes",
+                            "kind": "field",
+                            "props": {
+                              "key": "notes",
+                              "label": "Archival Study Notes (Optional)",
+                              "placeholder": "Optional cradle, magnifying loupe, or foliation note",
+                              "description": "Optional librarian preparation instructions.",
+                              "required": false
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "color": { "style": "ink" },
+                                "size": 14,
+                                "weight": 500,
+                                "input": {
+                                  "bg": { "style": "paper" },
+                                  "color": { "style": "ink" },
+                                  "border": { "style": "line" },
+                                  "radius": 6
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "holdsubmit",
+                            "kind": "button",
+                            "props": { "label": "Confirm & Submit Hold Request" },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "padding": [12, 20, 12, 20],
+                                "minHeight": { "n": 46, "unit": "px" },
+                                "bg": "brand",
+                                "color": { "style": "onbrand" },
+                                "font": "up:source-sans-3",
+                                "size": 15,
+                                "weight": 600
+                              },
+                              "hover": { "opacity": 0.9 }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "holdokbanner",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "hidden": true,
+                            "padding": [16, 16, 16, 16],
+                            "radius": 8,
+                            "bg": { "style": "greensoft" },
+                            "border": { "width": 1, "color": { "style": "forest" } },
+                            "gap": 6
+                          },
+                          "when": [{ "state": "holdplaced", "is": "on", "decl": { "hidden": false } }]
+                        },
+                        "children": [
+                          { "id": "holdoktitle", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "HOLD CONFIRMED · SLIP DISPATCHED TO STACKS" }] }, "style": { "base": { "color": { "style": "forest" }, "weight": 600 } } },
+                          { "id": "holdokdesc", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Your volume hold has been recorded by the Athenaeum circulation server. Bring your municipal card to the selected pickup desk." }] }, "style": { "base": { "size": 14, "color": { "style": "ink" } } } }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "privcol",
+                    "kind": "column",
+                    "style": { "base": { "gap": 20 } },
+                    "children": [
+                      {
+                        "id": "privcard",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "padding": [24, 24, 24, 24],
+                            "radius": 10,
+                            "bg": { "style": "deep" },
+                            "border": { "width": 1, "color": { "style": "brass" } },
+                            "gap": 12
+                          }
+                        },
+                        "children": [
+                          { "id": "priveye", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "MUNICIPAL PRIVILEGES · FREE MEMBERSHIP" }] }, "style": { "base": { "color": { "style": "ondeepmuted" } } } },
+                          { "id": "privh2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Card & Room Privileges" }] }, "style": { "base": { "size": 28, "color": { "style": "ondeep" }, "balance": true } } },
+                          { "id": "privp1", "kind": "text", "props": { "level": "p", "runs": [{ "text": "General Circulation Card: Borrow up to 10 municipal editions, maps, and architectural portfolios for 7 to 28 days with two renewals." }] }, "style": { "base": { "size": 15, "lineHeight": 1.55, "color": { "style": "ondeepmuted" } } } },
+                          { "id": "privp2", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Rare Room IV Scholar Pass: Same-day access to pre-1600 vellum codices, raking-light cradles, and UV watermark inspection." }] }, "style": { "base": { "size": 15, "lineHeight": 1.55, "color": { "style": "ondeepmuted" } } } }
+                        ]
+                      },
+                      {
+                        "id": "hoursbox",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "padding": [24, 24, 24, 24],
+                            "radius": 10,
+                            "bg": { "style": "paper" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "gap": 10
+                          }
+                        },
+                        "children": [
+                          { "id": "hourseye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Branch Pickup Hours" }] } },
+                          { "id": "hoursh3", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Four Municipal Desks" }] } },
+                          { "id": "hoursl1", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Central Athenaeum · Tue–Sun 09:00–20:00" }] } },
+                          { "id": "hoursl2", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Rare Room IV · Tue–Sat 10:00–17:30" }] } },
+                          { "id": "hoursl3", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Riverfront Carnegie · Mon–Sat 09:00–19:00" }] } },
+                          { "id": "hoursl4", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Observatory Annex · Wed–Sun 11:00–18:00" }] } }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

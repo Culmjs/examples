@@ -1,0 +1,1640 @@
+// The Overview page.
+{
+ "$schema": "../culm.schema.json",
+ "id": "home",
+ "title": "Overview",
+ "slug": "/",
+ "on": true,
+ "inMenu": true,
+ "inFooter": false,
+ "icon": "",
+ "root": {
+  "id": "homeroot",
+  "kind": "row",
+  "style": {"base": {"align": "stretch", "gap": 0, "minHeight": {"n": 100, "unit": "vh"}}, "phone": {"direction": "row"}},
+  "children": [
+   {
+    "id": "homegap",
+    "kind": "box",
+    "style": {
+     "base": {"width": {"n": 216, "unit": "px"}},
+     "tablet": {"width": {"n": 64, "unit": "px"}},
+     "phone": {"hidden": true},
+     "when": [{"state": "site.nav", "is": "rail", "decl": {"width": {"n": 64, "unit": "px"}}}]
+    }
+   },
+   {
+    "id": "homemain",
+    "kind": "column",
+    "style": {"base": {"padding": [22, 28, 48, 28]}, "tablet": {"padding": [20, 20, 40, 20]}, "phone": {"padding": [68, 16, 88, 16]}},
+    "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}},
+    "children": [
+     {
+      "id": "homeq",
+      "kind": "column",
+      "style": {"base": {"queryWidth": true, "width": "fill", "gap": 20, "maxWidth": {"n": 1480, "unit": "px"}}},
+      "children": [
+       {
+        "id": "homehead",
+        "kind": "row",
+        "style": {"base": {"align": "end", "gap": 16, "wrap": true}, "phone": {"direction": "row"}},
+        "children": [
+         {
+          "id": "homeht",
+          "kind": "column",
+          "style": {"base": {"gap": 4}},
+          "slot": {"grow": 1, "basis": {"n": 280, "unit": "px"}},
+          "children": [
+           {"id": "homeh1", "kind": "text", "props": {"level": "h1", "runs": [{"text": "Tuesday 23 December, 14:10"}], "textStyle": "h1"}},
+           {
+            "id": "homesub",
+            "kind": "text",
+            "props": {
+             "level": "p",
+             "runs": [{"text": "31 of 36 buses are out. Tonight peaks at 3.08 MW around 01:30, which leaves 120 kW under the limit."}],
+             "textStyle": "body"
+            },
+            "style": {"base": {"color": {"style": "muted"}, "maxWidth": {"n": 72, "unit": "ch"}}}
+           }
+          ]
+         },
+         {
+          "id": "homeacts",
+          "kind": "row",
+          "style": {"base": {"align": "center", "gap": 8}, "phone": {"direction": "row"}},
+          "children": [
+           {
+            "id": "hplan",
+            "kind": "button",
+            "props": {"label": "Plan charging", "link": {"page": "/charging"}, "icon": "lucide:plug-zap"},
+            "style": {
+             "base": {
+              "height": {"n": 32, "unit": "px"},
+              "padding": [0, 12, 0, 12],
+              "radius": 6,
+              "size": 13.5,
+              "weight": 600,
+              "gap": 7,
+              "iconSize": 15,
+              "nowrap": true,
+              "justify": "center",
+              "transition": {"what": "colour", "ms": 120, "ease": "out"},
+              "bg": {"style": "primary"},
+              "color": {"style": "onprimary"}
+             },
+             "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+             "hover": {"bg": {"style": "primary", "alpha": 0.88}},
+             "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "gridsec",
+        "kind": "column",
+        "props": {"as": "section", "labelledBy": "glh"},
+        "style": {"base": {"gap": 10}},
+        "children": [
+         {
+          "id": "glhd",
+          "kind": "row",
+          "style": {"base": {"align": "center", "gap": 16, "wrap": true}, "phone": {"direction": "row"}},
+          "children": [
+           {
+            "id": "glh",
+            "kind": "text",
+            "props": {"level": "h2", "runs": [{"text": "Charging load against the grid limit"}], "textStyle": "h2"},
+            "slot": {"grow": 1, "basis": {"n": 240, "unit": "px"}}
+           },
+           {
+            "id": "lg1",
+            "kind": "row",
+            "style": {"base": {"align": "center", "gap": 7}, "phone": {"direction": "row"}},
+            "children": [
+             {
+              "id": "lgs1",
+              "kind": "box",
+              "style": {"base": {"width": {"n": 10, "unit": "px"}, "height": {"n": 10, "unit": "px"}, "radius": 2, "bg": {"style": "a1"}}}
+             },
+             {
+              "id": "lgt1",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "runs": [{"text": "Northgate "}, {"text": "1.7 MW", "style": {"weight": 600, "color": {"style": "ink"}}}],
+               "textStyle": "small"
+              }
+             }
+            ]
+           },
+           {
+            "id": "lg2",
+            "kind": "row",
+            "style": {"base": {"align": "center", "gap": 7}, "phone": {"direction": "row"}},
+            "children": [
+             {
+              "id": "lgs2",
+              "kind": "box",
+              "style": {"base": {"width": {"n": 10, "unit": "px"}, "height": {"n": 10, "unit": "px"}, "radius": 2, "bg": {"style": "a2"}}}
+             },
+             {
+              "id": "lgt2",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "runs": [{"text": "Harbour "}, {"text": "0.9 MW", "style": {"weight": 600, "color": {"style": "ink"}}}],
+               "textStyle": "small"
+              }
+             }
+            ]
+           },
+           {
+            "id": "lg3",
+            "kind": "row",
+            "style": {"base": {"align": "center", "gap": 7}, "phone": {"direction": "row"}},
+            "children": [
+             {
+              "id": "lgs3",
+              "kind": "box",
+              "style": {"base": {"width": {"n": 10, "unit": "px"}, "height": {"n": 10, "unit": "px"}, "radius": 2, "bg": {"style": "a3"}}}
+             },
+             {
+              "id": "lgt3",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "runs": [{"text": "Millfield "}, {"text": "0.5 MW", "style": {"weight": 600, "color": {"style": "ink"}}}],
+               "textStyle": "small"
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "gl",
+          "kind": "box",
+          "style": {
+           "base": {"position": "relative", "height": {"n": 260, "unit": "px"}, "margin": [0, 0, 0, 0]},
+           "phone": {"height": {"n": 200, "unit": "px"}}
+          },
+          "children": [
+           {
+            "id": "glsvg",
+            "kind": "shape",
+            "props": {
+             "geometry": {"type": "scene", "view": [960, 240]},
+             "marks": [
+              {"rect": [400.0, 0, 280.0, 240], "fill": {"style": "sunk"}},
+              {"line": [0, 173.3, 960, 173.3], "stroke": {"color": {"style": "line"}, "width": 1}},
+              {"line": [0, 106.7, 960, 106.7], "stroke": {"color": {"style": "line"}, "width": 1}},
+              {"line": [0, 40.0, 960, 40.0], "stroke": {"color": {"style": "line"}, "width": 1}},
+              {
+               "path": "M0.0 216.4 L10.0 212.8 L20.0 209.1 L30.0 206.0 L40.0 204.0 L50.0 203.5 L60.0 204.6 L70.0 207.1 L80.0 210.5 L90.0 214.2 L100.0 217.6 L110.0 220.5 L120.0 222.6 L130.0 224.0 L140.0 224.9 L150.0 225.5 L160.0 225.7 L170.0 225.8 L180.0 225.8 L190.0 225.9 L200.0 225.9 L210.0 225.9 L220.0 225.9 L230.0 225.9 L240.0 225.9 L250.0 225.9 L260.0 225.9 L270.0 225.8 L280.0 225.8 L290.0 225.8 L300.0 225.7 L310.0 225.6 L320.0 225.3 L330.0 224.9 L340.0 224.2 L350.0 222.9 L360.0 220.8 L370.0 217.6 L380.0 212.6 L390.0 205.4 L400.0 196.2 L410.0 185.9 L420.0 175.9 L430.0 167.3 L440.0 160.7 L450.0 155.8 L460.0 152.1 L470.0 149.0 L480.0 146.0 L490.0 143.1 L500.0 140.0 L510.0 137.1 L520.0 134.7 L530.0 133.1 L540.0 132.5 L550.0 133.1 L560.0 134.7 L570.0 137.1 L580.0 140.1 L590.0 143.1 L600.0 146.2 L610.0 149.4 L620.0 153.0 L630.0 157.7 L640.0 164.0 L650.0 172.7 L660.0 183.4 L670.0 194.8 L680.0 205.0 L690.0 212.8 L700.0 218.1 L710.0 221.4 L720.0 223.3 L730.0 224.5 L740.0 225.1 L750.0 225.5 L760.0 225.6 L770.0 225.8 L780.0 225.8 L790.0 225.8 L800.0 225.9 L810.0 225.9 L820.0 225.9 L830.0 225.9 L840.0 225.9 L850.0 225.9 L860.0 225.9 L870.0 225.9 L880.0 225.9 L890.0 225.9 L900.0 225.9 L910.0 225.9 L920.0 225.9 L930.0 225.9 L940.0 225.9 L950.0 225.9 L960.0 225.9 L960.0 240.0 L950.0 240.0 L940.0 240.0 L930.0 240.0 L920.0 240.0 L910.0 240.0 L900.0 240.0 L890.0 240.0 L880.0 240.0 L870.0 240.0 L860.0 240.0 L850.0 240.0 L840.0 240.0 L830.0 240.0 L820.0 240.0 L810.0 240.0 L800.0 240.0 L790.0 240.0 L780.0 240.0 L770.0 240.0 L760.0 240.0 L750.0 240.0 L740.0 240.0 L730.0 240.0 L720.0 240.0 L710.0 240.0 L700.0 240.0 L690.0 240.0 L680.0 240.0 L670.0 240.0 L660.0 240.0 L650.0 240.0 L640.0 240.0 L630.0 240.0 L620.0 240.0 L610.0 240.0 L600.0 240.0 L590.0 240.0 L580.0 240.0 L570.0 240.0 L560.0 240.0 L550.0 240.0 L540.0 240.0 L530.0 240.0 L520.0 240.0 L510.0 240.0 L500.0 240.0 L490.0 240.0 L480.0 240.0 L470.0 240.0 L460.0 240.0 L450.0 240.0 L440.0 240.0 L430.0 240.0 L420.0 240.0 L410.0 240.0 L400.0 240.0 L390.0 240.0 L380.0 240.0 L370.0 240.0 L360.0 240.0 L350.0 240.0 L340.0 240.0 L330.0 240.0 L320.0 240.0 L310.0 240.0 L300.0 240.0 L290.0 240.0 L280.0 240.0 L270.0 240.0 L260.0 240.0 L250.0 240.0 L240.0 240.0 L230.0 240.0 L220.0 240.0 L210.0 240.0 L200.0 240.0 L190.0 240.0 L180.0 240.0 L170.0 240.0 L160.0 240.0 L150.0 240.0 L140.0 240.0 L130.0 240.0 L120.0 240.0 L110.0 240.0 L100.0 240.0 L90.0 240.0 L80.0 240.0 L70.0 240.0 L60.0 240.0 L50.0 240.0 L40.0 240.0 L30.0 240.0 L20.0 240.0 L10.0 240.0 L0.0 240.0 Z",
+               "fill": {"style": "a1"}
+              },
+              {
+               "path": "M0.0 205.5 L10.0 200.9 L20.0 195.8 L30.0 190.9 L40.0 186.7 L50.0 183.9 L60.0 182.6 L70.0 183.0 L80.0 184.7 L90.0 187.5 L100.0 190.8 L110.0 194.4 L120.0 198.1 L130.0 201.6 L140.0 204.8 L150.0 207.7 L160.0 210.1 L170.0 212.1 L180.0 213.7 L190.0 214.9 L200.0 215.7 L210.0 216.2 L220.0 216.5 L230.0 216.7 L240.0 216.8 L250.0 216.9 L260.0 216.9 L270.0 216.9 L280.0 216.9 L290.0 216.8 L300.0 216.7 L310.0 216.6 L320.0 216.4 L330.0 215.8 L340.0 215.1 L350.0 213.8 L360.0 211.6 L370.0 208.0 L380.0 202.6 L390.0 194.4 L400.0 183.6 L410.0 170.4 L420.0 155.6 L430.0 140.3 L440.0 125.4 L450.0 112.3 L460.0 101.9 L470.0 94.0 L480.0 88.2 L490.0 83.5 L500.0 79.6 L510.0 76.2 L520.0 73.5 L530.0 71.8 L540.0 71.2 L550.0 71.9 L560.0 73.7 L570.0 76.5 L580.0 80.1 L590.0 84.2 L600.0 89.0 L610.0 95.0 L620.0 102.6 L630.0 112.8 L640.0 125.9 L650.0 141.8 L660.0 159.1 L670.0 175.7 L680.0 189.6 L690.0 199.9 L700.0 206.8 L710.0 211.1 L720.0 213.6 L730.0 215.1 L740.0 215.9 L750.0 216.4 L760.0 216.6 L770.0 216.7 L780.0 216.9 L790.0 216.9 L800.0 216.9 L810.0 216.9 L820.0 216.9 L830.0 216.9 L840.0 216.9 L850.0 216.9 L860.0 216.9 L870.0 216.9 L880.0 216.9 L890.0 216.9 L900.0 216.9 L910.0 216.9 L920.0 216.9 L930.0 216.9 L940.0 216.9 L950.0 216.9 L960.0 216.9 L960.0 225.9 L950.0 225.9 L940.0 225.9 L930.0 225.9 L920.0 225.9 L910.0 225.9 L900.0 225.9 L890.0 225.9 L880.0 225.9 L870.0 225.9 L860.0 225.9 L850.0 225.9 L840.0 225.9 L830.0 225.9 L820.0 225.9 L810.0 225.9 L800.0 225.9 L790.0 225.8 L780.0 225.8 L770.0 225.8 L760.0 225.6 L750.0 225.5 L740.0 225.1 L730.0 224.5 L720.0 223.3 L710.0 221.4 L700.0 218.1 L690.0 212.8 L680.0 205.0 L670.0 194.8 L660.0 183.4 L650.0 172.7 L640.0 164.0 L630.0 157.7 L620.0 153.0 L610.0 149.4 L600.0 146.2 L590.0 143.1 L580.0 140.1 L570.0 137.1 L560.0 134.7 L550.0 133.1 L540.0 132.5 L530.0 133.1 L520.0 134.7 L510.0 137.1 L500.0 140.0 L490.0 143.1 L480.0 146.0 L470.0 149.0 L460.0 152.1 L450.0 155.8 L440.0 160.7 L430.0 167.3 L420.0 175.9 L410.0 185.9 L400.0 196.2 L390.0 205.4 L380.0 212.6 L370.0 217.6 L360.0 220.8 L350.0 222.9 L340.0 224.2 L330.0 224.9 L320.0 225.3 L310.0 225.6 L300.0 225.7 L290.0 225.8 L280.0 225.8 L270.0 225.8 L260.0 225.9 L250.0 225.9 L240.0 225.9 L230.0 225.9 L220.0 225.9 L210.0 225.9 L200.0 225.9 L190.0 225.9 L180.0 225.8 L170.0 225.8 L160.0 225.7 L150.0 225.5 L140.0 224.9 L130.0 224.0 L120.0 222.6 L110.0 220.5 L100.0 217.6 L90.0 214.2 L80.0 210.5 L70.0 207.1 L60.0 204.6 L50.0 203.5 L40.0 204.0 L30.0 206.0 L20.0 209.1 L10.0 212.8 L0.0 216.4 Z",
+               "fill": {"style": "a2"}
+              },
+              {
+               "path": "M0.0 199.6 L10.0 194.3 L20.0 188.1 L30.0 181.6 L40.0 175.5 L50.0 170.7 L60.0 167.9 L70.0 167.6 L80.0 169.7 L90.0 173.7 L100.0 178.8 L110.0 184.5 L120.0 189.8 L130.0 194.6 L140.0 198.7 L150.0 202.1 L160.0 204.8 L170.0 206.9 L180.0 208.5 L190.0 209.8 L200.0 210.5 L210.0 211.0 L220.0 211.4 L230.0 211.6 L240.0 211.7 L250.0 211.7 L260.0 211.8 L270.0 211.7 L280.0 211.7 L290.0 211.7 L300.0 211.6 L310.0 211.5 L320.0 211.2 L330.0 210.7 L340.0 210.0 L350.0 208.7 L360.0 206.5 L370.0 202.9 L380.0 197.5 L390.0 189.3 L400.0 178.4 L410.0 165.1 L420.0 150.2 L430.0 134.5 L440.0 118.8 L450.0 104.1 L460.0 90.9 L470.0 78.6 L480.0 67.0 L490.0 56.7 L500.0 48.2 L510.0 42.1 L520.0 37.9 L530.0 35.5 L540.0 34.7 L550.0 35.3 L560.0 37.4 L570.0 40.9 L580.0 45.7 L590.0 52.0 L600.0 60.2 L610.0 70.7 L620.0 83.5 L630.0 98.5 L640.0 115.2 L650.0 133.5 L660.0 152.2 L670.0 169.6 L680.0 184.0 L690.0 194.5 L700.0 201.6 L710.0 205.9 L720.0 208.4 L730.0 210.0 L740.0 210.8 L750.0 211.2 L760.0 211.5 L770.0 211.6 L780.0 211.7 L790.0 211.7 L800.0 211.8 L810.0 211.8 L820.0 211.8 L830.0 211.8 L840.0 211.8 L850.0 211.8 L860.0 211.8 L870.0 211.8 L880.0 211.8 L890.0 211.8 L900.0 211.8 L910.0 211.8 L920.0 211.8 L930.0 211.8 L940.0 211.8 L950.0 211.8 L960.0 211.8 L960.0 216.9 L950.0 216.9 L940.0 216.9 L930.0 216.9 L920.0 216.9 L910.0 216.9 L900.0 216.9 L890.0 216.9 L880.0 216.9 L870.0 216.9 L860.0 216.9 L850.0 216.9 L840.0 216.9 L830.0 216.9 L820.0 216.9 L810.0 216.9 L800.0 216.9 L790.0 216.9 L780.0 216.9 L770.0 216.7 L760.0 216.6 L750.0 216.4 L740.0 215.9 L730.0 215.1 L720.0 213.6 L710.0 211.1 L700.0 206.8 L690.0 199.9 L680.0 189.6 L670.0 175.7 L660.0 159.1 L650.0 141.8 L640.0 125.9 L630.0 112.8 L620.0 102.6 L610.0 95.0 L600.0 89.0 L590.0 84.2 L580.0 80.1 L570.0 76.5 L560.0 73.7 L550.0 71.9 L540.0 71.2 L530.0 71.8 L520.0 73.5 L510.0 76.2 L500.0 79.6 L490.0 83.5 L480.0 88.2 L470.0 94.0 L460.0 101.9 L450.0 112.3 L440.0 125.4 L430.0 140.3 L420.0 155.6 L410.0 170.4 L400.0 183.6 L390.0 194.4 L380.0 202.6 L370.0 208.0 L360.0 211.6 L350.0 213.8 L340.0 215.1 L330.0 215.8 L320.0 216.4 L310.0 216.6 L300.0 216.7 L290.0 216.8 L280.0 216.9 L270.0 216.9 L260.0 216.9 L250.0 216.9 L240.0 216.8 L230.0 216.7 L220.0 216.5 L210.0 216.2 L200.0 215.7 L190.0 214.9 L180.0 213.7 L170.0 212.1 L160.0 210.1 L150.0 207.7 L140.0 204.8 L130.0 201.6 L120.0 198.1 L110.0 194.4 L100.0 190.8 L90.0 187.5 L80.0 184.7 L70.0 183.0 L60.0 182.6 L50.0 183.9 L40.0 186.7 L30.0 190.9 L20.0 195.8 L10.0 200.9 L0.0 205.5 Z",
+               "fill": {"style": "a3"}
+              }
+             ],
+             "fit": "stretch",
+             "label": "Planned load, 12:00 to 12:00. Peak 3.08 MW at 01:30, limit 3.2 MW."
+            },
+            "style": {"base": {"width": "fill", "height": {"n": 260, "unit": "px"}}, "phone": {"height": {"n": 200, "unit": "px"}}}
+           },
+           {
+            "id": "gllim",
+            "kind": "box",
+            "style": {
+             "base": {
+              "position": "absolute",
+              "inset": {"left": {"n": 0, "unit": "%"}, "top": {"n": 11.111, "unit": "%"}},
+              "width": {"n": 100, "unit": "%"},
+              "height": {"n": 3, "unit": "px"},
+              "bg": {"style": "amber"}
+             }
+            },
+            "children": []
+           },
+           {
+            "id": "gllimt",
+            "kind": "box",
+            "style": {
+             "base": {
+              "position": "absolute",
+              "inset": {"right": {"n": 0, "unit": "px"}, "top": {"n": 11.111, "unit": "%"}},
+              "bg": {"style": "amber"},
+              "padding": [1, 8, 2, 8],
+              "radius": [0, 0, 0, 4]
+             }
+            },
+            "children": [
+             {
+              "id": "gllimtx",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "Grid limit 3.2 MW"}], "textStyle": "small"},
+              "style": {"base": {"weight": 600, "color": "#15211e", "nowrap": true}}
+             }
+            ]
+           },
+           {
+            "id": "glnow",
+            "kind": "box",
+            "style": {
+             "base": {
+              "position": "absolute",
+              "inset": {"left": {"n": 9.03, "unit": "%"}, "top": {"n": 0, "unit": "%"}},
+              "width": {"n": 2, "unit": "px"},
+              "height": {"n": 100, "unit": "%"},
+              "bg": {"style": "ink"}
+             }
+            },
+            "children": []
+           },
+           {
+            "id": "glnowt",
+            "kind": "box",
+            "style": {
+             "base": {
+              "position": "absolute",
+              "inset": {"left": {"n": 9.03, "unit": "%"}, "top": {"n": 84, "unit": "%"}},
+              "bg": {"style": "ink"},
+              "padding": [2, 6, 2, 6],
+              "radius": [0, 4, 4, 0]
+             }
+            },
+            "children": [
+             {
+              "id": "glnowtx",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "14:10"}], "textStyle": "num"},
+              "style": {"base": {"color": {"style": "canvas"}, "size": 14}}
+             }
+            ]
+           },
+           {
+            "id": "glche",
+            "kind": "box",
+            "style": {
+             "base": {"position": "absolute", "inset": {"left": {"n": 42.4, "unit": "%"}, "top": {"n": 14.611, "unit": "%"}}},
+             "phone": {"hidden": true}
+            },
+            "children": [
+             {
+              "id": "glchet",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "Low tariff 22:00 to 05:00"}], "textStyle": "small"},
+              "style": {"base": {"color": {"style": "ink"}, "nowrap": true}}
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "glax",
+          "kind": "row",
+          "style": {"base": {"align": "center", "gap": 8, "justify": "between", "padding": [6, 0, 0, 0]}, "phone": {"direction": "row"}},
+          "children": [
+           {
+            "id": "ax0",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "12:00"}], "textStyle": "small"},
+            "style": {"base": {"size": 12.5}}
+           },
+           {
+            "id": "ax1",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "16:00"}], "textStyle": "small"},
+            "style": {"base": {"size": 12.5}}
+           },
+           {
+            "id": "ax2",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "20:00"}], "textStyle": "small"},
+            "style": {"base": {"size": 12.5}}
+           },
+           {
+            "id": "ax3",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "00:00"}], "textStyle": "small"},
+            "style": {"base": {"size": 12.5}}
+           },
+           {
+            "id": "ax4",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "04:00"}], "textStyle": "small"},
+            "style": {"base": {"size": 12.5}}
+           },
+           {
+            "id": "ax5",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "08:00"}], "textStyle": "small"},
+            "style": {"base": {"size": 12.5}}
+           },
+           {
+            "id": "ax6",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "12:00"}], "textStyle": "small"},
+            "style": {"base": {"size": 12.5}}
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "kpis",
+        "kind": "grid",
+        "style": {
+         "base": {
+          "columns": [{"fr": 1}, {"fr": 1}],
+          "gap": 1,
+          "bg": {"style": "line"},
+          "radius": 8,
+          "border": {"width": 1, "color": {"style": "line"}},
+          "overflow": "clip"
+         },
+         "atWidth": [{"min": 860, "decl": {"columns": [{"fr": 1}, {"fr": 1}, {"fr": 1}, {"fr": 1}]}}]
+        },
+        "children": [
+         {
+          "id": "k1",
+          "kind": "column",
+          "style": {"base": {"gap": 5, "padding": [14, 16, 14, 16], "bg": {"style": "panel"}}},
+          "children": [
+           {"id": "kl1", "kind": "text", "props": {"level": "p", "runs": [{"text": "On the road"}], "textStyle": "small"}},
+           {
+            "id": "kv1",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "31"}, {"text": " of 36", "style": {"size": 17, "color": {"style": "muted"}}}], "textStyle": "figure"}
+           },
+           {
+            "id": "ks1",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "3 in the workshop, 2 on charge"}], "textStyle": "small"},
+            "style": {"base": {"color": {"style": "muted"}}}
+           }
+          ]
+         },
+         {
+          "id": "k2",
+          "kind": "column",
+          "style": {"base": {"gap": 5, "padding": [14, 16, 14, 16], "bg": {"style": "panel"}}},
+          "children": [
+           {"id": "kl2", "kind": "text", "props": {"level": "p", "runs": [{"text": "Fleet charge"}], "textStyle": "small"}},
+           {
+            "id": "kv2",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "64"}, {"text": " %", "style": {"size": 17, "color": {"style": "muted"}}}], "textStyle": "figure"}
+           },
+           {
+            "id": "ks2",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "Average, buses on the road"}], "textStyle": "small"},
+            "style": {"base": {"color": {"style": "muted"}}}
+           }
+          ]
+         },
+         {
+          "id": "k3",
+          "kind": "column",
+          "style": {"base": {"gap": 5, "padding": [14, 16, 14, 16], "bg": {"style": "panel"}}},
+          "children": [
+           {"id": "kl3", "kind": "text", "props": {"level": "p", "runs": [{"text": "Drawing now"}], "textStyle": "small"}},
+           {
+            "id": "kv3",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "0.91"}, {"text": " MW", "style": {"size": 17, "color": {"style": "muted"}}}], "textStyle": "figure"}
+           },
+           {
+            "id": "ks3",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "28% of the grid limit"}], "textStyle": "small"},
+            "style": {"base": {"color": {"style": "muted"}}}
+           }
+          ]
+         },
+         {
+          "id": "k4",
+          "kind": "column",
+          "style": {"base": {"gap": 5, "padding": [14, 16, 14, 16], "bg": {"style": "panel"}}},
+          "children": [
+           {"id": "kl4", "kind": "text", "props": {"level": "p", "runs": [{"text": "Ready for 04:30"}], "textStyle": "small"}},
+           {
+            "id": "kv4",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "34"}, {"text": " of 36", "style": {"size": 17, "color": {"style": "muted"}}}], "textStyle": "figure"}
+           },
+           {
+            "id": "ks4",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "Buses 117 and 208 will be short"}], "textStyle": "small"},
+            "style": {"base": {"color": {"style": "warn"}}}
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "two",
+        "kind": "grid",
+        "style": {"base": {"gap": 20}, "atWidth": [{"min": 980, "decl": {"columns": [{"fr": 3}, {"fr": 2}]}}]},
+        "children": [
+         {
+          "id": "pull",
+          "kind": "column",
+          "props": {"as": "section", "labelledBy": "pullht"},
+          "style": {"base": {"bg": {"style": "panel"}, "radius": 8, "border": {"width": 1, "color": {"style": "line"}}, "gap": 0}},
+          "children": [
+           {
+            "id": "pullh",
+            "kind": "row",
+            "style": {"base": {"align": "center", "gap": 12, "padding": [12, 16, 12, 16]}, "phone": {"direction": "row"}},
+            "children": [
+             {"id": "pullht", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Next departures"}], "textStyle": "h2"}, "slot": {"grow": 1}},
+             {
+              "id": "pullall",
+              "kind": "button",
+              "props": {"label": "All vehicles", "link": {"page": "/vehicles"}, "icon": "chevron-right", "iconAfter": true},
+              "style": {
+               "base": {
+                "height": {"n": 28, "unit": "px"},
+                "padding": [0, 6, 0, 8],
+                "radius": 6,
+                "size": 13.5,
+                "weight": 600,
+                "gap": 7,
+                "iconSize": 15,
+                "nowrap": true,
+                "justify": "center",
+                "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                "color": {"style": "ink"}
+               },
+               "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+               "hover": {"bg": {"style": "sunk"}},
+               "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+              }
+             }
+            ]
+           },
+           {
+            "id": "pullsc",
+            "kind": "box",
+            "style": {"base": {"overflow": "scroll-x", "scrollbar": "thin"}},
+            "children": [
+             {
+              "id": "pullt",
+              "kind": "table",
+              "props": {"header": true},
+              "style": {"base": {"width": "fill"}},
+              "children": [
+               {
+                "id": "pullhr",
+                "kind": "table-row",
+                "children": [
+                 {
+                  "id": "ph1",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 36, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "ph1t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Leaves"}], "textStyle": "label"},
+                    "style": {"base": {"color": {"style": "muted"}, "weight": 500, "nowrap": true}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "ph2",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 36, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "ph2t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Bus"}], "textStyle": "label"},
+                    "style": {"base": {"color": {"style": "muted"}, "weight": 500, "nowrap": true}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "ph3",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 36, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "ph3t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Route"}], "textStyle": "label"},
+                    "style": {"base": {"color": {"style": "muted"}, "weight": 500, "nowrap": true}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "ph4",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 36, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "ph4t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Charge"}], "textStyle": "label"},
+                    "style": {"base": {"color": {"style": "muted"}, "weight": 500, "nowrap": true}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "ph5",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 36, "unit": "px"}, "textAlign": "end"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "ph5t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Status"}], "textStyle": "label"},
+                    "style": {"base": {"color": {"style": "muted"}, "weight": 500, "nowrap": true}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "o0",
+                "kind": "table-row",
+                "style": {"base": {"borderTop": {"width": 1, "color": {"style": "line"}}}, "hover": {"bg": {"style": "sunk", "alpha": 0.6}}},
+                "children": [
+                 {
+                  "id": "o0a",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o0at",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "14:18"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "ink"}, "weight": 600}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o0b",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [{"id": "o0bt", "kind": "text", "props": {"level": "p", "runs": [{"text": "112"}], "textStyle": "strong"}}]
+                 },
+                 {
+                  "id": "o0c",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o0ct",
+                    "kind": "text",
+                    "props": {
+                     "level": "p",
+                     "runs": [{"text": "7", "style": {"weight": 600}}, {"text": "  Riverside", "style": {"color": {"style": "muted"}}}],
+                     "textStyle": "body"
+                    },
+                    "style": {"base": {"nowrap": true}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o0d",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o0s",
+                    "kind": "row",
+                    "style": {"base": {"align": "center", "gap": 8}, "phone": {"direction": "row"}},
+                    "children": [
+                     {
+                      "id": "o0st",
+                      "kind": "box",
+                      "style": {
+                       "base": {"width": {"n": 64, "unit": "px"}, "height": {"n": 8, "unit": "px"}, "radius": 2, "bg": {"style": "sunk"}, "overflow": "clip"},
+                       "phone": {"hidden": true}
+                      },
+                      "children": [
+                       {
+                        "id": "o0sf",
+                        "kind": "box",
+                        "style": {"base": {"width": {"n": 88, "unit": "%"}, "height": {"n": 8, "unit": "px"}, "bg": {"style": "charge"}}}
+                       }
+                      ]
+                     },
+                     {
+                      "id": "o0sn",
+                      "kind": "text",
+                      "props": {"level": "p", "runs": [{"text": "88%"}], "textStyle": "num"},
+                      "style": {"base": {"width": {"n": 36, "unit": "px"}}}
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o0e",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "end"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o0et",
+                    "kind": "text",
+                    "props": {"level": "span", "runs": [{"text": "On time"}]},
+                    "style": {
+                     "base": {
+                      "font": "up:barlow",
+                      "size": 12.5,
+                      "weight": 600,
+                      "color": {"style": "ok"},
+                      "bg": {"style": "ok", "alpha": 0.12},
+                      "padding": [2, 8, 2, 8],
+                      "radius": 99,
+                      "nowrap": true,
+                      "lineHeight": 1.35
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "o1",
+                "kind": "table-row",
+                "style": {"base": {"borderTop": {"width": 1, "color": {"style": "line"}}}, "hover": {"bg": {"style": "sunk", "alpha": 0.6}}},
+                "children": [
+                 {
+                  "id": "o1a",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o1at",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "14:24"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "warn"}, "weight": 600}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o1b",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [{"id": "o1bt", "kind": "text", "props": {"level": "p", "runs": [{"text": "204"}], "textStyle": "strong"}}]
+                 },
+                 {
+                  "id": "o1c",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o1ct",
+                    "kind": "text",
+                    "props": {
+                     "level": "p",
+                     "runs": [{"text": "21", "style": {"weight": 600}}, {"text": "  Airport", "style": {"color": {"style": "muted"}}}],
+                     "textStyle": "body"
+                    },
+                    "style": {"base": {"nowrap": true}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o1d",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o1s",
+                    "kind": "row",
+                    "style": {"base": {"align": "center", "gap": 8}, "phone": {"direction": "row"}},
+                    "children": [
+                     {
+                      "id": "o1st",
+                      "kind": "box",
+                      "style": {
+                       "base": {"width": {"n": 64, "unit": "px"}, "height": {"n": 8, "unit": "px"}, "radius": 2, "bg": {"style": "sunk"}, "overflow": "clip"},
+                       "phone": {"hidden": true}
+                      },
+                      "children": [
+                       {
+                        "id": "o1sf",
+                        "kind": "box",
+                        "style": {"base": {"width": {"n": 76, "unit": "%"}, "height": {"n": 8, "unit": "px"}, "bg": {"style": "charge"}}}
+                       }
+                      ]
+                     },
+                     {
+                      "id": "o1sn",
+                      "kind": "text",
+                      "props": {"level": "p", "runs": [{"text": "76%"}], "textStyle": "num"},
+                      "style": {"base": {"width": {"n": 36, "unit": "px"}}}
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o1e",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "end"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o1et",
+                    "kind": "text",
+                    "props": {"level": "span", "runs": [{"text": "4 min late"}]},
+                    "style": {
+                     "base": {
+                      "font": "up:barlow",
+                      "size": 12.5,
+                      "weight": 600,
+                      "color": {"style": "warn"},
+                      "bg": {"style": "warn", "alpha": 0.12},
+                      "padding": [2, 8, 2, 8],
+                      "radius": 99,
+                      "nowrap": true,
+                      "lineHeight": 1.35
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "o2",
+                "kind": "table-row",
+                "style": {"base": {"borderTop": {"width": 1, "color": {"style": "line"}}}, "hover": {"bg": {"style": "sunk", "alpha": 0.6}}},
+                "children": [
+                 {
+                  "id": "o2a",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o2at",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "14:25"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "crit"}, "weight": 600}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o2b",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [{"id": "o2bt", "kind": "text", "props": {"level": "p", "runs": [{"text": "117"}], "textStyle": "strong"}}]
+                 },
+                 {
+                  "id": "o2c",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o2ct",
+                    "kind": "text",
+                    "props": {
+                     "level": "p",
+                     "runs": [{"text": "3", "style": {"weight": 600}}, {"text": "  Hill Road", "style": {"color": {"style": "muted"}}}],
+                     "textStyle": "body"
+                    },
+                    "style": {"base": {"nowrap": true}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o2d",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o2s",
+                    "kind": "row",
+                    "style": {"base": {"align": "center", "gap": 8}, "phone": {"direction": "row"}},
+                    "children": [
+                     {
+                      "id": "o2st",
+                      "kind": "box",
+                      "style": {
+                       "base": {"width": {"n": 64, "unit": "px"}, "height": {"n": 8, "unit": "px"}, "radius": 2, "bg": {"style": "sunk"}, "overflow": "clip"},
+                       "phone": {"hidden": true}
+                      },
+                      "children": [
+                       {
+                        "id": "o2sf",
+                        "kind": "box",
+                        "style": {"base": {"width": {"n": 41, "unit": "%"}, "height": {"n": 8, "unit": "px"}, "bg": {"style": "crit"}}}
+                       }
+                      ]
+                     },
+                     {
+                      "id": "o2sn",
+                      "kind": "text",
+                      "props": {"level": "p", "runs": [{"text": "41%"}], "textStyle": "num"},
+                      "style": {"base": {"width": {"n": 36, "unit": "px"}}}
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o2e",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "end"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o2et",
+                    "kind": "text",
+                    "props": {"level": "span", "runs": [{"text": "Swap bus"}]},
+                    "style": {
+                     "base": {
+                      "font": "up:barlow",
+                      "size": 12.5,
+                      "weight": 600,
+                      "color": {"style": "crit"},
+                      "bg": {"style": "crit", "alpha": 0.12},
+                      "padding": [2, 8, 2, 8],
+                      "radius": 99,
+                      "nowrap": true,
+                      "lineHeight": 1.35
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "o3",
+                "kind": "table-row",
+                "style": {"base": {"borderTop": {"width": 1, "color": {"style": "line"}}}, "hover": {"bg": {"style": "sunk", "alpha": 0.6}}},
+                "children": [
+                 {
+                  "id": "o3a",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o3at",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "14:32"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "ink"}, "weight": 600}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o3b",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [{"id": "o3bt", "kind": "text", "props": {"level": "p", "runs": [{"text": "305"}], "textStyle": "strong"}}]
+                 },
+                 {
+                  "id": "o3c",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o3ct",
+                    "kind": "text",
+                    "props": {
+                     "level": "p",
+                     "runs": [{"text": "44", "style": {"weight": 600}}, {"text": "  Millfield", "style": {"color": {"style": "muted"}}}],
+                     "textStyle": "body"
+                    },
+                    "style": {"base": {"nowrap": true}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o3d",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o3s",
+                    "kind": "row",
+                    "style": {"base": {"align": "center", "gap": 8}, "phone": {"direction": "row"}},
+                    "children": [
+                     {
+                      "id": "o3st",
+                      "kind": "box",
+                      "style": {
+                       "base": {"width": {"n": 64, "unit": "px"}, "height": {"n": 8, "unit": "px"}, "radius": 2, "bg": {"style": "sunk"}, "overflow": "clip"},
+                       "phone": {"hidden": true}
+                      },
+                      "children": [
+                       {
+                        "id": "o3sf",
+                        "kind": "box",
+                        "style": {"base": {"width": {"n": 92, "unit": "%"}, "height": {"n": 8, "unit": "px"}, "bg": {"style": "charge"}}}
+                       }
+                      ]
+                     },
+                     {
+                      "id": "o3sn",
+                      "kind": "text",
+                      "props": {"level": "p", "runs": [{"text": "92%"}], "textStyle": "num"},
+                      "style": {"base": {"width": {"n": 36, "unit": "px"}}}
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o3e",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "end"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o3et",
+                    "kind": "text",
+                    "props": {"level": "span", "runs": [{"text": "On time"}]},
+                    "style": {
+                     "base": {
+                      "font": "up:barlow",
+                      "size": 12.5,
+                      "weight": 600,
+                      "color": {"style": "ok"},
+                      "bg": {"style": "ok", "alpha": 0.12},
+                      "padding": [2, 8, 2, 8],
+                      "radius": 99,
+                      "nowrap": true,
+                      "lineHeight": 1.35
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "o4",
+                "kind": "table-row",
+                "style": {"base": {"borderTop": {"width": 1, "color": {"style": "line"}}}, "hover": {"bg": {"style": "sunk", "alpha": 0.6}}},
+                "children": [
+                 {
+                  "id": "o4a",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o4at",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "14:33"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "ink"}, "weight": 600}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o4b",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [{"id": "o4bt", "kind": "text", "props": {"level": "p", "runs": [{"text": "109"}], "textStyle": "strong"}}]
+                 },
+                 {
+                  "id": "o4c",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o4ct",
+                    "kind": "text",
+                    "props": {
+                     "level": "p",
+                     "runs": [{"text": "7", "style": {"weight": 600}}, {"text": "  Riverside", "style": {"color": {"style": "muted"}}}],
+                     "textStyle": "body"
+                    },
+                    "style": {"base": {"nowrap": true}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o4d",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o4s",
+                    "kind": "row",
+                    "style": {"base": {"align": "center", "gap": 8}, "phone": {"direction": "row"}},
+                    "children": [
+                     {
+                      "id": "o4st",
+                      "kind": "box",
+                      "style": {
+                       "base": {"width": {"n": 64, "unit": "px"}, "height": {"n": 8, "unit": "px"}, "radius": 2, "bg": {"style": "sunk"}, "overflow": "clip"},
+                       "phone": {"hidden": true}
+                      },
+                      "children": [
+                       {
+                        "id": "o4sf",
+                        "kind": "box",
+                        "style": {"base": {"width": {"n": 83, "unit": "%"}, "height": {"n": 8, "unit": "px"}, "bg": {"style": "charge"}}}
+                       }
+                      ]
+                     },
+                     {
+                      "id": "o4sn",
+                      "kind": "text",
+                      "props": {"level": "p", "runs": [{"text": "83%"}], "textStyle": "num"},
+                      "style": {"base": {"width": {"n": 36, "unit": "px"}}}
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o4e",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "end"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o4et",
+                    "kind": "text",
+                    "props": {"level": "span", "runs": [{"text": "On time"}]},
+                    "style": {
+                     "base": {
+                      "font": "up:barlow",
+                      "size": 12.5,
+                      "weight": 600,
+                      "color": {"style": "ok"},
+                      "bg": {"style": "ok", "alpha": 0.12},
+                      "padding": [2, 8, 2, 8],
+                      "radius": 99,
+                      "nowrap": true,
+                      "lineHeight": 1.35
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "o5",
+                "kind": "table-row",
+                "style": {"base": {"borderTop": {"width": 1, "color": {"style": "line"}}}, "hover": {"bg": {"style": "sunk", "alpha": 0.6}}},
+                "children": [
+                 {
+                  "id": "o5a",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o5at",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "14:40"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "ink"}, "weight": 600}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o5b",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [{"id": "o5bt", "kind": "text", "props": {"level": "p", "runs": [{"text": "211"}], "textStyle": "strong"}}]
+                 },
+                 {
+                  "id": "o5c",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o5ct",
+                    "kind": "text",
+                    "props": {
+                     "level": "p",
+                     "runs": [{"text": "12", "style": {"weight": 600}}, {"text": "  Docklands", "style": {"color": {"style": "muted"}}}],
+                     "textStyle": "body"
+                    },
+                    "style": {"base": {"nowrap": true}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o5d",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "start"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o5s",
+                    "kind": "row",
+                    "style": {"base": {"align": "center", "gap": 8}, "phone": {"direction": "row"}},
+                    "children": [
+                     {
+                      "id": "o5st",
+                      "kind": "box",
+                      "style": {
+                       "base": {"width": {"n": 64, "unit": "px"}, "height": {"n": 8, "unit": "px"}, "radius": 2, "bg": {"style": "sunk"}, "overflow": "clip"},
+                       "phone": {"hidden": true}
+                      },
+                      "children": [
+                       {
+                        "id": "o5sf",
+                        "kind": "box",
+                        "style": {"base": {"width": {"n": 79, "unit": "%"}, "height": {"n": 8, "unit": "px"}, "bg": {"style": "charge"}}}
+                       }
+                      ]
+                     },
+                     {
+                      "id": "o5sn",
+                      "kind": "text",
+                      "props": {"level": "p", "runs": [{"text": "79%"}], "textStyle": "num"},
+                      "style": {"base": {"width": {"n": 36, "unit": "px"}}}
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "id": "o5e",
+                  "kind": "table-cell",
+                  "style": {"base": {"padding": [0, 12, 0, 12], "height": {"n": 44, "unit": "px"}, "textAlign": "end"}, "phone": {"padding": [0, 7, 0, 7]}},
+                  "children": [
+                   {
+                    "id": "o5et",
+                    "kind": "text",
+                    "props": {"level": "span", "runs": [{"text": "On time"}]},
+                    "style": {
+                     "base": {
+                      "font": "up:barlow",
+                      "size": 12.5,
+                      "weight": 600,
+                      "color": {"style": "ok"},
+                      "bg": {"style": "ok", "alpha": 0.12},
+                      "padding": [2, 8, 2, 8],
+                      "radius": 99,
+                      "nowrap": true,
+                      "lineHeight": 1.35
+                     }
+                    }
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "need",
+          "kind": "column",
+          "props": {"as": "section", "labelledBy": "needht"},
+          "style": {"base": {"bg": {"style": "panel"}, "radius": 8, "border": {"width": 1, "color": {"style": "line"}}, "gap": 0}},
+          "children": [
+           {
+            "id": "needh",
+            "kind": "row",
+            "style": {"base": {"align": "center", "gap": 12, "padding": [12, 16, 12, 16]}, "phone": {"direction": "row"}},
+            "children": [
+             {
+              "id": "needht",
+              "kind": "text",
+              "props": {"level": "h2", "runs": [{"text": "Needs a decision"}], "textStyle": "h2"},
+              "slot": {"grow": 1}
+             },
+             {
+              "id": "needn",
+              "kind": "text",
+              "props": {"level": "span", "runs": [{"text": "4 open"}]},
+              "style": {
+               "base": {
+                "font": "up:barlow",
+                "size": 12.5,
+                "weight": 600,
+                "color": {"style": "crit"},
+                "bg": {"style": "crit", "alpha": 0.12},
+                "padding": [2, 8, 2, 8],
+                "radius": 99,
+                "nowrap": true,
+                "lineHeight": 1.35
+               }
+              }
+             }
+            ]
+           },
+           {
+            "id": "at1",
+            "kind": "row",
+            "style": {
+             "base": {"align": "start", "gap": 12, "padding": [12, 16, 12, 16], "borderTop": {"width": 1, "color": {"style": "line"}}},
+             "phone": {"direction": "row"}
+            },
+            "children": [
+             {
+              "id": "ai1",
+              "kind": "icon",
+              "props": {"name": "lucide:thermometer"},
+              "style": {"base": {"color": {"style": "crit"}, "size": 18, "margin": [1, 0, 0, 0]}}
+             },
+             {
+              "id": "ac1",
+              "kind": "column",
+              "style": {"base": {"gap": 2}},
+              "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}},
+              "children": [
+               {"id": "ah1", "kind": "text", "props": {"level": "h3", "runs": [{"text": "Bus 117 battery at 47°C"}], "textStyle": "h3"}},
+               {
+                "id": "ap1",
+                "kind": "text",
+                "props": {"level": "p", "runs": [{"text": "Charging stopped at Northgate bay 6. It is booked on route 3 at 14:25."}], "textStyle": "small"}
+               }
+              ]
+             },
+             {
+              "id": "ab1",
+              "kind": "button",
+              "props": {"label": "Swap bus", "link": {"page": "/vehicles"}},
+              "style": {
+               "base": {
+                "height": {"n": 28, "unit": "px"},
+                "padding": [0, 10, 0, 10],
+                "radius": 6,
+                "size": 13,
+                "weight": 600,
+                "gap": 7,
+                "nowrap": true,
+                "justify": "center",
+                "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                "bg": {"style": "panel"},
+                "color": {"style": "ink"},
+                "border": {"width": 1, "color": {"style": "line"}}
+               },
+               "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+               "hover": {"bg": {"style": "sunk"}},
+               "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+              }
+             }
+            ]
+           },
+           {
+            "id": "at2",
+            "kind": "row",
+            "style": {
+             "base": {"align": "start", "gap": 12, "padding": [12, 16, 12, 16], "borderTop": {"width": 1, "color": {"style": "line"}}},
+             "phone": {"direction": "row"}
+            },
+            "children": [
+             {
+              "id": "ai2",
+              "kind": "icon",
+              "props": {"name": "lucide:unplug"},
+              "style": {"base": {"color": {"style": "crit"}, "size": 18, "margin": [1, 0, 0, 0]}}
+             },
+             {
+              "id": "ac2",
+              "kind": "column",
+              "style": {"base": {"gap": 2}},
+              "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}},
+              "children": [
+               {"id": "ah2", "kind": "text", "props": {"level": "h3", "runs": [{"text": "Harbour charger H04 offline"}], "textStyle": "h3"}},
+               {
+                "id": "ap2",
+                "kind": "text",
+                "props": {"level": "p", "runs": [{"text": "No contact since 13:52. Two buses are queued behind it."}], "textStyle": "small"}
+               }
+              ]
+             },
+             {
+              "id": "ab2",
+              "kind": "button",
+              "props": {"label": "Open bay", "link": {"page": "/charging"}},
+              "style": {
+               "base": {
+                "height": {"n": 28, "unit": "px"},
+                "padding": [0, 10, 0, 10],
+                "radius": 6,
+                "size": 13,
+                "weight": 600,
+                "gap": 7,
+                "nowrap": true,
+                "justify": "center",
+                "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                "bg": {"style": "panel"},
+                "color": {"style": "ink"},
+                "border": {"width": 1, "color": {"style": "line"}}
+               },
+               "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+               "hover": {"bg": {"style": "sunk"}},
+               "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+              }
+             }
+            ]
+           },
+           {
+            "id": "at3",
+            "kind": "row",
+            "style": {
+             "base": {"align": "start", "gap": 12, "padding": [12, 16, 12, 16], "borderTop": {"width": 1, "color": {"style": "line"}}},
+             "phone": {"direction": "row"}
+            },
+            "children": [
+             {
+              "id": "ai3",
+              "kind": "icon",
+              "props": {"name": "lucide:zap"},
+              "style": {"base": {"color": {"style": "warn"}, "size": 18, "margin": [1, 0, 0, 0]}}
+             },
+             {
+              "id": "ac3",
+              "kind": "column",
+              "style": {"base": {"gap": 2}},
+              "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}},
+              "children": [
+               {"id": "ah3", "kind": "text", "props": {"level": "h3", "runs": [{"text": "Peak leaves 120 kW spare"}], "textStyle": "h3"}},
+               {
+                "id": "ap3",
+                "kind": "text",
+                "props": {"level": "p", "runs": [{"text": "Moving three buses to 02:30 brings the peak down to 2.7 MW."}], "textStyle": "small"}
+               }
+              ]
+             },
+             {
+              "id": "ab3",
+              "kind": "button",
+              "props": {"label": "Replan", "link": {"page": "/charging"}},
+              "style": {
+               "base": {
+                "height": {"n": 28, "unit": "px"},
+                "padding": [0, 10, 0, 10],
+                "radius": 6,
+                "size": 13,
+                "weight": 600,
+                "gap": 7,
+                "nowrap": true,
+                "justify": "center",
+                "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                "bg": {"style": "panel"},
+                "color": {"style": "ink"},
+                "border": {"width": 1, "color": {"style": "line"}}
+               },
+               "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+               "hover": {"bg": {"style": "sunk"}},
+               "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+              }
+             }
+            ]
+           },
+           {
+            "id": "at4",
+            "kind": "row",
+            "style": {
+             "base": {"align": "start", "gap": 12, "padding": [12, 16, 12, 16], "borderTop": {"width": 1, "color": {"style": "line"}}},
+             "phone": {"direction": "row"}
+            },
+            "children": [
+             {
+              "id": "ai4",
+              "kind": "icon",
+              "props": {"name": "lucide:wrench"},
+              "style": {"base": {"color": {"style": "warn"}, "size": 18, "margin": [1, 0, 0, 0]}}
+             },
+             {
+              "id": "ac4",
+              "kind": "column",
+              "style": {"base": {"gap": 2}},
+              "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}},
+              "children": [
+               {"id": "ah4", "kind": "text", "props": {"level": "h3", "runs": [{"text": "Bus 208 brake inspection due"}], "textStyle": "h3"}},
+               {
+                "id": "ap4",
+                "kind": "text",
+                "props": {"level": "p", "runs": [{"text": "412 km left before it has to come in."}], "textStyle": "small"}
+               }
+              ]
+             },
+             {
+              "id": "ab4",
+              "kind": "button",
+              "props": {"label": "Book", "link": {"page": "/vehicles"}},
+              "style": {
+               "base": {
+                "height": {"n": 28, "unit": "px"},
+                "padding": [0, 10, 0, 10],
+                "radius": 6,
+                "size": 13,
+                "weight": 600,
+                "gap": 7,
+                "nowrap": true,
+                "justify": "center",
+                "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                "bg": {"style": "panel"},
+                "color": {"style": "ink"},
+                "border": {"width": 1, "color": {"style": "line"}}
+               },
+               "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+               "hover": {"bg": {"style": "sunk"}},
+               "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tele",
+        "kind": "column",
+        "props": {"as": "section", "labelledBy": "teleht"},
+        "style": {"base": {"bg": {"style": "panel"}, "radius": 8, "border": {"width": 1, "color": {"style": "line"}}, "gap": 0}},
+        "children": [
+         {
+          "id": "teleh",
+          "kind": "row",
+          "style": {"base": {"align": "center", "gap": 12, "padding": [12, 16, 12, 16]}, "phone": {"direction": "row"}},
+          "children": [
+           {"id": "teleht", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Charger events"}], "textStyle": "h2"}, "slot": {"grow": 1}},
+           {
+            "id": "telerl",
+            "kind": "button",
+            "props": {"label": "Refresh", "icon": "refresh-cw"},
+            "style": {
+             "base": {
+              "height": {"n": 28, "unit": "px"},
+              "padding": [0, 8, 0, 8],
+              "radius": 6,
+              "size": 13.5,
+              "weight": 600,
+              "gap": 7,
+              "iconSize": 15,
+              "nowrap": true,
+              "justify": "center",
+              "transition": {"what": "colour", "ms": 120, "ease": "out"},
+              "color": {"style": "ink"}
+             },
+             "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+             "hover": {"bg": {"style": "sunk"}},
+             "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+            },
+            "on": [{"on": "click", "do": {"load": "feed"}}, {"on": "click", "do": {"load": "telest"}}]
+           }
+          ]
+         },
+         {
+          "id": "telest",
+          "kind": "column",
+          "style": {"base": {"gap": 0}},
+          "live": {"source": "telemetry", "load": "view", "then": [{"store": "feednote", "field": "note"}]},
+          "children": [
+           {
+            "id": "tll",
+            "kind": "column",
+            "style": {
+             "base": {"gap": 6, "hidden": true, "padding": [26, 16, 30, 16], "align": "center", "borderTop": {"width": 1, "color": {"style": "line"}}},
+             "when": [{"state": "live", "is": "loading", "decl": {"hidden": false}}]
+            },
+            "children": [
+             {
+              "id": "tlil",
+              "kind": "icon",
+              "props": {"name": "loader-circle"},
+              "style": {"base": {"color": {"style": "muted"}, "size": 20, "animate": "spin"}}
+             },
+             {"id": "tlhl", "kind": "text", "props": {"level": "p", "runs": [{"text": "Reading the chargers"}], "textStyle": "strong"}},
+             {
+              "id": "tlsl",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "The last eight events appear here."}], "textStyle": "small"},
+              "style": {"base": {"textAlign": "center"}}
+             }
+            ]
+           },
+           {
+            "id": "tle",
+            "kind": "column",
+            "style": {
+             "base": {"gap": 8, "hidden": true, "padding": [8, 16, 10, 16], "borderTop": {"width": 1, "color": {"style": "line"}}},
+             "when": [{"state": "live", "is": "ready", "decl": {"hidden": false}}]
+            },
+            "children": [
+             {
+              "id": "tlen",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "Six events since 13:45", "bind": {"from": "value", "field": "feednote"}}], "textStyle": "small"}
+             }
+            ]
+           },
+           {
+            "id": "tlx",
+            "kind": "column",
+            "style": {
+             "base": {"gap": 6, "hidden": true, "padding": [26, 16, 30, 16], "align": "center", "borderTop": {"width": 1, "color": {"style": "line"}}},
+             "when": [{"state": "live", "is": "error", "decl": {"hidden": false}}]
+            },
+            "children": [
+             {"id": "tlix", "kind": "icon", "props": {"name": "lucide:unplug"}, "style": {"base": {"color": {"style": "muted"}, "size": 20}}},
+             {
+              "id": "tlhx",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "The charger gateway is not answering"}], "textStyle": "strong"}
+             },
+             {
+              "id": "tlsx",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "Charging goes on. Only this list is out of date."}], "textStyle": "small"},
+              "style": {"base": {"textAlign": "center"}}
+             },
+             {
+              "id": "telerx",
+              "kind": "button",
+              "props": {"label": "Try again", "icon": "refresh-cw"},
+              "style": {
+               "base": {
+                "height": {"n": 32, "unit": "px"},
+                "padding": [0, 12, 0, 12],
+                "radius": 6,
+                "size": 13.5,
+                "weight": 600,
+                "gap": 7,
+                "iconSize": 15,
+                "nowrap": true,
+                "justify": "center",
+                "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                "bg": {"style": "panel"},
+                "color": {"style": "ink"},
+                "border": {"width": 1, "color": {"style": "line"}},
+                "margin": [6, 0, 0, 0]
+               },
+               "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+               "hover": {"bg": {"style": "sunk"}},
+               "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+              },
+              "on": [{"on": "click", "do": {"load": "feed"}}, {"on": "click", "do": {"load": "telest"}}]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "feed",
+          "kind": "list",
+          "repeat": {"source": "telemetry", "max": 8},
+          "props": {"marker": "none"},
+          "style": {
+           "base": {"gap": 0},
+           "when": [
+            {"state": "live", "is": "loading", "decl": {"hidden": true}},
+            {"state": "live", "is": "empty", "decl": {"hidden": true}},
+            {"state": "live", "is": "error", "decl": {"hidden": true}}
+           ]
+          },
+          "live": {"source": "telemetry", "load": "view", "rows": "events"},
+          "children": [
+           {
+            "id": "fr",
+            "kind": "row",
+            "style": {
+             "base": {"align": "center", "gap": 12, "padding": [10, 16, 10, 16], "borderTop": {"width": 1, "color": {"style": "line"}}},
+             "phone": {"direction": "row"}
+            },
+            "children": [
+             {
+              "id": "frt",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "14:09", "bind": {"from": "item", "field": "at"}}], "textStyle": "num"},
+              "style": {"base": {"width": {"n": 48, "unit": "px"}, "color": {"style": "muted"}}}
+             },
+             {
+              "id": "frc",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "N01", "bind": {"from": "item", "field": "charger"}}], "textStyle": "strong"},
+              "style": {"base": {"width": {"n": 44, "unit": "px"}}}
+             },
+             {
+              "id": "frm",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "Session started", "bind": {"from": "item", "field": "text"}}], "textStyle": "body"},
+              "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}}
+             },
+             {
+              "id": "frk",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "82 kW", "bind": {"from": "item", "field": "kw"}}], "textStyle": "num"}
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "plates",
+  "title": "Plates",
+  "slug": "/plates",
+  "on": true,
+  "inMenu": true,
+  "inFooter": false,
+  "root": {
+    "id": "platesroot",
+    "kind": "column",
+    "children": [
+      {
+        "id": "platesh",
+        "kind": "column",
+        "style": { "base": {"padding": [48, 40, 40, 40], "gap": 14}, "phone": {"padding": [28, 20, 40, 20]} },
+        "children": [
+          {
+            "id": "platest",
+            "kind": "text",
+            "props": { "level": "h1", "textStyle": "h1", "runs": [{"text": "Plates"}] },
+            "style": { "base": {"fluidSize": {"min": 56, "max": 168}, "letterSpacing": -0.045, "color": "brand"} }
+          },
+          {
+            "id": "platesd",
+            "kind": "text",
+            "props": { "level": "p", "textStyle": "dek", "runs": [{"text": "Pictures first. One photographer, one place, and as long as it takes."}] },
+            "style": { "base": {"maxWidth": {"n": 620, "unit": "px"}}, "phone": {"size": 20} }
+          }
+        ]
+      },
+      {
+        "id": "platesl",
+        "kind": "list",
+        "style": {
+          "base": { "bg": {"style": "deep"}, "color": {"style": "foam"}, "padding": [56, 40, 96, 40], "gap": 72 },
+          "phone": { "padding": [28, 20, 56, 20], "gap": 44 }
+        },
+        "repeat": { "source": "articles", "filter": {"field": "section", "is": "Plates"}, "sort": {"field": "date", "dir": "desc"} },
+        "children": [
+          {
+            "id": "platesi",
+            "kind": "box",
+            "children": [
+              {
+                "use": "../pieces/card.json",
+                "id": "platesc",
+                "bind": {
+                  "src": { "from": "item", "field": "img" },
+                  "alt": { "from": "item", "field": "alt" },
+                  "section": { "from": "item", "field": "section" },
+                  "title": { "from": "item", "field": "title" },
+                  "link": { "from": "item", "field": "href" },
+                  "dek": { "from": "item", "field": "dek" },
+                  "author": { "from": "item", "field": "author" },
+                  "day": { "from": "item", "field": "day" }
+                },
+                "on": "deep",
+                "overrides": {
+                  "ci": { "style": {"base": {"aspect": 2.2}, "phone": {"aspect": 1.2}} },
+                  "ct": { "style": {"base": {"size": 56, "lineHeight": 1}, "phone": {"size": 32}} },
+                  "cs": { "style": {"base": {"color": {"style": "lichen"}}} },
+                  "cd": { "style": {"base": {"maxWidth": {"n": 620, "unit": "px"}}} }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

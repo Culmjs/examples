@@ -1,0 +1,36 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "subscribe", "title": "Subscribe to Quire", "navLabel": "Subscribe", "slug": "/subscribe", "on": true, "inMenu": true, "inFooter": true,
+  "dnsPrefetch": true,
+  // prices change here first
+  "cache": false,
+  "root": {
+    "id": "subroot", "kind": "column",
+    "children": [
+      { "id": "sbsec", "kind": "column", "style": { "base": { "padding": [72, 40, 104, 40] }, "phone": { "padding": [36, 20, 64, 20] } }, "children": [
+        { "id": "sbrow", "kind": "row", "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "gap": 88, "align": "start" }, "tablet": { "gap": 40 }, "phone": { "direction": "column", "align": "stretch", "gap": 36 } }, "children": [
+          { "id": "sbcol", "kind": "column", "slot": { "grow": 6, "basis": { "n": 0, "unit": "px" } }, "style": { "base": { "gap": 24 } }, "children": [
+            { "id": "sbh1", "kind": "text", "props": { "level": "h1", "runs": [{ "text": "Four issues, through your door" }] }, "style": { "base": { "font": "up:libre-caslon-display", "size": 88, "fluidSize": { "min": 46, "max": 88 }, "lineHeight": 1, "letterSpacing": -0.02, "weight": 400, "balance": true } } },
+            { "id": "sbdeck", "kind": "text", "props": { "level": "p", "textStyle": "deck", "runs": [{ "text": "£48 a year in the UK, £62 anywhere else, posted in a card envelope the week it leaves the bindery." }] } },
+            { "id": "sbmore", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Leave your name and we will write back with a payment link. We use the address for that and for four short letters a year, one with each issue. Postage abroad is explained by " }, { "text": "Royal Mail", "link": { "url": "https://www.royalmail.com/" } }, { "text": " better than by us." }] } }
+          ] },
+          { "id": "sbform", "kind": "form", "slot": { "grow": 5, "basis": { "n": 0, "unit": "px" } }, "style": { "base": { "bg": { "style": "panel" }, "padding": 32, "gap": 20 }, "phone": { "padding": 20 } }, "children": [
+            { "id": "sbname", "kind": "field", "props": { "name": "name", "label": "Your name", "required": true }, "style": { "base": { "bg": "bg", "border": { "width": 1, "color": { "style": "quiet" } }, "size": 17 } } },
+            { "id": "sbemail", "kind": "field", "props": { "name": "email", "input": "email", "label": "Email", "required": true }, "style": { "base": { "bg": "bg", "border": { "width": 1, "color": { "style": "quiet" } }, "size": 17 } } },
+            { "id": "sbside", "kind": "field", "props": { "label": "Which side do you read from?", "input": "radio", "post": "side", "value": "both", "options": [{ "value": "english", "label": "English" }, { "value": "persian", "label": "Persian" }, { "value": "both", "label": "Both" }] }, "style": { "base": { "size": 17 } } },
+            { "id": "sbnote", "kind": "field", "props": { "name": "message", "label": "Anything we should know", "rows": 3 }, "style": { "base": { "bg": "bg", "border": { "width": 1, "color": { "style": "quiet" } }, "size": 17 } } },
+            { "id": "sbgo", "kind": "button", "slot": { "align": "start" }, "props": { "label": "Start my subscription" }, "style": { "base": { "bg": "brand", "color": "bg", "size": 18, "weight": 400, "padding": [15, 28, 15, 28] }, "hover": { "bg": "ink" } } }
+          ] }
+        ] }
+      ] },
+      { "id": "sfsec", "kind": "column", "style": { "base": { "padding": [0, 40, 104, 40] }, "phone": { "padding": [0, 20, 64, 20] } }, "children": [
+        { "id": "sffaq", "kind": "column", "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "gap": 0 } }, "children": [
+          { "id": "sffh", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Before you ask" }] }, "style": { "base": { "font": "up:libre-caslon-display", "padding": [0, 0, 18, 0] } } },
+          { "use": "../pieces/fold.json", "id": "f1", "overrides": { "fold": { "props": { "summary": "Which issue will I get first?" } } }, "answer": "The next one to be printed. If you would rather begin with Margins, say so in the box and we will start you there." },
+          { "use": "../pieces/fold.json", "id": "f2", "overrides": { "fold": { "props": { "summary": "Can I give it to somebody?" } } }, "answer": "Yes. Tell us their address and what you would like written on the card. We write it by hand, so keep it to a line." },
+          { "use": "../pieces/fold.json", "id": "f3", "overrides": { "fold": { "props": { "summary": "How do I stop?" } } }, "answer": "Reply to any of our letters with the word stop. We refund the issues you have not had." }
+        ] }
+      ] }
+    ]
+  }
+}

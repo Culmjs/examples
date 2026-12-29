@@ -1,0 +1,712 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "program",
+  "title": "תכנית ההקרנות — סינמטק לב",
+  "navLabel": "תכנית",
+  "slug": "/program",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "progroot",
+    "kind": "column",
+    "name": "Program page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "proghero",
+        "kind": "column",
+        "name": "Program header section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [56, 24, 48, 24],
+            "align": "center",
+            "bg": "bg",
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" },
+              "sides": ["bottom"]
+            }
+          },
+          "phone": {
+            "padding": [36, 16, 36, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "progherowrap",
+            "kind": "row",
+            "name": "Program header bar",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "justify": "between",
+                "align": "end",
+                "wrap": true,
+                "gap": 24
+              },
+              "phone": {
+                "direction": "column",
+                "align": "start",
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "progherocopy",
+                "kind": "column",
+                "name": "Program intro copy",
+                "style": {
+                  "base": {
+                    "gap": 14,
+                    "maxWidth": { "n": 680, "unit": "px" }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "progeye",
+                    "kind": "text",
+                    "name": "Program eyebrow",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrow",
+                      "runs": [{ "text": "לוּחַ רֶפֶּרְטוּאָר 35 מ״מ · דֶּצֶמְבֶּר 2026 – יָנוּאָר 2027" }]
+                    }
+                  },
+                  {
+                    "id": "progh1",
+                    "kind": "text",
+                    "name": "Program H1 with niqqud",
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [{ "text": "תָּכְנִית הַהַקְרָנוֹת הַחָדְשִׁית" }]
+                    },
+                    "style": {
+                      "base": { "size": 48, "balance": true },
+                      "phone": { "size": 34 }
+                    }
+                  },
+                  {
+                    "id": "proglead",
+                    "kind": "text",
+                    "name": "Program lead",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        {
+                          "text": "שנים-עשר עותקי צלולואיד מקוריים מארכיון סינמטק לב ומהשאלות בינלאומיות. סננו לפי מסגרת אוצרותית, דפדפו בין הסלילים, ושמרו מקומות לאולם א׳ ולאולם ב׳."
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "progshare",
+                "kind": "button",
+                "name": "Copy program schedule link",
+                "props": {
+                  "label": "העתקת קישור לתכנית",
+                  "done": "הקישור הועתק"
+                },
+                "on": [{ "on": "click", "do": { "copy": "address" } }],
+                "style": {
+                  "base": {
+                    "bg": { "style": "booth" },
+                    "color": "ink",
+                    "padding": [10, 18, 10, 18],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "radius": 6,
+                    "size": 14,
+                    "weight": 600,
+                    "border": { "width": 1, "color": { "style": "sprocket" } }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "progcalband",
+        "kind": "column",
+        "name": "Filterable 12-film calendar band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [52, 24, 64, 24],
+            "align": "center",
+            "bg": { "style": "booth" },
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" },
+              "sides": ["bottom"]
+            }
+          },
+          "phone": {
+            "padding": [36, 16, 44, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "progcalwrap",
+            "kind": "column",
+            "name": "Calendar container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "filterhead",
+                "kind": "column",
+                "name": "Filter bar header",
+                "style": { "base": { "gap": 16 } },
+                "children": [
+                  {
+                    "id": "filterh2",
+                    "kind": "text",
+                    "name": "Calendar H2",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "קָטָלוֹג 12 הַסְּרָטִים שֶׁל הָעוֹנָה" }]
+                    },
+                    "style": { "base": { "size": 32, "balance": true } }
+                  },
+                  {
+                    "id": "filterbar",
+                    "kind": "row",
+                    "name": "Film series filter buttons",
+                    "style": { "base": { "wrap": true, "gap": 10 } },
+                    "children": [
+                      {
+                        "id": "fall",
+                        "kind": "button",
+                        "name": "Filter all 12 films",
+                        "props": { "label": "הכל (12)" },
+                        "on": [{ "on": "click", "do": { "filter": "filmlist" } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "screen" },
+                            "color": "ink",
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "size": 15,
+                            "weight": 600,
+                            "border": { "width": 1, "color": { "style": "hairline" } }
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fisraeli",
+                        "kind": "button",
+                        "name": "Filter Israeli cinema",
+                        "props": { "label": "קולנוע ישראלי", "tag": "israeli" },
+                        "on": [{ "on": "click", "do": { "filter": "filmlist" } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "screen" },
+                            "color": "ink",
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "size": 15,
+                            "weight": 600,
+                            "border": { "width": 1, "color": { "style": "hairline" } }
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fnewwave",
+                        "kind": "button",
+                        "name": "Filter European New Wave",
+                        "props": { "label": "גל חדש אירופי", "tag": "newwave" },
+                        "on": [{ "on": "click", "do": { "filter": "filmlist" } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "screen" },
+                            "color": "ink",
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "size": 15,
+                            "weight": 600,
+                            "border": { "width": 1, "color": { "style": "hairline" } }
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fnoir",
+                        "kind": "button",
+                        "name": "Filter Film Noir",
+                        "props": { "label": "פילם נואר", "tag": "noir" },
+                        "on": [{ "on": "click", "do": { "filter": "filmlist" } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "screen" },
+                            "color": "ink",
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "size": 15,
+                            "weight": 600,
+                            "border": { "width": 1, "color": { "style": "hairline" } }
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "farchival",
+                        "kind": "button",
+                        "name": "Filter Silent and Archival",
+                        "props": { "label": "דוקומנטרי ואילם", "tag": "archival" },
+                        "on": [{ "on": "click", "do": { "filter": "filmlist" } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "screen" },
+                            "color": "ink",
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "size": 15,
+                            "weight": 600,
+                            "border": { "width": 1, "color": { "style": "hairline" } }
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "filmlist",
+                "kind": "list",
+                "name": "12-film repertory list",
+                "repeat": { "source": "films" },
+                "props": {
+                  "chunk": 4,
+                  "showFirst": true
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "direction": "row",
+                    "wrap": true,
+                    "gap": 24
+                  },
+                  "phone": {
+                    "direction": "column",
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "filmcard",
+                    "kind": "column",
+                    "name": "Repertory film card",
+                    "bind": {
+                      "tag": { "from": "item", "field": "tag" }
+                    },
+                    "slot": {
+                      "grow": 1,
+                      "basis": { "n": 46, "unit": "%" }
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "screen" },
+                        "padding": [24, 24, 24, 24],
+                        "radius": 8,
+                        "gap": 10,
+                        "border": { "width": 1, "color": { "style": "hairline" } }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "filmtop",
+                        "kind": "row",
+                        "name": "Film category and print code",
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "justify": "between",
+                            "align": "center",
+                            "gap": 8
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "filmcat",
+                            "kind": "text",
+                            "name": "Film category",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "eyebrow",
+                              "runs": [{ "text": "", "bind": { "from": "item", "field": "category" } }]
+                            }
+                          },
+                          {
+                            "id": "filmcode",
+                            "kind": "text",
+                            "name": "Film archive ID",
+                            "props": {
+                              "level": "p",
+                              "runs": [{ "text": "", "bind": { "from": "item", "field": "code" } }]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "sys:mono",
+                                "size": 12,
+                                "color": { "style": "muted-ink" }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "filmtitle",
+                        "kind": "text",
+                        "name": "Film Hebrew title",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "title" } }]
+                        }
+                      },
+                      {
+                        "id": "filmorig",
+                        "kind": "text",
+                        "name": "Film original title and director",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "meta",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "origTitle" } }]
+                        },
+                        "style": { "base": { "color": { "style": "velvet-ink" }, "weight": 600 } }
+                      },
+                      {
+                        "id": "filmsum",
+                        "kind": "text",
+                        "name": "Film synopsis",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "summary" } }]
+                        },
+                        "style": { "base": { "size": 15 } }
+                      },
+                      {
+                        "id": "filmfoot",
+                        "kind": "row",
+                        "name": "Film screening schedule bar",
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "justify": "between",
+                            "align": "center",
+                            "wrap": true,
+                            "gap": 8,
+                            "padding": [12, 0, 0, 0],
+                            "border": {
+                              "width": 1,
+                              "color": { "style": "hairline" },
+                              "sides": ["top"]
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "filmsched",
+                            "kind": "text",
+                            "name": "Film time and hall",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                { "text": "", "bind": { "from": "item", "field": "schedule" } },
+                                { "text": " · " },
+                                { "text": "", "bind": { "from": "item", "field": "hall" } }
+                              ]
+                            },
+                            "style": { "base": { "size": 13, "weight": 600, "color": "brand" } }
+                          },
+                          {
+                            "id": "filmgauge",
+                            "kind": "text",
+                            "name": "Film gauge details",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "meta",
+                              "runs": [{ "text": "", "bind": { "from": "item", "field": "gauge" } }]
+                            },
+                            "style": { "base": { "size": 13 } }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "progcontrols",
+                "kind": "row",
+                "name": "Program pagination and RTL turn bar",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "center",
+                    "wrap": true,
+                    "gap": 14,
+                    "padding": [8, 0, 0, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "filmmore",
+                    "kind": "button",
+                    "name": "Load more screenings button",
+                    "props": {
+                      "label": "טען הקרנות נוספות",
+                      "busy": "טוען סלילים נוספים…",
+                      "done": "כל 12 ההקרנות מוצגות"
+                    },
+                    "on": [{ "on": "click", "do": { "more": "filmlist" } }],
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "padding": [12, 24, 12, 24],
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "radius": 6,
+                        "size": 15,
+                        "weight": 700
+                      }
+                    }
+                  },
+                  {
+                    "id": "filmturns",
+                    "kind": "row",
+                    "name": "Window turn buttons",
+                    "style": { "base": { "gap": 10 } },
+                    "children": [
+                      {
+                        "id": "filmprev",
+                        "kind": "button",
+                        "name": "Turn program window backward",
+                        "props": { "label": "חלון קודם" },
+                        "on": [{ "on": "click", "do": { "turn": "filmlist", "by": -1 } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "screen" },
+                            "color": "ink",
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "size": 14,
+                            "weight": 600,
+                            "border": { "width": 1, "color": { "style": "sprocket" } }
+                          }
+                        }
+                      },
+                      {
+                        "id": "filmnext",
+                        "kind": "button",
+                        "name": "Turn program window forward",
+                        "props": { "label": "חלון הבא" },
+                        "on": [{ "on": "click", "do": { "turn": "filmlist", "by": 1 } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "screen" },
+                            "color": "ink",
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "size": 14,
+                            "weight": 600,
+                            "border": { "width": 1, "color": { "style": "sprocket" } }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "seriesband",
+        "kind": "column",
+        "name": "Curatorial notes and halls overview",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [60, 24, 64, 24],
+            "align": "center",
+            "bg": "bg"
+          },
+          "phone": {
+            "padding": [40, 16, 44, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "serieswrap",
+            "kind": "column",
+            "name": "Halls wrap",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "seriesh2",
+                "kind": "text",
+                "name": "Halls H2",
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "שְׁנֵי הָאוּלָמוֹת וְתָא הַהַקְרָנָה" }] },
+                "style": { "base": { "size": 32, "balance": true } }
+              },
+              {
+                "id": "hallsgrid",
+                "kind": "grid",
+                "name": "Two cinema halls grid",
+                "props": { "cols": 2, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 24 } },
+                "children": [
+                  {
+                    "id": "halla",
+                    "kind": "column",
+                    "name": "Hall A card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "booth" },
+                        "padding": [24, 24, 24, 24],
+                        "radius": 8,
+                        "gap": 10,
+                        "border": { "width": 1, "color": { "style": "hairline" } }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hallaeye",
+                        "kind": "text",
+                        "name": "Hall A eyebrow",
+                        "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "162 מוֹשְׁבֵי קְטִיפָה · פְּסַנְתֵּר כָּנָף Steinway" }] }
+                      },
+                      {
+                        "id": "hallah3",
+                        "kind": "text",
+                        "name": "Hall A H3",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "אוּלָם א׳ — קְטִיפָה אֲדֻמָּה" }] }
+                      },
+                      {
+                        "id": "hallap",
+                        "kind": "text",
+                        "name": "Hall A description",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "האולם המרכזי מצויד בצמד מקרנות Kinoton FP30D להקרנת 35 מ״מ ו-16 מ״מ, מסך כסוף בעל מיסוך ממונע ליחס 1.37:1 עד 2.39:1 ומערכת סאונד אופטית-אנלוגית."
+                            }
+                          ]
+                        },
+                        "style": { "base": { "size": 15 } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hallb",
+                    "kind": "column",
+                    "name": "Hall B card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "booth" },
+                        "padding": [24, 24, 24, 24],
+                        "radius": 8,
+                        "gap": 10,
+                        "border": { "width": 1, "color": { "style": "hairline" } }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hallbeye",
+                        "kind": "text",
+                        "name": "Hall B eyebrow",
+                        "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "52 מוֹשָׁבִים · הַקְרָנוֹת מֶחְקָר וַחֲצוֹת" }] }
+                      },
+                      {
+                        "id": "hallbh3",
+                        "kind": "text",
+                        "name": "Hall B H3",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "אוּלָם ב׳ — תָּא הָאַרְכִיּוֹן" }] }
+                      },
+                      {
+                        "id": "hallbp",
+                        "kind": "text",
+                        "name": "Hall B description",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "חלל אינטימי להקרנות נואר מאוחרות, עותקי מבחן נדירים ומפגשי מחקר פתוחים עם אוצרים ומשמרי פילם מהארץ ומהעולם."
+                            }
+                          ]
+                        },
+                        "style": { "base": { "size": 15 } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

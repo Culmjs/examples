@@ -1,0 +1,334 @@
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "NordAir Charter",
+  "centreMaxWidth": true,
+  "look": {
+    "id": "nordair",
+    "name": "NordAir Nordic Aviation",
+    "family": "Minimal",
+    "brand": "#0369A1",
+    "ink": "#0C2340",
+    "bg": "#F8FAFC",
+    "accent": "#0369A1",
+    "headingFont": "up:space-grotesk",
+    "bodyFont": "up:ibm-plex-sans",
+    "labelFont": "up:jetbrains-mono",
+    "corners": 6,
+    "dark": "auto",
+    "darkBg": "#071322",
+    "darkInk": "#EDF5FC",
+    "darkBrand": "#38BDF8"
+  },
+  "styles": {
+    "colors": [
+      { "id": "radar", "name": "Radar Cyan", "value": "#0284C7", "darkValue": "#38BDF8" },
+      { "id": "amber", "name": "Signal Amber", "value": "#D97706", "darkValue": "#FBBF24" },
+      { "id": "amber-ink", "name": "Aviation Amber Ink", "value": "#92400E", "darkValue": "#FCD34D" },
+      { "id": "slate", "name": "Telemetry Slate", "value": "#334E68", "darkValue": "#A9C2DA" },
+      { "id": "deck", "name": "Flight Deck Surface", "value": "#EDF3F8", "darkValue": "#0E1E33" },
+      { "id": "board", "name": "Departure Board Navy", "value": "#0C2340", "darkValue": "#040C17" },
+      { "id": "board-ink", "name": "Departure Board Ink", "value": "#F8FAFC", "darkValue": "#EDF5FC" },
+      { "id": "board-cyan", "name": "Departure Board Cyan", "value": "#7DD3FC", "darkValue": "#7DD3FC" },
+      { "id": "board-amber", "name": "Departure Board Amber", "value": "#FCD34D", "darkValue": "#FCD34D" },
+      { "id": "line", "name": "Chart Hairline", "value": "#CBD5E1", "darkValue": "#1D3758" }
+    ],
+    "text": [
+      {
+        "id": "eyebrow",
+        "name": "Eyebrow",
+        "decl": {
+          "font": "up:jetbrains-mono",
+          "size": 12,
+          "color": "brand",
+          "weight": 500,
+          "upper": true,
+          "letterSpacing": 0.14
+        }
+      },
+      {
+        "id": "mono",
+        "name": "Flight Board Mono",
+        "decl": {
+          "font": "up:jetbrains-mono",
+          "size": 13,
+          "color": { "style": "slate" },
+          "weight": 400,
+          "lineHeight": 1.5
+        }
+      },
+      {
+        "id": "body",
+        "name": "Body",
+        "decl": {
+          "font": "up:ibm-plex-sans",
+          "size": 16,
+          "color": "ink",
+          "weight": 400,
+          "lineHeight": 1.6
+        }
+      },
+      {
+        "id": "lead",
+        "name": "Lead",
+        "decl": {
+          "font": "up:ibm-plex-sans",
+          "size": 18,
+          "color": { "style": "slate" },
+          "weight": 400,
+          "lineHeight": 1.55
+        }
+      },
+      {
+        "id": "h3",
+        "name": "H3",
+        "decl": {
+          "font": "up:space-grotesk",
+          "size": 22,
+          "color": "ink",
+          "weight": 600,
+          "lineHeight": 1.25
+        }
+      },
+      {
+        "id": "h2",
+        "name": "H2",
+        "decl": {
+          "font": "up:space-grotesk",
+          "size": 32,
+          "color": "ink",
+          "weight": 700,
+          "lineHeight": 1.18
+        }
+      },
+      {
+        "id": "h1",
+        "name": "H1",
+        "decl": {
+          "font": "up:space-grotesk",
+          "size": 46,
+          "color": "ink",
+          "weight": 700,
+          "lineHeight": 1.08
+        }
+      }
+    ],
+    "space": { "xs": 4, "s": 8, "m": 16, "l": 24, "xl": 40, "2xl": 64 },
+    "shadows": [{ "id": "card", "name": "Card", "value": "soft" }],
+    "textRange": { "min": 11, "max": 96, "displayMax": 240 }
+  },
+  "fonts": ["up:space-grotesk", "up:ibm-plex-sans", "up:jetbrains-mono"],
+  "languages": [{ "code": "en" }],
+  "backends": [{ "name": "nordair", "url": "http://localhost:4185" }],
+  "values": [
+    { "name": "sector", "type": "text", "initial": "all", "keep": "view" },
+    { "name": "lastCharterRef", "type": "text", "initial": "No charter filed yet", "keep": "tab" }
+  ],
+  "liveSources": [
+    { "name": "departures", "backend": "nordair", "path": "/api/departures", "method": "GET" },
+    { "name": "metar", "backend": "nordair", "path": "/api/metar", "method": "GET" },
+    { "name": "charter", "backend": "nordair", "path": "/api/charter", "method": "POST" }
+  ],
+  "pages": ["home.json", "routes.json", "payload.json", "book.json"],
+  "header": {
+    "id": "header",
+    "kind": "column",
+    "name": "Header",
+    "style": {
+      "base": {
+        "padding": [14, 24, 14, 24],
+        "align": "center",
+        "bg": "bg",
+        "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+      },
+      "phone": { "padding": [12, 16, 12, 16] }
+    },
+    "children": [
+      {
+        "id": "hrow",
+        "kind": "row",
+        "name": "Header Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "align": "center",
+            "justify": "between",
+            "wrap": true,
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "brandgrp",
+            "kind": "row",
+            "name": "Brand Lockup",
+            "style": { "base": { "align": "center", "gap": 12 } },
+            "children": [
+              {
+                "id": "brandmark",
+                "kind": "shape",
+                "name": "NordAir Wings Emblem",
+                "props": {
+                  "geometry": {
+                    "type": "path",
+                    "d": "M2 16 L14 6 L26 16 M14 6 L14 25 M7 22 L21 22",
+                    "view": [28, 28]
+                  },
+                  "fill": "none",
+                  "stroke": { "color": "brand", "width": 2.2 }
+                },
+                "style": { "base": { "width": { "n": 24, "unit": "px" }, "height": { "n": 24, "unit": "px" } } }
+              },
+              {
+                "id": "brandtext",
+                "kind": "column",
+                "name": "Brand Title",
+                "style": { "base": { "gap": 1 } },
+                "children": [
+                  {
+                    "id": "brandname",
+                    "kind": "text",
+                    "name": "Brand Name",
+                    "props": { "level": "p", "runs": [{ "text": "NORDAIR CHARTER", "link": { "page": "/" } }] },
+                    "style": { "base": { "font": "up:space-grotesk", "size": 17, "weight": 700, "letterSpacing": 0.1, "color": "ink" } }
+                  },
+                  {
+                    "id": "brandsub",
+                    "kind": "text",
+                    "name": "Brand Subtitle",
+                    "props": { "level": "p", "runs": [{ "text": "Stockholm Skärgård · Åland · Baltic" }] },
+                    "style": { "base": { "font": "up:jetbrains-mono", "size": 11, "color": { "style": "slate" } } }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "hright",
+            "kind": "row",
+            "name": "Navigation and Controls",
+            "style": { "base": { "align": "center", "gap": 14, "wrap": true } },
+            "children": [
+              {
+                "id": "hnav",
+                "kind": "menu",
+                "name": "Primary Navigation",
+                "props": { "which": "menu", "currentMark": "dot", "foldOn": "phone", "toggle": "outline" },
+                "style": { "base": { "gap": 24, "size": 14, "weight": 500, "color": "ink" } }
+              },
+              {
+                "id": "schemebtn",
+                "kind": "button",
+                "name": "Night Cockpit Theme Toggle",
+                "props": { "label": "Cockpit", "icon": "moon" },
+                "tool": {
+                  "name": "toggle_cockpit_theme",
+                  "description": "Toggle NordAir Charter between cloud-white daylight and night-cockpit dark theme."
+                },
+                "on": [{ "on": "click", "do": { "scheme": "toggle" } }],
+                "style": {
+                  "base": {
+                    "surface": "button",
+                    "font": "up:jetbrains-mono",
+                    "size": 12,
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "padding": [10, 14, 10, 14],
+                    "bg": { "style": "deck" },
+                    "color": "ink",
+                    "cursor": "pointer"
+                  }
+                }
+              },
+              {
+                "id": "hbook",
+                "kind": "button",
+                "name": "Book Charter CTA",
+                "props": { "label": "Charter desk", "link": { "page": "/book" } },
+                "style": {
+                  "base": {
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "padding": [10, 18, 10, 18],
+                    "radius": 6,
+                    "bg": "brand",
+                    "color": "bg",
+                    "size": 14,
+                    "weight": 600
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer",
+    "kind": "column",
+    "name": "Footer",
+    "style": {
+      "base": {
+        "padding": [40, 24, 40, 24],
+        "align": "center",
+        "bg": { "style": "deck" },
+        "border": { "width": 1, "color": "line", "sides": ["top"] }
+      },
+      "phone": { "padding": [28, 16, 28, 16] }
+    },
+    "children": [
+      {
+        "id": "frow",
+        "kind": "row",
+        "name": "Footer Inner",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "justify": "between",
+            "align": "center",
+            "wrap": true,
+            "gap": 20
+          }
+        },
+        "children": [
+          {
+            "id": "fcopycol",
+            "kind": "column",
+            "name": "Operations Footer Info",
+            "style": { "base": { "gap": 4 } },
+            "children": [
+              {
+                "id": "ftitle",
+                "kind": "text",
+                "name": "Footer Brand",
+                "props": { "level": "p", "runs": [{ "text": "NordAir Charter AB · Swedish AOC SE.AOC.0418" }] },
+                "style": { "base": { "size": 14, "weight": 600, "color": "ink" } }
+              },
+              {
+                "id": "fcoords",
+                "kind": "text",
+                "name": "Footer Coordinates",
+                "props": {
+                  "level": "p",
+                  "textStyle": "mono",
+                  "runs": [{ "text": "Nybroviken Dock 01 (59°19'N 18°04'E) · Stockholm Skärgård · Åland · Rīga · Gdańsk" }]
+                }
+              }
+            ]
+          },
+          {
+            "id": "fnav",
+            "kind": "menu",
+            "name": "Footer Menu",
+            "props": { "which": "footer" },
+            "style": { "base": { "gap": 20, "size": 14, "color": "ink" } }
+          }
+        ]
+      }
+    ]
+  },
+  "agents": {
+    "tools": true
+  }
+}

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forma — Live Client-Mode Surface &amp; Piece Studio</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="studio-shell">
+      <!-- Top Chrome Bar -->
+      <header class="topbar" aria-label="Studio toolbar">
+        <div class="topbar-left">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" stroke="currentColor" stroke-width="1.8" />
+              <path d="M7.5 8.5H16.5M7.5 12H13.5M7.5 15.5V8.5" stroke="#6366F1" stroke-width="2" stroke-linecap="round" />
+              <circle cx="16" cy="15.5" r="2" fill="#6366F1" />
+            </svg>
+          </div>
+          <span class="brand-name">Forma</span>
+          <span class="version-pill" id="version-pill">client mode</span>
+          <div class="csp-pill" id="csp-pill" title="Strict zero-unsafe-inline CSP status">
+            <span class="status-dot dot-ok" id="csp-dot"></span>
+            <span id="csp-label">style-src 'self' · 0 CSP</span>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <div class="segmented" role="group" aria-label="Surface viewport layout">
+            <button type="button" class="seg-btn is-active" data-layout="desktop" aria-pressed="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.7" />
+                <path d="M8 21H16M12 17V21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+              <span>Desktop</span>
+              <span class="seg-meta">1200</span>
+            </button>
+            <button type="button" class="seg-btn" data-layout="tablet" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2" stroke="currentColor" stroke-width="1.7" />
+                <circle cx="12" cy="18" r="1" fill="currentColor" />
+              </svg>
+              <span>Tablet</span>
+              <span class="seg-meta">800</span>
+            </button>
+            <button type="button" class="seg-btn" data-layout="phone" aria-pressed="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="2.2" stroke="currentColor" stroke-width="1.7" />
+                <path d="M10.5 18.5H13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+              <span>Phone</span>
+              <span class="seg-meta">390</span>
+            </button>
+          </div>
+
+          <div class="telemetry-strip" aria-label="Live surface telemetry">
+            <span class="tel-item" title="Document revision (unchanged by setLayout)">
+              <span class="tel-key">rev</span>
+              <strong class="tel-val" id="stat-rev">0</strong>
+            </span>
+            <span class="tel-sep" aria-hidden="true"></span>
+            <span class="tel-item" title="Drawn patch version (increments on redraw)">
+              <span class="tel-key">v</span>
+              <strong class="tel-val" id="stat-v">1</strong>
+            </span>
+            <span class="tel-sep" aria-hidden="true"></span>
+            <span class="tel-item" title="Drawn elements vs 160 ceiling">
+              <span class="tel-key">els</span>
+              <strong class="tel-val" id="stat-els">0/160</strong>
+            </span>
+            <span class="tel-sep" aria-hidden="true"></span>
+            <span class="tel-item" title="Hoisted s-at<n> classes (zero inline styles)">
+              <span class="tel-key">s-at</span>
+              <strong class="tel-val" id="stat-sat">0</strong>
+            </span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="segmented segmented-look" role="group" aria-label="Surface Look theme">
+            <button type="button" class="seg-btn is-active" data-look="saas" aria-pressed="true">SaaS</button>
+            <button type="button" class="seg-btn" data-look="editorial" aria-pressed="false">Editorial</button>
+            <button type="button" class="seg-btn" data-look="brutalist" aria-pressed="false">Brutalist</button>
+          </div>
+
+          <div class="top-actions">
+            <button type="button" class="btn-ghost" id="btn-save-state" title="Save surface.state()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 3H16L20 7V20C20 20.55 19.55 21 19 21H5C4.45 21 4 20.55 4 20V4C4 3.45 4.45 3 5 3Z" stroke="currentColor" stroke-width="1.6" />
+                <path d="M8 3V9H15V3M8 21V14H16V21" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+              <span>Save</span>
+            </button>
+            <button type="button" class="btn-ghost" id="btn-restore-state" title="Restore from saved state() + pieces" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 12A9 9 0 1 0 6 5.3L3 8M3 3V8H8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Restore</span>
+            </button>
+            <button type="button" class="btn-ghost" id="btn-reset-doc" title="Re-seed initial document via emptySite()">
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Left Sidebar: Package Pieces & Canvas Layers -->
+      <aside class="sidebar sidebar-left" aria-label="Pieces library and layers">
+        <section class="panel-section">
+          <div class="panel-head">
+            <h2 class="panel-title">Package Pieces</h2>
+            <span class="panel-count">4</span>
+          </div>
+          <div class="piece-list" id="piece-library"></div>
+        </section>
+
+        <section class="panel-section panel-grow">
+          <div class="panel-head">
+            <h2 class="panel-title">Canvas Layers</h2>
+            <span class="panel-count" id="layer-count">0</span>
+          </div>
+          <ul class="layer-list" id="layer-list" aria-label="Surface sections"></ul>
+        </section>
+
+        <section class="panel-section panel-presets">
+          <div class="panel-head">
+            <h2 class="panel-title">JSONL Stream Presets</h2>
+          </div>
+          <div class="preset-buttons" id="preset-buttons"></div>
+        </section>
+      </aside>
+
+      <!-- Center Artboard Canvas Well -->
+      <main class="canvas-well" aria-label="Live Culm Surface artboard">
+        <div class="canvas-meta-bar">
+          <div class="canvas-meta-left">
+            <span class="meta-chip" id="meta-surface-id">surface: initializing…</span>
+            <span class="meta-chip" id="meta-schema">SCHEMA_VERSION: —</span>
+            <span class="meta-chip" id="meta-vw">desktop · 1200px · 1vw = 12.0px</span>
+          </div>
+          <div class="canvas-meta-right">
+            <button type="button" class="btn-mini" id="btn-fit-toggle" aria-pressed="true" title="Toggle fit-to-well vs 1:1 1200px desktop width">
+              Fit Width
+            </button>
+          </div>
+        </div>
+
+        <div class="artboard-stage">
+          <div class="artboard-frame" id="artboard-frame" data-layout="desktop" data-fit="true">
+            <div class="artboard-chrome">
+              <div class="artboard-dots" aria-hidden="true">
+                <span class="ab-dot"></span>
+                <span class="ab-dot"></span>
+                <span class="ab-dot"></span>
+              </div>
+              <span class="artboard-caption" id="artboard-caption">
+                SaaS Slate · desktop (1200px) · ShadowRoot adoptedStyleSheets
+              </span>
+              <span class="artboard-metric" id="artboard-compile-ms">— ms</span>
+            </div>
+            <div id="surface-host" class="surface-host" aria-label="Mounted Culm Surface"></div>
+          </div>
+        </div>
+
+        <div class="canvas-footer-bar">
+          <span class="foot-metric">Shadow <code>[style]</code> attrs: <strong id="foot-inline-count">0</strong></span>
+          <span class="foot-metric">Adopted CSS: <strong id="foot-css-bytes">0 B</strong></span>
+          <span class="foot-metric"><code>client.js</code> load: <strong id="foot-load-ms">— ms</strong></span>
+          <span class="foot-metric">Active Look: <strong id="foot-look-name">SaaS Slate</strong></span>
+        </div>
+
+        <div class="toast-tray" id="toast-tray" role="status" aria-live="polite"></div>
+      </main>
+
+      <!-- Right Sidebar: Inspector / JSONL Streamer -->
+      <aside class="sidebar sidebar-right" aria-label="Inspector and JSONL Streamer">
+        <div class="tab-bar" role="tablist" aria-label="Right drawer mode">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="inspector" id="tab-inspector">
+            Inspector
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="stream" id="tab-stream">
+            JSONL
+          </button>
+        </div>
+
+        <!-- Tab 1: Piece & Node Inspector -->
+        <div class="tab-panel is-active" id="panel-inspector" role="tabpanel" aria-labelledby="tab-inspector">
+          <div class="inspector-scroll" id="inspector-body">
+            <div class="empty-note">Select a piece or section to inspect its settings, variants, and overrides.</div>
+          </div>
+
+          <section class="action-log-pane">
+            <div class="panel-head">
+              <h2 class="panel-title">Surface Events (onAction)</h2>
+              <button type="button" class="btn-link" id="btn-clear-events">Clear</button>
+            </div>
+            <ul class="event-log" id="event-log">
+              <li class="event-empty">Click any piece button or submit the form to observe live mountSurface events.</li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Tab 2: Interactive JSONL Streamer & Save/Restore -->
+        <div class="tab-panel" id="panel-stream" role="tabpanel" aria-labelledby="tab-stream" hidden>
+          <div class="drawer-scroll">
+            <section class="drawer-block">
+              <div class="panel-head">
+                <h2 class="panel-title">Live JSONL Streamer</h2>
+                <span class="panel-count" id="stream-summary">idle</span>
+              </div>
+              <p class="helper-copy">
+                Streams lines into <code>surface.stream()</code> (core spelling) in the browser and drains patches in <code>requestAnimationFrame</code>.
+              </p>
+              <label class="field-label" for="jsonl-input">Operations (one JSON object per line)</label>
+              <textarea id="jsonl-input" class="code-area" rows="9" spellcheck="false"></textarea>
+              <div class="btn-row">
+                <button type="button" class="btn-primary" id="btn-stream-live">Stream Live</button>
+                <button type="button" class="btn-secondary" id="btn-stream-instant">Apply Instant</button>
+                <button type="button" class="btn-ghost" id="btn-clear-canvas" title="Keep form + required guardrail so presets fit under 160 elements">Trim Canvas</button>
+              </div>
+              <ul class="stream-log" id="stream-log">
+                <li class="event-empty">No stream executed yet.</li>
+              </ul>
+            </section>
+
+            <section class="drawer-block">
+              <div class="panel-head">
+                <h2 class="panel-title">State Save &amp; Restore</h2>
+                <span class="panel-count" id="saved-state-badge">unsaved</span>
+              </div>
+              <p class="helper-copy">
+                <code>surface.state()</code> returns <code>{ document, revision }</code> with <code>document.components === []</code>. Restoring requires passing <code>pieces</code> again.
+              </p>
+              <div class="btn-row">
+                <button type="button" class="btn-secondary" id="btn-drawer-save">Save state()</button>
+                <button type="button" class="btn-secondary" id="btn-drawer-restore" disabled>Restore + pieces</button>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn-danger-outline" id="btn-test-restore-no-pieces">Try Restore without pieces</button>
+              </div>
+              <pre class="mini-pre" id="saved-state-preview">Click "Save state()" to capture the live Surface document.</pre>
+            </section>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

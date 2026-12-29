@@ -1,0 +1,1309 @@
+// The site: its look, text styles, pages, and the app shell (the header is the sidebar).
+{
+ "$schema": "./culm.schema.json",
+ "schemaVersion": 2,
+ "name": "Gridline",
+ "centreMaxWidth": true,
+ "look": {
+  "id": "gridline",
+  "name": "Gridline",
+  "family": "Instrument",
+  "brand": "#17604c",
+  "ink": "#15211e",
+  "bg": "#f2f5f3",
+  "darkBg": "#0e1513",
+  "darkInk": "#e4ebe8",
+  "darkBrand": "#74cdb0",
+  "headingFont": "up:barlow",
+  "bodyFont": "up:barlow",
+  "corners": 6,
+  "dark": "auto"
+ },
+ "styles": {
+  "colors": [
+   {"id": "ink", "name": "Ink", "value": "#15211e", "darkValue": "#e4ebe8"},
+   {"id": "canvas", "name": "Canvas", "value": "#f2f5f3", "darkValue": "#0e1513"},
+   {"id": "panel", "name": "Panel", "value": "#ffffff", "darkValue": "#151e1c"},
+   {"id": "sunk", "name": "Sunk", "value": "#e8edea", "darkValue": "#202c29"},
+   {"id": "muted", "name": "Muted", "value": "#56655f", "darkValue": "#9bada6"},
+   {"id": "line", "name": "Line", "value": "#d6deda", "darkValue": "#2a3835"},
+   {"id": "field", "name": "Field edge", "value": "#87968f", "darkValue": "#62756e"},
+   {"id": "brand", "name": "Brand", "value": "#17604c", "darkValue": "#74cdb0"},
+   {"id": "primary", "name": "Primary", "value": "#17493c", "darkValue": "#a9dfcb"},
+   {"id": "onprimary", "name": "On primary", "value": "#ffffff", "darkValue": "#0c1a16"},
+   {"id": "ring", "name": "Ring", "value": "#1d7a62", "darkValue": "#74cdb0"},
+   {"id": "livery", "name": "Livery", "value": "#12332b", "darkValue": "#0a100f"},
+   {"id": "livery2", "name": "Livery raised", "value": "#1f473c", "darkValue": "#1b2a26"},
+   {"id": "onlivery", "name": "On livery", "value": "#e9f1ee", "darkValue": "#e4ebe8"},
+   {"id": "onlivery2", "name": "On livery quiet", "value": "#a9c3ba", "darkValue": "#9bada6"},
+   {"id": "amber", "name": "Livery amber", "value": "#f3bb1b", "darkValue": "#f3bb1b"},
+   {"id": "charge", "name": "Charge", "value": "#2b8a6e", "darkValue": "#4fb796"},
+   {"id": "a1", "name": "Northgate", "value": "#1c5a49", "darkValue": "#7fd3b7"},
+   {"id": "a2", "name": "Harbour", "value": "#4f9c84", "darkValue": "#4a9079"},
+   {"id": "a3", "name": "Millfield", "value": "#a5cfc0", "darkValue": "#2b594b"},
+   {"id": "ok", "name": "OK", "value": "#1b6b45", "darkValue": "#7dd6a3"},
+   {"id": "warn", "name": "Warning", "value": "#97500a", "darkValue": "#f0b261"},
+   {"id": "crit", "name": "Critical", "value": "#b0281f", "darkValue": "#ff9c92"},
+   {"id": "oncrit", "name": "On critical", "value": "#ffffff", "darkValue": "#2a0906"},
+   {"id": "scrim", "name": "Scrim", "value": "#0a1411", "darkValue": "#000000"}
+  ],
+  "text": [
+   {"id": "body", "name": "Body", "decl": {"font": "up:barlow", "size": 14, "color": {"style": "ink"}, "weight": 400, "lineHeight": 1.45}},
+   {"id": "strong", "name": "Strong", "decl": {"font": "up:barlow", "size": 14, "color": {"style": "ink"}, "weight": 600, "lineHeight": 1.45}},
+   {"id": "small", "name": "Small", "decl": {"font": "up:barlow", "size": 13, "color": {"style": "muted"}, "weight": 400, "lineHeight": 1.45}},
+   {"id": "label", "name": "Label", "decl": {"font": "up:barlow", "size": 13, "color": {"style": "ink"}, "weight": 600, "lineHeight": 1.45}},
+   {
+    "id": "h1",
+    "name": "Title",
+    "decl": {"font": "up:barlow-condensed", "size": 28, "color": {"style": "ink"}, "weight": 600, "lineHeight": 1.1, "letterSpacing": 0}
+   },
+   {
+    "id": "h2",
+    "name": "Section",
+    "decl": {"font": "up:barlow", "size": 16, "color": {"style": "ink"}, "weight": 600, "lineHeight": 1.25, "letterSpacing": 0}
+   },
+   {
+    "id": "h3",
+    "name": "Item",
+    "decl": {"font": "up:barlow", "size": 14, "color": {"style": "ink"}, "weight": 600, "lineHeight": 1.35, "letterSpacing": 0}
+   },
+   {"id": "figure", "name": "Figure", "decl": {"font": "up:barlow-condensed", "size": 30, "color": {"style": "ink"}, "weight": 600, "lineHeight": 1}},
+   {"id": "num", "name": "Number", "decl": {"font": "up:barlow-condensed", "size": 16, "color": {"style": "ink"}, "weight": 500, "lineHeight": 1.2}}
+  ],
+  "space": {"xs": 4, "s": 8, "m": 16, "l": 24, "xl": 40, "2xl": 64},
+  "shadows": [
+   {
+    "id": "pop",
+    "name": "Popover",
+    "value": [{"x": 0, "y": 8, "blur": 24, "spread": -6, "color": "#0a141133"}, {"x": 0, "y": 2, "blur": 6, "spread": -2, "color": "#0a14111f"}]
+   },
+   {"id": "dialog", "name": "Dialog", "value": {"x": 0, "y": 24, "blur": 60, "spread": -12, "color": "#0a141166"}}
+  ],
+  "textRange": {"min": 11, "max": 64, "displayMax": 240}
+ },
+ "fonts": ["up:barlow", "up:barlow-condensed"],
+ "languages": [{"code": "en"}],
+ "backends": [{"name": "depot", "url": "http://localhost:4711"}],
+ "values": [
+  {"name": "feednote", "type": "text", "initial": "Six events since 13:45", "keep": "view"},
+  {"name": "nav", "type": "text", "initial": "open", "keep": "visits"}
+ ],
+ "liveSources": [
+  {"name": "telemetry", "backend": "depot", "path": "/telemetry"},
+  {"name": "windows", "backend": "depot", "path": "/windows", "method": "POST"},
+  {"name": "settings", "backend": "depot", "path": "/settings", "method": "POST"}
+ ],
+ "pages": ["home.json", "vehicles.json", "charging.json", "alerts.json", "settings.json"],
+ "header": {
+  "id": "header",
+  "kind": "column",
+  "children": [
+   {
+    "id": "side",
+    "kind": "column",
+    "style": {
+     "base": {
+      "position": "fixed",
+      "inset": {"top": {"n": 0, "unit": "px"}, "left": {"n": 0, "unit": "px"}},
+      "width": {"n": 216, "unit": "px"},
+      "height": {"n": 100, "unit": "vh"},
+      "padding": [12, 10, 12, 10],
+      "gap": 14,
+      "bg": {"style": "livery"},
+      "color": {"style": "onlivery"},
+      "z": 20
+     },
+     "tablet": {"width": {"n": 64, "unit": "px"}},
+     "phone": {"hidden": true},
+     "when": [{"state": "site.nav", "is": "rail", "decl": {"width": {"n": 64, "unit": "px"}}}]
+    },
+    "children": [
+     {
+      "id": "brand",
+      "kind": "row",
+      "props": {"link": {"page": "/"}},
+      "style": {
+       "base": {
+        "align": "center",
+        "gap": 10,
+        "height": {"n": 40, "unit": "px"},
+        "padding": [0, 8, 0, 9],
+        "radius": 6,
+        "color": {"style": "onlivery"},
+        "overflow": "clip"
+       },
+       "phone": {"direction": "row"},
+       "focus": {"outline": {"color": {"style": "amber"}, "width": 2, "offset": -2}}
+      },
+      "children": [
+       {
+        "id": "mark",
+        "kind": "shape",
+        "props": {
+         "geometry": {"type": "scene", "view": [24, 24]},
+         "marks": [
+          {"rect": [2, 12, 5, 9, 1], "fill": {"style": "onlivery"}},
+          {"rect": [9.5, 8, 5, 13, 1], "fill": {"style": "onlivery"}},
+          {"rect": [17, 10, 5, 11, 1], "fill": {"style": "onlivery"}},
+          {"rect": [0, 4, 24, 2.4], "fill": {"style": "amber"}}
+         ]
+        },
+        "style": {"base": {"width": {"n": 24, "unit": "px"}, "height": {"n": 24, "unit": "px"}}}
+       },
+       {
+        "id": "bname",
+        "kind": "text",
+        "props": {"level": "p", "runs": [{"text": "Gridline"}]},
+        "style": {
+         "base": {"font": "up:barlow-condensed", "size": 23, "weight": 600, "nowrap": true, "color": {"style": "onlivery"}, "lineHeight": 1},
+         "tablet": {"hidden": true},
+         "phone": {"hidden": false},
+         "when": [{"state": "site.nav", "is": "rail", "decl": {"hidden": true}}]
+        }
+       }
+      ]
+     },
+     {
+      "id": "nav",
+      "kind": "row",
+      "props": {"as": "nav", "keys": "arrows"},
+      "style": {"base": {"gap": 2, "width": "fill", "direction": "column"}},
+      "children": [
+       {
+        "id": "noverview",
+        "kind": "list",
+        "repeat": {"source": "nav", "filter": {"field": "key", "is": "overview"}},
+        "props": {"marker": "none"},
+        "style": {"base": {"width": "fill"}},
+        "slot": {"grow": 1},
+        "children": [
+         {
+          "id": "nwoverview",
+          "kind": "row",
+          "style": {"base": {"width": "fill"}, "phone": {"direction": "row"}},
+          "children": [
+           {
+            "id": "nboverview",
+            "kind": "button",
+            "props": {"label": "overview", "icon": "lucide:layout-dashboard"},
+            "style": {
+             "base": {
+              "width": "fill",
+              "height": {"n": 36, "unit": "px"},
+              "padding": [0, 10, 0, 8],
+              "gap": 11,
+              "iconSize": 18,
+              "justify": "start",
+              "radius": 6,
+              "color": {"style": "onlivery2"},
+              "size": 14.5,
+              "weight": 500,
+              "nowrap": true,
+              "overflow": "clip",
+              "transition": {"what": "colour", "ms": 120, "ease": "out"},
+              "borderLeft": {"width": 3, "color": {"style": "livery"}}
+             },
+             "hover": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}},
+             "focus": {"outline": {"color": {"style": "amber"}, "width": 2, "offset": -2}},
+             "current": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}, "weight": 600, "borderLeft": {"width": 3, "color": {"style": "amber"}}},
+             "when": [{"state": "site.nav", "is": "rail", "decl": {"gap": 44}}],
+             "tablet": {"gap": 44}
+            },
+            "bind": {"label": {"from": "item", "field": "label"}, "link": {"from": "item", "field": "link"}}
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "nvehicles",
+        "kind": "list",
+        "repeat": {"source": "nav", "filter": {"field": "key", "is": "vehicles"}},
+        "props": {"marker": "none"},
+        "style": {"base": {"width": "fill"}},
+        "slot": {"grow": 1},
+        "children": [
+         {
+          "id": "nwvehicles",
+          "kind": "row",
+          "style": {"base": {"width": "fill"}, "phone": {"direction": "row"}},
+          "children": [
+           {
+            "id": "nbvehicles",
+            "kind": "button",
+            "props": {"label": "vehicles", "icon": "lucide:bus-front"},
+            "style": {
+             "base": {
+              "width": "fill",
+              "height": {"n": 36, "unit": "px"},
+              "padding": [0, 10, 0, 8],
+              "gap": 11,
+              "iconSize": 18,
+              "justify": "start",
+              "radius": 6,
+              "color": {"style": "onlivery2"},
+              "size": 14.5,
+              "weight": 500,
+              "nowrap": true,
+              "overflow": "clip",
+              "transition": {"what": "colour", "ms": 120, "ease": "out"},
+              "borderLeft": {"width": 3, "color": {"style": "livery"}}
+             },
+             "hover": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}},
+             "focus": {"outline": {"color": {"style": "amber"}, "width": 2, "offset": -2}},
+             "current": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}, "weight": 600, "borderLeft": {"width": 3, "color": {"style": "amber"}}},
+             "when": [{"state": "site.nav", "is": "rail", "decl": {"gap": 44}}],
+             "tablet": {"gap": 44}
+            },
+            "bind": {"label": {"from": "item", "field": "label"}, "link": {"from": "item", "field": "link"}}
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "ncharging",
+        "kind": "list",
+        "repeat": {"source": "nav", "filter": {"field": "key", "is": "charging"}},
+        "props": {"marker": "none"},
+        "style": {"base": {"width": "fill"}},
+        "slot": {"grow": 1},
+        "children": [
+         {
+          "id": "nwcharging",
+          "kind": "row",
+          "style": {"base": {"width": "fill"}, "phone": {"direction": "row"}},
+          "children": [
+           {
+            "id": "nbcharging",
+            "kind": "button",
+            "props": {"label": "charging", "icon": "lucide:plug-zap"},
+            "style": {
+             "base": {
+              "width": "fill",
+              "height": {"n": 36, "unit": "px"},
+              "padding": [0, 10, 0, 8],
+              "gap": 11,
+              "iconSize": 18,
+              "justify": "start",
+              "radius": 6,
+              "color": {"style": "onlivery2"},
+              "size": 14.5,
+              "weight": 500,
+              "nowrap": true,
+              "overflow": "clip",
+              "transition": {"what": "colour", "ms": 120, "ease": "out"},
+              "borderLeft": {"width": 3, "color": {"style": "livery"}}
+             },
+             "hover": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}},
+             "focus": {"outline": {"color": {"style": "amber"}, "width": 2, "offset": -2}},
+             "current": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}, "weight": 600, "borderLeft": {"width": 3, "color": {"style": "amber"}}},
+             "when": [{"state": "site.nav", "is": "rail", "decl": {"gap": 44}}],
+             "tablet": {"gap": 44}
+            },
+            "bind": {"label": {"from": "item", "field": "label"}, "link": {"from": "item", "field": "link"}}
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "nalerts",
+        "kind": "list",
+        "repeat": {"source": "nav", "filter": {"field": "key", "is": "alerts"}},
+        "props": {"marker": "none"},
+        "style": {"base": {"width": "fill"}},
+        "slot": {"grow": 1},
+        "children": [
+         {
+          "id": "nwalerts",
+          "kind": "row",
+          "style": {"base": {"width": "fill"}, "phone": {"direction": "row"}},
+          "children": [
+           {
+            "id": "nbalerts",
+            "kind": "button",
+            "props": {"label": "alerts", "icon": "bell"},
+            "style": {
+             "base": {
+              "width": "fill",
+              "height": {"n": 36, "unit": "px"},
+              "padding": [0, 10, 0, 8],
+              "gap": 11,
+              "iconSize": 18,
+              "justify": "start",
+              "radius": 6,
+              "color": {"style": "onlivery2"},
+              "size": 14.5,
+              "weight": 500,
+              "nowrap": true,
+              "overflow": "clip",
+              "transition": {"what": "colour", "ms": 120, "ease": "out"},
+              "borderLeft": {"width": 3, "color": {"style": "livery"}}
+             },
+             "hover": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}},
+             "focus": {"outline": {"color": {"style": "amber"}, "width": 2, "offset": -2}},
+             "current": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}, "weight": 600, "borderLeft": {"width": 3, "color": {"style": "amber"}}},
+             "when": [{"state": "site.nav", "is": "rail", "decl": {"gap": 44}}],
+             "tablet": {"gap": 44}
+            },
+            "bind": {"label": {"from": "item", "field": "label"}, "link": {"from": "item", "field": "link"}}
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "nsettings",
+        "kind": "list",
+        "repeat": {"source": "nav", "filter": {"field": "key", "is": "settings"}},
+        "props": {"marker": "none"},
+        "style": {"base": {"width": "fill"}},
+        "slot": {"grow": 1},
+        "children": [
+         {
+          "id": "nwsettings",
+          "kind": "row",
+          "style": {"base": {"width": "fill"}, "phone": {"direction": "row"}},
+          "children": [
+           {
+            "id": "nbsettings",
+            "kind": "button",
+            "props": {"label": "settings", "icon": "settings"},
+            "style": {
+             "base": {
+              "width": "fill",
+              "height": {"n": 36, "unit": "px"},
+              "padding": [0, 10, 0, 8],
+              "gap": 11,
+              "iconSize": 18,
+              "justify": "start",
+              "radius": 6,
+              "color": {"style": "onlivery2"},
+              "size": 14.5,
+              "weight": 500,
+              "nowrap": true,
+              "overflow": "clip",
+              "transition": {"what": "colour", "ms": 120, "ease": "out"},
+              "borderLeft": {"width": 3, "color": {"style": "livery"}}
+             },
+             "hover": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}},
+             "focus": {"outline": {"color": {"style": "amber"}, "width": 2, "offset": -2}},
+             "current": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}, "weight": 600, "borderLeft": {"width": 3, "color": {"style": "amber"}}},
+             "when": [{"state": "site.nav", "is": "rail", "decl": {"gap": 44}}],
+             "tablet": {"gap": 44}
+            },
+            "bind": {"label": {"from": "item", "field": "label"}, "link": {"from": "item", "field": "link"}}
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "hfoot",
+      "kind": "column",
+      "style": {"base": {"gap": 2, "width": "fill", "justify": "end"}, "phone": {"width": "fit", "direction": "row"}},
+      "slot": {"grow": 1},
+      "children": [
+       {
+        "id": "navclose",
+        "kind": "button",
+        "props": {"label": "Collapse", "icon": "lucide:panel-left-close"},
+        "style": {
+         "base": {
+          "height": {"n": 36, "unit": "px"},
+          "padding": [0, 10, 0, 11],
+          "radius": 6,
+          "size": 14.5,
+          "weight": 500,
+          "gap": 11,
+          "iconSize": 18,
+          "nowrap": true,
+          "justify": "start",
+          "transition": {"what": "colour", "ms": 120, "ease": "out"},
+          "color": {"style": "onlivery2"},
+          "width": "fill"
+         },
+         "tablet": {"hidden": true},
+         "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+         "hover": {"bg": {"style": "livery2"}},
+         "focus": {"outline": {"color": {"style": "amber"}, "width": 2, "offset": -2}},
+         "when": [{"state": "site.nav", "is": "rail", "decl": {"hidden": true}}]
+        },
+        "on": [{"on": "click", "do": {"value": "nav", "to": "rail"}}]
+       },
+       {
+        "id": "navopen",
+        "kind": "button",
+        "props": {"label": "Expand", "icon": "lucide:panel-left-open", "iconOnly": true, "tip": "Expand the sidebar"},
+        "style": {
+         "base": {
+          "height": {"n": 36, "unit": "px"},
+          "padding": [0, 10, 0, 11],
+          "radius": 6,
+          "size": 14.5,
+          "weight": 500,
+          "gap": 11,
+          "iconSize": 18,
+          "nowrap": true,
+          "justify": "start",
+          "transition": {"what": "colour", "ms": 120, "ease": "out"},
+          "color": {"style": "onlivery2"},
+          "width": "fill",
+          "hidden": true
+         },
+         "tablet": {"hidden": true},
+         "phone": {"height": {"n": 44, "unit": "px"}, "width": {"n": 44, "unit": "px"}},
+         "hover": {"bg": {"style": "livery2"}},
+         "focus": {"outline": {"color": {"style": "amber"}, "width": 2, "offset": -2}},
+         "when": [{"state": "site.nav", "is": "rail", "decl": {"hidden": false}}]
+        },
+        "on": [{"on": "click", "do": {"value": "nav", "to": "open"}}]
+       },
+       {
+        "id": "ubtn",
+        "kind": "button",
+        "props": {"label": "Ines Okafor", "icon": "user", "opens": "umenu", "command": "toggle-popover"},
+        "style": {
+         "base": {
+          "height": {"n": 40, "unit": "px"},
+          "padding": [0, 10, 0, 11],
+          "radius": 6,
+          "size": 13.5,
+          "weight": 500,
+          "gap": 11,
+          "iconSize": 18,
+          "nowrap": true,
+          "justify": "start",
+          "transition": {"what": "colour", "ms": 120, "ease": "out"},
+          "color": {"style": "onlivery"},
+          "width": "fill",
+          "overflow": "clip"
+         },
+         "tablet": {"gap": 44},
+         "phone": {"width": "fit", "gap": 8, "height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+         "hover": {"bg": {"style": "livery2"}},
+         "focus": {"outline": {"color": {"style": "amber"}, "width": 2, "offset": -2}},
+         "expanded": {"bg": {"style": "livery2"}},
+         "when": [{"state": "site.nav", "is": "rail", "decl": {"gap": 44}}]
+        }
+       }
+      ]
+     },
+     {
+      "id": "umenu",
+      "kind": "column",
+      "props": {"layer": "popover-auto", "keys": "arrows"},
+      "style": {
+       "base": {
+        "padding": 4,
+        "gap": 1,
+        "bg": {"style": "panel"},
+        "radius": 8,
+        "border": {"width": 1, "color": {"style": "line"}},
+        "shadow": {"style": "pop"},
+        "opacity": 0,
+        "scale": 0.97,
+        "transition": {"what": "all", "ms": 120, "ease": "out", "opening": true},
+        "width": {"n": 224, "unit": "px"},
+        "anchor": {"side": "end", "align": "end", "gap": 10}
+       },
+       "phone": {"anchor": {"side": "bottom", "align": "end", "gap": 8}},
+       "open": {"opacity": 1, "scale": 1}
+      },
+      "children": [
+       {
+        "id": "uhead",
+        "kind": "column",
+        "style": {"base": {"padding": [6, 8, 8, 8], "gap": 1}},
+        "children": [
+         {"id": "uname", "kind": "text", "props": {"level": "p", "runs": [{"text": "Ines Okafor"}], "textStyle": "strong"}},
+         {"id": "urole", "kind": "text", "props": {"level": "p", "runs": [{"text": "Duty controller, night shift"}], "textStyle": "small"}}
+        ]
+       },
+       {
+        "id": "ud1",
+        "kind": "divider",
+        "style": {"base": {"border": {"width": 1, "color": {"style": "line"}, "sides": ["top"]}, "margin": [2, 0, 4, 0]}}
+       },
+       {
+        "id": "utheme",
+        "kind": "button",
+        "props": {"label": "Theme", "icon": "lucide:moon-star", "opens": "tmenu", "command": "toggle-popover", "openOn": "hover"},
+        "style": {
+         "base": {
+          "height": {"n": 30, "unit": "px"},
+          "padding": [0, 8, 0, 8],
+          "radius": 4,
+          "size": 13.5,
+          "weight": 500,
+          "gap": 7,
+          "iconSize": 15,
+          "nowrap": true,
+          "justify": "start",
+          "transition": {"what": "colour", "ms": 120, "ease": "out"},
+          "color": {"style": "ink"},
+          "width": "fill"
+         },
+         "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+         "hover": {"bg": {"style": "sunk"}},
+         "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+         "expanded": {"bg": {"style": "sunk"}}
+        }
+       },
+       {
+        "id": "tmenu",
+        "kind": "column",
+        "props": {"layer": "popover-auto", "keys": "arrows"},
+        "style": {
+         "base": {
+          "padding": 4,
+          "gap": 1,
+          "bg": {"style": "panel"},
+          "radius": 8,
+          "border": {"width": 1, "color": {"style": "line"}},
+          "shadow": {"style": "pop"},
+          "opacity": 0,
+          "scale": 0.97,
+          "transition": {"what": "all", "ms": 120, "ease": "out", "opening": true},
+          "width": {"n": 150, "unit": "px"},
+          "anchor": {"side": "end", "align": "start", "gap": 6}
+         },
+         "phone": {"anchor": {"side": "bottom", "align": "end", "gap": 4}},
+         "open": {"opacity": 1, "scale": 1}
+        },
+        "children": [
+         {
+          "id": "tl",
+          "kind": "button",
+          "props": {"label": "Light", "icon": "sun"},
+          "style": {
+           "base": {
+            "height": {"n": 30, "unit": "px"},
+            "padding": [0, 8, 0, 8],
+            "radius": 4,
+            "size": 13.5,
+            "weight": 500,
+            "gap": 7,
+            "iconSize": 15,
+            "nowrap": true,
+            "justify": "start",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "color": {"style": "ink"},
+            "width": "fill"
+           },
+           "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+           "hover": {"bg": {"style": "sunk"}},
+           "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+           "current": {"bg": {"style": "sunk"}, "weight": 600}
+          },
+          "on": [{"on": "click", "do": {"scheme": "light"}}]
+         },
+         {
+          "id": "td",
+          "kind": "button",
+          "props": {"label": "Dark", "icon": "moon"},
+          "style": {
+           "base": {
+            "height": {"n": 30, "unit": "px"},
+            "padding": [0, 8, 0, 8],
+            "radius": 4,
+            "size": 13.5,
+            "weight": 500,
+            "gap": 7,
+            "iconSize": 15,
+            "nowrap": true,
+            "justify": "start",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "color": {"style": "ink"},
+            "width": "fill"
+           },
+           "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+           "hover": {"bg": {"style": "sunk"}},
+           "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+           "current": {"bg": {"style": "sunk"}, "weight": 600}
+          },
+          "on": [{"on": "click", "do": {"scheme": "dark"}}]
+         },
+         {
+          "id": "ta",
+          "kind": "button",
+          "props": {"label": "Match system", "icon": "lucide:monitor"},
+          "style": {
+           "base": {
+            "height": {"n": 30, "unit": "px"},
+            "padding": [0, 8, 0, 8],
+            "radius": 4,
+            "size": 13.5,
+            "weight": 500,
+            "gap": 7,
+            "iconSize": 15,
+            "nowrap": true,
+            "justify": "start",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "color": {"style": "ink"},
+            "width": "fill"
+           },
+           "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+           "hover": {"bg": {"style": "sunk"}},
+           "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+           "current": {"bg": {"style": "sunk"}, "weight": 600}
+          },
+          "on": [{"on": "click", "do": {"scheme": "auto"}}]
+         }
+        ]
+       },
+       {
+        "id": "ukeys",
+        "kind": "button",
+        "props": {"label": "Keyboard shortcuts", "icon": "lucide:keyboard", "opens": "keysdlg", "command": "show-modal"},
+        "style": {
+         "base": {
+          "height": {"n": 30, "unit": "px"},
+          "padding": [0, 8, 0, 8],
+          "radius": 4,
+          "size": 13.5,
+          "weight": 500,
+          "gap": 7,
+          "iconSize": 15,
+          "nowrap": true,
+          "justify": "start",
+          "transition": {"what": "colour", "ms": 120, "ease": "out"},
+          "color": {"style": "ink"},
+          "width": "fill"
+         },
+         "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+         "hover": {"bg": {"style": "sunk"}},
+         "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+        }
+       },
+       {
+        "id": "uset",
+        "kind": "button",
+        "props": {"label": "Settings", "icon": "settings", "link": {"page": "/settings"}},
+        "style": {
+         "base": {
+          "height": {"n": 30, "unit": "px"},
+          "padding": [0, 8, 0, 8],
+          "radius": 4,
+          "size": 13.5,
+          "weight": 500,
+          "gap": 7,
+          "iconSize": 15,
+          "nowrap": true,
+          "justify": "start",
+          "transition": {"what": "colour", "ms": 120, "ease": "out"},
+          "color": {"style": "ink"},
+          "width": "fill"
+         },
+         "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+         "hover": {"bg": {"style": "sunk"}},
+         "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+        }
+       },
+       {
+        "id": "ud2",
+        "kind": "divider",
+        "style": {"base": {"border": {"width": 1, "color": {"style": "line"}, "sides": ["top"]}, "margin": [4, 0, 4, 0]}}
+       },
+       {
+        "id": "uend",
+        "kind": "button",
+        "props": {"label": "Hand over shift", "icon": "lucide:log-out", "opens": "enddlg", "command": "show-modal"},
+        "style": {
+         "base": {
+          "height": {"n": 30, "unit": "px"},
+          "padding": [0, 8, 0, 8],
+          "radius": 4,
+          "size": 13.5,
+          "weight": 500,
+          "gap": 7,
+          "iconSize": 15,
+          "nowrap": true,
+          "justify": "start",
+          "transition": {"what": "colour", "ms": 120, "ease": "out"},
+          "color": {"style": "crit"},
+          "width": "fill"
+         },
+         "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+         "hover": {"bg": {"style": "sunk"}},
+         "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "topbar",
+    "kind": "row",
+    "style": {
+     "base": {"hidden": true},
+     "phone": {
+      "hidden": false,
+      "direction": "row",
+      "justify": "between",
+      "align": "center",
+      "position": "fixed",
+      "inset": {"top": {"n": 0, "unit": "px"}, "left": {"n": 0, "unit": "px"}, "right": {"n": 0, "unit": "px"}},
+      "height": {"n": 52, "unit": "px"},
+      "padding": [4, 6, 4, 16],
+      "bg": {"style": "livery"},
+      "z": 20
+     }
+    },
+    "children": [
+     {
+      "id": "tbrand",
+      "kind": "row",
+      "style": {"base": {"gap": 9, "align": "center"}, "phone": {"direction": "row"}},
+      "children": [
+       {
+        "id": "tmark",
+        "kind": "shape",
+        "props": {
+         "geometry": {"type": "scene", "view": [24, 24]},
+         "marks": [
+          {"rect": [2, 12, 5, 9, 1], "fill": {"style": "onlivery"}},
+          {"rect": [9.5, 8, 5, 13, 1], "fill": {"style": "onlivery"}},
+          {"rect": [17, 10, 5, 11, 1], "fill": {"style": "onlivery"}},
+          {"rect": [0, 4, 24, 2.4], "fill": {"style": "amber"}}
+         ]
+        },
+        "style": {"base": {"width": {"n": 24, "unit": "px"}, "height": {"n": 24, "unit": "px"}}}
+       },
+       {
+        "id": "tname",
+        "kind": "text",
+        "props": {"level": "p", "runs": [{"text": "Gridline"}]},
+        "style": {"base": {"font": "up:barlow-condensed", "size": 23, "weight": 600, "nowrap": true, "color": {"style": "onlivery"}, "lineHeight": 1}}
+       }
+      ]
+     },
+     {
+      "id": "tend",
+      "kind": "button",
+      "props": {"label": "Hand over", "icon": "lucide:log-out", "opens": "enddlg", "command": "show-modal"},
+      "style": {
+       "base": {
+        "height": {"n": 32, "unit": "px"},
+        "padding": [0, 12, 0, 12],
+        "radius": 6,
+        "size": 13.5,
+        "weight": 500,
+        "gap": 7,
+        "iconSize": 15,
+        "nowrap": true,
+        "justify": "center",
+        "transition": {"what": "colour", "ms": 120, "ease": "out"},
+        "color": {"style": "onlivery"}
+       },
+       "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+       "hover": {"bg": {"style": "livery2"}},
+       "focus": {"outline": {"color": {"style": "amber"}, "width": 2, "offset": -2}}
+      }
+     }
+    ]
+   },
+   {
+    "id": "tabbar",
+    "kind": "row",
+    "props": {"as": "nav", "keys": "arrows"},
+    "style": {
+     "base": {"hidden": true},
+     "phone": {
+      "hidden": false,
+      "direction": "row",
+      "position": "fixed",
+      "inset": {"left": {"n": 0, "unit": "px"}, "right": {"n": 0, "unit": "px"}, "bottom": {"n": 0, "unit": "px"}},
+      "bg": {"style": "livery"},
+      "padding": [4, 4, 4, 4],
+      "gap": 0,
+      "z": 30
+     }
+    },
+    "children": [
+     {
+      "id": "nmoverview",
+      "kind": "list",
+      "repeat": {"source": "nav", "filter": {"field": "key", "is": "overview"}},
+      "props": {"marker": "none"},
+      "style": {"base": {"width": "fill"}},
+      "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}},
+      "children": [
+       {
+        "id": "nwmoverview",
+        "kind": "row",
+        "style": {"base": {"width": "fill"}, "phone": {"direction": "row"}},
+        "children": [
+         {
+          "id": "nbmoverview",
+          "kind": "button",
+          "props": {"label": "overview", "icon": "lucide:layout-dashboard"},
+          "style": {
+           "base": {
+            "width": "fill",
+            "height": {"n": 48, "unit": "px"},
+            "padding": [0, 4, 0, 4],
+            "gap": 3,
+            "iconSize": 18,
+            "justify": "center",
+            "radius": 6,
+            "color": {"style": "onlivery2"},
+            "size": 13,
+            "weight": 500,
+            "nowrap": true,
+            "overflow": "clip",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "font": "up:barlow-condensed",
+            "borderTop": {"width": 3, "color": {"style": "livery"}}
+           },
+           "hover": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}},
+           "focus": {"outline": {"color": {"style": "amber"}, "width": 2, "offset": -2}},
+           "current": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}, "weight": 600, "borderTop": {"width": 3, "color": {"style": "amber"}}}
+          },
+          "bind": {"label": {"from": "item", "field": "label"}, "link": {"from": "item", "field": "link"}}
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "nmvehicles",
+      "kind": "list",
+      "repeat": {"source": "nav", "filter": {"field": "key", "is": "vehicles"}},
+      "props": {"marker": "none"},
+      "style": {"base": {"width": "fill"}},
+      "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}},
+      "children": [
+       {
+        "id": "nwmvehicles",
+        "kind": "row",
+        "style": {"base": {"width": "fill"}, "phone": {"direction": "row"}},
+        "children": [
+         {
+          "id": "nbmvehicles",
+          "kind": "button",
+          "props": {"label": "vehicles", "icon": "lucide:bus-front"},
+          "style": {
+           "base": {
+            "width": "fill",
+            "height": {"n": 48, "unit": "px"},
+            "padding": [0, 4, 0, 4],
+            "gap": 3,
+            "iconSize": 18,
+            "justify": "center",
+            "radius": 6,
+            "color": {"style": "onlivery2"},
+            "size": 13,
+            "weight": 500,
+            "nowrap": true,
+            "overflow": "clip",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "font": "up:barlow-condensed",
+            "borderTop": {"width": 3, "color": {"style": "livery"}}
+           },
+           "hover": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}},
+           "focus": {"outline": {"color": {"style": "amber"}, "width": 2, "offset": -2}},
+           "current": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}, "weight": 600, "borderTop": {"width": 3, "color": {"style": "amber"}}}
+          },
+          "bind": {"label": {"from": "item", "field": "label"}, "link": {"from": "item", "field": "link"}}
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "nmcharging",
+      "kind": "list",
+      "repeat": {"source": "nav", "filter": {"field": "key", "is": "charging"}},
+      "props": {"marker": "none"},
+      "style": {"base": {"width": "fill"}},
+      "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}},
+      "children": [
+       {
+        "id": "nwmcharging",
+        "kind": "row",
+        "style": {"base": {"width": "fill"}, "phone": {"direction": "row"}},
+        "children": [
+         {
+          "id": "nbmcharging",
+          "kind": "button",
+          "props": {"label": "charging", "icon": "lucide:plug-zap"},
+          "style": {
+           "base": {
+            "width": "fill",
+            "height": {"n": 48, "unit": "px"},
+            "padding": [0, 4, 0, 4],
+            "gap": 3,
+            "iconSize": 18,
+            "justify": "center",
+            "radius": 6,
+            "color": {"style": "onlivery2"},
+            "size": 13,
+            "weight": 500,
+            "nowrap": true,
+            "overflow": "clip",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "font": "up:barlow-condensed",
+            "borderTop": {"width": 3, "color": {"style": "livery"}}
+           },
+           "hover": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}},
+           "focus": {"outline": {"color": {"style": "amber"}, "width": 2, "offset": -2}},
+           "current": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}, "weight": 600, "borderTop": {"width": 3, "color": {"style": "amber"}}}
+          },
+          "bind": {"label": {"from": "item", "field": "label"}, "link": {"from": "item", "field": "link"}}
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "nmalerts",
+      "kind": "list",
+      "repeat": {"source": "nav", "filter": {"field": "key", "is": "alerts"}},
+      "props": {"marker": "none"},
+      "style": {"base": {"width": "fill"}},
+      "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}},
+      "children": [
+       {
+        "id": "nwmalerts",
+        "kind": "row",
+        "style": {"base": {"width": "fill"}, "phone": {"direction": "row"}},
+        "children": [
+         {
+          "id": "nbmalerts",
+          "kind": "button",
+          "props": {"label": "alerts", "icon": "bell"},
+          "style": {
+           "base": {
+            "width": "fill",
+            "height": {"n": 48, "unit": "px"},
+            "padding": [0, 4, 0, 4],
+            "gap": 3,
+            "iconSize": 18,
+            "justify": "center",
+            "radius": 6,
+            "color": {"style": "onlivery2"},
+            "size": 13,
+            "weight": 500,
+            "nowrap": true,
+            "overflow": "clip",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "font": "up:barlow-condensed",
+            "borderTop": {"width": 3, "color": {"style": "livery"}}
+           },
+           "hover": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}},
+           "focus": {"outline": {"color": {"style": "amber"}, "width": 2, "offset": -2}},
+           "current": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}, "weight": 600, "borderTop": {"width": 3, "color": {"style": "amber"}}}
+          },
+          "bind": {"label": {"from": "item", "field": "label"}, "link": {"from": "item", "field": "link"}}
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "nmsettings",
+      "kind": "list",
+      "repeat": {"source": "nav", "filter": {"field": "key", "is": "settings"}},
+      "props": {"marker": "none"},
+      "style": {"base": {"width": "fill"}},
+      "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}},
+      "children": [
+       {
+        "id": "nwmsettings",
+        "kind": "row",
+        "style": {"base": {"width": "fill"}, "phone": {"direction": "row"}},
+        "children": [
+         {
+          "id": "nbmsettings",
+          "kind": "button",
+          "props": {"label": "settings", "icon": "settings"},
+          "style": {
+           "base": {
+            "width": "fill",
+            "height": {"n": 48, "unit": "px"},
+            "padding": [0, 4, 0, 4],
+            "gap": 3,
+            "iconSize": 18,
+            "justify": "center",
+            "radius": 6,
+            "color": {"style": "onlivery2"},
+            "size": 13,
+            "weight": 500,
+            "nowrap": true,
+            "overflow": "clip",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "font": "up:barlow-condensed",
+            "borderTop": {"width": 3, "color": {"style": "livery"}}
+           },
+           "hover": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}},
+           "focus": {"outline": {"color": {"style": "amber"}, "width": 2, "offset": -2}},
+           "current": {"bg": {"style": "livery2"}, "color": {"style": "onlivery"}, "weight": 600, "borderTop": {"width": 3, "color": {"style": "amber"}}}
+          },
+          "bind": {"label": {"from": "item", "field": "label"}, "link": {"from": "item", "field": "link"}}
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "keysdlg",
+    "kind": "column",
+    "props": {"layer": "dialog", "labelledBy": "keysh", "closedBy": "any"},
+    "style": {
+     "base": {
+      "width": {"n": 440, "unit": "px"},
+      "maxWidth": {"fillLess": 32},
+      "padding": 20,
+      "gap": 16,
+      "bg": {"style": "panel"},
+      "color": {"style": "ink"},
+      "radius": 10,
+      "border": {"width": 1, "color": {"style": "line"}},
+      "shadow": {"style": "dialog"},
+      "backdrop": {"style": "scrim", "alpha": 0.5},
+      "opacity": 0,
+      "scale": 0.97,
+      "transition": {"what": "all", "ms": 160, "ease": "out", "opening": true}
+     },
+     "open": {"opacity": 1, "scale": 1}
+    },
+    "children": [
+     {
+      "id": "keyshd",
+      "kind": "row",
+      "style": {"base": {"justify": "between", "align": "center"}, "phone": {"direction": "row"}},
+      "children": [
+       {"id": "keysh", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Keyboard shortcuts"}], "textStyle": "h2"}},
+       {
+        "id": "keysx",
+        "kind": "button",
+        "props": {"label": "Close", "icon": "close", "iconOnly": true, "opens": "keysdlg", "command": "close"},
+        "style": {
+         "base": {
+          "height": {"n": 32, "unit": "px"},
+          "padding": 0,
+          "radius": 6,
+          "size": 13.5,
+          "weight": 600,
+          "gap": 7,
+          "iconSize": 15,
+          "nowrap": true,
+          "justify": "center",
+          "transition": {"what": "colour", "ms": 120, "ease": "out"},
+          "color": {"style": "ink"},
+          "width": {"n": 32, "unit": "px"}
+         },
+         "phone": {"height": {"n": 44, "unit": "px"}, "width": {"n": 44, "unit": "px"}},
+         "hover": {"bg": {"style": "sunk"}},
+         "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+        }
+       }
+      ]
+     },
+     {
+      "id": "keysl",
+      "kind": "column",
+      "style": {"base": {"gap": 0}},
+      "children": [
+       {
+        "id": "kr1",
+        "kind": "row",
+        "style": {
+         "base": {"justify": "between", "align": "center", "gap": 16, "padding": [7, 0, 7, 0], "borderBottom": {"width": 1, "color": {"style": "line"}}},
+         "phone": {"direction": "row"}
+        },
+        "children": [
+         {"id": "kt1", "kind": "text", "props": {"level": "p", "runs": [{"text": "Move in a menu"}], "textStyle": "body"}},
+         {
+          "id": "kk1",
+          "kind": "text",
+          "props": {"level": "p", "runs": [{"text": "↑ ↓"}], "textStyle": "num"},
+          "style": {"base": {"padding": [2, 8, 2, 8], "radius": 4, "bg": {"style": "sunk"}, "nowrap": true}}
+         }
+        ]
+       },
+       {
+        "id": "kr2",
+        "kind": "row",
+        "style": {
+         "base": {"justify": "between", "align": "center", "gap": 16, "padding": [7, 0, 7, 0], "borderBottom": {"width": 1, "color": {"style": "line"}}},
+         "phone": {"direction": "row"}
+        },
+        "children": [
+         {"id": "kt2", "kind": "text", "props": {"level": "p", "runs": [{"text": "Open or leave a submenu"}], "textStyle": "body"}},
+         {
+          "id": "kk2",
+          "kind": "text",
+          "props": {"level": "p", "runs": [{"text": "→ ←"}], "textStyle": "num"},
+          "style": {"base": {"padding": [2, 8, 2, 8], "radius": 4, "bg": {"style": "sunk"}, "nowrap": true}}
+         }
+        ]
+       },
+       {
+        "id": "kr3",
+        "kind": "row",
+        "style": {
+         "base": {"justify": "between", "align": "center", "gap": 16, "padding": [7, 0, 7, 0], "borderBottom": {"width": 1, "color": {"style": "line"}}},
+         "phone": {"direction": "row"}
+        },
+        "children": [
+         {"id": "kt3", "kind": "text", "props": {"level": "p", "runs": [{"text": "First or last item"}], "textStyle": "body"}},
+         {
+          "id": "kk3",
+          "kind": "text",
+          "props": {"level": "p", "runs": [{"text": "Home  End"}], "textStyle": "num"},
+          "style": {"base": {"padding": [2, 8, 2, 8], "radius": 4, "bg": {"style": "sunk"}, "nowrap": true}}
+         }
+        ]
+       },
+       {
+        "id": "kr4",
+        "kind": "row",
+        "style": {
+         "base": {"justify": "between", "align": "center", "gap": 16, "padding": [7, 0, 7, 0], "borderBottom": {"width": 1, "color": {"style": "line"}}},
+         "phone": {"direction": "row"}
+        },
+        "children": [
+         {"id": "kt4", "kind": "text", "props": {"level": "p", "runs": [{"text": "Change depot tab"}], "textStyle": "body"}},
+         {
+          "id": "kk4",
+          "kind": "text",
+          "props": {"level": "p", "runs": [{"text": "← →"}], "textStyle": "num"},
+          "style": {"base": {"padding": [2, 8, 2, 8], "radius": 4, "bg": {"style": "sunk"}, "nowrap": true}}
+         }
+        ]
+       },
+       {
+        "id": "kr5",
+        "kind": "row",
+        "style": {
+         "base": {"justify": "between", "align": "center", "gap": 16, "padding": [7, 0, 7, 0], "borderBottom": {"width": 1, "color": {"style": "line"}}},
+         "phone": {"direction": "row"}
+        },
+        "children": [
+         {"id": "kt5", "kind": "text", "props": {"level": "p", "runs": [{"text": "Close the top layer"}], "textStyle": "body"}},
+         {
+          "id": "kk5",
+          "kind": "text",
+          "props": {"level": "p", "runs": [{"text": "Esc"}], "textStyle": "num"},
+          "style": {"base": {"padding": [2, 8, 2, 8], "radius": 4, "bg": {"style": "sunk"}, "nowrap": true}}
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "enddlg",
+    "kind": "column",
+    "props": {"layer": "dialog", "labelledBy": "endh", "closedBy": "none"},
+    "style": {
+     "base": {
+      "width": {"n": 440, "unit": "px"},
+      "maxWidth": {"fillLess": 32},
+      "padding": 20,
+      "gap": 16,
+      "bg": {"style": "panel"},
+      "color": {"style": "ink"},
+      "radius": 10,
+      "border": {"width": 1, "color": {"style": "line"}},
+      "shadow": {"style": "dialog"},
+      "backdrop": {"style": "scrim", "alpha": 0.5},
+      "opacity": 0,
+      "scale": 0.97,
+      "transition": {"what": "all", "ms": 160, "ease": "out", "opening": true}
+     },
+     "open": {"opacity": 1, "scale": 1}
+    },
+    "children": [
+     {
+      "id": "endt",
+      "kind": "column",
+      "style": {"base": {"gap": 6}},
+      "children": [
+       {"id": "endh", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Hand over the night shift?"}], "textStyle": "h2"}},
+       {
+        "id": "endp",
+        "kind": "text",
+        "props": {
+         "level": "p",
+         "runs": [{"text": "Jonas Weir takes over the desk at 06:00. Two critical alerts are still open and go with the handover."}],
+         "textStyle": "body"
+        },
+        "style": {"base": {"color": {"style": "muted"}}}
+       }
+      ]
+     },
+     {
+      "id": "endb",
+      "kind": "row",
+      "style": {"base": {"justify": "end", "gap": 8}, "phone": {"direction": "column"}},
+      "children": [
+       {
+        "id": "endc",
+        "kind": "button",
+        "props": {"label": "Keep working", "opens": "enddlg", "command": "close"},
+        "style": {
+         "base": {
+          "height": {"n": 32, "unit": "px"},
+          "padding": [0, 12, 0, 12],
+          "radius": 6,
+          "size": 13.5,
+          "weight": 600,
+          "gap": 7,
+          "nowrap": true,
+          "justify": "center",
+          "transition": {"what": "colour", "ms": 120, "ease": "out"},
+          "bg": {"style": "panel"},
+          "color": {"style": "ink"},
+          "border": {"width": 1, "color": {"style": "line"}}
+         },
+         "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+         "hover": {"bg": {"style": "sunk"}},
+         "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+        }
+       },
+       {
+        "id": "endo",
+        "kind": "button",
+        "props": {"label": "Hand over", "opens": "enddlg", "command": "close", "link": {"page": "/"}},
+        "style": {
+         "base": {
+          "height": {"n": 32, "unit": "px"},
+          "padding": [0, 12, 0, 12],
+          "radius": 6,
+          "size": 13.5,
+          "weight": 600,
+          "gap": 7,
+          "nowrap": true,
+          "justify": "center",
+          "transition": {"what": "colour", "ms": 120, "ease": "out"},
+          "bg": {"style": "crit"},
+          "color": {"style": "oncrit"}
+         },
+         "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+         "hover": {"bg": {"style": "crit", "alpha": 0.88}},
+         "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "footer": {
+  "id": "footer",
+  "kind": "column",
+  "style": {"base": {"hidden": true}},
+  "children": [{"id": "fnote", "kind": "text", "props": {"level": "p", "runs": [{"text": "Gridline"}], "textStyle": "small"}}]
+ }
+}

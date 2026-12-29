@@ -1,0 +1,391 @@
+// Vespera Apothecary — Parisian Clinical Skincare & Compounding Apothecary
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "Vespera Apothecary",
+  "centreMaxWidth": true,
+  "look": {
+    "id": "vespera",
+    "name": "Parisian Clinical Apothecary",
+    "family": "Editorial",
+    "brand": "#9E5B16",
+    "ink": "#191816",
+    "bg": "#F8F6F1",
+    "darkBg": "#12100E",
+    "darkInk": "#EDE8DE",
+    "darkBrand": "#E5A65A",
+    "headingFont": "up:eb-garamond",
+    "bodyFont": "up:dm-sans",
+    "labelFont": "up:ibm-plex-mono",
+    "corners": 6,
+    "dark": "auto"
+  },
+  "styles": {
+    "colors": [
+      { "id": "ink", "name": "Matte Ink", "value": "#191816", "darkValue": "#EDE8DE" },
+      { "id": "canvas", "name": "Bone Alabaster", "value": "#F8F6F1", "darkValue": "#12100E" },
+      { "id": "paper", "name": "Clinical Linen", "value": "#EFEBE1", "darkValue": "#1B1815" },
+      { "id": "surface", "name": "Apothecary Tray", "value": "#FAF8F4", "darkValue": "#211D19" },
+      { "id": "amber", "name": "Apothecary Amber", "value": "#8F4E0E", "darkValue": "#E5A65A" },
+      { "id": "ambersoft", "name": "Amber Wash", "value": "#F3E7D6", "darkValue": "#2B2014" },
+      { "id": "olive", "name": "Botanical Olive", "value": "#3F5A45", "darkValue": "#8BB896" },
+      { "id": "olivesoft", "name": "Olive Wash", "value": "#E5EFE7", "darkValue": "#19261D" },
+      { "id": "muted", "name": "Graphite Note", "value": "#58534B", "darkValue": "#B3AA9D" },
+      { "id": "line", "name": "Specimen Rule", "value": "#DDD6C8", "darkValue": "#342E27" },
+      { "id": "danger", "name": "Contraindication", "value": "#9A2F27", "darkValue": "#F18D85" },
+      { "id": "onbrand", "name": "On Amber", "value": "#FFFFFF", "darkValue": "#12100E" }
+    ],
+    "text": [
+      {
+        "id": "eyebrow",
+        "name": "Clinical Eyebrow",
+        "decl": {
+          "font": "up:ibm-plex-mono",
+          "size": 11,
+          "color": { "style": "amber" },
+          "weight": 500,
+          "upper": true,
+          "letterSpacing": 0.14
+        }
+      },
+      {
+        "id": "mono",
+        "name": "Batch Mono",
+        "decl": {
+          "font": "up:ibm-plex-mono",
+          "size": 12,
+          "color": { "style": "muted" },
+          "weight": 400,
+          "letterSpacing": 0.04
+        }
+      },
+      {
+        "id": "body",
+        "name": "Clinical Body",
+        "decl": {
+          "font": "up:dm-sans",
+          "size": 16,
+          "color": { "style": "ink" },
+          "weight": 400,
+          "lineHeight": 1.6
+        }
+      },
+      {
+        "id": "lead",
+        "name": "Editorial Lead",
+        "decl": {
+          "font": "up:dm-sans",
+          "size": 19,
+          "color": { "style": "muted" },
+          "weight": 400,
+          "lineHeight": 1.55
+        }
+      },
+      {
+        "id": "h3",
+        "name": "Card Serif",
+        "decl": {
+          "font": "up:eb-garamond",
+          "size": 25,
+          "color": { "style": "ink" },
+          "weight": 600,
+          "lineHeight": 1.2
+        }
+      },
+      {
+        "id": "h2",
+        "name": "Section Serif",
+        "decl": {
+          "font": "up:eb-garamond",
+          "size": 38,
+          "color": { "style": "ink" },
+          "weight": 500,
+          "lineHeight": 1.12,
+          "letterSpacing": -0.01
+        }
+      },
+      {
+        "id": "h1",
+        "name": "Display Serif",
+        "decl": {
+          "font": "up:eb-garamond",
+          "size": 58,
+          "color": { "style": "ink" },
+          "weight": 500,
+          "lineHeight": 1.04,
+          "letterSpacing": -0.02
+        }
+      }
+    ],
+    "space": {
+      "xs": 4,
+      "s": 8,
+      "m": 16,
+      "l": 24,
+      "xl": 40,
+      "2xl": 64
+    },
+    "shadows": [
+      { "id": "card", "name": "Specimen Tray", "value": "soft" }
+    ],
+    "textRange": {
+      "min": 11,
+      "max": 96,
+      "displayMax": 240
+    }
+  },
+  "fonts": [
+    "up:eb-garamond",
+    "up:dm-sans",
+    "up:ibm-plex-mono"
+  ],
+  "languages": [
+    { "code": "en" }
+  ],
+  "backends": [
+    { "name": "apothecary", "url": "http://localhost:4588" }
+  ],
+  "values": [
+    { "name": "interactionPair", "type": "text", "initial": "retinol-glycolic", "keep": "tab" },
+    { "name": "batchCode", "type": "text", "initial": "vp-2026-1208-a", "keep": "tab" }
+  ],
+  "liveSources": [
+    { "name": "interactions", "backend": "apothecary", "path": "/api/interactions", "method": "GET" },
+    { "name": "batchLookup", "backend": "apothecary", "path": "/api/batch-lookup", "method": "GET" },
+    { "name": "monograph", "backend": "apothecary", "path": "/api/interactions", "method": "GET" },
+    { "name": "consult", "backend": "apothecary", "path": "/api/consult", "method": "POST" }
+  ],
+  "pages": [
+    "home.json",
+    "formulations.json",
+    "advisor.json",
+    "consult.json"
+  ],
+  "header": {
+    "id": "header",
+    "kind": "column",
+    "name": "Header",
+    "style": {
+      "base": {
+        "padding": [14, 24, 14, 24],
+        "align": "center",
+        "bg": "bg",
+        "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+      },
+      "phone": { "padding": [12, 16, 12, 16] }
+    },
+    "children": [
+      {
+        "id": "hrow",
+        "kind": "row",
+        "name": "Header Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "align": "center",
+            "justify": "between",
+            "wrap": true,
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "brandwrap",
+            "kind": "row",
+            "name": "Vespera Brand",
+            "style": { "base": { "align": "center", "gap": 12 } },
+            "children": [
+              {
+                "id": "brandseal",
+                "kind": "image",
+                "name": "Vespera Seal",
+                "props": {
+                  "assetId": "vespera-seal.svg",
+                  "alt": "Vespera Apothecary clinical monogram seal",
+                  "width": 34,
+                  "height": 34,
+                  "link": { "page": "/" }
+                },
+                "style": {
+                  "base": {
+                    "width": { "n": 34, "unit": "px" },
+                    "height": { "n": 34, "unit": "px" },
+                    "radius": 6
+                  }
+                }
+              },
+              {
+                "id": "brandcol",
+                "kind": "column",
+                "name": "Wordmark",
+                "style": { "base": { "gap": 1 } },
+                "children": [
+                  {
+                    "id": "brandname",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "Vespera Apothecary", "link": { "page": "/" }, "style": { "color": { "style": "ink" } } }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:eb-garamond",
+                        "size": 22,
+                        "weight": 600,
+                        "color": { "style": "ink" },
+                        "lineHeight": 1.05
+                      }
+                    }
+                  },
+                  {
+                    "id": "brandsub",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "RUE JACOB · PARIS 6e" }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:ibm-plex-mono",
+                        "size": 11,
+                        "color": { "style": "muted" },
+                        "letterSpacing": 0.12
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "hright",
+            "kind": "row",
+            "name": "Menu & Scheme Toggle",
+            "style": { "base": { "align": "center", "gap": 20, "wrap": true } },
+            "children": [
+              {
+                "id": "hnav",
+                "kind": "menu",
+                "name": "Primary Navigation",
+                "props": {
+                  "which": "menu",
+                  "foldOn": "phone",
+                  "toggle": "outline",
+                  "currentMark": "dot"
+                },
+                "style": {
+                  "base": {
+                    "gap": 22,
+                    "font": "up:dm-sans",
+                    "size": 15,
+                    "weight": 500,
+                    "color": { "style": "ink" },
+                    "linkHover": { "color": { "style": "amber" }, "underline": true }
+                  }
+                }
+              },
+              {
+                "id": "schemetoggle",
+                "kind": "button",
+                "name": "Nocturnal Scheme Toggle",
+                "props": { "label": "Nocturnal / Day" },
+                "tool": {
+                  "name": "toggle_color_scheme",
+                  "description": "Toggle Vespera Apothecary between Bone Alabaster light mode and Nocturnal Obsidian dark mode."
+                },
+                "on": [{ "on": "click", "do": { "scheme": "toggle" } }],
+                "style": {
+                  "base": {
+                    "padding": [10, 14, 10, 14],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "radius": 999,
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "font": "up:ibm-plex-mono",
+                    "size": 11,
+                    "weight": 500,
+                    "color": { "style": "ink" }
+                  },
+                  "hover": {
+                    "border": { "width": 1, "color": { "style": "amber" } },
+                    "color": { "style": "amber" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer",
+    "kind": "column",
+    "name": "Footer",
+    "style": {
+      "base": {
+        "padding": [40, 24, 40, 24],
+        "align": "center",
+        "bg": { "style": "paper" },
+        "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }
+      }
+    },
+    "children": [
+      {
+        "id": "frow",
+        "kind": "row",
+        "name": "Footer Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "align": "start",
+            "justify": "between",
+            "wrap": true,
+            "gap": 24
+          }
+        },
+        "children": [
+          {
+            "id": "finfo",
+            "kind": "column",
+            "style": { "base": { "gap": 6, "maxWidth": { "n": 460, "unit": "px" } } },
+            "children": [
+              {
+                "id": "ftitle",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "Vespera Apothecary · 14 Rue Jacob, 75006 Paris" }]
+                },
+                "style": { "base": { "font": "up:eb-garamond", "size": 19, "weight": 600, "color": { "style": "ink" } } }
+              },
+              {
+                "id": "fnote",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "Small-batch clinical compounding pharmacy. Every bottle is cold-compounded, pH-verified to ±0.05, and WebMCP agent-operable." }]
+                },
+                "style": { "base": { "size": 14, "color": { "style": "muted" }, "lineHeight": 1.55 } }
+              }
+            ]
+          },
+          {
+            "id": "fnav",
+            "kind": "menu",
+            "name": "Footer Menu",
+            "props": { "which": "footer" },
+            "style": {
+              "base": { "gap": 20, "size": 14, "weight": 500, "color": { "style": "ink" } }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "agents": {
+    "tools": true
+  }
+}

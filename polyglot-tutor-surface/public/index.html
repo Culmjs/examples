@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LingoDeck — Generative Polyglot Study &amp; Script Studio</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div class="studio-shell">
+      <aside class="ledger-rail" aria-label="Study Decks and Script Coverage">
+        <div class="brand-lockup">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="2.5" y="4" width="11" height="20" rx="2.5" stroke="#0F766E" stroke-width="1.6" fill="#FDFBF7" />
+            <rect x="14.5" y="4" width="11" height="20" rx="2.5" stroke="#0F766E" stroke-width="1.6" fill="#FDFBF7" />
+            <path d="M6 9.5h4.5M6 13.5h4.5M6 17.5h3" stroke="#1E293B" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M18 9.5h4.5M18 13.5h4.5" stroke="#1E293B" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M19.5 4v6.5l1.75-1.4 1.75 1.4V4" fill="#E11D48" />
+          </svg>
+          <div>
+            <h1 class="brand-name">LingoDeck</h1>
+            <p class="brand-tagline">Polyglot Study &amp; Script Studio</p>
+          </div>
+        </div>
+
+        <section class="rail-section" aria-labelledby="decks-heading">
+          <h2 id="decks-heading" class="rail-heading">Study Decks</h2>
+          <nav id="deck-list" class="deck-list" aria-label="Select Study Deck"></nav>
+        </section>
+
+        <section class="rail-section" aria-labelledby="coverage-heading">
+          <div class="rail-heading-row">
+            <h2 id="coverage-heading" class="rail-heading">Live Script Coverage</h2>
+            <span id="coverage-pill" class="coverage-pill badge-covered">Checking…</span>
+          </div>
+          <p class="rail-note">
+            Evaluated live via <code>textOf</code>, <code>scriptsIn</code>, and
+            <code>coversScript</code> on the Surface document.
+          </p>
+          <div id="script-badges" class="script-badges" aria-live="polite"></div>
+          <div id="skipped-notice" class="skipped-notice is-hidden"></div>
+        </section>
+
+        <section class="rail-section" aria-labelledby="telemetry-heading">
+          <h2 id="telemetry-heading" class="rail-heading">Runtime</h2>
+          <dl class="telemetry-grid">
+            <div class="telemetry-row">
+              <dt>Outline</dt>
+              <dd id="metric-outline" class="mono-val">v2</dd>
+            </div>
+            <div class="telemetry-row">
+              <dt>Variable Font</dt>
+              <dd id="metric-weight" class="mono-val">100–1000.woff2</dd>
+            </div>
+            <div class="telemetry-row">
+              <dt>Shadow @font-face</dt>
+              <dd id="metric-faces" class="mono-val">—</dd>
+            </div>
+            <div class="telemetry-row">
+              <dt>Elements / Depth</dt>
+              <dd id="metric-elements" class="mono-val">—</dd>
+            </div>
+            <div class="telemetry-row">
+              <dt>Rev / Patch</dt>
+              <dd id="metric-rev" class="mono-val">—</dd>
+            </div>
+            <div class="telemetry-row">
+              <dt>Diagram Halos</dt>
+              <dd id="metric-halo" class="mono-val">—</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+
+      <main class="study-workspace">
+        <header class="workspace-bar">
+          <div class="bar-left">
+            <span id="active-deck-name" class="bar-title">Six-Script Lexicon</span>
+            <span id="csp-chip" class="csp-chip">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 1.5L13.5 3.8v4.1c0 3.2-2.3 5.5-5.5 6.6-3.2-1.1-5.5-3.4-5.5-6.6V3.8L8 1.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                <path d="M5.6 8.1l1.6 1.6 3.2-3.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              style-src 'self' · font-src 'self'
+            </span>
+          </div>
+
+          <div class="bar-controls">
+            <div class="layout-switch" role="group" aria-label="Surface Layout Mode">
+              <button type="button" class="seg-btn is-active" data-layout="desktop">
+                Desktop
+              </button>
+              <button type="button" class="seg-btn" data-layout="tablet">
+                Tablet
+              </button>
+              <button type="button" class="seg-btn" data-layout="phone">
+                Phone Cards
+              </button>
+            </div>
+
+            <button type="button" id="btn-replay" class="ghost-btn">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2.5 8a5.5 5.5 0 1 0 1.4-3.7M2.5 3v2.7h2.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Replay Stream
+            </button>
+
+            <button type="button" id="btn-diagnostics" class="ghost-btn" aria-expanded="false">
+              Inspect
+            </button>
+          </div>
+        </header>
+
+        <section
+          id="diagnostics-drawer"
+          class="diagnostics-drawer is-hidden"
+          aria-label="Stream and description"
+        >
+          <div class="diag-grid">
+            <div class="diag-pane">
+              <div class="diag-pane-head">
+                <h3>Outline v2 Stream Telemetry</h3>
+                <span id="stream-summary" class="mono-val">—</span>
+              </div>
+              <div id="stream-log" class="stream-log"></div>
+            </div>
+
+            <div class="diag-pane">
+              <div class="diag-pane-head">
+                <h3>describeSurface(outline)</h3>
+              </div>
+              <pre id="describe-preview" class="describe-preview"></pre>
+            </div>
+          </div>
+        </section>
+
+        <div id="surface-stage" class="surface-stage layout-desktop">
+          <div class="phone-bezel-bar">
+            <span class="bezel-dot"></span>
+            <span>Phone Flashcard Mode · surface.setLayout('phone')</span>
+          </div>
+          <div id="surface-host" class="surface-host" aria-label="Mounted Culm Surface"></div>
+        </div>
+
+        <footer class="margin-footer">
+          <span id="activity-log" class="activity-log">
+            Surface mounted via @culmjs/surface
+          </span>
+          <span id="fonts-loaded-count" class="mono-val">Fonts: checking…</span>
+        </footer>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

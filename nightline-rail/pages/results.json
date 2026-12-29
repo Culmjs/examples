@@ -1,0 +1,651 @@
+// Results of the last search. The list loads when it comes into view; the Check again button is also the agent's read tool.
+{
+ "$schema": "../culm.schema.json",
+ "id": "results",
+ "title": "Your night trains",
+ "slug": "/results",
+ "on": true,
+ "inMenu": false,
+ "inFooter": false,
+ "icon": "",
+ "root": {
+  "id": "resultsroot",
+  "kind": "column",
+  "style": {
+   "base": { "gap": 0 }
+  },
+  "children": [
+   {
+    "id": "res",
+    "kind": "column",
+    "style": {
+     "base": {
+      "padding": [64, 32, 80, 32],
+      "align": "center",
+      "width": "fill"
+     },
+     "phone": {
+      "padding": [36, 18, 52, 18]
+     }
+    },
+    "children": [
+     {
+      "id": "resin",
+      "kind": "column",
+      "style": {
+       "base": {
+        "width": "fill",
+        "maxWidth": { "n": 1240, "unit": "px" },
+        "gap": 24
+       }
+      },
+      "children": [
+       {
+        "id": "x25",
+        "kind": "row",
+        "style": {
+         "base": { "gap": 10, "width": "fill" }
+        },
+        "children": [
+         {
+          "id": "x21",
+          "kind": "text",
+          "props": {
+           "level": "p",
+           "textStyle": "body",
+           "runs": [
+            { "text": "1 Train" }
+           ]
+          },
+          "style": {
+           "base": {
+            "size": 16,
+            "weight": 700,
+            "color": "ink",
+            "borderTop": { "width": 4, "color": "brand" },
+            "padding": [8, 0, 0, 0]
+           }
+          },
+          "slot": {
+           "grow": 1,
+           "basis": { "n": 60, "unit": "px" }
+          }
+         },
+         {
+          "id": "x22",
+          "kind": "text",
+          "props": {
+           "level": "p",
+           "textStyle": "body",
+           "runs": [
+            { "text": "2 Cabin" }
+           ]
+          },
+          "style": {
+           "base": {
+            "size": 16,
+            "weight": 400,
+            "color": { "style": "quiet" },
+            "borderTop": {
+             "width": 4,
+             "color": { "style": "rule" }
+            },
+            "padding": [8, 0, 0, 0]
+           }
+          },
+          "slot": {
+           "grow": 1,
+           "basis": { "n": 60, "unit": "px" }
+          }
+         },
+         {
+          "id": "x23",
+          "kind": "text",
+          "props": {
+           "level": "p",
+           "textStyle": "body",
+           "runs": [
+            { "text": "3 Traveller" }
+           ]
+          },
+          "style": {
+           "base": {
+            "size": 16,
+            "weight": 400,
+            "color": { "style": "quiet" },
+            "borderTop": {
+             "width": 4,
+             "color": { "style": "rule" }
+            },
+            "padding": [8, 0, 0, 0]
+           }
+          },
+          "slot": {
+           "grow": 1,
+           "basis": { "n": 60, "unit": "px" }
+          }
+         },
+         {
+          "id": "x24",
+          "kind": "text",
+          "props": {
+           "level": "p",
+           "textStyle": "body",
+           "runs": [
+            { "text": "4 Book" }
+           ]
+          },
+          "style": {
+           "base": {
+            "size": 16,
+            "weight": 400,
+            "color": { "style": "quiet" },
+            "borderTop": {
+             "width": 4,
+             "color": { "style": "rule" }
+            },
+            "padding": [8, 0, 0, 0]
+           }
+          },
+          "slot": {
+           "grow": 1,
+           "basis": { "n": 60, "unit": "px" }
+          }
+         }
+        ]
+       },
+       {
+        "id": "x28",
+        "kind": "column",
+        "style": {
+         "base": { "gap": 8 }
+        },
+        "children": [
+         {
+          "id": "x26",
+          "kind": "text",
+          "props": {
+           "level": "h1",
+           "textStyle": "h1",
+           "runs": [
+            {
+             "text": "",
+             "bind": { "from": "value", "field": "trip" }
+            }
+           ]
+          },
+          "style": {
+           "phone": { "size": 40 }
+          },
+          "required": true
+         },
+         {
+          "id": "x27",
+          "kind": "text",
+          "props": {
+           "level": "p",
+           "textStyle": "lead",
+           "runs": [
+            {
+             "text": "",
+             "bind": { "from": "value", "field": "tripnote" }
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "id": "trains",
+        "kind": "list",
+        "props": { "marker": "none" },
+        "style": {
+         "base": { "direction": "column", "gap": 12, "width": "fill" }
+        },
+        "repeat": { "source": "departures" },
+        "live": { "source": "departures", "load": "trigger", "rows": "rows" },
+        "tool": {
+         "name": "read_trains",
+         "description": "Read the trains found by the last search_trains call: night, code, times, price and berths left. Pass a code to choose_train.",
+         "returns": "text"
+        },
+        "children": [
+         {
+          "id": "trw",
+          "kind": "grid",
+          "style": {
+           "base": {
+            "columns": [
+             { "fr": 2 },
+             { "fr": 4 },
+             { "fr": 3 },
+             { "n": 180, "unit": "px" }
+            ],
+            "gap": 24,
+            "padding": [20, 24, 20, 24],
+            "bg": { "style": "panel" },
+            "radius": 8,
+            "width": "fill"
+           },
+           "tablet": {
+            "columns": [
+             { "fr": 2 },
+             { "fr": 3 }
+            ],
+            "gap": 16
+           },
+           "phone": {
+            "columns": [
+             { "fr": 1 }
+            ],
+            "gap": 12,
+            "padding": [18, 18, 18, 18]
+           }
+          },
+          "children": [
+           {
+            "id": "x31",
+            "kind": "column",
+            "style": {
+             "base": { "gap": 2 }
+            },
+            "children": [
+             {
+              "id": "x29",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "textStyle": "body",
+               "runs": [
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "day" }
+                }
+               ]
+              },
+              "style": {
+               "base": { "weight": 700 }
+              }
+             },
+             {
+              "id": "x30",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "textStyle": "small",
+               "runs": [
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "name" }
+                },
+                { "text": ", " },
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "code" }
+                }
+               ]
+              }
+             }
+            ]
+           },
+           {
+            "id": "x34",
+            "kind": "column",
+            "style": {
+             "base": { "gap": 0 }
+            },
+            "children": [
+             {
+              "id": "x32",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "textStyle": "h2",
+               "runs": [
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "dep" }
+                },
+                { "text": " to " },
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "arr" }
+                }
+               ]
+              },
+              "style": {
+               "phone": { "size": 32 }
+              }
+             },
+             {
+              "id": "x33",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "textStyle": "small",
+               "runs": [
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "from" }
+                },
+                { "text": " to " },
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "to" }
+                },
+                { "text": ", " },
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "span" }
+                }
+               ]
+              }
+             }
+            ]
+           },
+           {
+            "id": "x37",
+            "kind": "column",
+            "style": {
+             "base": { "gap": 0 }
+            },
+            "children": [
+             {
+              "id": "x35",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "textStyle": "h3",
+               "runs": [
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "price" }
+                }
+               ]
+              }
+             },
+             {
+              "id": "x36",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "textStyle": "small",
+               "runs": [
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "left" }
+                }
+               ]
+              }
+             }
+            ]
+           },
+           {
+            "id": "pick",
+            "kind": "button",
+            "props": {
+             "label": "Choose",
+             "link": { "url": "/results/" }
+            },
+            "style": {
+             "base": {
+              "bg": "brand",
+              "color": "on-accent",
+              "border": { "width": 0, "color": "brand" },
+              "weight": 700,
+              "size": 16,
+              "padding": [13, 20, 13, 20],
+              "nowrap": true,
+              "radius": 6,
+              "width": "fill"
+             },
+             "phone": { "width": "fill" }
+            },
+            "bind": {
+             "label": { "from": "item", "field": "pick" },
+             "link": { "from": "item", "field": "url" }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "again",
+        "kind": "row",
+        "style": {
+         "base": {
+          "justify": "between",
+          "align": "center",
+          "gap": 16,
+          "wrap": true
+         }
+        },
+        "on": [
+         {
+          "on": "enter-view",
+          "do": { "load": "trains" }
+         }
+        ],
+        "children": [
+         {
+          "id": "x38",
+          "kind": "text",
+          "props": {
+           "level": "p",
+           "textStyle": "small",
+           "runs": [
+            { "text": "Fares are per person, for a seat. You choose a bed next." }
+           ]
+          }
+         },
+         {
+          "id": "reload",
+          "kind": "button",
+          "props": { "label": "Check again" },
+          "style": {
+           "base": {
+            "size": 15,
+            "weight": 700,
+            "padding": [8, 16, 8, 16],
+            "height": { "n": 44, "unit": "px" },
+            "radius": 6,
+            "bg": "#00000000",
+            "color": "ink",
+            "border": { "width": 2, "color": "ink" }
+           }
+          },
+          "on": [
+           {
+            "on": "click",
+            "do": { "load": "trains" }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "chooseform",
+        "kind": "form",
+        "style": {
+         "base": {
+          "bg": { "style": "panel" },
+          "radius": 10,
+          "padding": [28, 28, 28, 28],
+          "gap": 18,
+          "border": {
+           "width": 1,
+           "color": { "style": "rule" }
+          },
+          "width": "fill",
+          "maxWidth": { "n": 560, "unit": "px" }
+         }
+        },
+        "live": {
+         "source": "choose",
+         "load": "submit",
+         "send": {
+          "train": { "field": "train" }
+         },
+         "then": [
+          { "goTo": "cabin" }
+         ]
+        },
+        "tool": {
+         "name": "choose_train",
+         "description": "Choose one train by its code. On success the site opens the cabin page. If the state is error, call read_problem."
+        },
+        "children": [
+         {
+          "id": "x39",
+          "kind": "row",
+          "style": {
+           "base": { "gap": 14, "align": "end", "wrap": true }
+          },
+          "children": [
+           {
+            "id": "train",
+            "kind": "field",
+            "props": {
+             "key": "train",
+             "label": "Know the code? Type it",
+             "input": "text",
+             "required": true,
+             "placeholder": "N3-0214",
+             "description": "Train code from read_trains, such as N3-0214"
+            },
+            "style": {
+             "base": {
+              "height": { "n": 48, "unit": "px" },
+              "placeholder": { "style": "quiet" }
+             }
+            },
+            "slot": {
+             "grow": 1,
+             "basis": { "n": 220, "unit": "px" }
+            }
+           },
+           {
+            "id": "cgo",
+            "kind": "button",
+            "props": { "label": "Take this train" },
+            "style": {
+             "base": {
+              "size": 17,
+              "weight": 700,
+              "padding": [13, 22, 13, 22],
+              "height": { "n": 50, "unit": "px" },
+              "radius": 6,
+              "bg": "#00000000",
+              "color": "ink",
+              "border": { "width": 2, "color": "ink" }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "rbox",
+          "kind": "row",
+          "name": "Problem",
+          "style": {
+           "base": {
+            "hidden": true,
+            "gap": 14,
+            "align": "center",
+            "justify": "between",
+            "padding": [12, 16, 12, 16],
+            "radius": 6,
+            "bg": { "style": "alarmbg" },
+            "border": {
+             "width": 2,
+             "color": { "style": "alarm" }
+            },
+            "width": "fill"
+           },
+           "when": [
+            {
+             "state": "live",
+             "is": "error",
+             "decl": { "hidden": false }
+            }
+           ]
+          },
+          "on": [
+           {
+            "on": "enter-view",
+            "do": { "load": "rwhy" }
+           }
+          ],
+          "children": [
+           {
+            "id": "rwhy",
+            "kind": "list",
+            "name": "Reason",
+            "slot": { "grow": 1 },
+            "props": { "marker": "none" },
+            "repeat": { "source": "problem", "max": 1 },
+            "live": { "source": "problem", "load": "trigger", "rows": "rows" },
+            "tool": {
+             "name": "read_problem",
+             "description": "Read why the train was refused and what to change. Listed only after a refusal.",
+             "returns": "text"
+            },
+            "children": [
+             {
+              "id": "rwrow",
+              "kind": "row",
+              "children": [
+               {
+                "id": "rwt",
+                "kind": "text",
+                "props": {
+                 "level": "p",
+                 "runs": [
+                  {
+                   "text": "",
+                   "bind": { "from": "item", "field": "text" }
+                  }
+                 ]
+                },
+                "style": {
+                 "base": { "size": 16, "weight": 600, "color": "ink" }
+                }
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "id": "rwbtn",
+            "kind": "button",
+            "props": { "label": "Say it again" },
+            "on": [
+             {
+              "on": "click",
+              "do": { "load": "rwhy" }
+             }
+            ],
+            "style": {
+             "base": {
+              "bg": "#00000000",
+              "color": { "style": "alarm" },
+              "size": 14,
+              "weight": 600,
+              "nowrap": true,
+              "padding": [8, 6, 8, 6],
+              "underline": true
+             }
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

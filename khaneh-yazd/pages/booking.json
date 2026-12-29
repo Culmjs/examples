@@ -1,0 +1,953 @@
+// Booking enquiry: Persian months and days as lists, since the native date field is Gregorian.
+{
+  "$schema": "../culm.schema.json",
+  "id": "booking",
+  "title": "درخواست اتاق",
+  "navLabel": "درخواست اتاق",
+  "slug": "/booking",
+  "on": true,
+  "inMenu": false,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "bookingroot",
+    "kind": "column",
+    "children": [
+      {
+        "id": "bgrid",
+        "kind": "grid",
+        "style": {
+          "base": {
+            "columns": [
+              {
+                "fr": 1
+              },
+              {
+                "fr": 1.3
+              }
+            ],
+            "width": "fill",
+            "maxWidth": {
+              "n": 1424,
+              "unit": "px"
+            },
+            "padding": [
+              48,
+              32,
+              104,
+              32
+            ],
+            "gap": 64
+          },
+          "tablet": {
+            "columns": [
+              {
+                "fr": 1
+              }
+            ],
+            "gap": 36
+          },
+          "phone": {
+            "columns": [
+              {
+                "fr": 1
+              }
+            ],
+            "padding": [
+              24,
+              18,
+              56,
+              18
+            ],
+            "gap": 28
+          }
+        },
+        "children": [
+          {
+            "id": "bside",
+            "kind": "column",
+            "style": {
+              "base": {
+                "gap": 22
+              },
+              "phone": {
+                "gap": 14
+              }
+            },
+            "children": [
+              {
+                "id": "bh",
+                "kind": "text",
+                "props": {
+                  "level": "h1",
+                  "textStyle": "display",
+                  "runs": [
+                    {
+                      "text": "بنویسید کی می‌آیید"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "fluidSize": {
+                      "min": 54,
+                      "max": 116,
+                      "vw": 8
+                    }
+                  }
+                }
+              },
+              {
+                "id": "bp",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    {
+                      "text": "این فرم رزرو نیست، نامه است. مهسا، که کلیدها دست اوست، همان روز جواب می‌دهد و پولی پیش از تأیید نمی‌گیریم."
+                    }
+                  ]
+                },
+                "style": {
+                  "phone": {
+                    "size": 17
+                  }
+                }
+              },
+              {
+                "id": "bph",
+                "kind": "image",
+                "props": {
+                  "assetId": "night.webp",
+                  "alt": "حیاط خانه در شب، حوض روشن میان درخت‌های نارنج",
+                  "fit": "cover",
+                  "width": 1600,
+                  "height": 900
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "aspect": 1.5
+                  },
+                  "phone": {
+                    "hidden": true
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "bform",
+            "kind": "form",
+            "state": [
+              {
+                "name": "sent",
+                "values": "on-off",
+                "initial": "off"
+              }
+            ],
+            "on": [
+              {
+                "on": "submit",
+                "do": {
+                  "set": "sent",
+                  "to": "on"
+                }
+              }
+            ],
+            "style": {
+              "base": {
+                "bg": {
+                  "style": "plaster"
+                },
+                "padding": [
+                  36,
+                  36,
+                  40,
+                  36
+                ],
+                "gap": 20,
+                "width": "fill"
+              },
+              "phone": {
+                "padding": [
+                  22,
+                  16,
+                  26,
+                  16
+                ]
+              }
+            },
+            "children": [
+              {
+                "id": "bf1",
+                "kind": "grid",
+                "style": {
+                  "base": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      },
+                      {
+                        "fr": 1
+                      }
+                    ],
+                    "width": "fill",
+                    "gap": 18
+                  },
+                  "phone": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      }
+                    ]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "gname",
+                    "kind": "field",
+                    "props": {
+                      "name": "name",
+                      "label": "نام و نام خانوادگی",
+                      "required": true,
+                      "placeholder": "مثلاً نیلوفر کاشانی‌پور"
+                    },
+                    "style": {
+                      "base": {
+                        "size": 16,
+                        "weight": 500,
+                        "color": {
+                          "style": "ink"
+                        },
+                        "width": "fill",
+                        "input": {
+                          "bg": "#fbf3e2",
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "border": {
+                          "width": 2,
+                          "color": {
+                            "style": "umber"
+                          }
+                        },
+                        "radius": 2,
+                        "gap": 6
+                      },
+                      "focus": {
+                        "border": {
+                          "width": 2,
+                          "color": {
+                            "style": "tile"
+                          }
+                        }
+                      },
+                      "invalid": {
+                        "border": {
+                          "width": 2,
+                          "color": {
+                            "style": "pom"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "femail",
+                    "kind": "field",
+                    "props": {
+                      "name": "email",
+                      "input": "email",
+                      "label": "رایانامه",
+                      "required": true,
+                      "placeholder": "name@example.com"
+                    },
+                    "style": {
+                      "base": {
+                        "size": 16,
+                        "weight": 500,
+                        "color": {
+                          "style": "ink"
+                        },
+                        "width": "fill",
+                        "input": {
+                          "bg": "#fbf3e2",
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "border": {
+                          "width": 2,
+                          "color": {
+                            "style": "umber"
+                          }
+                        },
+                        "radius": 2,
+                        "gap": 6
+                      },
+                      "focus": {
+                        "border": {
+                          "width": 2,
+                          "color": {
+                            "style": "tile"
+                          }
+                        }
+                      },
+                      "invalid": {
+                        "border": {
+                          "width": 2,
+                          "color": {
+                            "style": "pom"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "bf2",
+                "kind": "grid",
+                "style": {
+                  "base": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      },
+                      {
+                        "fr": 1
+                      },
+                      {
+                        "fr": 1
+                      }
+                    ],
+                    "width": "fill",
+                    "gap": 18
+                  },
+                  "phone": {
+                    "columns": [
+                      {
+                        "fr": 1.4
+                      },
+                      {
+                        "fr": 1
+                      }
+                    ],
+                    "gap": 14
+                  }
+                },
+                "children": [
+                  {
+                    "id": "fmonth",
+                    "kind": "field",
+                    "props": {
+                      "post": "month",
+                      "input": "select",
+                      "icon": "chevron-down",
+                      "label": "ماه رسیدن",
+                      "required": true,
+                      "placeholder": "انتخاب کنید",
+                      "options": [
+                        {
+                          "value": "m1",
+                          "label": "فروردین"
+                        },
+                        {
+                          "value": "m2",
+                          "label": "اردیبهشت"
+                        },
+                        {
+                          "value": "m3",
+                          "label": "خرداد"
+                        },
+                        {
+                          "value": "m4",
+                          "label": "تیر"
+                        },
+                        {
+                          "value": "m5",
+                          "label": "مرداد"
+                        },
+                        {
+                          "value": "m6",
+                          "label": "شهریور"
+                        },
+                        {
+                          "value": "m7",
+                          "label": "مهر"
+                        },
+                        {
+                          "value": "m8",
+                          "label": "آبان"
+                        },
+                        {
+                          "value": "m9",
+                          "label": "آذر"
+                        },
+                        {
+                          "value": "m10",
+                          "label": "دی"
+                        },
+                        {
+                          "value": "m11",
+                          "label": "بهمن"
+                        },
+                        {
+                          "value": "m12",
+                          "label": "اسفند"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 16,
+                        "weight": 500,
+                        "color": {
+                          "style": "ink"
+                        },
+                        "width": "fill",
+                        "input": {
+                          "bg": "#fbf3e2",
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "border": {
+                          "width": 2,
+                          "color": {
+                            "style": "umber"
+                          }
+                        },
+                        "radius": 2,
+                        "gap": 6,
+                        "appearance": "none",
+                        "mark": {
+                          "color": {
+                            "style": "umber"
+                          },
+                          "size": 18
+                        }
+                      },
+                      "focus": {
+                        "border": {
+                          "width": 2,
+                          "color": {
+                            "style": "tile"
+                          }
+                        }
+                      },
+                      "invalid": {
+                        "border": {
+                          "width": 2,
+                          "color": {
+                            "style": "pom"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fday",
+                    "kind": "field",
+                    "props": {
+                      "post": "day",
+                      "input": "select",
+                      "icon": "chevron-down",
+                      "label": "روز",
+                      "required": true,
+                      "placeholder": "روز",
+                      "options": [
+                        {
+                          "value": "d1",
+                          "label": "۱"
+                        },
+                        {
+                          "value": "d2",
+                          "label": "۲"
+                        },
+                        {
+                          "value": "d3",
+                          "label": "۳"
+                        },
+                        {
+                          "value": "d4",
+                          "label": "۴"
+                        },
+                        {
+                          "value": "d5",
+                          "label": "۵"
+                        },
+                        {
+                          "value": "d6",
+                          "label": "۶"
+                        },
+                        {
+                          "value": "d7",
+                          "label": "۷"
+                        },
+                        {
+                          "value": "d8",
+                          "label": "۸"
+                        },
+                        {
+                          "value": "d9",
+                          "label": "۹"
+                        },
+                        {
+                          "value": "d10",
+                          "label": "۱۰"
+                        },
+                        {
+                          "value": "d11",
+                          "label": "۱۱"
+                        },
+                        {
+                          "value": "d12",
+                          "label": "۱۲"
+                        },
+                        {
+                          "value": "d13",
+                          "label": "۱۳"
+                        },
+                        {
+                          "value": "d14",
+                          "label": "۱۴"
+                        },
+                        {
+                          "value": "d15",
+                          "label": "۱۵"
+                        },
+                        {
+                          "value": "d16",
+                          "label": "۱۶"
+                        },
+                        {
+                          "value": "d17",
+                          "label": "۱۷"
+                        },
+                        {
+                          "value": "d18",
+                          "label": "۱۸"
+                        },
+                        {
+                          "value": "d19",
+                          "label": "۱۹"
+                        },
+                        {
+                          "value": "d20",
+                          "label": "۲۰"
+                        },
+                        {
+                          "value": "d21",
+                          "label": "۲۱"
+                        },
+                        {
+                          "value": "d22",
+                          "label": "۲۲"
+                        },
+                        {
+                          "value": "d23",
+                          "label": "۲۳"
+                        },
+                        {
+                          "value": "d24",
+                          "label": "۲۴"
+                        },
+                        {
+                          "value": "d25",
+                          "label": "۲۵"
+                        },
+                        {
+                          "value": "d26",
+                          "label": "۲۶"
+                        },
+                        {
+                          "value": "d27",
+                          "label": "۲۷"
+                        },
+                        {
+                          "value": "d28",
+                          "label": "۲۸"
+                        },
+                        {
+                          "value": "d29",
+                          "label": "۲۹"
+                        },
+                        {
+                          "value": "d30",
+                          "label": "۳۰"
+                        },
+                        {
+                          "value": "d31",
+                          "label": "۳۱"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 16,
+                        "weight": 500,
+                        "color": {
+                          "style": "ink"
+                        },
+                        "width": "fill",
+                        "input": {
+                          "bg": "#fbf3e2",
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "border": {
+                          "width": 2,
+                          "color": {
+                            "style": "umber"
+                          }
+                        },
+                        "radius": 2,
+                        "gap": 6,
+                        "appearance": "none",
+                        "mark": {
+                          "color": {
+                            "style": "umber"
+                          },
+                          "size": 18
+                        }
+                      },
+                      "focus": {
+                        "border": {
+                          "width": 2,
+                          "color": {
+                            "style": "tile"
+                          }
+                        }
+                      },
+                      "invalid": {
+                        "border": {
+                          "width": 2,
+                          "color": {
+                            "style": "pom"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fnights",
+                    "kind": "field",
+                    "props": {
+                      "post": "nights",
+                      "input": "number",
+                      "label": "چند شب",
+                      "min": 1,
+                      "max": 21,
+                      "value": "2",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "size": 16,
+                        "weight": 500,
+                        "color": {
+                          "style": "ink"
+                        },
+                        "width": "fill",
+                        "input": {
+                          "bg": "#fbf3e2",
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "border": {
+                          "width": 2,
+                          "color": {
+                            "style": "umber"
+                          }
+                        },
+                        "radius": 2,
+                        "gap": 6
+                      },
+                      "focus": {
+                        "border": {
+                          "width": 2,
+                          "color": {
+                            "style": "tile"
+                          }
+                        }
+                      },
+                      "invalid": {
+                        "border": {
+                          "width": 2,
+                          "color": {
+                            "style": "pom"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "froom",
+                "kind": "field",
+                "props": {
+                  "post": "room",
+                  "input": "radio",
+                  "label": "کدام اتاق؟",
+                  "options": [
+                    {
+                      "value": "any",
+                      "label": "شما پیشنهاد بدهید"
+                    },
+                    {
+                      "value": "panjdari",
+                      "label": "پنج‌دری"
+                    },
+                    {
+                      "value": "sehdari",
+                      "label": "سه‌دری"
+                    },
+                    {
+                      "value": "talar",
+                      "label": "تالار"
+                    },
+                    {
+                      "value": "sardab",
+                      "label": "سرداب"
+                    },
+                    {
+                      "value": "balakhaneh",
+                      "label": "بالاخانه"
+                    }
+                  ],
+                  "value": "any"
+                },
+                "style": {
+                  "base": {
+                    "size": 16,
+                    "weight": 500,
+                    "color": {
+                      "style": "ink"
+                    },
+                    "border": {
+                      "width": 1,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "padding": [
+                      12,
+                      14,
+                      12,
+                      14
+                    ]
+                  }
+                }
+              },
+              {
+                "id": "fdate",
+                "kind": "field",
+                "props": {
+                  "post": "date",
+                  "input": "text",
+                  "label": "اگر تاریخ میلادی دارید",
+                  "placeholder": "2027-03-21"
+                },
+                "style": {
+                  "base": {
+                    "size": 16,
+                    "weight": 500,
+                    "color": {
+                      "style": "ink"
+                    },
+                    "width": "fill",
+                    "input": {
+                      "bg": "#fbf3e2",
+                      "color": {
+                        "style": "ink"
+                      }
+                    },
+                    "border": {
+                      "width": 2,
+                      "color": {
+                        "style": "umber"
+                      }
+                    },
+                    "radius": 2,
+                    "gap": 6
+                  },
+                  "focus": {
+                    "border": {
+                      "width": 2,
+                      "color": {
+                        "style": "tile"
+                      }
+                    }
+                  },
+                  "invalid": {
+                    "border": {
+                      "width": 2,
+                      "color": {
+                        "style": "pom"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "fmsg",
+                "kind": "field",
+                "props": {
+                  "name": "message",
+                  "label": "چیز دیگری هست که بدانیم؟",
+                  "rows": 4,
+                  "placeholder": "ساعت رسیدن، غذایی که نمی‌خورید، سن بچه‌ها"
+                },
+                "style": {
+                  "base": {
+                    "size": 16,
+                    "weight": 500,
+                    "color": {
+                      "style": "ink"
+                    },
+                    "width": "fill",
+                    "input": {
+                      "bg": "#fbf3e2",
+                      "color": {
+                        "style": "ink"
+                      }
+                    },
+                    "border": {
+                      "width": 2,
+                      "color": {
+                        "style": "umber"
+                      }
+                    },
+                    "radius": 2,
+                    "gap": 6
+                  },
+                  "focus": {
+                    "border": {
+                      "width": 2,
+                      "color": {
+                        "style": "tile"
+                      }
+                    }
+                  },
+                  "invalid": {
+                    "border": {
+                      "width": 2,
+                      "color": {
+                        "style": "pom"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "fdinner",
+                "kind": "field",
+                "props": {
+                  "post": "dinner",
+                  "input": "checkbox",
+                  "label": "شب اول شام هم می‌خواهیم"
+                },
+                "style": {
+                  "base": {
+                    "size": 16,
+                    "color": {
+                      "style": "ink"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "fsend",
+                "kind": "button",
+                "props": {
+                  "label": "فرستادن درخواست"
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "deep"
+                    },
+                    "color": {
+                      "style": "plaster"
+                    },
+                    "size": 18,
+                    "weight": 500,
+                    "padding": [
+                      15,
+                      26,
+                      15,
+                      26
+                    ],
+                    "width": "fill",
+                    "justify": "center"
+                  },
+                  "hover": {
+                    "bg": {
+                      "style": "umber"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "fok",
+                "kind": "box",
+                "style": {
+                  "base": {
+                    "hidden": true,
+                    "bg": {
+                      "style": "deep"
+                    },
+                    "padding": [
+                      18,
+                      20,
+                      18,
+                      20
+                    ]
+                  },
+                  "when": [
+                    {
+                      "state": "sent",
+                      "is": "on",
+                      "decl": {
+                        "hidden": false
+                      }
+                    }
+                  ]
+                },
+                "children": [
+                  {
+                    "id": "fokt",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "این نمونه است و چیزی فرستاده نشد. در سایت واقعی، پاسخ تا شب می‌رسید."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "plaster"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

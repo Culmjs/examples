@@ -1,0 +1,692 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "visit",
+  "title": "الزيارة وحجز التذاكر — دار الخط",
+  "navLabel": "الزيارة",
+  "slug": "/visit",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "visitroot",
+    "kind": "column",
+    "name": "Visit page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "visithero",
+        "kind": "column",
+        "name": "Visit hero and Sharjah map",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [60, 24, 60, 24],
+            "align": "center",
+            "bg": "bg",
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" },
+              "sides": ["bottom"]
+            }
+          },
+          "phone": { "padding": [36, 16, 40, 16] }
+        },
+        "children": [
+          {
+            "id": "visitherogrid",
+            "kind": "grid",
+            "name": "Visit hero split",
+            "props": { "cols": 2, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 44
+              }
+            },
+            "children": [
+              {
+                "id": "visitcopy",
+                "kind": "column",
+                "name": "Visit hours and location",
+                "style": { "base": { "gap": 18, "align": "start" } },
+                "children": [
+                  {
+                    "id": "visiteye",
+                    "kind": "text",
+                    "name": "Visit eyebrow",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrow",
+                      "runs": [{ "text": "خطّط لزيارتك · VISIT SHARJAH" }]
+                    }
+                  },
+                  {
+                    "id": "visith1",
+                    "kind": "text",
+                    "name": "Visit heading",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [{ "text": "أهلاً بكم في دار الخط بالشارقة" }]
+                    },
+                    "style": {
+                      "base": { "balance": true, "size": 48 },
+                      "phone": { "size": 34 }
+                    }
+                  },
+                  {
+                    "id": "visitlead",
+                    "kind": "text",
+                    "name": "Visit intro",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        {
+                          "text": "يقع المتحف في ساحة الخط بقلب الشارقة التراثي على بُعد خطوات من خور الشارقة وحصن الشارقة، ويستقبل الزوار والباحثين يومياً عدا الاثنين."
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "hoursgrid",
+                    "kind": "grid",
+                    "name": "Opening hours cards",
+                    "props": { "cols": 2, "phoneCols": 1 },
+                    "style": { "base": { "width": "fill", "gap": 14 } },
+                    "children": [
+                      {
+                        "id": "hrscard1",
+                        "kind": "column",
+                        "name": "Weekday hours",
+                        "style": {
+                          "base": {
+                            "bg": { "style": "sandstone" },
+                            "padding": [16, 18, 16, 18],
+                            "radius": 8,
+                            "gap": 4,
+                            "border": { "width": 1, "color": { "style": "hairline" } }
+                          }
+                        },
+                        "children": [
+                          { "id": "hr1l", "kind": "text", "name": "Days label", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "الثلاثاء – الأحد" }] } },
+                          { "id": "hr1v", "kind": "text", "name": "Days time", "props": { "level": "p", "runs": [{ "text": "١٠:٠٠ صباحاً – ٨:٠٠ مساءً" }] }, "style": { "base": { "size": 15, "weight": 600 } } }
+                        ]
+                      },
+                      {
+                        "id": "hrscard2",
+                        "kind": "column",
+                        "name": "Friday hours",
+                        "style": {
+                          "base": {
+                            "bg": { "style": "sandstone" },
+                            "padding": [16, 18, 16, 18],
+                            "radius": 8,
+                            "gap": 4,
+                            "border": { "width": 1, "color": { "style": "hairline" } }
+                          }
+                        },
+                        "children": [
+                          { "id": "hr2l", "kind": "text", "name": "Friday label", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "الجمعة · الإغلاق الاثنين" }] } },
+                          { "id": "hr2v", "kind": "text", "name": "Friday time", "props": { "level": "p", "runs": [{ "text": "٤:٠٠ عصراً – ٩:٠٠ مساءً" }] }, "style": { "base": { "size": 15, "weight": 600 } } }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "mapcard",
+                "kind": "column",
+                "name": "Architectural site map card",
+                "style": {
+                  "base": {
+                    "bg": { "style": "vellum" },
+                    "padding": [22, 22, 18, 22],
+                    "radius": 12,
+                    "gap": 10,
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "shadow": { "style": "card" }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "mapsvg",
+                    "kind": "shape",
+                    "name": "Heart of Sharjah architectural plan",
+                    "props": {
+                      "label": "خريطة معمارية لموقع دار الخط في قلب الشارقة التراثي بجوار خور الشارقة",
+                      "geometry": { "type": "scene", "view": [420, 290] },
+                      "fill": "none",
+                      "marks": [
+                        { "rect": [0, 0, 420, 290, 8], "fill": { "style": "sandstone" } },
+                        { "path": "M0 0 L420 0 L420 74 Q290 96 165 76 Q80 64 0 88 Z", "fill": "brand", "opacity": 0.22 },
+                        { "line": [24, 122, 396, 122], "stroke": { "color": { "style": "hairline" }, "width": 8 } },
+                        { "line": [210, 82, 210, 276], "stroke": { "color": { "style": "hairline" }, "width": 8 } },
+                        { "rect": [146, 148, 128, 86, 6], "fill": "brand", "stroke": { "color": { "style": "saffron" }, "width": 2.2 } },
+                        { "rect": [182, 174, 56, 34, 3], "fill": { "style": "lapis-deep" }, "stroke": { "color": { "style": "saffron" }, "width": 1.2 } },
+                        { "rect": [44, 152, 72, 54, 4], "fill": { "style": "vellum" }, "stroke": { "color": { "style": "hairline" }, "width": 1.4 } },
+                        { "rect": [306, 152, 74, 54, 4], "fill": { "style": "vellum" }, "stroke": { "color": { "style": "hairline" }, "width": 1.4 } },
+                        { "label": "خور الشارقة · SHARJAH CREEK", "at": [210, 44], "anchor": "middle", "size": 12, "weight": 600, "fill": "brand" },
+                        { "label": "دار الخط", "at": [210, 196], "anchor": "middle", "size": 15, "weight": 700, "font": "up:amiri", "fill": { "style": "parchment" } },
+                        { "label": "ساحة الخط", "at": [80, 183], "anchor": "middle", "size": 12, "weight": 600, "fill": "ink" },
+                        { "label": "حصن الشارقة", "at": [343, 183], "anchor": "middle", "size": 12, "weight": 600, "fill": "ink" }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "mapcap",
+                    "kind": "text",
+                    "name": "Map caption",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "meta",
+                      "runs": [{ "text": "مخطط الوصول · ساحة الخط، شارع الكورنيش، قلب الشارقة" }]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bookband",
+        "kind": "column",
+        "name": "Ticket booking form and visitor FAQ",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [68, 24, 68, 24],
+            "align": "center",
+            "bg": { "style": "sandstone" },
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" },
+              "sides": ["bottom"]
+            }
+          },
+          "phone": { "padding": [44, 16, 44, 16] }
+        },
+        "children": [
+          {
+            "id": "bookgrid",
+            "kind": "grid",
+            "name": "Booking form and guidelines split",
+            "props": { "cols": 2, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 44
+              }
+            },
+            "children": [
+              {
+                "id": "formcard",
+                "kind": "column",
+                "name": "Ticket reservation panel",
+                "style": {
+                  "base": {
+                    "bg": { "style": "vellum" },
+                    "padding": [32, 32, 32, 32],
+                    "radius": 12,
+                    "gap": 20,
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "shadow": { "style": "card" }
+                  },
+                  "phone": { "padding": [24, 20, 24, 20] }
+                },
+                "children": [
+                  {
+                    "id": "formh2",
+                    "kind": "text",
+                    "name": "Booking heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "حجز تذاكر الدخول وورش القصب" }]
+                    },
+                    "style": { "base": { "size": 30, "balance": true } }
+                  },
+                  {
+                    "id": "ticketform",
+                    "kind": "form",
+                    "name": "Ticket booking form",
+                    "props": { "formId": "DarAlKhattTickets" },
+                    "style": { "base": { "width": "fill", "gap": 16 } },
+                    "children": [
+                      {
+                        "id": "fname",
+                        "kind": "field",
+                        "name": "Visitor full name",
+                        "props": {
+                          "name": "name",
+                          "input": "text",
+                          "label": "الاسم الكامل",
+                          "placeholder": "مثال: عائشة المنصوري",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "size": 15,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": {
+                              "bg": "bg",
+                              "color": "ink",
+                              "border": { "style": "hairline" },
+                              "radius": 6
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "femail",
+                        "kind": "field",
+                        "name": "Visitor email",
+                        "props": {
+                          "name": "email",
+                          "input": "email",
+                          "label": "البريد الإلكتروني",
+                          "placeholder": "visitor@example.com",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "size": 15,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": {
+                              "bg": "bg",
+                              "color": "ink",
+                              "border": { "style": "hairline" },
+                              "radius": 6
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fdate",
+                        "kind": "field",
+                        "name": "Preferred visit date",
+                        "props": {
+                          "name": "name",
+                          "input": "date",
+                          "label": "تاريخ الزيارة المفضّل",
+                          "min": "2026-01-01",
+                          "max": "2027-12-31",
+                          "step": 1,
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "size": 15,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": {
+                              "bg": "bg",
+                              "color": "ink",
+                              "border": { "style": "hairline" },
+                              "radius": 6
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fticket",
+                        "kind": "field",
+                        "name": "Ticket tier select",
+                        "props": {
+                          "name": "name",
+                          "input": "select",
+                          "label": "نوع التذكرة والجولة",
+                          "placeholder": "اختر نوع التذكرة…",
+                          "required": true,
+                          "options": [
+                            { "value": "general", "label": "تذكرة المعارض الدائمة والموسمية (٣٠ د.إ)" },
+                            { "value": "curator", "label": "جولة قيّمين ثنائية اللغة (٦٥ د.إ)" },
+                            { "value": "qalam", "label": "ورشة قطّ القصب وخط النسخ (١٢٠ د.إ)" },
+                            { "value": "research", "label": "تصريح قاعة المطالعة والمخطوطات (مجاني)" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 15,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": {
+                              "bg": "bg",
+                              "color": "ink",
+                              "border": { "style": "hairline" },
+                              "radius": 6
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fslot",
+                        "kind": "field",
+                        "name": "Entry time slot",
+                        "props": {
+                          "name": "subject",
+                          "input": "radio",
+                          "label": "الفترة الزمنية للدخول",
+                          "options": [
+                            { "value": "morning", "label": "الصباحية — ١٠:٠٠ صباحاً إلى ١:٠٠ ظهراً" },
+                            { "value": "afternoon", "label": "المسائية — ٢:٠٠ ظهراً إلى ٥:٠٠ مساءً" },
+                            { "value": "evening", "label": "جولة الأضواء — ٥:٣٠ إلى ٨:٠٠ مساءً" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 15,
+                            "weight": 500,
+                            "color": "ink",
+                            "input": { "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "faudio",
+                        "kind": "field",
+                        "name": "Bilingual audio guide checkbox",
+                        "props": {
+                          "name": "message",
+                          "input": "checkbox",
+                          "label": "أرغب في الدليل الصوتي الثنائي (العربية والإنجليزية)"
+                        },
+                        "style": {
+                          "base": {
+                            "size": 15,
+                            "weight": 500,
+                            "color": "ink",
+                            "input": { "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fsubmit",
+                        "kind": "button",
+                        "name": "Submit booking request",
+                        "props": { "label": "تأكيد حجز الزيارة" },
+                        "style": {
+                          "base": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "padding": [14, 24, 14, 24],
+                            "minHeight": { "n": 48, "unit": "px" },
+                            "radius": 6,
+                            "size": 16,
+                            "weight": 700
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "faqcol",
+                "kind": "column",
+                "name": "Visitor guidelines column",
+                "style": { "base": { "gap": 18 } },
+                "children": [
+                  {
+                    "id": "faqh2",
+                    "kind": "text",
+                    "name": "Guidelines heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "إرشادات الزوار والمرافق" }]
+                    },
+                    "style": { "base": { "size": 30, "balance": true } }
+                  },
+                  {
+                    "id": "faq1",
+                    "kind": "details",
+                    "name": "Admission rates accordion",
+                    "props": {
+                      "summary": "رسوم الدخول والإعفاءات للطلبة والباحثين",
+                      "marker": "plus",
+                      "open": true
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "vellum" },
+                        "padding": [18, 22, 18, 22],
+                        "radius": 8,
+                        "border": { "width": 1, "color": { "style": "hairline" } }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "faq1p",
+                        "kind": "text",
+                        "name": "Admission details",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "الدخول العام ٣٠ درهماً إماراتياً؛ ومجاني تماماً للطلبة، وأصحاب الهمم، وكبار السن، وأعضاء جمعيات الخط العربي المعتمدة."
+                            }
+                          ]
+                        },
+                        "style": { "base": { "padding": [10, 0, 0, 0], "size": 15 } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "faq2",
+                    "kind": "details",
+                    "name": "Photography accordion",
+                    "props": {
+                      "summary": "التصوير الفوتوغرافي في قاعات المخطوطات",
+                      "marker": "plus"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "vellum" },
+                        "padding": [18, 22, 18, 22],
+                        "radius": 8,
+                        "border": { "width": 1, "color": { "style": "hairline" } }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "faq2p",
+                        "kind": "text",
+                        "name": "Photography note",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "يُسمح بالتصوير الشخصي دون وميض ضوئي (فلاش) في القاعات العامة، وتُمنع الحوامل الثلاثية داخل خزانة النوادر."
+                            }
+                          ]
+                        },
+                        "style": { "base": { "padding": [10, 0, 0, 0], "size": 15 } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "faq3",
+                    "kind": "details",
+                    "name": "Accessibility accordion",
+                    "props": {
+                      "summary": "سهولة الوصول والجولات اللمسية",
+                      "marker": "plus"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "vellum" },
+                        "padding": [18, 22, 18, 22],
+                        "radius": 8,
+                        "border": { "width": 1, "color": { "style": "hairline" } }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "faq3p",
+                        "kind": "text",
+                        "name": "Accessibility note",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "جميع أروقة دار الخط مهيّأة بالكامل لمستخدمي الكراسي المتحركة، وتتوفر ألواح كوفية بارزة للجولات اللمسية للمكفوفين."
+                            }
+                          ]
+                        },
+                        "style": { "base": { "padding": [10, 0, 0, 0], "size": 15 } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "enband",
+        "kind": "column",
+        "name": "Bilingual English visitor overview",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [68, 24, 72, 24],
+            "align": "center",
+            "bg": { "style": "lapis" }
+          },
+          "phone": { "padding": [44, 16, 48, 16] }
+        },
+        "children": [
+          {
+            "id": "eninner",
+            "kind": "column",
+            "name": "English overview container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "eneye",
+                "kind": "text",
+                "name": "English eyebrow",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "BILINGUAL VISITOR OVERVIEW · ENGLISH GUIDE" }]
+                },
+                "style": {
+                  "base": {
+                    "size": 13,
+                    "weight": 600,
+                    "color": { "style": "saffron-ink" },
+                    "letterSpacing": 0.08
+                  }
+                }
+              },
+              {
+                "id": "enh2",
+                "kind": "text",
+                "name": "English overview heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h2",
+                  "runs": [{ "text": "Dar Al-Khatt, Museum of Living Script — Sharjah" }]
+                },
+                "style": {
+                  "base": {
+                    "color": { "style": "parchment" },
+                    "size": 32,
+                    "balance": true
+                  }
+                }
+              },
+              {
+                "id": "engrid",
+                "kind": "grid",
+                "name": "English info columns",
+                "props": { "cols": 3, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 24 } },
+                "children": [
+                  {
+                    "id": "enc1",
+                    "kind": "column",
+                    "name": "English hours card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "lapis-deep" },
+                        "padding": [24, 24, 24, 24],
+                        "radius": 10,
+                        "gap": 10,
+                        "border": { "width": 1, "color": { "style": "saffron" } }
+                      }
+                    },
+                    "children": [
+                      { "id": "enc1h", "kind": "text", "name": "EN hours title", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "\u2066Hours & Admission\u2069" }] }, "style": { "base": { "color": { "style": "parchment" }, "size": 21, "textAlign": "end" } } },
+                      { "id": "enc1p", "kind": "text", "name": "EN hours text", "props": { "level": "p", "runs": [{ "text": "\u2066Open Tuesday to Sunday, 10:00 AM – 8:00 PM (Friday 4:00 PM – 9:00 PM; closed Mondays). General admission AED 30; free for students, seniors, and researchers.\u2069" }] }, "style": { "base": { "color": { "style": "parchment-soft" }, "size": 15, "lineHeight": 1.65, "textAlign": "end" } } }
+                    ]
+                  },
+                  {
+                    "id": "enc2",
+                    "kind": "column",
+                    "name": "English location card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "lapis-deep" },
+                        "padding": [24, 24, 24, 24],
+                        "radius": 10,
+                        "gap": 10,
+                        "border": { "width": 1, "color": { "style": "saffron" } }
+                      }
+                    },
+                    "children": [
+                      { "id": "enc2h", "kind": "text", "name": "EN location title", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "\u2066Heart of Sharjah\u2069" }] }, "style": { "base": { "color": { "style": "parchment" }, "size": 21, "textAlign": "end" } } },
+                      { "id": "enc2p", "kind": "text", "name": "EN location text", "props": { "level": "p", "runs": [{ "text": "\u2066Calligraphy Square, Corniche Road, Heart of Sharjah, UAE. Five minutes on foot from Sharjah Fort (Al Hisn) and the heritage waterfront.\u2069" }] }, "style": { "base": { "color": { "style": "parchment-soft" }, "size": 15, "lineHeight": 1.65, "textAlign": "end" } } }
+                    ]
+                  },
+                  {
+                    "id": "enc3",
+                    "kind": "column",
+                    "name": "English contact card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "lapis-deep" },
+                        "padding": [24, 24, 24, 24],
+                        "radius": 10,
+                        "gap": 10,
+                        "border": { "width": 1, "color": { "style": "saffron" } }
+                      }
+                    },
+                    "children": [
+                      { "id": "enc3h", "kind": "text", "name": "EN contact title", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "\u2066Tours & Enquiries\u2069" }] }, "style": { "base": { "color": { "style": "parchment" }, "size": 21, "textAlign": "end" } } },
+                      { "id": "enc3p", "kind": "text", "name": "EN contact text", "props": { "level": "p", "runs": [{ "text": "\u2066Daily bilingual audio guides, weekly reed-pen workshops, and manuscript reading room appointments. Desk: +971 6 000 0000 · visit@daralkhatt.example.\u2069" }] }, "style": { "base": { "color": { "style": "parchment-soft" }, "size": 15, "lineHeight": 1.65, "textAlign": "end" } } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

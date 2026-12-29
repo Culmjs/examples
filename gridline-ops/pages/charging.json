@@ -1,0 +1,2504 @@
+// The Charging page.
+{
+ "$schema": "../culm.schema.json",
+ "id": "charging",
+ "title": "Charging",
+ "slug": "/charging",
+ "on": true,
+ "inMenu": true,
+ "inFooter": false,
+ "icon": "",
+ "root": {
+  "id": "chargingroot",
+  "kind": "row",
+  "style": {"base": {"align": "stretch", "gap": 0, "minHeight": {"n": 100, "unit": "vh"}}, "phone": {"direction": "row"}},
+  "state": [{"name": "dep", "values": ["n", "h", "m"], "initial": "n"}, {"name": "saved", "values": ["none", "ok", "fail"], "initial": "none"}],
+  "children": [
+   {
+    "id": "charginggap",
+    "kind": "box",
+    "style": {
+     "base": {"width": {"n": 216, "unit": "px"}},
+     "tablet": {"width": {"n": 64, "unit": "px"}},
+     "phone": {"hidden": true},
+     "when": [{"state": "site.nav", "is": "rail", "decl": {"width": {"n": 64, "unit": "px"}}}]
+    }
+   },
+   {
+    "id": "chargingmain",
+    "kind": "column",
+    "style": {"base": {"padding": [22, 28, 48, 28]}, "tablet": {"padding": [20, 20, 40, 20]}, "phone": {"padding": [68, 16, 88, 16]}},
+    "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}},
+    "children": [
+     {
+      "id": "chargingq",
+      "kind": "column",
+      "style": {"base": {"queryWidth": true, "width": "fill", "gap": 20, "maxWidth": {"n": 1480, "unit": "px"}}},
+      "children": [
+       {
+        "id": "charhead",
+        "kind": "row",
+        "style": {"base": {"align": "end", "gap": 16, "wrap": true}, "phone": {"direction": "row"}},
+        "children": [
+         {
+          "id": "charht",
+          "kind": "column",
+          "style": {"base": {"gap": 4}},
+          "slot": {"grow": 1, "basis": {"n": 280, "unit": "px"}},
+          "children": [
+           {"id": "charh1", "kind": "text", "props": {"level": "h1", "runs": [{"text": "Charging"}], "textStyle": "h1"}},
+           {
+            "id": "charsub",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "Drawing 0.91 MW of 3.2 MW. The low tariff starts at 22:00."}], "textStyle": "body"},
+            "style": {"base": {"color": {"style": "muted"}, "maxWidth": {"n": 72, "unit": "ch"}}}
+           }
+          ]
+         },
+         {
+          "id": "characts",
+          "kind": "row",
+          "style": {"base": {"align": "center", "gap": 8}, "phone": {"direction": "row"}},
+          "children": [
+           {
+            "id": "chnew",
+            "kind": "button",
+            "props": {"label": "New charging window", "icon": "plus", "opens": "windlg", "command": "show-modal"},
+            "style": {
+             "base": {
+              "height": {"n": 32, "unit": "px"},
+              "padding": [0, 12, 0, 12],
+              "radius": 6,
+              "size": 13.5,
+              "weight": 600,
+              "gap": 7,
+              "iconSize": 15,
+              "nowrap": true,
+              "justify": "center",
+              "transition": {"what": "colour", "ms": 120, "ease": "out"},
+              "bg": {"style": "primary"},
+              "color": {"style": "onprimary"}
+             },
+             "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+             "hover": {"bg": {"style": "primary", "alpha": 0.88}},
+             "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tabs",
+        "kind": "row",
+        "props": {"tabs": "list", "labelledBy": "charh1"},
+        "style": {"base": {"align": "center", "gap": 24, "borderBottom": {"width": 1, "color": {"style": "line"}}}, "phone": {"direction": "row"}},
+        "children": [
+         {
+          "id": "tn",
+          "kind": "button",
+          "props": {"label": "Northgate", "tabs": "tab"},
+          "style": {
+           "base": {
+            "height": {"n": 38, "unit": "px"},
+            "padding": [0, 2, 0, 2],
+            "radius": 0,
+            "size": 15,
+            "weight": 500,
+            "gap": 7,
+            "nowrap": true,
+            "justify": "center",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "color": {"style": "muted"},
+            "borderBottom": {"width": 2, "color": {"style": "canvas"}}
+           },
+           "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+           "hover": {"color": {"style": "ink"}},
+           "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+           "when": [
+            {"state": "dep", "is": "n", "decl": {"color": {"style": "ink"}, "weight": 600, "borderBottom": {"width": 2, "color": {"style": "brand"}}}}
+           ]
+          },
+          "on": [{"on": "click", "do": {"set": "dep", "to": "n"}}]
+         },
+         {
+          "id": "th",
+          "kind": "button",
+          "props": {"label": "Harbour", "tabs": "tab"},
+          "style": {
+           "base": {
+            "height": {"n": 38, "unit": "px"},
+            "padding": [0, 2, 0, 2],
+            "radius": 0,
+            "size": 15,
+            "weight": 500,
+            "gap": 7,
+            "nowrap": true,
+            "justify": "center",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "color": {"style": "muted"},
+            "borderBottom": {"width": 2, "color": {"style": "canvas"}}
+           },
+           "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+           "hover": {"color": {"style": "ink"}},
+           "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+           "when": [
+            {"state": "dep", "is": "h", "decl": {"color": {"style": "ink"}, "weight": 600, "borderBottom": {"width": 2, "color": {"style": "brand"}}}}
+           ]
+          },
+          "on": [{"on": "click", "do": {"set": "dep", "to": "h"}}]
+         },
+         {
+          "id": "tm",
+          "kind": "button",
+          "props": {"label": "Millfield", "tabs": "tab"},
+          "style": {
+           "base": {
+            "height": {"n": 38, "unit": "px"},
+            "padding": [0, 2, 0, 2],
+            "radius": 0,
+            "size": 15,
+            "weight": 500,
+            "gap": 7,
+            "nowrap": true,
+            "justify": "center",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "color": {"style": "muted"},
+            "borderBottom": {"width": 2, "color": {"style": "canvas"}}
+           },
+           "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+           "hover": {"color": {"style": "ink"}},
+           "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+           "when": [
+            {"state": "dep", "is": "m", "decl": {"color": {"style": "ink"}, "weight": 600, "borderBottom": {"width": 2, "color": {"style": "brand"}}}}
+           ]
+          },
+          "on": [{"on": "click", "do": {"set": "dep", "to": "m"}}]
+         }
+        ]
+       },
+       {
+        "id": "pn",
+        "kind": "column",
+        "props": {"tabs": "panel"},
+        "style": {"base": {"hidden": true, "gap": 22}, "when": [{"state": "dep", "is": "n", "decl": {"hidden": false}}]},
+        "children": [
+         {
+          "id": "gn",
+          "kind": "grid",
+          "style": {"base": {"gap": 20}, "atWidth": [{"min": 1000, "decl": {"columns": [{"fr": 5}, {"fr": 3}]}}]},
+          "children": [
+           {
+            "id": "bn",
+            "kind": "column",
+            "style": {"base": {"gap": 12}},
+            "children": [
+             {
+              "id": "bhn",
+              "kind": "row",
+              "style": {"base": {"align": "center", "gap": 8}, "phone": {"direction": "row"}},
+              "children": [
+               {"id": "btn", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Bays"}], "textStyle": "h2"}, "slot": {"grow": 1}},
+               {"id": "bcn", "kind": "text", "props": {"level": "p", "runs": [{"text": "3 of 12 occupied"}], "textStyle": "small"}}
+              ]
+             },
+             {
+              "id": "bgn",
+              "kind": "grid",
+              "style": {
+               "base": {"columns": [{"fr": 1}, {"fr": 1}, {"fr": 1}], "gap": 8},
+               "atWidth": [
+                {"min": 620, "decl": {"columns": [{"fr": 1}, {"fr": 1}, {"fr": 1}, {"fr": 1}]}},
+                {"min": 1240, "decl": {"columns": [{"fr": 1}, {"fr": 1}, {"fr": 1}, {"fr": 1}, {"fr": 1}, {"fr": 1}]}}
+               ]
+              },
+              "children": [
+               {
+                "id": "yn01",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yn01h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yn01n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "N01"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yn01b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "yn01u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "yn01t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yn02",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yn02h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yn02n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "N02"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yn02b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "yn02u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "yn02t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yn03",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "panel"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "solid"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yn03f",
+                  "kind": "box",
+                  "style": {
+                   "base": {
+                    "position": "absolute",
+                    "inset": {"left": {"n": 0, "unit": "px"}, "right": {"n": 0, "unit": "px"}, "bottom": {"n": 0, "unit": "px"}},
+                    "height": {"n": 52, "unit": "%"},
+                    "bg": {"style": "charge", "alpha": 0.34}
+                   }
+                  }
+                 },
+                 {
+                  "id": "yn03h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yn03n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "N03"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   },
+                   {
+                    "id": "yn03z",
+                    "kind": "icon",
+                    "props": {"name": "lucide:zap", "label": "Charging"},
+                    "style": {"base": {"size": 13, "color": {"style": "ink"}}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yn03b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {
+                    "id": "yn03u",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "104"}], "textStyle": "figure"},
+                    "style": {"base": {"size": 24}}
+                   },
+                   {
+                    "id": "yn03t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "52%, 96 kW"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "ink"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yn04",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yn04h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yn04n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "N04"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yn04b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "yn04u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "yn04t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yn05",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "panel"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "solid"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yn05f",
+                  "kind": "box",
+                  "style": {
+                   "base": {
+                    "position": "absolute",
+                    "inset": {"left": {"n": 0, "unit": "px"}, "right": {"n": 0, "unit": "px"}, "bottom": {"n": 0, "unit": "px"}},
+                    "height": {"n": 63, "unit": "%"},
+                    "bg": {"style": "charge", "alpha": 0.18}
+                   }
+                  }
+                 },
+                 {
+                  "id": "yn05h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yn05n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "N05"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yn05b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {
+                    "id": "yn05u",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "106"}], "textStyle": "figure"},
+                    "style": {"base": {"size": 24}}
+                   },
+                   {
+                    "id": "yn05t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "63%, Hold"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "ink"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yn06",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "panel"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "solid"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "crit"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yn06f",
+                  "kind": "box",
+                  "style": {
+                   "base": {
+                    "position": "absolute",
+                    "inset": {"left": {"n": 0, "unit": "px"}, "right": {"n": 0, "unit": "px"}, "bottom": {"n": 0, "unit": "px"}},
+                    "height": {"n": 41, "unit": "%"},
+                    "bg": {"style": "crit", "alpha": 0.16}
+                   }
+                  }
+                 },
+                 {
+                  "id": "yn06h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yn06n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "N06"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yn06b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {
+                    "id": "yn06u",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "117"}], "textStyle": "figure"},
+                    "style": {"base": {"size": 24}}
+                   },
+                   {
+                    "id": "yn06t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "41%, Stopped"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "crit"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yn07",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yn07h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yn07n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "N07"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yn07b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "yn07u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "yn07t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yn08",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yn08h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yn08n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "N08"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yn08b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "yn08u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "yn08t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yn09",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yn09h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yn09n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "N09"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yn09b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "yn09u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "yn09t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yn10",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yn10h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yn10n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "N10"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yn10b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "yn10u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "yn10t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Reserved 14:40"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yn11",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yn11h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yn11n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "N11"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yn11b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "yn11u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "yn11t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yn12",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yn12h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yn12n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "N12"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yn12b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "yn12u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "yn12t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "id": "lw0n",
+            "kind": "column",
+            "style": {"base": {"gap": 8}},
+            "children": [
+             {
+              "id": "ln",
+              "kind": "column",
+              "style": {"base": {"bg": {"style": "panel"}, "radius": 8, "border": {"width": 1, "color": {"style": "line"}}, "gap": 0}},
+              "children": [
+               {
+                "id": "lhn",
+                "kind": "row",
+                "style": {"base": {"align": "center", "gap": 8, "padding": [12, 16, 0, 16]}, "phone": {"direction": "row"}},
+                "children": [
+                 {"id": "ltn", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Load tonight"}], "textStyle": "h2"}, "slot": {"grow": 1}},
+                 {"id": "lmn", "kind": "text", "props": {"level": "p", "runs": [{"text": "Limit 1.9 MW"}], "textStyle": "small"}}
+                ]
+               },
+               {
+                "id": "lcn",
+                "kind": "shape",
+                "props": {
+                 "geometry": {
+                  "type": "chart",
+                  "chart": "bar",
+                  "view": [420, 220],
+                  "labels": ["14", "16", "18", "20", "22", "23", "00", "01", "02", "03", "04", "05", "06"],
+                  "series": [{"name": "MW", "values": [0.32, 0.4, 0.24, 0.2, 0.22, 0.7, 1.42, 1.62, 1.7, 1.58, 1.4, 0.6, 0.24], "color": {"style": "charge"}}],
+                  "grid": true
+                 },
+                 "label": "Planned load at Northgate by hour, peak 1.7 MW against a limit of 1.9 MW"
+                },
+                "style": {"base": {"width": "fill", "margin": [8, 0, 4, 0]}}
+               },
+               {
+                "id": "lfn",
+                "kind": "row",
+                "style": {
+                 "base": {"align": "center", "gap": 8, "padding": [10, 16, 12, 16], "borderTop": {"width": 1, "color": {"style": "line"}}},
+                 "phone": {"direction": "row"}
+                },
+                "children": [
+                 {
+                  "id": "lpn",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "runs": [{"text": "Peak "}, {"text": "1.7 MW", "style": {"weight": 600, "color": {"style": "ink"}}}],
+                   "textStyle": "small"
+                  },
+                  "slot": {"grow": 1}
+                 },
+                 {
+                  "id": "lwn",
+                  "kind": "button",
+                  "props": {"label": "New window", "icon": "plus", "opens": "windlg", "command": "show-modal"},
+                  "style": {
+                   "base": {
+                    "height": {"n": 32, "unit": "px"},
+                    "padding": [0, 12, 0, 12],
+                    "radius": 6,
+                    "size": 13.5,
+                    "weight": 600,
+                    "gap": 7,
+                    "iconSize": 15,
+                    "nowrap": true,
+                    "justify": "center",
+                    "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                    "bg": {"style": "panel"},
+                    "color": {"style": "ink"},
+                    "border": {"width": 1, "color": {"style": "line"}}
+                   },
+                   "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                   "hover": {"bg": {"style": "sunk"}},
+                   "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                  }
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "ph",
+        "kind": "column",
+        "props": {"tabs": "panel"},
+        "style": {"base": {"hidden": true, "gap": 22}, "when": [{"state": "dep", "is": "h", "decl": {"hidden": false}}]},
+        "children": [
+         {
+          "id": "gh",
+          "kind": "grid",
+          "style": {"base": {"gap": 20}, "atWidth": [{"min": 1000, "decl": {"columns": [{"fr": 5}, {"fr": 3}]}}]},
+          "children": [
+           {
+            "id": "bh",
+            "kind": "column",
+            "style": {"base": {"gap": 12}},
+            "children": [
+             {
+              "id": "bhh",
+              "kind": "row",
+              "style": {"base": {"align": "center", "gap": 8}, "phone": {"direction": "row"}},
+              "children": [
+               {"id": "bth", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Bays"}], "textStyle": "h2"}, "slot": {"grow": 1}},
+               {"id": "bch", "kind": "text", "props": {"level": "p", "runs": [{"text": "3 of 8 occupied"}], "textStyle": "small"}}
+              ]
+             },
+             {
+              "id": "bgh",
+              "kind": "grid",
+              "style": {
+               "base": {"columns": [{"fr": 1}, {"fr": 1}, {"fr": 1}], "gap": 8},
+               "atWidth": [
+                {"min": 620, "decl": {"columns": [{"fr": 1}, {"fr": 1}, {"fr": 1}, {"fr": 1}]}},
+                {"min": 1240, "decl": {"columns": [{"fr": 1}, {"fr": 1}, {"fr": 1}, {"fr": 1}]}}
+               ]
+              },
+              "children": [
+               {
+                "id": "yh01",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yh01h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yh01n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "H01"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yh01b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "yh01u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "yh01t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yh02",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "panel"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "solid"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yh02f",
+                  "kind": "box",
+                  "style": {
+                   "base": {
+                    "position": "absolute",
+                    "inset": {"left": {"n": 0, "unit": "px"}, "right": {"n": 0, "unit": "px"}, "bottom": {"n": 0, "unit": "px"}},
+                    "height": {"n": 95, "unit": "%"},
+                    "bg": {"style": "charge", "alpha": 0.18}
+                   }
+                  }
+                 },
+                 {
+                  "id": "yh02h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yh02n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "H02"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yh02b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {
+                    "id": "yh02u",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "203"}], "textStyle": "figure"},
+                    "style": {"base": {"size": 24}}
+                   },
+                   {
+                    "id": "yh02t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "95%, Done"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "ink"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yh03",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yh03h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yh03n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "H03"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yh03b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "yh03u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "yh03t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yh04",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "crit"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yh04h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yh04n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "H04"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yh04b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "yh04u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "yh04t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Offline"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "crit"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yh05",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "panel"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "solid"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yh05f",
+                  "kind": "box",
+                  "style": {
+                   "base": {
+                    "position": "absolute",
+                    "inset": {"left": {"n": 0, "unit": "px"}, "right": {"n": 0, "unit": "px"}, "bottom": {"n": 0, "unit": "px"}},
+                    "height": {"n": 71, "unit": "%"},
+                    "bg": {"style": "charge", "alpha": 0.18}
+                   }
+                  }
+                 },
+                 {
+                  "id": "yh05h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yh05n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "H05"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yh05b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {
+                    "id": "yh05u",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "207"}], "textStyle": "figure"},
+                    "style": {"base": {"size": 24}}
+                   },
+                   {
+                    "id": "yh05t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "71%, Hold"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "ink"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yh06",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yh06h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yh06n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "H06"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yh06b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "yh06u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "yh06t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yh07",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yh07h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yh07n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "H07"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yh07b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "yh07u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "yh07t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "yh08",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "panel"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "solid"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "yh08f",
+                  "kind": "box",
+                  "style": {
+                   "base": {
+                    "position": "absolute",
+                    "inset": {"left": {"n": 0, "unit": "px"}, "right": {"n": 0, "unit": "px"}, "bottom": {"n": 0, "unit": "px"}},
+                    "height": {"n": 22, "unit": "%"},
+                    "bg": {"style": "charge", "alpha": 0.18}
+                   }
+                  }
+                 },
+                 {
+                  "id": "yh08h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "yh08n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "H08"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "yh08b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {
+                    "id": "yh08u",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "210"}], "textStyle": "figure"},
+                    "style": {"base": {"size": 24}}
+                   },
+                   {
+                    "id": "yh08t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "22%, Hold"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "ink"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "id": "lw0h",
+            "kind": "column",
+            "style": {"base": {"gap": 8}},
+            "children": [
+             {
+              "id": "lh",
+              "kind": "column",
+              "style": {"base": {"bg": {"style": "panel"}, "radius": 8, "border": {"width": 1, "color": {"style": "line"}}, "gap": 0}},
+              "children": [
+               {
+                "id": "lhh",
+                "kind": "row",
+                "style": {"base": {"align": "center", "gap": 8, "padding": [12, 16, 0, 16]}, "phone": {"direction": "row"}},
+                "children": [
+                 {"id": "lth", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Load tonight"}], "textStyle": "h2"}, "slot": {"grow": 1}},
+                 {"id": "lmh", "kind": "text", "props": {"level": "p", "runs": [{"text": "Limit 1.1 MW"}], "textStyle": "small"}}
+                ]
+               },
+               {
+                "id": "lch",
+                "kind": "shape",
+                "props": {
+                 "geometry": {
+                  "type": "chart",
+                  "chart": "bar",
+                  "view": [420, 220],
+                  "labels": ["14", "16", "18", "20", "22", "23", "00", "01", "02", "03", "04", "05", "06"],
+                  "series": [{"name": "MW", "values": [0.3, 0.4, 0.2, 0.15, 0.15, 0.4, 0.8, 0.88, 0.9, 0.84, 0.6, 0.25, 0.15], "color": {"style": "charge"}}],
+                  "grid": true
+                 },
+                 "label": "Planned load at Harbour by hour, peak 0.9 MW against a limit of 1.1 MW"
+                },
+                "style": {"base": {"width": "fill", "margin": [8, 0, 4, 0]}}
+               },
+               {
+                "id": "lfh",
+                "kind": "row",
+                "style": {
+                 "base": {"align": "center", "gap": 8, "padding": [10, 16, 12, 16], "borderTop": {"width": 1, "color": {"style": "line"}}},
+                 "phone": {"direction": "row"}
+                },
+                "children": [
+                 {
+                  "id": "lph",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "runs": [{"text": "Peak "}, {"text": "0.9 MW", "style": {"weight": 600, "color": {"style": "ink"}}}],
+                   "textStyle": "small"
+                  },
+                  "slot": {"grow": 1}
+                 },
+                 {
+                  "id": "lwh",
+                  "kind": "button",
+                  "props": {"label": "New window", "icon": "plus", "opens": "windlg", "command": "show-modal"},
+                  "style": {
+                   "base": {
+                    "height": {"n": 32, "unit": "px"},
+                    "padding": [0, 12, 0, 12],
+                    "radius": 6,
+                    "size": 13.5,
+                    "weight": 600,
+                    "gap": 7,
+                    "iconSize": 15,
+                    "nowrap": true,
+                    "justify": "center",
+                    "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                    "bg": {"style": "panel"},
+                    "color": {"style": "ink"},
+                    "border": {"width": 1, "color": {"style": "line"}}
+                   },
+                   "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                   "hover": {"bg": {"style": "sunk"}},
+                   "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                  }
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "pm",
+        "kind": "column",
+        "props": {"tabs": "panel"},
+        "style": {"base": {"hidden": true, "gap": 22}, "when": [{"state": "dep", "is": "m", "decl": {"hidden": false}}]},
+        "children": [
+         {
+          "id": "gm",
+          "kind": "grid",
+          "style": {"base": {"gap": 20}, "atWidth": [{"min": 1000, "decl": {"columns": [{"fr": 5}, {"fr": 3}]}}]},
+          "children": [
+           {
+            "id": "bm",
+            "kind": "column",
+            "style": {"base": {"gap": 12}},
+            "children": [
+             {
+              "id": "bhm",
+              "kind": "row",
+              "style": {"base": {"align": "center", "gap": 8}, "phone": {"direction": "row"}},
+              "children": [
+               {"id": "btm", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Bays"}], "textStyle": "h2"}, "slot": {"grow": 1}},
+               {"id": "bcm", "kind": "text", "props": {"level": "p", "runs": [{"text": "2 of 6 occupied"}], "textStyle": "small"}}
+              ]
+             },
+             {
+              "id": "bgm",
+              "kind": "grid",
+              "style": {
+               "base": {"columns": [{"fr": 1}, {"fr": 1}, {"fr": 1}], "gap": 8},
+               "atWidth": [
+                {"min": 620, "decl": {"columns": [{"fr": 1}, {"fr": 1}, {"fr": 1}, {"fr": 1}]}},
+                {"min": 1240, "decl": {"columns": [{"fr": 1}, {"fr": 1}, {"fr": 1}, {"fr": 1}, {"fr": 1}, {"fr": 1}]}}
+               ]
+              },
+              "children": [
+               {
+                "id": "ym01",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "panel"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "solid"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "ym01f",
+                  "kind": "box",
+                  "style": {
+                   "base": {
+                    "position": "absolute",
+                    "inset": {"left": {"n": 0, "unit": "px"}, "right": {"n": 0, "unit": "px"}, "bottom": {"n": 0, "unit": "px"}},
+                    "height": {"n": 90, "unit": "%"},
+                    "bg": {"style": "charge", "alpha": 0.18}
+                   }
+                  }
+                 },
+                 {
+                  "id": "ym01h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "ym01n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "M01"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "ym01b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {
+                    "id": "ym01u",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "302"}], "textStyle": "figure"},
+                    "style": {"base": {"size": 24}}
+                   },
+                   {
+                    "id": "ym01t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "90%, Done"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "ink"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "ym02",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "ym02h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "ym02n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "M02"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "ym02b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "ym02u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "ym02t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "ym03",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "panel"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "solid"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "ym03f",
+                  "kind": "box",
+                  "style": {
+                   "base": {
+                    "position": "absolute",
+                    "inset": {"left": {"n": 0, "unit": "px"}, "right": {"n": 0, "unit": "px"}, "bottom": {"n": 0, "unit": "px"}},
+                    "height": {"n": 30, "unit": "%"},
+                    "bg": {"style": "charge", "alpha": 0.18}
+                   }
+                  }
+                 },
+                 {
+                  "id": "ym03h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "ym03n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "M03"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "ym03b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {
+                    "id": "ym03u",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "303"}], "textStyle": "figure"},
+                    "style": {"base": {"size": 24}}
+                   },
+                   {
+                    "id": "ym03t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "30%, Hold"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "ink"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "ym04",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "ym04h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "ym04n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "M04"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "ym04b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "ym04u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "ym04t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "ym05",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "ym05h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "ym05n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "M05"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "ym05b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "ym05u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "ym05t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               },
+               {
+                "id": "ym06",
+                "kind": "column",
+                "style": {
+                 "base": {
+                  "gap": 8,
+                  "position": "relative",
+                  "overflow": "clip",
+                  "justify": "between",
+                  "height": {"n": 132, "unit": "px"},
+                  "padding": [8, 10, 10, 10],
+                  "bg": {"style": "canvas"},
+                  "border": {"width": 1, "color": {"style": "line"}, "style": "dashed"},
+                  "radius": [3, 3, 0, 0],
+                  "borderBottom": {"width": 3, "color": {"style": "field"}}
+                 }
+                },
+                "children": [
+                 {
+                  "id": "ym06h",
+                  "kind": "row",
+                  "style": {"base": {"align": "center", "gap": 8, "justify": "between", "position": "relative"}, "phone": {"direction": "row"}},
+                  "children": [
+                   {
+                    "id": "ym06n",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "M06"}], "textStyle": "num"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 14}}
+                   }
+                  ]
+                 },
+                 {
+                  "id": "ym06b",
+                  "kind": "column",
+                  "style": {"base": {"gap": 3, "position": "relative"}},
+                  "children": [
+                   {"id": "ym06u", "kind": "text", "props": {"level": "p", "runs": [{"text": "Empty"}], "textStyle": "small"}},
+                   {
+                    "id": "ym06t",
+                    "kind": "text",
+                    "props": {"level": "p", "runs": [{"text": "Free"}], "textStyle": "small"},
+                    "style": {"base": {"color": {"style": "muted"}, "size": 12.5}}
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "id": "lw0m",
+            "kind": "column",
+            "style": {"base": {"gap": 8}},
+            "children": [
+             {
+              "id": "lm",
+              "kind": "column",
+              "style": {"base": {"bg": {"style": "panel"}, "radius": 8, "border": {"width": 1, "color": {"style": "line"}}, "gap": 0}},
+              "children": [
+               {
+                "id": "lhm",
+                "kind": "row",
+                "style": {"base": {"align": "center", "gap": 8, "padding": [12, 16, 0, 16]}, "phone": {"direction": "row"}},
+                "children": [
+                 {"id": "ltm", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Load tonight"}], "textStyle": "h2"}, "slot": {"grow": 1}},
+                 {"id": "lmm", "kind": "text", "props": {"level": "p", "runs": [{"text": "Limit 0.7 MW"}], "textStyle": "small"}}
+                ]
+               },
+               {
+                "id": "lcm",
+                "kind": "shape",
+                "props": {
+                 "geometry": {
+                  "type": "chart",
+                  "chart": "bar",
+                  "view": [420, 220],
+                  "labels": ["14", "16", "18", "20", "22", "23", "00", "01", "02", "03", "04", "05", "06"],
+                  "series": [{"name": "MW", "values": [0.18, 0.2, 0.1, 0.08, 0.08, 0.12, 0.34, 0.46, 0.48, 0.4, 0.2, 0.1, 0.08], "color": {"style": "charge"}}],
+                  "grid": true
+                 },
+                 "label": "Planned load at Millfield by hour, peak 0.48 MW against a limit of 0.7 MW"
+                },
+                "style": {"base": {"width": "fill", "margin": [8, 0, 4, 0]}}
+               },
+               {
+                "id": "lfm",
+                "kind": "row",
+                "style": {
+                 "base": {"align": "center", "gap": 8, "padding": [10, 16, 12, 16], "borderTop": {"width": 1, "color": {"style": "line"}}},
+                 "phone": {"direction": "row"}
+                },
+                "children": [
+                 {
+                  "id": "lpm",
+                  "kind": "text",
+                  "props": {
+                   "level": "p",
+                   "runs": [{"text": "Peak "}, {"text": "0.48 MW", "style": {"weight": 600, "color": {"style": "ink"}}}],
+                   "textStyle": "small"
+                  },
+                  "slot": {"grow": 1}
+                 },
+                 {
+                  "id": "lwm",
+                  "kind": "button",
+                  "props": {"label": "New window", "icon": "plus", "opens": "windlg", "command": "show-modal"},
+                  "style": {
+                   "base": {
+                    "height": {"n": 32, "unit": "px"},
+                    "padding": [0, 12, 0, 12],
+                    "radius": 6,
+                    "size": 13.5,
+                    "weight": 600,
+                    "gap": 7,
+                    "iconSize": 15,
+                    "nowrap": true,
+                    "justify": "center",
+                    "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                    "bg": {"style": "panel"},
+                    "color": {"style": "ink"},
+                    "border": {"width": 1, "color": {"style": "line"}}
+                   },
+                   "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                   "hover": {"bg": {"style": "sunk"}},
+                   "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                  }
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "plan",
+        "kind": "column",
+        "props": {"as": "section", "labelledBy": "plant"},
+        "style": {"base": {"bg": {"style": "panel"}, "radius": 8, "border": {"width": 1, "color": {"style": "line"}}, "gap": 0}},
+        "children": [
+         {
+          "id": "planh",
+          "kind": "row",
+          "style": {
+           "base": {"align": "center", "gap": 8, "padding": [12, 16, 12, 16], "borderBottom": {"width": 1, "color": {"style": "line"}}},
+           "phone": {"direction": "row"}
+          },
+          "children": [
+           {"id": "plant", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Repeating windows"}], "textStyle": "h2"}, "slot": {"grow": 1}},
+           {
+            "id": "plans",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "Paused windows keep their settings"}], "textStyle": "small"},
+            "style": {"phone": {"hidden": true}}
+           }
+          ]
+         },
+         {
+          "id": "planf",
+          "kind": "form",
+          "style": {"base": {"direction": "column", "gap": 0}},
+          "required": false,
+          "children": [
+           {
+            "id": "plr1",
+            "kind": "row",
+            "style": {"base": {"align": "center", "gap": 18, "wrap": true, "padding": [10, 16, 10, 16]}, "phone": {"direction": "row"}},
+            "children": [
+             {
+              "id": "pln1",
+              "kind": "column",
+              "style": {"base": {"gap": 2}},
+              "slot": {"grow": 1, "basis": {"n": 170, "unit": "px"}},
+              "children": [
+               {"id": "pla1", "kind": "text", "props": {"level": "p", "runs": [{"text": "Northgate early turn"}], "textStyle": "strong"}},
+               {"id": "plb1", "kind": "text", "props": {"level": "p", "runs": [{"text": "8 buses, up to 1.7 MW"}], "textStyle": "small"}}
+              ]
+             },
+             {
+              "id": "plc1",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "22:00 to 04:30"}], "textStyle": "num"},
+              "style": {"base": {"nowrap": true}}
+             },
+             {
+              "id": "pls1",
+              "kind": "field",
+              "props": {"input": "switch", "key": "pls1", "label": "On", "checked": true, "post": "pls1"},
+              "style": {
+               "base": {
+                "input": {"width": 36, "height": 20},
+                "bg": {"style": "field"},
+                "radius": 99,
+                "border": {"width": 0, "color": {"style": "line"}},
+                "mark": {"color": {"style": "panel"}},
+                "gap": 10,
+                "size": 14,
+                "transition": {"what": "all", "ms": 140, "ease": "out"}
+               },
+               "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+               "checked": {"bg": {"style": "primary"}},
+               "disabled": {"opacity": 0.5}
+              },
+              "required": false
+             }
+            ]
+           },
+           {
+            "id": "plr2",
+            "kind": "row",
+            "style": {
+             "base": {"align": "center", "gap": 18, "wrap": true, "padding": [10, 16, 10, 16], "borderTop": {"width": 1, "color": {"style": "line"}}},
+             "phone": {"direction": "row"}
+            },
+            "children": [
+             {
+              "id": "pln2",
+              "kind": "column",
+              "style": {"base": {"gap": 2}},
+              "slot": {"grow": 1, "basis": {"n": 170, "unit": "px"}},
+              "children": [
+               {"id": "pla2", "kind": "text", "props": {"level": "p", "runs": [{"text": "Harbour after the peak"}], "textStyle": "strong"}},
+               {"id": "plb2", "kind": "text", "props": {"level": "p", "runs": [{"text": "5 buses, up to 0.9 MW"}], "textStyle": "small"}}
+              ]
+             },
+             {
+              "id": "plc2",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "02:30 to 05:15"}], "textStyle": "num"},
+              "style": {"base": {"nowrap": true}}
+             },
+             {
+              "id": "pls2",
+              "kind": "field",
+              "props": {"input": "switch", "key": "pls2", "label": "On", "checked": true, "post": "pls2"},
+              "style": {
+               "base": {
+                "input": {"width": 36, "height": 20},
+                "bg": {"style": "field"},
+                "radius": 99,
+                "border": {"width": 0, "color": {"style": "line"}},
+                "mark": {"color": {"style": "panel"}},
+                "gap": 10,
+                "size": 14,
+                "transition": {"what": "all", "ms": 140, "ease": "out"}
+               },
+               "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+               "checked": {"bg": {"style": "primary"}},
+               "disabled": {"opacity": 0.5}
+              },
+              "required": false
+             }
+            ]
+           },
+           {
+            "id": "plr3",
+            "kind": "row",
+            "style": {
+             "base": {"align": "center", "gap": 18, "wrap": true, "padding": [10, 16, 10, 16], "borderTop": {"width": 1, "color": {"style": "line"}}},
+             "phone": {"direction": "row"}
+            },
+            "children": [
+             {
+              "id": "pln3",
+              "kind": "column",
+              "style": {"base": {"gap": 2}},
+              "slot": {"grow": 1, "basis": {"n": 170, "unit": "px"}},
+              "children": [
+               {"id": "pla3", "kind": "text", "props": {"level": "p", "runs": [{"text": "Millfield Sunday top-up"}], "textStyle": "strong"}},
+               {"id": "plb3", "kind": "text", "props": {"level": "p", "runs": [{"text": "4 buses, up to 0.3 MW"}], "textStyle": "small"}}
+              ]
+             },
+             {
+              "id": "plc3",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "10:00 to 13:00"}], "textStyle": "num"},
+              "style": {"base": {"nowrap": true}}
+             },
+             {
+              "id": "pls3",
+              "kind": "field",
+              "props": {"input": "switch", "key": "pls3", "label": "On", "checked": false, "post": "pls3"},
+              "style": {
+               "base": {
+                "input": {"width": 36, "height": 20},
+                "bg": {"style": "field"},
+                "radius": 99,
+                "border": {"width": 0, "color": {"style": "line"}},
+                "mark": {"color": {"style": "panel"}},
+                "gap": 10,
+                "size": 14,
+                "transition": {"what": "all", "ms": 140, "ease": "out"}
+               },
+               "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+               "checked": {"bg": {"style": "primary"}},
+               "disabled": {"opacity": 0.5}
+              },
+              "required": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "windlg",
+        "kind": "column",
+        "props": {"layer": "dialog", "labelledBy": "winh", "closedBy": "closerequest"},
+        "style": {
+         "base": {
+          "width": {"n": 480, "unit": "px"},
+          "maxWidth": {"fillLess": 32},
+          "padding": 20,
+          "gap": 16,
+          "bg": {"style": "panel"},
+          "color": {"style": "ink"},
+          "radius": 10,
+          "border": {"width": 1, "color": {"style": "line"}},
+          "shadow": {"style": "dialog"},
+          "backdrop": {"style": "scrim", "alpha": 0.5},
+          "opacity": 0,
+          "scale": 0.97,
+          "transition": {"what": "all", "ms": 160, "ease": "out", "opening": true}
+         },
+         "phone": {"padding": 16},
+         "open": {"opacity": 1, "scale": 1}
+        },
+        "children": [
+         {
+          "id": "winhd",
+          "kind": "column",
+          "style": {"base": {"gap": 4}},
+          "children": [
+           {"id": "winh", "kind": "text", "props": {"level": "h2", "runs": [{"text": "New charging window"}], "textStyle": "h2"}},
+           {
+            "id": "winp",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "The depot computer spreads the buses inside the window you give it."}], "textStyle": "small"}
+           }
+          ]
+         },
+         {
+          "id": "winr0",
+          "kind": "island",
+          "props": {"island": "readout"},
+          "style": {"base": {"width": "fill"}},
+          "children": [
+           {
+            "id": "winf",
+            "kind": "form",
+            "style": {"base": {"direction": "column", "gap": 16}},
+            "required": false,
+            "live": {
+             "source": "windows",
+             "load": "submit",
+             "send": {
+              "depot": {"field": "depot"},
+              "day": {"field": "day"},
+              "buses": {"field": "buses"},
+              "start": {"field": "start"},
+              "cap": {"field": "cap"},
+              "pre": {"field": "pre"}
+             },
+             "then": [{"show": "saved", "is": "ok"}],
+             "else": [{"show": "saved", "is": "fail"}]
+            },
+            "children": [
+             {
+              "id": "depot",
+              "kind": "field",
+              "props": {
+               "input": "select",
+               "key": "depot",
+               "label": "Depot",
+               "icon": "chevron-down",
+               "options": [{"value": "n", "label": "Northgate"}, {"value": "h", "label": "Harbour"}, {"value": "m", "label": "Millfield"}],
+               "required": true,
+               "placeholder": "Choose a depot"
+              },
+              "style": {
+               "base": {
+                "size": 13,
+                "weight": 500,
+                "gap": 6,
+                "height": {"n": 36, "unit": "px"},
+                "padding": [0, 10, 0, 10],
+                "input": {"size": 14, "bg": {"style": "panel"}, "color": {"style": "ink"}, "border": {"style": "field"}, "radius": 6},
+                "appearance": "none",
+                "mark": {"color": {"style": "muted"}, "size": 14},
+                "width": "fill"
+               },
+               "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 0}}
+              }
+             },
+             {
+              "id": "winr",
+              "kind": "row",
+              "style": {"base": {"align": "end", "gap": 12}, "phone": {"direction": "row"}},
+              "children": [
+               {
+                "id": "day",
+                "kind": "field",
+                "props": {"input": "date", "key": "day", "label": "Night of", "required": true, "min": "2026-12-23", "max": "2027-01-31"},
+                "style": {
+                 "base": {
+                  "size": 13,
+                  "weight": 500,
+                  "gap": 6,
+                  "height": {"n": 36, "unit": "px"},
+                  "padding": [0, 10, 0, 10],
+                  "input": {"size": 14, "bg": {"style": "panel"}, "color": {"style": "ink"}, "border": {"style": "field"}, "radius": 6},
+                  "width": "fill"
+                 },
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 0}}
+                },
+                "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}}
+               },
+               {
+                "id": "buses",
+                "kind": "field",
+                "props": {"input": "number", "key": "buses", "label": "Buses", "min": 1, "max": 16, "required": true, "placeholder": "8"},
+                "style": {
+                 "base": {
+                  "size": 13,
+                  "weight": 500,
+                  "gap": 6,
+                  "height": {"n": 36, "unit": "px"},
+                  "padding": [0, 10, 0, 10],
+                  "input": {"size": 14, "bg": {"style": "panel"}, "color": {"style": "ink"}, "border": {"style": "field"}, "radius": 6},
+                  "width": "fill"
+                 },
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 0}}
+                },
+                "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}}
+               }
+              ]
+             },
+             {
+              "id": "start",
+              "kind": "field",
+              "props": {
+               "input": "radio",
+               "key": "start",
+               "label": "Start at",
+               "options": [
+                {"value": "22", "label": "22:00, when the low tariff begins"},
+                {"value": "00", "label": "Midnight"},
+                {"value": "0230", "label": "02:30, after the peak"}
+               ],
+               "value": "0230"
+              },
+              "style": {
+               "base": {
+                "appearance": "none",
+                "input": {"width": 18, "height": 18},
+                "bg": {"style": "panel"},
+                "border": {"width": 1, "color": {"style": "field"}},
+                "radius": 99,
+                "mark": {"color": {"style": "primary"}, "size": 9},
+                "gap": 9,
+                "size": 14
+               },
+               "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+               "checked": {"borderColor": {"style": "primary"}}
+              }
+             },
+             {
+              "id": "capw",
+              "kind": "box",
+              "style": {"base": {"position": "relative", "width": "fill"}},
+              "children": [
+               {
+                "id": "cap",
+                "kind": "field",
+                "props": {"input": "range", "key": "cap", "label": "Highest share of the depot limit", "min": 40, "max": 100, "step": 5, "value": 80},
+                "style": {
+                 "base": {
+                  "appearance": "none",
+                  "size": 13,
+                  "weight": 500,
+                  "gap": 12,
+                  "input": {"height": 6},
+                  "bg": {"style": "line"},
+                  "radius": 99,
+                  "mark": {"color": {"style": "panel"}, "size": 18}
+                 },
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                }
+               },
+               {
+                "id": "capv",
+                "kind": "text",
+                "props": {"level": "p", "runs": [{"text": "80%"}], "textStyle": "num"},
+                "style": {"base": {"position": "absolute", "inset": {"right": {"n": 0, "unit": "px"}, "top": {"n": 0, "unit": "px"}}}}
+               }
+              ]
+             },
+             {
+              "id": "pre",
+              "kind": "field",
+              "props": {"input": "switch", "key": "pre", "label": "Warm the batteries before departure", "checked": true},
+              "style": {
+               "base": {
+                "input": {"width": 36, "height": 20},
+                "bg": {"style": "field"},
+                "radius": 99,
+                "border": {"width": 0, "color": {"style": "line"}},
+                "mark": {"color": {"style": "panel"}},
+                "gap": 10,
+                "size": 14,
+                "transition": {"what": "all", "ms": 140, "ease": "out"}
+               },
+               "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+               "checked": {"bg": {"style": "primary"}},
+               "disabled": {"opacity": 0.5}
+              },
+              "required": false
+             },
+             {
+              "id": "wina",
+              "kind": "row",
+              "style": {"base": {"align": "center", "gap": 8, "justify": "end", "padding": [4, 0, 0, 0]}, "phone": {"direction": "row"}},
+              "children": [
+               {
+                "id": "winc",
+                "kind": "button",
+                "props": {"label": "Cancel", "opens": "windlg", "command": "close"},
+                "style": {
+                 "base": {
+                  "height": {"n": 32, "unit": "px"},
+                  "padding": [0, 12, 0, 12],
+                  "radius": 6,
+                  "size": 13.5,
+                  "weight": 600,
+                  "gap": 7,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "bg": {"style": "panel"},
+                  "color": {"style": "ink"},
+                  "border": {"width": 1, "color": {"style": "line"}}
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "sunk"}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                }
+               },
+               {
+                "id": "wins",
+                "kind": "button",
+                "props": {"label": "Save window", "opens": "windlg", "command": "close", "type": "submit"},
+                "style": {
+                 "base": {
+                  "height": {"n": 32, "unit": "px"},
+                  "padding": [0, 12, 0, 12],
+                  "radius": 6,
+                  "size": 13.5,
+                  "weight": 600,
+                  "gap": 7,
+                  "nowrap": true,
+                  "justify": "center",
+                  "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                  "bg": {"style": "primary"},
+                  "color": {"style": "onprimary"},
+                  "minHeight": {"n": 0, "unit": "px"}
+                 },
+                 "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+                 "hover": {"bg": {"style": "primary", "alpha": 0.88}},
+                 "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tok",
+        "kind": "row",
+        "style": {
+         "base": {
+          "align": "center",
+          "gap": 10,
+          "position": "fixed",
+          "inset": {"right": {"n": 24, "unit": "px"}, "bottom": {"n": 24, "unit": "px"}},
+          "z": 50,
+          "hidden": true,
+          "width": {"n": 340, "unit": "px"},
+          "padding": [8, 8, 8, 14],
+          "radius": 8,
+          "bg": {"style": "ink"},
+          "shadow": {"style": "dialog"},
+          "opacity": 0,
+          "move": {"x": {"n": 0, "unit": "px"}, "y": {"n": 12, "unit": "px"}},
+          "transition": {"what": "all", "ms": 180, "ease": "out", "opening": true}
+         },
+         "phone": {"inset": {"right": {"n": 12, "unit": "px"}, "bottom": {"n": 68, "unit": "px"}}, "direction": "row"},
+         "when": [{"state": "saved", "is": "ok", "decl": {"hidden": false, "opacity": 1, "move": {"x": {"n": 0, "unit": "px"}, "y": {"n": 0, "unit": "px"}}}}]
+        },
+        "children": [
+         {"id": "toki", "kind": "icon", "props": {"name": "lucide:circle-check"}, "style": {"base": {"size": 17, "color": {"style": "charge"}}}},
+         {
+          "id": "tokt",
+          "kind": "text",
+          "props": {"level": "p", "runs": [{"text": "Charging window saved"}], "textStyle": "body"},
+          "style": {"base": {"weight": 500, "color": {"style": "canvas"}}},
+          "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}}
+         },
+         {
+          "id": "tokx",
+          "kind": "button",
+          "props": {"label": "Dismiss", "icon": "close", "iconOnly": true},
+          "style": {
+           "base": {
+            "height": {"n": 28, "unit": "px"},
+            "padding": 0,
+            "radius": 6,
+            "size": 13.5,
+            "weight": 600,
+            "gap": 7,
+            "iconSize": 15,
+            "nowrap": true,
+            "justify": "center",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "color": {"style": "canvas"},
+            "width": {"n": 28, "unit": "px"}
+           },
+           "phone": {"height": {"n": 44, "unit": "px"}, "width": {"n": 44, "unit": "px"}},
+           "hover": {"bg": {"style": "muted"}},
+           "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+          },
+          "on": [{"on": "click", "do": {"set": "saved", "to": "none"}}]
+         }
+        ]
+       },
+       {
+        "id": "tno",
+        "kind": "row",
+        "style": {
+         "base": {
+          "align": "center",
+          "gap": 10,
+          "position": "fixed",
+          "inset": {"right": {"n": 24, "unit": "px"}, "bottom": {"n": 24, "unit": "px"}},
+          "z": 50,
+          "hidden": true,
+          "width": {"n": 340, "unit": "px"},
+          "padding": [8, 8, 8, 14],
+          "radius": 8,
+          "bg": {"style": "ink"},
+          "shadow": {"style": "dialog"},
+          "opacity": 0,
+          "move": {"x": {"n": 0, "unit": "px"}, "y": {"n": 12, "unit": "px"}},
+          "transition": {"what": "all", "ms": 180, "ease": "out", "opening": true}
+         },
+         "phone": {"inset": {"right": {"n": 12, "unit": "px"}, "bottom": {"n": 68, "unit": "px"}}, "direction": "row"},
+         "when": [
+          {
+           "state": "saved",
+           "is": "fail",
+           "decl": {"hidden": false, "opacity": 1, "move": {"x": {"n": 0, "unit": "px"}, "y": {"n": 0, "unit": "px"}}}
+          }
+         ]
+        },
+        "children": [
+         {"id": "tnoi", "kind": "icon", "props": {"name": "lucide:unplug"}, "style": {"base": {"size": 17, "color": {"style": "amber"}}}},
+         {
+          "id": "tnot",
+          "kind": "text",
+          "props": {"level": "p", "runs": [{"text": "Not saved. The depot computer did not answer."}], "textStyle": "body"},
+          "style": {"base": {"weight": 500, "color": {"style": "canvas"}}},
+          "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}}
+         },
+         {
+          "id": "tnox",
+          "kind": "button",
+          "props": {"label": "Dismiss", "icon": "close", "iconOnly": true},
+          "style": {
+           "base": {
+            "height": {"n": 28, "unit": "px"},
+            "padding": 0,
+            "radius": 6,
+            "size": 13.5,
+            "weight": 600,
+            "gap": 7,
+            "iconSize": 15,
+            "nowrap": true,
+            "justify": "center",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "color": {"style": "canvas"},
+            "width": {"n": 28, "unit": "px"}
+           },
+           "phone": {"height": {"n": 44, "unit": "px"}, "width": {"n": 44, "unit": "px"}},
+           "hover": {"bg": {"style": "muted"}},
+           "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+          },
+          "on": [{"on": "click", "do": {"set": "saved", "to": "none"}}]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

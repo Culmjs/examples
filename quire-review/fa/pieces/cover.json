@@ -1,0 +1,19 @@
+// A back issue: the cover, then its number, title and season.
+{
+  "$schema": "../culm.schema.json",
+  "id": "cover", "name": "Back issue",
+  "settings": [
+    { "key": "image", "label": "Cover", "type": "image", "part": "pic", "field": "asset", "default": "cover-14.webp" },
+    { "key": "alt", "label": "Alt", "type": "text", "part": "pic", "field": "alt", "default": "Cover" },
+    { "key": "title", "label": "Title", "type": "text", "part": "title", "field": "text", "run": 0, "default": "Title" },
+    { "key": "when", "label": "Season", "type": "text", "part": "when", "field": "text", "default": "زمستان" }
+  ],
+  "root": {
+    "id": "cover", "kind": "column", "style": { "base": { "gap": 6 } },
+    "children": [
+      { "id": "pic", "kind": "image", "props": { "assetId": "cover-14.webp", "alt": "Cover", "width": 600, "height": 800 }, "style": { "base": { "margin": [0, 0, 10, 0], "shadow": { "x": 0, "y": 1, "blur": 3, "spread": 0, "color": "#1b171433" } } } },
+      { "id": "title", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Title" }] } },
+      { "id": "when", "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "Winter" }] } }
+    ]
+  }
+}

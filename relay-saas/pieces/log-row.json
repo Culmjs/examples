@@ -1,0 +1,20 @@
+{ "$schema": "../culm.schema.json", "id": "logrow", "name": "Event log row",
+  "settings": [
+    { "key": "event", "label": "Event", "type": "text", "part": "lrevent", "field": "text" },
+    { "key": "endpoint", "label": "Endpoint", "type": "text", "part": "lrend", "field": "text" },
+    { "key": "attempt", "label": "Attempts", "type": "text", "part": "lratt", "field": "text" },
+    { "key": "took", "label": "Time taken", "type": "text", "part": "lrtook", "field": "text" },
+    { "key": "status", "label": "Status", "type": "choice", "options": ["delivered", "sending", "retrying"], "default": "delivered" } ],
+  "variants": [
+    { "when": { "status": "sending" }, "patch": { "lricon": { "props": { "name": "loader-circle" }, "style": { "base": { "color": { "style": "muted" }, "animate": "spin" } } }, "lrstat": { "props": { "runs": [{ "text": "Sending" }] }, "style": { "base": { "color": { "style": "muted" } } } } } },
+    { "when": { "status": "retrying" }, "patch": { "lricon": { "props": { "name": "refresh-cw" }, "style": { "base": { "color": { "style": "brand" } } } }, "lrstat": { "props": { "runs": [{ "text": "Retrying" }] }, "style": { "base": { "color": { "style": "brand" } } } } } } ],
+  "root": { "id": "lrroot", "kind": "grid", "props": { "cols": 5, "tabletCols": 5, "phoneCols": 2 },
+    "style": { "base": { "columns": [{ "fr": 1.5 }, { "fr": 1.7 }, { "fr": 1.2 }, { "fr": 0.7 }, { "fr": 0.6 }], "gap": 16, "width": "fill", "padding": [13, 20, 13, 20], "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] } }, "phone": { "columns": [{ "fr": 1 }, { "n": 124, "unit": "px" }], "gap": 4, "padding": [12, 16, 12, 16] }, "hover": { "bg": { "style": "ink", "alpha": 0.03 } } },
+    "children": [
+      { "id": "lrevent", "kind": "text", "props": { "level": "p", "textStyle": "data", "runs": [{ "text": "order.paid" }] }, "style": { "base": { "weight": 500 } } },
+      { "id": "lrend", "kind": "text", "props": { "level": "p", "textStyle": "data", "runs": [{ "text": "api.example.com" }] }, "style": { "base": { "color": { "style": "muted" } }, "phone": { "order": 3 } } },
+      { "id": "lrwrap", "kind": "row", "style": { "base": { "gap": 8, "align": "center" }, "phone": { "direction": "row" } }, "children": [
+        { "id": "lricon", "kind": "icon", "props": { "name": "check" }, "style": { "base": { "size": 15, "color": { "style": "ok" } } } },
+        { "id": "lrstat", "kind": "text", "props": { "level": "p", "textStyle": "data", "runs": [{ "text": "Delivered" }] }, "style": { "base": { "color": { "style": "ok" } } } } ] },
+      { "id": "lratt", "kind": "text", "props": { "level": "p", "textStyle": "data", "runs": [{ "text": "Attempt 1" }] }, "style": { "base": { "color": { "style": "muted" } }, "phone": { "order": 4 } } },
+      { "id": "lrtook", "kind": "text", "props": { "level": "p", "textStyle": "data", "runs": [{ "text": "84 ms" }] }, "style": { "base": { "color": { "style": "muted" }, "textAlign": "end" }, "phone": { "hidden": true } } } ] } }

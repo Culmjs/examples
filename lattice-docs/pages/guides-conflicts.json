@@ -1,0 +1,1142 @@
+{
+  "$schema": "../culm.schema.json",
+  "on": true,
+  "inFooter": false,
+  "icon": "",
+  "inMenu": false,
+  "id": "gconflicts",
+  "title": "Working with conflicts",
+  "slug": "/guides/conflicts",
+  "root": {
+    "kind": "column",
+    "style": {
+      "base": {
+        "align": "center"
+      }
+    },
+    "children": [
+      {
+        "kind": "row",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1240,
+              "unit": "px"
+            },
+            "padding": [
+              0,
+              24,
+              0,
+              24
+            ],
+            "gap": 48,
+            "align": "start"
+          },
+          "tablet": {
+            "gap": 36
+          },
+          "md": {
+            "gap": 24,
+            "padding": [
+              0,
+              16,
+              0,
+              16
+            ]
+          },
+          "phone": {
+            "direction": "column",
+            "gap": 0
+          }
+        },
+        "children": [
+          {
+            "use": "../pieces/sidebar.json",
+            "slot": {},
+            "overrides": {
+              "igconflicts.t": {
+                "props": {
+                  "current": true
+                }
+              },
+              "gguides": {
+                "props": {
+                  "open": true
+                }
+              }
+            }
+          },
+          {
+            "kind": "column",
+            "slot": {
+              "grow": 1,
+              "basis": {
+                "n": 0,
+                "unit": "px"
+              }
+            },
+            "style": {
+              "base": {
+                "gap": 40,
+                "padding": [
+                  40,
+                  0,
+                  72,
+                  0
+                ],
+                "maxWidth": {
+                  "n": 720,
+                  "unit": "px"
+                },
+                "minWidth": {
+                  "n": 0,
+                  "unit": "px"
+                }
+              },
+              "tablet": {
+                "maxWidth": "none"
+              },
+              "phone": {
+                "padding": [
+                  20,
+                  0,
+                  56,
+                  0
+                ],
+                "width": "fill"
+              }
+            },
+            "children": [
+              {
+                "use": "../pieces/page-head.json",
+                "kicker": "Guide",
+                "title": "Working with conflicts",
+                "summary": "Merge never fails, but it sometimes has to choose. Find those places and show them to people."
+              },
+              {
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 18
+                  }
+                },
+                "children": [
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Lattice always converges, so you never see a merge error. A register that two people wrote at the same time still had to choose one value. The other value is kept, and you can read it."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Read the values that lost"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "gconflictsh1"
+                  },
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "conflicts.ts",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "const",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " c = doc.conflicts("
+                            },
+                            {
+                              "text": "'dueDate'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": ")\n\n"
+                            },
+                            {
+                              "text": "if",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " (c) {\n  c.winner "
+                            },
+                            {
+                              "text": "// { value: '2026-03-02', actor: 'c19e' }",
+                              "style": {
+                                "color": "#535d6e"
+                              },
+                              "dark": "#a0a9b8"
+                            },
+                            {
+                              "text": "\n  c.others "
+                            },
+                            {
+                              "text": "// [{ value: '2026-02-27', actor: '7f3a' }]",
+                              "style": {
+                                "color": "#535d6e"
+                              },
+                              "dark": "#a0a9b8"
+                            },
+                            {
+                              "text": "\n}"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "conflicts",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " returns "
+                        },
+                        {
+                          "text": "null",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " when the field has one value. A later write to the field settles the conflict for every replica."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "How the winner is chosen"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "gconflictsh2"
+                  },
+                  {
+                    "kind": "list",
+                    "props": {
+                      "marker": "decimal"
+                    },
+                    "style": {
+                      "base": {
+                        "gap": 8,
+                        "padding": [
+                          0,
+                          0,
+                          0,
+                          22
+                        ],
+                        "size": 17,
+                        "lineHeight": 1.65
+                      }
+                    },
+                    "children": [
+                      {
+                        "kind": "box",
+                        "style": {
+                          "base": {}
+                        },
+                        "children": [
+                          {
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "A change that depends on another change wins over it."
+                                }
+                              ],
+                              "textStyle": "body"
+                            },
+                            "style": {
+                              "base": {}
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "box",
+                        "style": {
+                          "base": {}
+                        },
+                        "children": [
+                          {
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Between concurrent changes, the higher Lamport time wins."
+                                }
+                              ],
+                              "textStyle": "body"
+                            },
+                            "style": {
+                              "base": {}
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "box",
+                        "style": {
+                          "base": {}
+                        },
+                        "children": [
+                          {
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "If the times are equal, the higher actor id wins."
+                                }
+                              ],
+                              "textStyle": "body"
+                            },
+                            "style": {
+                              "base": {}
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "The rule uses no wall clock. A laptop whose date is wrong cannot win every conflict."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Decide what people see"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "gconflictsh3"
+                  },
+                  {
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "overflow": "scroll-x",
+                        "width": "fill"
+                      }
+                    },
+                    "children": [
+                      {
+                        "kind": "table",
+                        "props": {
+                          "header": true
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "minWidth": {
+                              "n": 480,
+                              "unit": "px"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Field"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 13,
+                                        "weight": 600,
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "textAlign": "start"
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "A good default"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 13,
+                                        "weight": 600,
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "textAlign": "start"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Colour, sort order"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Take the winner and say nothing"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Date, price, owner"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Take the winner and show a small mark that opens both values"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Contract text"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Show both versions and ask"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "use": "../pieces/callout.json",
+                    "tone": "note",
+                    "title": "Text rarely needs a prompt",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "Concurrent typing in a "
+                            },
+                            {
+                              "text": "text",
+                              "style": {
+                                "font": "up:ibm-plex-mono",
+                                "size": 14,
+                                "bg": {
+                                  "style": "soft"
+                                },
+                                "radius": 4
+                              }
+                            },
+                            {
+                              "text": " field keeps every character. Show authorship if two people rewrote the same sentence, and let them talk."
+                            }
+                          ],
+                          "textStyle": "body"
+                        },
+                        "style": {
+                          "base": {}
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Undo without erasing others"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "gconflictsh4"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "doc.undo()",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " reverts your own last change and leaves later changes by other people alone. It is a new change, so it syncs and it can be undone."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  }
+                ]
+              },
+              {
+                "use": "../pieces/pager.json",
+                "ends": "both",
+                "prevlabel": "Presence and cursors",
+                "prevto": {
+                  "page": "/guides/presence"
+                },
+                "nextlabel": "Access control",
+                "nextto": {
+                  "page": "/guides/access-control"
+                }
+              }
+            ]
+          },
+          {
+            "use": "../pieces/toc.json",
+            "overrides": {
+              "t": {
+                "hide": {
+                  "tablet": true,
+                  "phone": true
+                }
+              }
+            },
+            "children": [
+              {
+                "kind": "button",
+                "props": {
+                  "label": "Read the values that lost",
+                  "link": {
+                    "url": "#gconflictsh1"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "How the winner is chosen",
+                  "link": {
+                    "url": "#gconflictsh2"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "Decide what people see",
+                  "link": {
+                    "url": "#gconflictsh3"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "Undo without erasing others",
+                  "link": {
+                    "url": "#gconflictsh4"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

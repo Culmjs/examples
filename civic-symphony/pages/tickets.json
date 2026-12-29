@@ -1,0 +1,766 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "tickets",
+  "title": "Box Office & Seat Reservations",
+  "navLabel": "Tickets",
+  "slug": "/tickets",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "tixroot",
+    "kind": "column",
+    "name": "Box Office Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "padding": [48, 24, 64, 24],
+        "gap": 32
+      },
+      "phone": {
+        "padding": [32, 16, 48, 16]
+      }
+    },
+    "children": [
+      {
+        "id": "tixhead",
+        "kind": "column",
+        "name": "Box Office Header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 10,
+            "padding": [0, 0, 20, 0],
+            "borderBottom": { "width": 1, "color": "line" }
+          }
+        },
+        "children": [
+          {
+            "id": "tixeye",
+            "kind": "text",
+            "name": "Box Office Eyebrow",
+            "props": {
+              "level": "p",
+              "textStyle": "eyebrow",
+              "runs": [{ "text": "Boston Box Office · Live Seat Map & Patron Holds" }]
+            }
+          },
+          {
+            "id": "tixtitle",
+            "kind": "text",
+            "name": "Box Office Heading",
+            "required": true,
+            "props": {
+              "level": "h1",
+              "textStyle": "h1",
+              "runs": [{ "text": "Select Your Auditorium Tier" }]
+            },
+            "style": {
+              "base": { "balance": true },
+              "phone": { "size": 38 }
+            }
+          },
+          {
+            "id": "tixlead",
+            "kind": "text",
+            "name": "Box Office Lead",
+            "props": {
+              "level": "p",
+              "textStyle": "lead",
+              "runs": [
+                {
+                  "text": "Inspect live tier availability and acoustics in the seating diagram below, then complete your reservation request. Agent reservations require final patron confirmation."
+                }
+              ]
+            },
+            "style": {
+              "base": { "maxWidth": { "n": 760, "unit": "px" } }
+            }
+          },
+          {
+            "id": "tixpolicyrow",
+            "kind": "row",
+            "name": "Box Office Policy Action",
+            "style": { "base": { "padding": [6, 0, 0, 0], "gap": 12, "wrap": true } },
+            "children": [
+              {
+                "id": "openpolicybtn",
+                "kind": "button",
+                "name": "Open Box Office Policies",
+                "props": { "label": "Rush Tickets & Exchange Policy" },
+                "on": [{ "on": "click", "do": { "open": "policydialog" } }],
+                "tool": {
+                  "name": "openPolicyDialog",
+                  "description": "Open the Harbor Symphony Hall modal dialog showing Rush ticket hours and ticket exchange policies."
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": { "style": "brass" } },
+                    "radius": 4,
+                    "padding": [10, 18, 10, 18],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 14,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  },
+                  "hover": {
+                    "bg": "brand",
+                    "color": "bg"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "policydialog",
+            "kind": "column",
+            "name": "Box Office Policies Modal",
+            "props": { "layer": "dialog" },
+            "state": [{ "name": "rushinfo", "values": "on-off", "initial": "off" }],
+            "style": {
+              "base": {
+                "bg": "bg",
+                "color": "ink",
+                "border": { "width": 1, "color": { "style": "brass" } },
+                "radius": 6,
+                "padding": [28, 28, 28, 28],
+                "maxWidth": { "n": 540, "unit": "px" },
+                "gap": 14
+              }
+            },
+            "children": [
+              {
+                "id": "policydlgtl",
+                "kind": "text",
+                "name": "Policy Modal Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [{ "text": "Box Office Policies & Rush" }]
+                }
+              },
+              {
+                "id": "policydlgtxt",
+                "kind": "text",
+                "name": "Exchange Policy Summary",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Tickets may be exchanged up to 24 hours before downbeat for any remaining 2026–27 performance. Student and civic Rush seats ($25) release in person two hours prior to curtain."
+                    }
+                  ]
+                },
+                "style": { "base": { "size": 15, "color": "muted", "lineHeight": 1.6 } }
+              },
+              {
+                "id": "rushnote",
+                "kind": "box",
+                "name": "Rush Desk Note",
+                "style": {
+                  "base": {
+                    "hidden": true,
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [12, 16, 12, 16]
+                  },
+                  "when": [{ "state": "rushinfo", "is": "on", "decl": { "hidden": false } }]
+                },
+                "children": [
+                  {
+                    "id": "rushnotetxt",
+                    "kind": "text",
+                    "name": "Rush Window Details",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Harborfront Arcade Rush Window: Limit 2 tickets per patron with valid Boston Public Library card or student ID."
+                        }
+                      ]
+                    },
+                    "style": { "base": { "size": 14, "color": "ink" } }
+                  }
+                ]
+              },
+              {
+                "id": "policydlgacts",
+                "kind": "row",
+                "name": "Modal Actions",
+                "style": { "base": { "gap": 12, "wrap": true, "padding": [6, 0, 0, 0] } },
+                "children": [
+                  {
+                    "id": "rushinfobtn",
+                    "kind": "button",
+                    "name": "Toggle Rush Eligibility",
+                    "props": { "label": "Rush ID Requirements" },
+                    "on": [{ "on": "click", "do": { "toggle": "rushinfo" } }],
+                    "tool": {
+                      "name": "toggleRushRequirements",
+                      "description": "Toggle Rush ticket ID eligibility details inside the Box Office Policies dialog."
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 4,
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "size": 14,
+                        "weight": 600,
+                        "cursor": "pointer"
+                      }
+                    }
+                  },
+                  {
+                    "id": "closepolicybtn",
+                    "kind": "button",
+                    "name": "Close Policy Dialog",
+                    "props": { "label": "Close Policies" },
+                    "on": [{ "on": "click", "do": { "close": "policydialog" } }],
+                    "tool": {
+                      "name": "closePolicyDialog",
+                      "description": "Close the Box Office Policies modal dialog and return to the seating selector."
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "radius": 4,
+                        "padding": [10, 18, 10, 18],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "size": 14,
+                        "weight": 600,
+                        "cursor": "pointer"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tixworkspace",
+        "kind": "grid",
+        "name": "Box Office Workspace",
+        "props": {
+          "cols": 2,
+          "tabletCols": 1,
+          "phoneCols": 1
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 28
+          }
+        },
+        "children": [
+          {
+            "id": "seatingpanel",
+            "kind": "column",
+            "name": "Auditorium Seating Panel",
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": "line" },
+                "borderTop": { "width": 3, "color": { "style": "brass" } },
+                "radius": 6,
+                "padding": [24, 24, 24, 24],
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "seattitle",
+                "kind": "text",
+                "name": "Seating Map Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [{ "text": "Auditorium Tier Map" }]
+                },
+                "style": { "base": { "balance": true } }
+              },
+              {
+                "id": "seatisland",
+                "kind": "island",
+                "name": "Interactive Seating Selector",
+                "props": {
+                  "island": "seat-selector",
+                  "settings": {}
+                },
+                "acts": ["selectSeatingTier", "inspectHallAvailability"],
+                "style": {
+                  "base": { "width": "fill" }
+                },
+                "children": [
+                  {
+                    "id": "seatstage",
+                    "kind": "column",
+                    "name": "Seating Diagram Container",
+                    "style": { "base": { "width": "fill", "gap": 12 } },
+                    "children": [
+                      {
+                        "id": "seatdiagram",
+                        "kind": "shape",
+                        "name": "Static Seating Tier Diagram",
+                        "props": {
+                          "geometry": { "type": "scene", "view": [560, 264] },
+                          "label": "Harbor Symphony Hall seating tier chart showing Stage, Orchestra, Mezzanine Boxes, Dress Circle, and Grand Balcony",
+                          "marks": [
+                            { "rect": [0, 0, 560, 264, 6], "fill": { "style": "velvet" }, "stroke": { "color": { "style": "brass" }, "width": 1.2 } },
+                            { "path": "M 150 56 Q 280 12 410 56 L 392 66 Q 280 30 168 66 Z", "fill": { "style": "oxblood" }, "stroke": { "color": { "style": "brass" }, "width": 1.6 } },
+                            { "path": "M 135 84 Q 280 54 425 84 L 445 126 Q 280 96 115 126 Z", "fill": { "style": "oxblood" }, "stroke": { "color": { "style": "brass" }, "width": 2 } },
+                            { "path": "M 110 132 Q 280 102 450 132 L 474 172 Q 280 142 86 172 Z", "fill": { "style": "tierbg" }, "stroke": { "color": { "style": "brass" }, "width": 1.3 } },
+                            { "path": "M 64 102 L 106 112 L 82 178 L 42 166 Z", "fill": { "style": "tierbg" }, "stroke": { "color": { "style": "brass" }, "width": 1.3 } },
+                            { "path": "M 496 102 L 454 112 L 478 178 L 518 166 Z", "fill": { "style": "tierbg" }, "stroke": { "color": { "style": "brass" }, "width": 1.3 } },
+                            { "path": "M 78 179 Q 280 149 482 179 L 504 214 Q 280 184 56 214 Z", "fill": { "style": "tierbg" }, "stroke": { "color": { "style": "brass" }, "width": 1.3 } },
+                            { "path": "M 50 220 Q 280 190 510 220 L 528 248 Q 280 218 32 248 Z", "fill": { "style": "tierbg" }, "stroke": { "color": { "style": "brass" }, "width": 1.3 } }
+                          ]
+                        },
+                        "style": { "base": { "width": "fill" } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "seatreadout",
+                    "kind": "column",
+                    "name": "Selected Tier Summary",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "bg": "bg",
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 4,
+                        "padding": [16, 18, 16, 18],
+                        "margin": [16, 0, 0, 0],
+                        "gap": 6
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "seatpicked",
+                        "kind": "text",
+                        "name": "Selected Tier",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "Orchestra Front (Rows A–K) · 2 seats" }]
+                        },
+                        "style": { "base": { "size": 16, "weight": 700, "color": "ink" } }
+                      },
+                      {
+                        "id": "seatprice",
+                        "kind": "text",
+                        "name": "Estimated Subtotal",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "$290 estimated total ($145/seat · 28 available)" }]
+                        },
+                        "style": { "base": { "size": 15, "weight": 600, "color": "brand" } }
+                      },
+                      {
+                        "id": "seatmeta",
+                        "kind": "text",
+                        "name": "Acoustic Profile",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "Immediate string brilliance & conductor sightline (RT60 1.98s)" }]
+                        },
+                        "style": { "base": { "size": 14, "color": "muted" } }
+                      },
+                      {
+                        "id": "seatholdnote",
+                        "kind": "text",
+                        "name": "Hold Policy",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "Complimentary 15-minute patron hold upon Box Office confirmation." }]
+                        },
+                        "style": { "base": { "size": 13, "color": { "style": "brasstext" }, "weight": 500 } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "formpanel",
+            "kind": "column",
+            "name": "Reservation Form Panel",
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": "line" },
+                "borderTop": { "width": 3, "color": "brand" },
+                "radius": 6,
+                "padding": [24, 24, 24, 24],
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "formtitle",
+                "kind": "text",
+                "name": "Reservation Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [{ "text": "Reserve Concert Tickets" }]
+                }
+              },
+              {
+                "id": "formsub",
+                "kind": "text",
+                "name": "Reservation Note",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Holds are confirmed directly with the Boston Box Office desk. Up to 8 tickets per patron order."
+                    }
+                  ]
+                },
+                "style": { "base": { "size": 14, "color": "muted" } }
+              },
+              {
+                "id": "reserveform",
+                "kind": "form",
+                "name": "Ticket Reservation Form",
+                "state": [
+                  { "name": "reserved", "values": "on-off", "initial": "off" }
+                ],
+                "live": {
+                  "source": "reserve",
+                  "load": "submit",
+                  "send": {
+                    "concert": { "field": "concert" },
+                    "section": { "field": "section" },
+                    "accessibility": { "field": "accessibility" },
+                    "quantity": { "field": "quantity" },
+                    "date": { "field": "date" },
+                    "email": { "field": "email" },
+                    "patron": { "field": "patron" }
+                  },
+                  "then": [{ "show": "reserved", "is": "on" }]
+                },
+                "tool": {
+                  "name": "reserveTickets",
+                  "description": "Fill and validate a Harbor Symphony Hall ticket reservation form, then focus the submit button so the patron can confirm.",
+                  "confirm": "visitor"
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "direction": "column",
+                    "gap": 14
+                  }
+                },
+                "children": [
+                  {
+                    "id": "fconcert",
+                    "kind": "field",
+                    "name": "Performance Select",
+                    "props": {
+                      "key": "concert",
+                      "input": "select",
+                      "required": true,
+                      "label": "Performance",
+                      "placeholder": "Select a 2026–27 concert…",
+                      "description": "Required concert program code to reserve.",
+                      "options": [
+                        { "value": "mahler-5", "label": "Opening Gala: Mahler Symphony No. 5 (Sep 18)" },
+                        { "value": "ravel-daphnis", "label": "Ravel Daphnis et Chloé & Debussy (Oct 10)" },
+                        { "value": "gershwin-boston", "label": "Gershwin in Boston: Rhapsody in Blue (Nov 13)" },
+                        { "value": "shaw-premiere", "label": "Caroline Shaw Premiere & Adams (Dec 3)" },
+                        { "value": "vienna-waltz", "label": "New Year's Eve Viennese Gala (Dec 31)" },
+                        { "value": "beethoven-9", "label": "Season Finale: Beethoven Symphony No. 9 (May 22)" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "weight": 600,
+                        "color": "ink",
+                        "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fsection",
+                    "kind": "field",
+                    "name": "Seating Tier Select",
+                    "props": {
+                      "key": "section",
+                      "input": "select",
+                      "required": true,
+                      "label": "Seating Tier",
+                      "placeholder": "Select a seating tier…",
+                      "description": "Required auditorium seating tier.",
+                      "options": [
+                        { "value": "orchestra-front", "label": "Orchestra Front — $145" },
+                        { "value": "orchestra-rear", "label": "Orchestra Rear — $105" },
+                        { "value": "mezzanine-box", "label": "Mezzanine Box — $185" },
+                        { "value": "dress-circle", "label": "Dress Circle — $85" },
+                        { "value": "balcony", "label": "Grand Balcony — $45" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "weight": 600,
+                        "color": "ink",
+                        "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fqtydaterow",
+                    "kind": "grid",
+                    "name": "Quantity and Date Row",
+                    "props": { "cols": 2, "tabletCols": 2, "phoneCols": 1 },
+                    "style": { "base": { "width": "fill", "gap": 14 } },
+                    "children": [
+                      {
+                        "id": "fquantity",
+                        "kind": "field",
+                        "name": "Ticket Quantity",
+                        "props": {
+                          "key": "quantity",
+                          "input": "number",
+                          "required": true,
+                          "min": 1,
+                          "max": 8,
+                          "step": 1,
+                          "label": "Tickets (1–8)",
+                          "placeholder": "2",
+                          "description": "Number of seats to reserve, whole number from 1 to 8."
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "size": 14,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fdate",
+                        "kind": "field",
+                        "name": "Performance Date",
+                        "props": {
+                          "key": "date",
+                          "input": "date",
+                          "required": true,
+                          "min": "2026-09-18",
+                          "max": "2027-05-22",
+                          "label": "Performance Date",
+                          "description": "Concert date in YYYY-MM-DD format between 2026-09-18 and 2027-05-22."
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "size": 14,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "faccess",
+                    "kind": "field",
+                    "name": "Accessibility Option",
+                    "props": {
+                      "key": "accessibility",
+                      "input": "select",
+                      "required": false,
+                      "label": "Accessibility Request (Optional)",
+                      "placeholder": "No special accommodation",
+                      "description": "Optional accessibility accommodation; pass empty string to clear.",
+                      "options": [
+                        { "value": "wheelchair", "label": "Wheelchair & Companion Space" },
+                        { "value": "aisle", "label": "Transfer Aisle Seat" },
+                        { "value": "hearing-loop", "label": "Assisted Listening / Hearing Loop" },
+                        { "value": "large-print", "label": "Large-Print & Braille Program" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "weight": 600,
+                        "color": "ink",
+                        "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "femail",
+                    "kind": "field",
+                    "name": "Patron Email",
+                    "props": {
+                      "key": "email",
+                      "name": "email",
+                      "input": "email",
+                      "required": true,
+                      "label": "Patron Email",
+                      "placeholder": "patron@boston.example",
+                      "description": "Valid email address for digital ticket hold receipt."
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "weight": 600,
+                        "color": "ink",
+                        "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fpatron",
+                    "kind": "field",
+                    "name": "Patron Name",
+                    "props": {
+                      "key": "patron",
+                      "input": "text",
+                      "required": false,
+                      "label": "Patron Full Name (Optional)",
+                      "placeholder": "Name for Will-Call pickup",
+                      "description": "Optional patron full name for Will-Call envelope."
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "weight": 600,
+                        "color": "ink",
+                        "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "reservesubmit",
+                    "kind": "button",
+                    "name": "Confirm Ticket Hold",
+                    "props": {
+                      "label": "Confirm & Place Ticket Hold"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "bg": "brand",
+                        "color": "bg",
+                        "radius": 4,
+                        "padding": [12, 20, 12, 20],
+                        "size": 15,
+                        "weight": 600,
+                        "cursor": "pointer"
+                      },
+                      "hover": {
+                        "bg": { "style": "velvet" },
+                        "color": { "style": "ivory" }
+                      },
+                      "focus": {
+                        "border": { "width": 2, "color": { "style": "brass" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "reserveok",
+                    "kind": "box",
+                    "name": "Reservation Confirmed Banner",
+                    "style": {
+                      "base": {
+                        "hidden": true,
+                        "bg": "bg",
+                        "border": { "width": 1, "color": { "style": "emerald" } },
+                        "borderLeft": { "width": 4, "color": { "style": "emerald" } },
+                        "radius": 4,
+                        "padding": [14, 16, 14, 16]
+                      },
+                      "when": [
+                        { "state": "reserved", "is": "on", "decl": { "hidden": false } }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "id": "reserveoktxt",
+                        "kind": "text",
+                        "name": "Confirmation Message",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "Your Harbor Symphony Hall ticket hold is confirmed. Check your inbox for your Will-Call reservation code."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": { "size": 14, "weight": 600, "color": { "style": "emerald" } }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "reserveerr",
+                    "kind": "box",
+                    "name": "Reservation Error Banner",
+                    "style": {
+                      "base": {
+                        "hidden": true,
+                        "bg": "bg",
+                        "border": { "width": 1, "color": "brand" },
+                        "radius": 4,
+                        "padding": [14, 16, 14, 16]
+                      },
+                      "when": [
+                        { "state": "live", "is": "error", "decl": { "hidden": false } }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "id": "reserveerrtxt",
+                        "kind": "text",
+                        "name": "Error Message",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "Unable to reach the Boston Box Office server. Please try again or call (617) 555-0190."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": { "size": 14, "weight": 600, "color": "brand" }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

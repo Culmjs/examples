@@ -1,0 +1,74 @@
+{
+  "budget": 10000,
+  "size": { "h": 420 },
+  "load": "now",
+  "keep": true,
+  "fetch": "self",
+  "settings": [
+    {
+      "key": "defaultRegion",
+      "label": "Default region filter",
+      "type": "select",
+      "options": [
+        { "value": "all", "label": "All regions" },
+        { "value": "us-east-1", "label": "US East (N. Virginia)" },
+        { "value": "us-west-2", "label": "US West (Oregon)" },
+        { "value": "eu-west-1", "label": "EU West (Dublin)" },
+        { "value": "ap-northeast-1", "label": "AP Northeast (Tokyo)" }
+      ]
+    },
+    {
+      "key": "defaultMinLatency",
+      "label": "Default minimum latency in milliseconds",
+      "type": "number",
+      "min": 0,
+      "max": 5000
+    }
+  ],
+  "acts": [
+    {
+      "name": "analyze_traces",
+      "description": "Query and filter live Beacon Cloud request traces from /api/incidents by region, minimum latency (0 to 5000 ms), and error-only mode, returning latency percentiles and matched spans.",
+      "class": "read",
+      "input": [
+        {
+          "key": "region",
+          "label": "Cloud region to inspect",
+          "type": "select",
+          "options": [
+            { "value": "all", "label": "All regions" },
+            { "value": "us-east-1", "label": "US East (N. Virginia)" },
+            { "value": "us-west-2", "label": "US West (Oregon)" },
+            { "value": "eu-west-1", "label": "EU West (Dublin)" },
+            { "value": "ap-northeast-1", "label": "AP Northeast (Tokyo)" }
+          ]
+        },
+        {
+          "key": "minLatencyMs",
+          "label": "Minimum request latency threshold in milliseconds (0 to 5000)",
+          "type": "number",
+          "min": 0,
+          "max": 5000
+        },
+        {
+          "key": "onlyErrors",
+          "label": "Restrict results to 5xx or timeout error traces only",
+          "type": "switch"
+        }
+      ]
+    },
+    {
+      "name": "inspect_trace_id",
+      "description": "Select and highlight a specific trace ID in the diagnostic waterfall and return its span breakdown.",
+      "class": "read",
+      "input": [
+        {
+          "key": "traceId",
+          "label": "Trace identifier such as trc_9f4a21",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "guide": "Interactive Beacon Cloud trace & latency analyzer mounted over kept #w-* fallback nodes using fetch: self."
+}

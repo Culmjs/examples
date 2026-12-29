@@ -1,0 +1,1131 @@
+// Home page: Custom GLSL interferometer hero, receiver states, orbital SVG schematic, and timeline motion
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "Kepler Array — Atacama Deep-Sky Interferometer",
+  "navLabel": "Array",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "name": "Home Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "align": "stretch",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "hero",
+        "kind": "column",
+        "name": "Interferometer GPU Hero",
+        "motion": {
+          "trigger": "enter-view",
+          "gpu": "interferometer_sky",
+          "settings": {
+            "void": "#06080d",
+            "zenith": "#0c1b2e",
+            "cyan": "#22d3ee",
+            "amber": "#f59e0b",
+            "speed": 0.55,
+            "gain": 0.95
+          }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "height": { "n": 700, "unit": "px" },
+            "padding": [56, 24, 56, 24],
+            "align": "center",
+            "justify": "center",
+            "bg": { "style": "hero-void" }
+          },
+          "tablet": {
+            "height": "fit",
+            "padding": [48, 24, 48, 24]
+          },
+          "phone": {
+            "height": "fit",
+            "padding": [36, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "heroinner",
+            "kind": "column",
+            "name": "Hero Content",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "herostatus",
+                "kind": "row",
+                "name": "Status Strip",
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "wrap": true,
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "statusbadge",
+                    "kind": "text",
+                    "name": "Lock Badge",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        { "text": "PHASE LOCK · CHAJNANTOR 5,058 M · 64 DISHES ONLINE" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "letterSpacing": 0.1,
+                        "color": { "style": "hero-cyan" },
+                        "bg": { "style": "hero-panel" },
+                        "border": { "width": 1, "color": { "style": "hero-line" } },
+                        "padding": [6, 12, 6, 12]
+                      }
+                    }
+                  },
+                  {
+                    "id": "epochtag",
+                    "kind": "text",
+                    "name": "Epoch Readout",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        { "text": "MJD 61386.241 · PWV 0.62 MM · CYCLE 14" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 500,
+                        "letterSpacing": 0.08,
+                        "color": { "style": "hero-amber" }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "heroh1",
+                "kind": "text",
+                "name": "Hero Heading",
+                "required": true,
+                "props": {
+                  "level": "h1",
+                  "textStyle": "h1",
+                  "runs": [
+                    { "text": "Listening across 1,400 light-years for worlds in transit." }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "maxWidth": { "n": 700, "unit": "px" },
+                    "size": 56,
+                    "color": { "style": "hero-ink" },
+                    "balance": true
+                  },
+                  "tablet": {
+                    "size": 44
+                  },
+                  "phone": {
+                    "size": 34
+                  }
+                }
+              },
+              {
+                "id": "herolead",
+                "kind": "text",
+                "name": "Hero Lead",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    {
+                      "text": "Sixty-four cryogenic radio antennas linked over a 16.4-kilometer Atacama baseline, correlating micro-Jansky exoplanet transits, magnetospheric bursts, and open FITS telemetry."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "maxWidth": { "n": 640, "unit": "px" },
+                    "color": { "style": "hero-soft" }
+                  }
+                }
+              },
+              {
+                "id": "heroctas",
+                "kind": "row",
+                "name": "Hero Actions",
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "wrap": true,
+                    "gap": 14
+                  }
+                },
+                "children": [
+                  {
+                    "id": "ctasignals",
+                    "kind": "button",
+                    "name": "Inspect Signals CTA",
+                    "props": {
+                      "label": "Inspect 12 Signals",
+                      "link": { "page": "/signals" },
+                      "icon": "arrow-right",
+                      "iconAfter": true
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 13,
+                        "weight": 700,
+                        "color": { "style": "hero-on-cyan" },
+                        "bg": { "style": "hero-cyan" },
+                        "padding": [12, 20, 12, 20],
+                        "radius": 4
+                      }
+                    }
+                  },
+                  {
+                    "id": "ctapropose",
+                    "kind": "button",
+                    "name": "Propose Time CTA",
+                    "props": {
+                      "label": "Propose Array Time",
+                      "link": { "page": "/propose" }
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 13,
+                        "weight": 600,
+                        "color": { "style": "hero-ink" },
+                        "bg": { "style": "hero-panel" },
+                        "border": { "width": 1, "color": { "style": "hero-line" } },
+                        "padding": [12, 20, 12, 20],
+                        "radius": 4
+                      }
+                    }
+                  },
+                  {
+                    "id": "ctalogs",
+                    "kind": "button",
+                    "name": "Correlator Logs CTA",
+                    "props": {
+                      "label": "Read FITS Logs",
+                      "link": { "page": "/logs" }
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 13,
+                        "weight": 600,
+                        "color": { "style": "hero-cyan" },
+                        "padding": [12, 10, 12, 10]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "herometrics",
+                "kind": "grid",
+                "name": "Live Telemetry Readout",
+                "props": {
+                  "cols": 4,
+                  "tabletCols": 2,
+                  "phoneCols": 2
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "margin": [16, 0, 0, 0],
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "hm1",
+                    "kind": "column",
+                    "name": "Metric Dishes",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "hero-panel" },
+                        "border": { "width": 1, "color": { "style": "hero-line" } },
+                        "padding": [14, 16, 14, 16],
+                        "gap": 4
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hm1v",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "64 / 64" }] },
+                        "style": { "base": { "font": "up:jetbrains-mono", "size": 24, "weight": 700, "color": { "style": "hero-cyan" } } }
+                      },
+                      {
+                        "id": "hm1l",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "CRYO DISHES LOCKED" }] },
+                        "style": { "base": { "font": "up:jetbrains-mono", "size": 11, "letterSpacing": 0.08, "color": { "style": "hero-soft" } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hm2",
+                    "kind": "column",
+                    "name": "Metric Baseline",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "hero-panel" },
+                        "border": { "width": 1, "color": { "style": "hero-line" } },
+                        "padding": [14, 16, 14, 16],
+                        "gap": 4
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hm2v",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "16.4 km" }] },
+                        "style": { "base": { "font": "up:jetbrains-mono", "size": 24, "weight": 700, "color": { "style": "hero-ink" } } }
+                      },
+                      {
+                        "id": "hm2l",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "SYNTHESIS BASELINE" }] },
+                        "style": { "base": { "font": "up:jetbrains-mono", "size": 11, "letterSpacing": 0.08, "color": { "style": "hero-soft" } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hm3",
+                    "kind": "column",
+                    "name": "Metric Sensitivity",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "hero-panel" },
+                        "border": { "width": 1, "color": { "style": "hero-line" } },
+                        "padding": [14, 16, 14, 16],
+                        "gap": 4
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hm3v",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "0.18 mJy" }] },
+                        "style": { "base": { "font": "up:jetbrains-mono", "size": 24, "weight": 700, "color": { "style": "hero-amber" } } }
+                      },
+                      {
+                        "id": "hm3l",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "CONTINUUM RMS NOISE" }] },
+                        "style": { "base": { "font": "up:jetbrains-mono", "size": 11, "letterSpacing": 0.08, "color": { "style": "hero-soft" } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hm4",
+                    "kind": "column",
+                    "name": "Metric Transits",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "hero-panel" },
+                        "border": { "width": 1, "color": { "style": "hero-line" } },
+                        "padding": [14, 16, 14, 16],
+                        "gap": 4
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hm4v",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "412" }] },
+                        "style": { "base": { "font": "up:jetbrains-mono", "size": 24, "weight": 700, "color": { "style": "hero-ink" } } }
+                      },
+                      {
+                        "id": "hm4l",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "CONFIRMED TRANSITS" }] },
+                        "style": { "base": { "font": "up:jetbrains-mono", "size": 11, "letterSpacing": 0.08, "color": { "style": "hero-soft" } } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bandsec",
+        "kind": "column",
+        "name": "Receiver Band Console",
+        "state": [
+          {
+            "name": "band",
+            "values": ["lband", "xband", "kaband"],
+            "initial": "xband"
+          }
+        ],
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [64, 24, 56, 24],
+            "align": "center",
+            "border": { "width": 1, "color": { "style": "line-hair" }, "sides": ["top"] }
+          },
+          "phone": {
+            "padding": [40, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "bandinner",
+            "kind": "column",
+            "name": "Receiver Content",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "bandhead",
+                "kind": "row",
+                "name": "Band Header Row",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "align": "end",
+                    "justify": "between",
+                    "wrap": true,
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "bandtitles",
+                    "kind": "column",
+                    "style": { "base": { "gap": 8, "maxWidth": { "n": 620, "unit": "px" } } },
+                    "children": [
+                      {
+                        "id": "bandeyebrow",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CRYOGENIC FRONT-END RECEIVERS" }] }
+                      },
+                      {
+                        "id": "bandh2",
+                        "kind": "text",
+                        "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Band Calibration Telemetry" }] },
+                        "style": { "base": { "balance": true }, "phone": { "size": 26 } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "bandtabs",
+                    "kind": "row",
+                    "name": "Band Selector",
+                    "style": { "base": { "gap": 8, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "btnlband",
+                        "kind": "button",
+                        "name": "L-Band Button",
+                        "props": { "label": "L-Band 1.42 GHz" },
+                        "on": [{ "on": "click", "do": { "set": "band", "to": "lband" } }],
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "color": { "style": "ink-soft" },
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "line-hair" } },
+                            "radius": 4,
+                            "padding": [11, 14, 11, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "cursor": "pointer"
+                          },
+                          "when": [
+                            {
+                              "state": "band",
+                              "is": "lband",
+                              "decl": {
+                                "bg": { "style": "cyan" },
+                                "color": { "style": "on-cyan" },
+                                "border": { "width": 1, "color": { "style": "cyan" } }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "btnxband",
+                        "kind": "button",
+                        "name": "X-Band Button",
+                        "props": { "label": "X-Band 8.40 GHz" },
+                        "on": [{ "on": "click", "do": { "set": "band", "to": "xband" } }],
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "color": { "style": "ink-soft" },
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "line-hair" } },
+                            "radius": 4,
+                            "padding": [11, 14, 11, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "cursor": "pointer"
+                          },
+                          "when": [
+                            {
+                              "state": "band",
+                              "is": "xband",
+                              "decl": {
+                                "bg": { "style": "cyan" },
+                                "color": { "style": "on-cyan" },
+                                "border": { "width": 1, "color": { "style": "cyan" } }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "btnkaband",
+                        "kind": "button",
+                        "name": "Ka-Band Button",
+                        "props": { "label": "Ka-Band 32.0 GHz" },
+                        "on": [{ "on": "click", "do": { "set": "band", "to": "kaband" } }],
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "color": { "style": "ink-soft" },
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "line-hair" } },
+                            "radius": 4,
+                            "padding": [11, 14, 11, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "cursor": "pointer"
+                          },
+                          "when": [
+                            {
+                              "state": "band",
+                              "is": "kaband",
+                              "decl": {
+                                "bg": { "style": "cyan" },
+                                "color": { "style": "on-cyan" },
+                                "border": { "width": 1, "color": { "style": "cyan" } }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "panelxband",
+                "kind": "grid",
+                "name": "X-Band Telemetry Panel",
+                "props": { "cols": 3, "tabletCols": 2, "phoneCols": 1 },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 16,
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line-cyan" } },
+                    "radius": 4,
+                    "padding": [24, 24, 24, 24]
+                  },
+                  "when": [
+                    { "state": "band", "is": "lband", "decl": { "hidden": true } },
+                    { "state": "band", "is": "kaband", "decl": { "hidden": true } }
+                  ]
+                },
+                "children": [
+                  {
+                    "id": "xb1",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      { "id": "xb1k", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CENTER FREQUENCY" }] } },
+                      { "id": "xb1v", "kind": "text", "props": { "level": "p", "textStyle": "h3", "runs": [{ "text": "8.00 – 12.00 GHz (Dual Circular)" }] } },
+                      { "id": "xb1d", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Primary astrometric phase-referencing channel for habitable-zone K-dwarf transit confirmation." }] } }
+                    ]
+                  },
+                  {
+                    "id": "xb2",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      { "id": "xb2k", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SYSTEM TEMPERATURE" }] } },
+                      { "id": "xb2v", "kind": "text", "props": { "level": "p", "textStyle": "h3", "runs": [{ "text": "21.4 K Cryo-HEMT" }] } },
+                      { "id": "xb2d", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "4.2 K closed-cycle helium dewars achieve 0.18 mJy RMS sensitivity in 30-minute integrations." }] } }
+                    ]
+                  },
+                  {
+                    "id": "xb3",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      { "id": "xb3k", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "ANGULAR RESOLUTION" }] } },
+                      { "id": "xb3v", "kind": "text", "props": { "level": "p", "textStyle": "h3", "runs": [{ "text": "0.45 arcsec Synthesized Beam" }] } },
+                      { "id": "xb3d", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Cleanly separates crowded galactic-plane host stars from background eclipsing binary blends." }] } }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "panellband",
+                "kind": "grid",
+                "name": "L-Band Telemetry Panel",
+                "props": { "cols": 3, "tabletCols": 2, "phoneCols": 1 },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 16,
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line-amber" } },
+                    "radius": 4,
+                    "padding": [24, 24, 24, 24],
+                    "hidden": true
+                  },
+                  "when": [
+                    { "state": "band", "is": "lband", "decl": { "hidden": false } }
+                  ]
+                },
+                "children": [
+                  {
+                    "id": "lb1",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      { "id": "lb1k", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CENTER FREQUENCY" }] } },
+                      { "id": "lb1v", "kind": "text", "props": { "level": "p", "textStyle": "h3", "runs": [{ "text": "1.00 – 2.00 GHz (H-I 21 cm)" }] } },
+                      { "id": "lb1d", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Wide-field magnetospheric burst monitor tracking electron cyclotron maser flares from close-in worlds." }] } }
+                    ]
+                  },
+                  {
+                    "id": "lb2",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      { "id": "lb2k", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SYSTEM TEMPERATURE" }] } },
+                      { "id": "lb2v", "kind": "text", "props": { "level": "p", "textStyle": "h3", "runs": [{ "text": "18.8 K Low-Noise Feed" }] } },
+                      { "id": "lb2d", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Real-time FPGA spectral-kurtosis excision removes 99.4% of satellite downlink interference." }] } }
+                    ]
+                  },
+                  {
+                    "id": "lb3",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      { "id": "lb3k", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "PRIMARY BEAM WIDTH" }] } },
+                      { "id": "lb3v", "kind": "text", "props": { "level": "p", "textStyle": "h3", "runs": [{ "text": "38.2 arcmin Full Field" }] } },
+                      { "id": "lb3d", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Simultaneously monitors up to 48 candidate stars per pointing using tied-array sub-beams." }] } }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "panelkaband",
+                "kind": "grid",
+                "name": "Ka-Band Telemetry Panel",
+                "props": { "cols": 3, "tabletCols": 2, "phoneCols": 1 },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 16,
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line-cyan" } },
+                    "radius": 4,
+                    "padding": [24, 24, 24, 24],
+                    "hidden": true
+                  },
+                  "when": [
+                    { "state": "band", "is": "kaband", "decl": { "hidden": false } }
+                  ]
+                },
+                "children": [
+                  {
+                    "id": "kb1",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      { "id": "kb1k", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CENTER FREQUENCY" }] } },
+                      { "id": "kb1v", "kind": "text", "props": { "level": "p", "textStyle": "h3", "runs": [{ "text": "26.5 – 40.0 GHz (Dry Window)" }] } },
+                      { "id": "kb1d", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Activated when precipitable water vapor drops below 1.0 mm on the Chajnantor altiplano." }] } }
+                    ]
+                  },
+                  {
+                    "id": "kb2",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      { "id": "kb2k", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "PHASE STABILITY" }] } },
+                      { "id": "kb2v", "kind": "text", "props": { "level": "p", "textStyle": "h3", "runs": [{ "text": "183 GHz Water Radiometers" }] } },
+                      { "id": "kb2d", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Per-dish atmospheric path correction holds phase RMS below 14 degrees across 16 km baselines." }] } }
+                    ]
+                  },
+                  {
+                    "id": "kb3",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      { "id": "kb3k", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "ANGULAR RESOLUTION" }] } },
+                      { "id": "kb3v", "kind": "text", "props": { "level": "p", "textStyle": "h3", "runs": [{ "text": "0.11 arcsec Sub-Milliarc" }] } },
+                      { "id": "kb3d", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Maps debris-disk inner gaps and dust thermal emission around young planetary systems." }] } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "archsec",
+        "kind": "column",
+        "name": "Array Architecture Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [56, 24, 64, 24],
+            "align": "center",
+            "bg": { "style": "surface-raised" },
+            "border": { "width": 1, "color": { "style": "line-hair" }, "sides": ["top", "bottom"] }
+          },
+          "phone": {
+            "padding": [40, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "archinner",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "archhdr",
+                "kind": "column",
+                "style": { "base": { "gap": 8, "maxWidth": { "n": 720, "unit": "px" } } },
+                "children": [
+                  {
+                    "id": "archeye",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "APERTURE SYNTHESIS & SIGNAL CHAIN" }] }
+                  },
+                  {
+                    "id": "archh2",
+                    "kind": "text",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Baseline Geometry and FX Correlation" }] },
+                    "style": { "base": { "balance": true }, "phone": { "size": 26 } }
+                  },
+                  {
+                    "id": "archlead",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        { "text": "Each 12-meter carbon-fiber reflector digitizes dual polarizations at the feed horn and streams phase-coherent packets over buried single-mode fiber to the central Chajnantor correlator vault." }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "scrubtrack",
+                "kind": "box",
+                "name": "Phase Sweep Indicator Track",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "height": { "n": 3, "unit": "px" },
+                    "bg": { "style": "line-hair" },
+                    "overflow": "clip"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "scrubbar",
+                    "kind": "box",
+                    "name": "Phase Correlation Progress",
+                    "motion": {
+                      "trigger": "scroll",
+                      "steps": [
+                        {
+                          "target": "self",
+                          "from": { "scaleX": 0.18 },
+                          "to": { "scaleX": 1 },
+                          "durationMs": 1000,
+                          "ease": "linear"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "height": { "n": 3, "unit": "px" },
+                        "bg": { "style": "cyan" },
+                        "origin": "left"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "archgrid",
+                "kind": "grid",
+                "name": "Schematics Grid",
+                "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+                "motion": {
+                  "trigger": "enter-view",
+                  "steps": [
+                    {
+                      "target": "children",
+                      "from": { "opacity": 0, "yPx": 18 },
+                      "to": { "opacity": 1, "yPx": 0 },
+                      "durationMs": 440,
+                      "staggerMs": 110,
+                      "ease": "expo-out"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 24
+                  }
+                },
+                "children": [
+                  {
+                    "id": "schemcard",
+                    "kind": "column",
+                    "name": "Interferometer Schematic Panel",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-hair" } },
+                        "radius": 4,
+                        "padding": [24, 24, 24, 24],
+                        "gap": 16
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "schemlbl",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "FIG 01 · UV-PLANE SPIRAL TOPOLOGY (16.4 KM)" }] }
+                      },
+                      {
+                        "id": "arrayschem",
+                        "kind": "shape",
+                        "name": "Spiral Interferometer Schematic",
+                        "props": {
+                          "label": "Kepler Array 64-dish spiral interferometer baseline schematic",
+                          "geometry": { "type": "scene", "view": [520, 300] },
+                          "marks": [
+                            { "rect": [0, 0, 520, 300, 4], "fill": { "style": "surface-deep" } },
+                            { "line": [260, 42, 260, 260], "stroke": { "color": { "style": "hero-line" }, "width": 1, "dash": [4, 4] } },
+                            { "line": [72, 152, 448, 152], "stroke": { "color": { "style": "hero-line" }, "width": 1, "dash": [4, 4] } },
+                            { "circle": [260, 152, 102], "fill": "none", "stroke": { "color": { "style": "line-cyan" }, "width": 1.2 } },
+                            { "circle": [260, 152, 68], "fill": "none", "stroke": { "color": { "style": "hero-cyan" }, "width": 1.2, "dash": [5, 4] } },
+                            { "circle": [260, 152, 34], "fill": "none", "stroke": { "color": { "style": "hero-cyan" }, "width": 1.4 } },
+                            { "line": [166, 114, 354, 190], "stroke": { "color": { "style": "hero-amber" }, "width": 1.4, "dash": [4, 3] } },
+                            { "line": [206, 224, 326, 76], "stroke": { "color": { "style": "hero-cyan" }, "width": 1.1 } },
+                            { "circle": [260, 152, 5], "fill": { "style": "hero-amber" } },
+                            { "circle": [228, 138, 4], "fill": { "style": "hero-cyan" } },
+                            { "circle": [292, 166, 4], "fill": { "style": "hero-cyan" } },
+                            { "circle": [272, 120, 4], "fill": { "style": "hero-cyan" } },
+                            { "circle": [248, 184, 4], "fill": { "style": "hero-cyan" } },
+                            { "circle": [196, 126, 4.5], "fill": { "style": "hero-cyan" } },
+                            { "circle": [324, 178, 4.5], "fill": { "style": "hero-cyan" } },
+                            { "circle": [298, 96, 4.5], "fill": { "style": "hero-cyan" } },
+                            { "circle": [222, 208, 4.5], "fill": { "style": "hero-cyan" } },
+                            { "circle": [166, 114, 5], "fill": { "style": "hero-amber" } },
+                            { "circle": [354, 190, 5], "fill": { "style": "hero-amber" } },
+                            { "circle": [326, 76, 5], "fill": { "style": "hero-cyan" } },
+                            { "circle": [206, 224, 5], "fill": { "style": "hero-cyan" } },
+                            { "rect": [140, 8, 240, 22, 3], "fill": { "style": "surface-deep" } },
+                            { "label": "OUTER VLBI RING · 16.4 KM", "at": [260, 23], "anchor": "middle", "size": 11, "weight": 600, "font": "up:jetbrains-mono", "fill": { "style": "hero-cyan" } },
+                            { "rect": [14, 96, 126, 24, 3], "fill": { "style": "surface-deep" } },
+                            { "label": "ANT-01 (WEST)", "at": [77, 112], "anchor": "middle", "size": 11, "weight": 600, "font": "up:jetbrains-mono", "fill": { "style": "hero-ink" } },
+                            { "rect": [376, 178, 130, 24, 3], "fill": { "style": "surface-deep" } },
+                            { "label": "ANT-64 (EAST)", "at": [441, 194], "anchor": "middle", "size": 11, "weight": 600, "font": "up:jetbrains-mono", "fill": { "style": "hero-ink" } },
+                            { "rect": [108, 268, 304, 24, 3], "fill": { "style": "surface-deep" } },
+                            { "label": "CHAJNANTOR ZENITH · 2,016 BASELINES", "at": [260, 284], "anchor": "middle", "size": 11, "weight": 500, "font": "up:jetbrains-mono", "fill": { "style": "hero-soft" } }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "aspect": 1.733
+                          }
+                        }
+                      },
+                      {
+                        "id": "schemcap",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "2,016 simultaneous antenna pairs synthesize an unbroken 0.11–0.45 arcsec aperture every 60 seconds." }]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "pipecard",
+                    "kind": "column",
+                    "name": "Correlation Pipeline Panel",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-hair" } },
+                        "radius": 4,
+                        "padding": [24, 24, 24, 24],
+                        "gap": 16
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "pipelbl",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "FIG 02 · REAL-TIME FX CORRELATOR SIGNAL CHAIN" }] }
+                      },
+                      {
+                        "id": "pipediag",
+                        "kind": "shape",
+                        "name": "FX Signal Pipeline Diagram",
+                        "props": {
+                          "label": "Radio interferometer FX correlator and open FITS telemetry pipeline",
+                          "geometry": {
+                            "type": "diagram",
+                            "dir": "LR",
+                            "view": [640, 300],
+                            "nodes": [
+                              { "id": "dish", "label": "64 Cryo Feeds", "sub": "4.2 K Dual-Pol", "col": 0, "row": 0, "fill": "bg" },
+                              { "id": "fx", "label": "FX Correlator", "sub": "2,016 Pairs", "col": 1, "row": 0, "fill": "bg" },
+                              { "id": "fits", "label": "FITS Vault", "sub": "CC-BY-4.0", "col": 2, "row": 0, "fill": "brand" },
+                              { "id": "wvr", "label": "183 GHz WVR", "sub": "PWV Track", "col": 0, "row": 1, "fill": "bg" },
+                              { "id": "rfi", "label": "RFI Excision", "sub": "FPGA Mask", "col": 1, "row": 1, "fill": "bg" },
+                              { "id": "idx", "label": "Transit Index", "sub": "Open Catalog", "col": 2, "row": 1, "fill": "deep" }
+                            ],
+                            "edges": [
+                              ["dish", "fx", "128 Gbps"],
+                              ["fx", "fits", "UV Vis"],
+                              ["wvr", "rfi", "Phase"],
+                              ["rfi", "idx", "Detrend"]
+                            ]
+                          }
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "aspect": 1.733
+                          }
+                        }
+                      },
+                      {
+                        "id": "pipecap",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "Raw visibility records publish with zero proprietary embargo for citizen exoplanet validation." }]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "portalsec",
+        "kind": "column",
+        "name": "Observatory Portals",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [64, 24, 72, 24],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [40, 16, 48, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "portalinner",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "portaleye",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CITIZEN SCIENCE & RESEARCH ACCESS" }] }
+              },
+              {
+                "id": "portalh2",
+                "kind": "text",
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Live Science Modules" }] },
+                "style": { "base": { "balance": true }, "phone": { "size": 26 } }
+              },
+              {
+                "id": "portalgrid",
+                "kind": "grid",
+                "props": { "cols": 3, "tabletCols": 2, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 18 } },
+                "children": [
+                  {
+                    "id": "pcard1",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-hair" } },
+                        "radius": 4,
+                        "padding": [24, 24, 24, 24],
+                        "justify": "between",
+                        "gap": 14
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "pc1top",
+                        "kind": "column",
+                        "style": { "base": { "gap": 8 } },
+                        "children": [
+                          { "id": "pc1e", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "01 · TRANSIT CATALOG" }] } },
+                          { "id": "pc1t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Exoplanet Signals" }] } },
+                          { "id": "pc1b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Filter 12 habitable-zone, super-Earth, and radio-active candidates and inspect KPL-442c phase-folded lightcurves." }] } }
+                        ]
+                      },
+                      {
+                        "id": "pc1btn",
+                        "kind": "button",
+                        "slot": { "align": "start" },
+                        "props": { "label": "Open Signal Catalog", "link": { "page": "/signals" }, "icon": "arrow-right", "iconAfter": true },
+                        "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "weight": 600, "color": { "style": "cyan" }, "padding": [12, 4, 12, 0], "minHeight": { "n": 44, "unit": "px" } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "pcard2",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-hair" } },
+                        "radius": 4,
+                        "padding": [24, 24, 24, 24],
+                        "justify": "between",
+                        "gap": 14
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "pc2top",
+                        "kind": "column",
+                        "style": { "base": { "gap": 8 } },
+                        "children": [
+                          { "id": "pc2e", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "02 · FITS & CORRELATOR" }] } },
+                          { "id": "pc2t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Telemetry Logs" }] } },
+                          { "id": "pc2b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Inspect wide-format VLBI fringe-fit residual logs, copy complete FITS headers, and pull Markdown twins via llms.txt." }] } }
+                        ]
+                      },
+                      {
+                        "id": "pc2btn",
+                        "kind": "button",
+                        "slot": { "align": "start" },
+                        "props": { "label": "Inspect Telemetry Logs", "link": { "page": "/logs" }, "icon": "arrow-right", "iconAfter": true },
+                        "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "weight": 600, "color": { "style": "cyan" }, "padding": [12, 4, 12, 0], "minHeight": { "n": 44, "unit": "px" } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "pcard3",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-hair" } },
+                        "radius": 4,
+                        "padding": [24, 24, 24, 24],
+                        "justify": "between",
+                        "gap": 14
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "pc3top",
+                        "kind": "column",
+                        "style": { "base": { "gap": 8 } },
+                        "children": [
+                          { "id": "pc3e", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "03 · TIME ALLOCATION" }] } },
+                          { "id": "pc3t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Observation Proposals" }] } },
+                          { "id": "pc3b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Request Cycle 14 integration windows across L, X, and Ka receivers with baseline configuration and ephemeris scheduling." }] } }
+                        ]
+                      },
+                      {
+                        "id": "pc3btn",
+                        "kind": "button",
+                        "slot": { "align": "start" },
+                        "props": { "label": "Submit Proposal", "link": { "page": "/propose" }, "icon": "arrow-right", "iconAfter": true },
+                        "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "weight": 600, "color": { "style": "cyan" }, "padding": [12, 4, 12, 0], "minHeight": { "n": 44, "unit": "px" } } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

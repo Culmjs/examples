@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maison Edit — Curated Capsule &amp; MCP Apps Checkout</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/host.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="brand-block">
+          <h1 class="wordmark">MAISON EDIT</h1>
+          <p class="brand-sub">Rue Saint-Honoré, Paris · Curated Capsule &amp; Live MCP Apps Checkout</p>
+        </div>
+
+        <div class="masthead-meta">
+          <span class="meta-pill" id="pill-protocol">SEP-1865 · CONNECTING</span>
+          <span class="meta-pill meta-pill-accent" id="pill-csp">CSP: style-src 'self' · 0 violations</span>
+        </div>
+      </div>
+
+      <nav class="control-strip" aria-label="Capsule and MCP Apps host controls">
+        <div class="control-group" role="group" aria-label="Capsule growth and shrink stages">
+          <span class="group-label">Capsule</span>
+          <button type="button" class="ctrl-btn is-active" id="btn-stage-starter" data-stage="starter2">
+            2-Piece Starter
+          </button>
+          <button type="button" class="ctrl-btn" id="btn-stage-grow" data-stage="stream6">
+            + Stream 6 Pieces
+          </button>
+          <button type="button" class="ctrl-btn" id="btn-stage-shrink" data-stage="collapse1">
+            Collapse to 1
+          </button>
+        </div>
+
+        <div class="control-group" role="group" aria-label="Surface layout breakpoints">
+          <span class="group-label">setLayout</span>
+          <button type="button" class="ctrl-btn is-active" id="btn-layout-desktop" data-layout="desktop">
+            Desktop
+          </button>
+          <button type="button" class="ctrl-btn" id="btn-layout-tablet" data-layout="tablet">
+            Tablet
+          </button>
+          <button type="button" class="ctrl-btn" id="btn-layout-phone" data-layout="phone">
+            Phone
+          </button>
+        </div>
+
+        <div class="control-group" role="group" aria-label="MCP Apps lifecycle actions">
+          <span class="group-label">Bridge</span>
+          <button type="button" class="ctrl-btn" id="btn-ping">Ping</button>
+          <button type="button" class="ctrl-btn ctrl-btn-danger" id="btn-teardown">Teardown</button>
+          <button type="button" class="ctrl-btn" id="btn-reload">Reload Frame</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="editorial-grid">
+      <section class="stage-column" aria-label="Live MCP Apps sandboxed surface">
+        <div class="stage-ruler">
+          <div class="ruler-left">
+            <span class="ruler-uri">ui://culm/surface</span>
+            <span class="ruler-sandbox">sandbox="allow-scripts allow-same-origin allow-forms"</span>
+          </div>
+          <div class="ruler-metrics">
+            <span class="ruler-metric">H <strong id="metric-height">—</strong></span>
+            <span class="ruler-metric">W <strong id="metric-width">—</strong></span>
+            <span class="ruler-metric">margin <strong id="metric-margin">—</strong></span>
+            <span class="ruler-metric">v<strong id="metric-v">0</strong> · r<strong id="metric-rev">0</strong></span>
+          </div>
+        </div>
+
+        <div class="iframe-stage-well" id="iframe-well">
+          <div class="iframe-frame-shell" id="iframe-shell">
+            <iframe
+              id="mcp-frame"
+              title="Maison Edit Curated Capsule MCP Apps View"
+              sandbox="allow-scripts allow-same-origin allow-forms"
+            ></iframe>
+          </div>
+        </div>
+
+        <section class="dossier-bar" id="dossier-panel" aria-live="polite">
+          <div class="dossier-header">
+            <h2 class="panel-heading">Intercepted Salon Dossier (goTo)</h2>
+            <span class="mono-tag" id="dossier-href">Awaiting link press inside surface</span>
+          </div>
+          <p class="dossier-copy" id="dossier-body">
+            Links inside the sandboxed surface never navigate the iframe or emit ui/open-link. Each click routes through tools/call culm_surface_event with kind: "goTo" for host-controlled inspection.
+          </p>
+        </section>
+      </section>
+
+      <aside class="telemetry-rail" aria-label="Frame height telemetry and SEP-1865 host bridge">
+        <section class="rail-panel">
+          <div class="panel-top">
+            <h2 class="panel-heading">Frame-Height Telemetry</h2>
+            <span class="mono-tag" id="height-event-count">0 size-changed events</span>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-cell">
+              <span class="stat-key">Current</span>
+              <strong class="stat-val" id="stat-current">—</strong>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-key">Peak (H2)</span>
+              <strong class="stat-val" id="stat-peak">—</strong>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-key">Delta vs Peak</span>
+              <strong class="stat-val stat-val-accent" id="stat-delta">0 px</strong>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <svg
+              id="height-chart"
+              class="height-chart"
+              viewBox="0 0 420 176"
+              role="img"
+              aria-label="Live iframe height in pixels across grow and shrink transitions"
+            ></svg>
+          </div>
+        </section>
+
+        <section class="rail-panel">
+          <div class="panel-top">
+            <h2 class="panel-heading">Atelier Bag &amp; Courier Ledger</h2>
+            <span class="mono-tag" id="ledger-subtotal">€1,480</span>
+          </div>
+          <ul class="ledger-list" id="ledger-items"></ul>
+          <div class="reservation-box" id="reservation-box">
+            <span class="reservation-label">Private Courier Status</span>
+            <p class="reservation-text" id="reservation-text">
+              No delivery slot reserved yet. Submit the checkout form inside the live MCP Apps frame.
+            </p>
+          </div>
+        </section>
+
+        <section class="rail-panel rail-panel-log">
+          <div class="panel-top">
+            <h2 class="panel-heading">SEP-1865 JSON-RPC 2.0 Bridge</h2>
+            <span class="mono-tag" id="rpc-count">0 frames</span>
+          </div>
+          <ol class="rpc-log" id="rpc-log" aria-live="polite"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <span>Maison Edit · @culmjs/surface as an MCP App</span>
+      <span id="footer-hashes">Host CSP: pure style-src 'self' · Frame CSP: SHA-256 script &amp; style · 0 unsafe-inline</span>
+    </footer>
+
+    <script type="module" src="/host.js"></script>
+  </body>
+</html>

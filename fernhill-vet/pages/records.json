@@ -1,0 +1,926 @@
+// Vaccination records, loaded on a press.
+{
+  "$schema": "../culm.schema.json",
+  "id": "records",
+  "title": "Vaccination records",
+  "slug": "/records",
+  "on": true,
+  "inMenu": false,
+  "inFooter": false,
+  "icon": "",
+  "cache": false,
+  "root": {
+    "id": "recordsroot",
+    "kind": "column",
+    "name": "Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "bg": {
+          "style": "chalk"
+        }
+      }
+    },
+    "children": [
+      {
+        "id": "recout",
+        "kind": "column",
+        "style": {
+          "base": {},
+          "when": [
+            {
+              "state": "site.signed",
+              "is": "yes",
+              "decl": {
+                "hidden": true
+              }
+            }
+          ]
+        },
+        "children": [
+          {
+            "id": "rg",
+            "kind": "column",
+            "props": {
+              "as": "section"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": {
+                  "style": "sun"
+                },
+                "padding": [
+                  96,
+                  56,
+                  0,
+                  56
+                ],
+                "align": "center",
+                "minHeight": {
+                  "n": 70,
+                  "unit": "vh"
+                },
+                "justify": "end"
+              },
+              "tablet": {
+                "padding": [
+                  76,
+                  32,
+                  0,
+                  32
+                ]
+              },
+              "phone": {
+                "padding": [
+                  56,
+                  20,
+                  0,
+                  20
+                ]
+              }
+            },
+            "children": [
+              {
+                "id": "rgin",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "maxWidth": {
+                      "n": 1160,
+                      "unit": "px"
+                    },
+                    "gap": 40
+                  },
+                  "phone": {
+                    "gap": 28
+                  }
+                },
+                "children": [
+                  {
+                    "id": "rgrow",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "align": "end",
+                        "gap": 40
+                      },
+                      "phone": {
+                        "direction": "column",
+                        "align": "start"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "rgwords",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "gap": 24,
+                            "padding": [
+                              0,
+                              0,
+                              88,
+                              0
+                            ]
+                          },
+                          "phone": {
+                            "padding": 0
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rgh",
+                            "kind": "text",
+                            "props": {
+                              "level": "h1",
+                              "textStyle": "h1",
+                              "runs": [
+                                {
+                                  "text": "Sign in first."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "fluidSize": {
+                                  "min": 44,
+                                  "max": 80
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "rge",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "lead",
+                              "runs": [
+                                {
+                                  "text": "You were signed out after a quiet spell. Sign in again and carry on."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "hidden": true,
+                                "maxWidth": {
+                                  "n": 520,
+                                  "unit": "px"
+                                }
+                              },
+                              "when": [
+                                {
+                                  "state": "site.signed",
+                                  "is": "ended",
+                                  "decl": {
+                                    "hidden": false
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "rgl",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "lead",
+                              "runs": [
+                                {
+                                  "text": "This page holds your animals' vaccination records."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "maxWidth": {
+                                  "n": 520,
+                                  "unit": "px"
+                                }
+                              },
+                              "when": [
+                                {
+                                  "state": "site.signed",
+                                  "is": "ended",
+                                  "decl": {
+                                    "hidden": true
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "rgr",
+                            "kind": "row",
+                            "style": {},
+                            "children": [
+                              {
+                                "id": "rgb",
+                                "kind": "button",
+                                "props": {
+                                  "label": "Sign in",
+                                  "link": {
+                                    "page": "/sign-in"
+                                  }
+                                },
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      14,
+                                      24,
+                                      14,
+                                      24
+                                    ],
+                                    "radius": 28,
+                                    "size": 18,
+                                    "weight": 700,
+                                    "font": "up:gabarito",
+                                    "transition": {
+                                      "what": "colour",
+                                      "ms": 160,
+                                      "ease": "out"
+                                    },
+                                    "bg": {
+                                      "style": "ink"
+                                    },
+                                    "color": {
+                                      "style": "chalk"
+                                    }
+                                  },
+                                  "hover": {
+                                    "bg": {
+                                      "style": "fern"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 3,
+                                      "offset": 3
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rgcat",
+                        "kind": "image",
+                        "props": {
+                          "assetId": "cat.svg",
+                          "alt": "",
+                          "width": 200,
+                          "height": 250
+                        },
+                        "style": {
+                          "base": {
+                            "width": {
+                              "n": 288,
+                              "unit": "px"
+                            },
+                            "height": {
+                              "n": 360,
+                              "unit": "px"
+                            }
+                          },
+                          "phone": {
+                            "width": {
+                              "n": 160,
+                              "unit": "px"
+                            },
+                            "height": {
+                              "n": 200,
+                              "unit": "px"
+                            },
+                            "place": "end"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "recin",
+        "kind": "column",
+        "style": {
+          "base": {
+            "hidden": true,
+            "width": "fill"
+          },
+          "when": [
+            {
+              "state": "site.signed",
+              "is": "yes",
+              "decl": {
+                "hidden": false
+              }
+            }
+          ]
+        },
+        "children": [
+          {
+            "id": "rhead",
+            "kind": "column",
+            "props": {
+              "as": "section"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": {
+                  "style": "lilac"
+                },
+                "padding": [
+                  72,
+                  56,
+                  64,
+                  56
+                ],
+                "align": "center"
+              },
+              "tablet": {
+                "padding": [
+                  76,
+                  32,
+                  76,
+                  32
+                ]
+              },
+              "phone": {
+                "padding": [
+                  56,
+                  20,
+                  56,
+                  20
+                ]
+              }
+            },
+            "children": [
+              {
+                "id": "rheadin",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "maxWidth": {
+                      "n": 1160,
+                      "unit": "px"
+                    },
+                    "gap": 28
+                  },
+                  "phone": {
+                    "gap": 28
+                  }
+                },
+                "children": [
+                  {
+                    "id": "rh",
+                    "kind": "text",
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [
+                        {
+                          "text": "Jabs, and when the next is due."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "fluidSize": {
+                          "min": 44,
+                          "max": 80
+                        },
+                        "maxWidth": {
+                          "n": 860,
+                          "unit": "px"
+                        },
+                        "balance": true
+                      }
+                    }
+                  },
+                  {
+                    "id": "rbt",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "gap": 12,
+                        "wrap": true
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "recbtn",
+                        "kind": "button",
+                        "props": {
+                          "label": "Show the records"
+                        },
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              24,
+                              14,
+                              24
+                            ],
+                            "radius": 28,
+                            "size": 18,
+                            "weight": 700,
+                            "font": "up:gabarito",
+                            "transition": {
+                              "what": "colour",
+                              "ms": 160,
+                              "ease": "out"
+                            },
+                            "bg": {
+                              "style": "ink"
+                            },
+                            "color": {
+                              "style": "chalk"
+                            }
+                          },
+                          "hover": {
+                            "bg": {
+                              "style": "fern"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "width": 3,
+                              "offset": 3
+                            }
+                          }
+                        },
+                        "on": [
+                          {
+                            "on": "click",
+                            "do": {
+                              "load": "recs"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "recback",
+                        "kind": "button",
+                        "props": {
+                          "label": "Back to your animals",
+                          "link": {
+                            "page": "/my-animals"
+                          }
+                        },
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              24,
+                              14,
+                              24
+                            ],
+                            "radius": 28,
+                            "size": 18,
+                            "weight": 700,
+                            "font": "up:gabarito",
+                            "transition": {
+                              "what": "colour",
+                              "ms": 160,
+                              "ease": "out"
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "border": {
+                              "width": 2,
+                              "color": {
+                                "style": "ink"
+                              }
+                            }
+                          },
+                          "hover": {
+                            "bg": {
+                              "style": "ink"
+                            },
+                            "color": {
+                              "style": "chalk"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "width": 3,
+                              "offset": 3
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rlist",
+            "kind": "column",
+            "props": {
+              "as": "section"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": {
+                  "style": "chalk"
+                },
+                "padding": [
+                  40,
+                  56,
+                  104,
+                  56
+                ],
+                "align": "center"
+              },
+              "tablet": {
+                "padding": [
+                  76,
+                  32,
+                  76,
+                  32
+                ]
+              },
+              "phone": {
+                "padding": [
+                  56,
+                  20,
+                  56,
+                  20
+                ]
+              }
+            },
+            "children": [
+              {
+                "id": "rlistin",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "maxWidth": {
+                      "n": 1160,
+                      "unit": "px"
+                    },
+                    "gap": 40
+                  },
+                  "phone": {
+                    "gap": 28
+                  }
+                },
+                "children": [
+                  {
+                    "id": "recsbox",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "gap": 16
+                      }
+                    },
+                    "state": [
+                      {
+                        "name": "recsbad",
+                        "values": "on-off",
+                        "initial": "off"
+                      }
+                    ],
+                    "children": [
+                      {
+                        "id": "recs",
+                        "kind": "list",
+                        "props": {
+                          "marker": "none"
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "gap": 0
+                          }
+                        },
+                        "repeat": {
+                          "source": "records",
+                          "max": 20
+                        },
+                        "tool": {
+                          "name": "readRecords",
+                          "description": "Read the vaccination records of the signed-in visitor's animals.",
+                          "returns": "text"
+                        },
+                        "live": {
+                          "source": "records",
+                          "load": "trigger",
+                          "rows": "rows",
+                          "then": [
+                            {
+                              "show": "recsbad",
+                              "is": "off"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "show": "recsbad",
+                              "is": "on"
+                            }
+                          ]
+                        },
+                        "children": [
+                          {
+                            "id": "recrow",
+                            "kind": "grid",
+                            "style": {
+                              "base": {
+                                "columns": [
+                                  {
+                                    "n": 32,
+                                    "unit": "px"
+                                  },
+                                  {
+                                    "fr": 1
+                                  }
+                                ],
+                                "gap": 24,
+                                "padding": [
+                                  22,
+                                  0,
+                                  22,
+                                  0
+                                ],
+                                "width": "fill",
+                                "border": {
+                                  "width": 2,
+                                  "color": {
+                                    "style": "mist"
+                                  },
+                                  "sides": [
+                                    "bottom"
+                                  ]
+                                }
+                              },
+                              "phone": {
+                                "gap": 14
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "recicon",
+                                "kind": "image",
+                                "props": {
+                                  "alt": "",
+                                  "width": 32,
+                                  "height": 32
+                                },
+                                "style": {
+                                  "base": {
+                                    "width": {
+                                      "n": 32,
+                                      "unit": "px"
+                                    },
+                                    "height": {
+                                      "n": 32,
+                                      "unit": "px"
+                                    }
+                                  }
+                                },
+                                "bind": {
+                                  "src": {
+                                    "from": "item",
+                                    "field": "icon"
+                                  }
+                                }
+                              },
+                              {
+                                "id": "recgrid",
+                                "kind": "grid",
+                                "style": {
+                                  "base": {
+                                    "columns": [
+                                      {
+                                        "fr": 5
+                                      },
+                                      {
+                                        "fr": 4
+                                      },
+                                      {
+                                        "fr": 5
+                                      }
+                                    ],
+                                    "gap": 24
+                                  },
+                                  "phone": {
+                                    "columns": [
+                                      {
+                                        "fr": 1
+                                      }
+                                    ],
+                                    "gap": 8
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "id": "recc1",
+                                    "kind": "column",
+                                    "style": {
+                                      "base": {
+                                        "gap": 2
+                                      }
+                                    },
+                                    "children": [
+                                      {
+                                        "id": "recpet",
+                                        "kind": "text",
+                                        "props": {
+                                          "level": "p",
+                                          "textStyle": "h3",
+                                          "runs": [
+                                            {
+                                              "text": "",
+                                              "bind": {
+                                                "from": "item",
+                                                "field": "pet"
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        "style": {}
+                                      },
+                                      {
+                                        "id": "recwhat",
+                                        "kind": "text",
+                                        "props": {
+                                          "level": "p",
+                                          "textStyle": "body",
+                                          "runs": [
+                                            {
+                                              "text": "",
+                                              "bind": {
+                                                "from": "item",
+                                                "field": "what"
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        "style": {}
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "id": "recc2",
+                                    "kind": "column",
+                                    "style": {
+                                      "base": {
+                                        "gap": 2
+                                      }
+                                    },
+                                    "children": [
+                                      {
+                                        "id": "recnext",
+                                        "kind": "text",
+                                        "props": {
+                                          "level": "p",
+                                          "textStyle": "strong",
+                                          "runs": [
+                                            {
+                                              "text": "",
+                                              "bind": {
+                                                "from": "item",
+                                                "field": "next"
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        "style": {}
+                                      },
+                                      {
+                                        "id": "recgiven",
+                                        "kind": "text",
+                                        "props": {
+                                          "level": "p",
+                                          "textStyle": "small",
+                                          "runs": [
+                                            {
+                                              "text": "Given "
+                                            },
+                                            {
+                                              "text": "",
+                                              "bind": {
+                                                "from": "item",
+                                                "field": "given"
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        "style": {
+                                          "base": {
+                                            "color": {
+                                              "style": "soft"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "id": "recnote",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "textStyle": "small",
+                                      "runs": [
+                                        {
+                                          "text": "",
+                                          "bind": {
+                                            "from": "item",
+                                            "field": "note"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "color": {
+                                          "style": "soft"
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "recsfail",
+                        "kind": "row",
+                        "style": {
+                          "base": {
+                            "hidden": true,
+                            "gap": 16,
+                            "align": "center",
+                            "wrap": true
+                          },
+                          "when": [
+                            {
+                              "state": "recsbad",
+                              "is": "on",
+                              "decl": {
+                                "hidden": false
+                              }
+                            }
+                          ]
+                        },
+                        "children": [
+                          {
+                            "id": "recsfailt",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "body",
+                              "runs": [
+                                {
+                                  "text": "The records did not open. If you have been away a while, sign in again; otherwise press the button once more."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {}
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

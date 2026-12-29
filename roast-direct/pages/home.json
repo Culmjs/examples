@@ -1,0 +1,915 @@
+// Home page
+// Uses Page.navLabel, styles.colors[].darkValue, FlowSlot inside list, dynamic popover WebMCP tool (close_tasting_notes), and keep:true island with #w-homecartfb hook
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "Small-Batch Pacific Northwest Single-Origin Coffee",
+  "navLabel": "Home",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "name": "Home Page",
+    "style": {
+      "base": { "width": "fill", "align": "center", "gap": 0 }
+    },
+    "children": [
+      {
+        "id": "heroband",
+        "kind": "column",
+        "name": "Hero Band",
+        "props": {
+          "as": "section",
+          "pattern": {
+            "tile": "topography",
+            "color": "ink",
+            "strength": 6,
+            "size": 72,
+            "fade": "bottom",
+            "drift": "x",
+            "driftMs": 45000
+          }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [56, 24, 56, 24],
+            "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+          },
+          "phone": { "padding": [32, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "herogrid",
+            "kind": "grid",
+            "name": "Hero Layout",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 40
+              }
+            },
+            "children": [
+              {
+                "id": "herocopy",
+                "kind": "column",
+                "name": "Hero Copy",
+                "style": { "base": { "gap": 18, "align": "start" } },
+                "children": [
+                  {
+                    "id": "heroeyebrow",
+                    "kind": "text",
+                    "name": "Harvest Tag",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrow",
+                      "runs": [{ "text": "Harvest 09 · Roasted on the Columbia Coast" }]
+                    }
+                  },
+                  {
+                    "id": "herotitle",
+                    "kind": "text",
+                    "name": "Hero Headline",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [
+                        { "text": "Small-batch single origins, " },
+                        { "text": "roasted for clarity.", "style": { "italic": true, "color": "brand" } }
+                      ]
+                    },
+                    "style": {
+                      "base": { "balance": true },
+                      "phone": { "size": 36 }
+                    },
+                    "motion": { "trigger": "load", "effect": "rise" }
+                  },
+                  {
+                    "id": "herolead",
+                    "kind": "text",
+                    "name": "Hero Lead",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        { "text": "We source traceable micro-lots from high-elevation family farms across Colombia, Ethiopia, and Kenya — drum-roasted in 12 kg cast-iron batches in Astoria, Oregon and dispatched within 24 hours of roast." }
+                      ]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 540, "unit": "px" } } }
+                  },
+                  {
+                    "id": "heroctas",
+                    "kind": "row",
+                    "name": "Hero Actions",
+                    "style": { "base": { "gap": 12, "wrap": true, "padding": [6, 0, 0, 0] } },
+                    "children": [
+                      {
+                        "id": "shopcta",
+                        "kind": "button",
+                        "name": "Shop Micro-Lots",
+                        "props": { "label": "Explore Fresh Roasts", "link": { "page": "/coffees" } },
+                        "style": {
+                          "base": {
+                            "padding": [12, 22, 12, 22],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 8,
+                            "bg": { "style": "emberbtn" },
+                            "color": { "style": "cream" },
+                            "weight": 600,
+                            "size": 15
+                          },
+                          "hover": { "opacity": 0.9 }
+                        }
+                      },
+                      {
+                        "id": "cartjump",
+                        "kind": "button",
+                        "name": "Jump to Roast Bag",
+                        "props": { "label": "Build a Roast Bag" },
+                        "tool": {
+                          "name": "jump_to_roast_bag",
+                          "description": "Scroll smoothly to the interactive Tide & Ember coffee bag builder and shopping cart."
+                        },
+                        "on": [{ "on": "click", "do": { "scrollTo": "cartband" } }],
+                        "style": {
+                          "base": {
+                            "padding": [12, 20, 12, 20],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 8,
+                            "border": { "width": 1, "color": "ink" },
+                            "color": "ink",
+                            "weight": 600,
+                            "size": 15
+                          },
+                          "hover": { "border": { "width": 1, "color": "brand" }, "color": "brand" }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "herometa",
+                    "kind": "row",
+                    "name": "Roastery Metrics",
+                    "style": {
+                      "base": {
+                        "gap": 24,
+                        "wrap": true,
+                        "padding": [16, 0, 0, 0],
+                        "border": { "width": 1, "color": "line", "sides": ["top"] },
+                        "width": "fill"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "m1",
+                        "kind": "column",
+                        "name": "Metric 1",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "m1v", "kind": "text", "props": { "level": "p", "runs": [{ "text": "89.2 avg" }] }, "style": { "base": { "font": "up:newsreader", "size": 22, "weight": 700, "color": "ink" } } },
+                          { "id": "m1l", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SCA CUPPING SCORE" }] } }
+                        ]
+                      },
+                      {
+                        "id": "m2",
+                        "kind": "column",
+                        "name": "Metric 2",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "m2v", "kind": "text", "props": { "level": "p", "runs": [{ "text": "3.4× C-Market" }] }, "style": { "base": { "font": "up:newsreader", "size": 22, "weight": 700, "color": { "style": "sage" } } } },
+                          { "id": "m2l", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "FARM-GATE PRICE" }] } }
+                        ]
+                      },
+                      {
+                        "id": "m3",
+                        "kind": "column",
+                        "name": "Metric 3",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "m3v", "kind": "text", "props": { "level": "p", "runs": [{ "text": "24 Hours" }] }, "style": { "base": { "font": "up:newsreader", "size": 22, "weight": 700, "color": "ink" } } },
+                          { "id": "m3l", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "ROAST TO DISPATCH" }] } }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "heroartwrap",
+                "kind": "column",
+                "name": "Hero Artwork",
+                "style": { "base": { "align": "center" } },
+                "children": [
+                  {
+                    "id": "heroimg",
+                    "kind": "image",
+                    "name": "Harvest 09 Huila Pink Bourbon",
+                    "props": {
+                      "assetId": "hero-harvest.svg",
+                      "alt": "Tide & Ember Huila Pink Bourbon kraft coffee bag beside a terracotta pour-over dripper and glass carafe",
+                      "width": 760,
+                      "height": 580
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "radius": 16,
+                        "shadow": { "style": "card" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "roastband",
+        "kind": "column",
+        "name": "Roast Selector Band",
+        "props": { "as": "section" },
+        "state": [
+          { "name": "roast", "values": ["light", "medium", "espresso"], "initial": "light" },
+          { "name": "brew", "values": ["pourover", "espresso", "aeropress"], "initial": "pourover" }
+        ],
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [56, 24, 56, 24],
+            "bg": { "style": "paper" },
+            "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+          },
+          "phone": { "padding": [36, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "roastinner",
+            "kind": "column",
+            "name": "Roast Selector Container",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 24 } },
+            "children": [
+              {
+                "id": "roasthead",
+                "kind": "row",
+                "name": "Roast Header",
+                "style": { "base": { "justify": "between", "align": "end", "wrap": true, "gap": 16 } },
+                "children": [
+                  {
+                    "id": "roasttitles",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      { "id": "roasteye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Roast Curve & Brew Guide · WebMCP State Tools" }] } },
+                      { "id": "roasth2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Dial in your roast" }] }, "style": { "base": { "balance": true } } }
+                    ]
+                  },
+                  {
+                    "id": "roastctrls",
+                    "kind": "row",
+                    "name": "Roast Toggle Buttons",
+                    "style": { "base": { "gap": 8, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "roastlightbtn",
+                        "kind": "button",
+                        "name": "Light Roast Button",
+                        "props": { "label": "Light · Nordic Filter" },
+                        "tool": {
+                          "name": "select_light_roast",
+                          "description": "Switch the tasting selector on Home to Light Nordic Filter roast profile."
+                        },
+                        "on": [{ "on": "click", "do": { "set": "roast", "to": "light" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 999,
+                            "border": { "width": 1, "color": "line" },
+                            "bg": "bg",
+                            "color": "ink",
+                            "weight": 600,
+                            "size": 14
+                          },
+                          "when": [
+                            { "state": "roast", "is": "light", "decl": { "bg": { "style": "sagebtn" }, "color": { "style": "cream" }, "border": { "width": 1, "color": { "style": "sagebtn" } } } }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "roastmedbtn",
+                        "kind": "button",
+                        "name": "Medium Roast Button",
+                        "props": { "label": "Medium · Sweet Highland" },
+                        "tool": {
+                          "name": "select_medium_roast",
+                          "description": "Switch the tasting selector on Home to Medium Sweet Highland roast profile."
+                        },
+                        "on": [{ "on": "click", "do": { "set": "roast", "to": "medium" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 999,
+                            "border": { "width": 1, "color": "line" },
+                            "bg": "bg",
+                            "color": "ink",
+                            "weight": 600,
+                            "size": 14
+                          },
+                          "when": [
+                            { "state": "roast", "is": "medium", "decl": { "bg": { "style": "emberbtn" }, "color": { "style": "cream" }, "border": { "width": 1, "color": { "style": "emberbtn" } } } }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "roastespbtn",
+                        "kind": "button",
+                        "name": "Espresso Roast Button",
+                        "props": { "label": "Espresso · Coastal" },
+                        "tool": {
+                          "name": "select_espresso_roast",
+                          "description": "Switch the tasting selector on Home to Coastal Espresso roast profile."
+                        },
+                        "on": [{ "on": "click", "do": { "set": "roast", "to": "espresso" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 999,
+                            "border": { "width": 1, "color": "line" },
+                            "bg": "bg",
+                            "color": "ink",
+                            "weight": 600,
+                            "size": 14
+                          },
+                          "when": [
+                            { "state": "roast", "is": "espresso", "decl": { "bg": "ink", "color": "bg", "border": { "width": 1, "color": "ink" } } }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "brewstepbtn",
+                        "kind": "button",
+                        "name": "Cycle Brew Method",
+                        "hide": { "phone": true },
+                        "props": { "label": "Cycle Brew Method" },
+                        "tool": {
+                          "name": "cycle_brew_method",
+                          "description": "Cycle recommended brew gear (pourover to espresso to aeropress). Visible on tablet and desktop viewports."
+                        },
+                        "on": [{ "on": "click", "do": { "step": "brew", "by": 1, "over": ["pourover", "espresso", "aeropress"] } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 999,
+                            "border": { "width": 1, "color": "brand" },
+                            "color": "brand",
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "weight": 500
+                          }
+                        }
+                      },
+                      {
+                        "id": "lexiconbtn",
+                        "kind": "button",
+                        "name": "Open Tasting Lexicon",
+                        "props": { "label": "Tasting Wheel" },
+                        "tool": {
+                          "name": "open_tasting_notes",
+                          "description": "Open the interactive Tasting Wheel & Flavor Lexicon popover overlay."
+                        },
+                        "on": [{ "on": "click", "do": { "open": "tastingpop" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 999,
+                            "border": { "width": 1, "color": { "style": "sage" } },
+                            "color": { "style": "sage" },
+                            "font": "up:jetbrains-mono",
+                            "size": 12,
+                            "weight": 500
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "roastlightcard",
+                "kind": "grid",
+                "name": "Light Roast Card",
+                "props": { "cols": 2, "phoneCols": 1 },
+                "style": {
+                  "base": {
+                    "hidden": true,
+                    "padding": [28, 28, 28, 28],
+                    "radius": 14,
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "line" },
+                    "gap": 24
+                  },
+                  "when": [{ "state": "roast", "is": "light", "decl": { "hidden": false } }]
+                },
+                "children": [
+                  {
+                    "id": "rltext",
+                    "kind": "column",
+                    "style": { "base": { "gap": 10 } },
+                    "children": [
+                      { "id": "rltag", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "DROP TEMP 200.5°C · DTR 13.5% · AGTRON 76" }] }, "style": { "base": { "color": { "style": "sage" } } } },
+                      { "id": "rlh3", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Light Nordic Filter — Tea-like & Aromatic" }] } },
+                      { "id": "rlp", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Pulled just past first crack to preserve delicate jasmine aromatics, stone fruit acidity, and crisp terroir clarity. Best brewed on conical V60 or Kalita Wave at 94°C." }] } },
+                      { "id": "rlpair", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "FEATURED LOTS: Yirgacheffe Worka Sakaro · Nyeri Kamwangi AA · Cajamarca El Diamante" }] } }
+                    ]
+                  },
+                  {
+                    "id": "rlstat",
+                    "kind": "column",
+                    "style": { "base": { "padding": [20, 20, 20, 20], "radius": 10, "bg": { "style": "sagesoft" }, "gap": 8 } },
+                    "children": [
+                      { "id": "rls1", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SENSORY SPECTRUM" }] }, "style": { "base": { "color": { "style": "sage" } } } },
+                      { "id": "rls2", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Acidity: Bright Citrus & Bergamot (5/5)" }] }, "style": { "base": { "size": 15, "weight": 600, "color": "ink" } } },
+                      { "id": "rls3", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Body: Silky Oolong Tea (2/5)" }] }, "style": { "base": { "size": 15, "color": "ink" } } },
+                      { "id": "rls4", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Sweetness: Wildflower Honey & White Peach (4/5)" }] }, "style": { "base": { "size": 15, "color": "ink" } } }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "roastmedcard",
+                "kind": "grid",
+                "name": "Medium Roast Card",
+                "props": { "cols": 2, "phoneCols": 1 },
+                "style": {
+                  "base": {
+                    "hidden": true,
+                    "padding": [28, 28, 28, 28],
+                    "radius": 14,
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "line" },
+                    "gap": 24
+                  },
+                  "when": [{ "state": "roast", "is": "medium", "decl": { "hidden": false } }]
+                },
+                "children": [
+                  {
+                    "id": "rmtext",
+                    "kind": "column",
+                    "style": { "base": { "gap": 10 } },
+                    "children": [
+                      { "id": "rmtag", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "DROP TEMP 204.2°C · DTR 16.4% · AGTRON 64" }] }, "style": { "base": { "color": "brand" } } },
+                      { "id": "rmh3", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Medium Highland — Caramelized & Balanced" }] } },
+                      { "id": "rmp", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Extended Maillard development builds structured brown-butter sweetness and juicy blood-orange acidity. Shines across batch brew, Chemex, and modern single-origin espresso." }] } },
+                      { "id": "rmpair", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "FEATURED LOTS: Huila Pink Bourbon · El Injerto · Tarrazú Honey" }] } }
+                    ]
+                  },
+                  {
+                    "id": "rmstat",
+                    "kind": "column",
+                    "style": { "base": { "padding": [20, 20, 20, 20], "radius": 10, "bg": { "style": "embersoft" }, "gap": 8 } },
+                    "children": [
+                      { "id": "rms1", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SENSORY SPECTRUM" }] }, "style": { "base": { "color": "brand" } } },
+                      { "id": "rms2", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Acidity: Ripe Blood Orange & Pear (3/5)" }] }, "style": { "base": { "size": 15, "weight": 600, "color": "ink" } } },
+                      { "id": "rms3", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Body: Round Caramelized Syrup (4/5)" }] }, "style": { "base": { "size": 15, "color": "ink" } } },
+                      { "id": "rms4", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Sweetness: Raw Panela & Toasted Almond (5/5)" }] }, "style": { "base": { "size": 15, "color": "ink" } } }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "roastespcard",
+                "kind": "grid",
+                "name": "Espresso Roast Card",
+                "props": { "cols": 2, "phoneCols": 1 },
+                "style": {
+                  "base": {
+                    "hidden": true,
+                    "padding": [28, 28, 28, 28],
+                    "radius": 14,
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "line" },
+                    "gap": 24
+                  },
+                  "when": [{ "state": "roast", "is": "espresso", "decl": { "hidden": false } }]
+                },
+                "children": [
+                  {
+                    "id": "retext",
+                    "kind": "column",
+                    "style": { "base": { "gap": 10 } },
+                    "children": [
+                      { "id": "retag", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "DROP TEMP 208.5°C · DTR 19.2% · AGTRON 52" }] } },
+                      { "id": "reh3", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Coastal Espresso — Velvety Cocoa & Crema" }] } },
+                      { "id": "rep", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Developed gently to dissolve bitterness while unlocking dense dark-chocolate ganache and hazelnut crema. Engineered for 9-bar extraction and oat or dairy milk drinks." }] } },
+                      { "id": "repair", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "FEATURED LOTS: Tide Line Espresso · Sumatra Gayo Highland · Ember Hearth" }] } }
+                    ]
+                  },
+                  {
+                    "id": "restat",
+                    "kind": "column",
+                    "style": { "base": { "padding": [20, 20, 20, 20], "radius": 10, "bg": { "style": "sand" }, "gap": 8 } },
+                    "children": [
+                      { "id": "res1", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SENSORY SPECTRUM" }] } },
+                      { "id": "res2", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Acidity: Mellow Dried Fig & Spice (2/5)" }] }, "style": { "base": { "size": 15, "weight": 600, "color": "ink" } } },
+                      { "id": "res3", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Body: Heavy Dark Ganache Velvet (5/5)" }] }, "style": { "base": { "size": 15, "color": "ink" } } },
+                      { "id": "res4", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Sweetness: Molasses & Roasted Hazelnut (4/5)" }] }, "style": { "base": { "size": 15, "color": "ink" } } }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "brewbar",
+                "kind": "row",
+                "name": "Brew Gear Readout",
+                "style": {
+                  "base": {
+                    "padding": [12, 18, 12, 18],
+                    "radius": 10,
+                    "border": { "width": 1, "color": "line" },
+                    "bg": "bg",
+                    "justify": "between",
+                    "align": "center",
+                    "wrap": true,
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "brewpo",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "ACTIVE BREW SPEC: V60 Pour-Over · 20g dose / 330g water @ 94°C · Medium-fine grind (2:55)" }] },
+                    "style": {
+                      "base": { "hidden": true, "color": "ink" },
+                      "when": [{ "state": "brew", "is": "pourover", "decl": { "hidden": false } }]
+                    }
+                  },
+                  {
+                    "id": "brewes",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "ACTIVE BREW SPEC: 9-Bar Espresso · 19g in / 38g out @ 93°C · Fine grind (28–31 sec)" }] },
+                    "style": {
+                      "base": { "hidden": true, "color": "ink" },
+                      "when": [{ "state": "brew", "is": "espresso", "decl": { "hidden": false } }]
+                    }
+                  },
+                  {
+                    "id": "brewae",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "ACTIVE BREW SPEC: AeroPress Inverted · 16g dose / 240g water @ 91°C · 1:45 steep + 30s press" }] },
+                    "style": {
+                      "base": { "hidden": true, "color": "ink" },
+                      "when": [{ "state": "brew", "is": "aeropress", "decl": { "hidden": false } }]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "tastingpop",
+                "kind": "column",
+                "name": "Tasting Wheel Popover",
+                "props": { "layer": "popover-auto" },
+                "style": {
+                  "base": {
+                    "maxWidth": { "n": 460, "unit": "px" },
+                    "padding": [24, 24, 24, 24],
+                    "radius": 14,
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "brand" },
+                    "shadow": { "style": "card" },
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  { "id": "tpkicker", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Tide & Ember Sensory Lexicon" }] } },
+                  { "id": "tph3", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "How we write tasting notes" }] } },
+                  { "id": "tpp", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Every lot is cupped blind at 24h and 72h post-roast by three Q-graders. First note names the brightest aromatic; second names core acidity; third names the lingering finish sweetness." }] } },
+                  {
+                    "id": "tpclose",
+                    "kind": "button",
+                    "name": "Close Lexicon",
+                    "props": { "label": "Close Tasting Wheel" },
+                    "tool": {
+                      "name": "close_tasting_notes",
+                      "description": "Close the Tasting Wheel & Flavor Lexicon popover overlay once open."
+                    },
+                    "on": [{ "on": "click", "do": { "close": "tastingpop" } }],
+                    "style": {
+                      "base": {
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 8,
+                        "bg": "ink",
+                        "color": "bg",
+                        "weight": 600,
+                        "size": 14
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "featureband",
+        "kind": "column",
+        "name": "Featured Coffees Band",
+        "props": { "as": "section" },
+        "style": {
+          "base": { "width": "fill", "align": "center", "padding": [60, 24, 52, 24] },
+          "phone": { "padding": [36, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "featinner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 28 } },
+            "children": [
+              {
+                "id": "feathead",
+                "kind": "row",
+                "style": { "base": { "justify": "between", "align": "end", "wrap": true, "gap": 16 } },
+                "children": [
+                  {
+                    "id": "feattitles",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      { "id": "feateye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Current Harvest Releases" }] } },
+                      { "id": "feath2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "On the cupping table this week" }] } }
+                    ]
+                  },
+                  {
+                    "id": "featall",
+                    "kind": "button",
+                    "props": { "label": "View All 9 Lots →", "link": { "page": "/coffees" } },
+                    "style": {
+                      "base": {
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 8,
+                        "border": { "width": 1, "color": "line" },
+                        "color": "ink",
+                        "weight": 600,
+                        "size": 14
+                      },
+                      "hover": { "border": { "width": 1, "color": "brand" }, "color": "brand" }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "featlist",
+                "kind": "list",
+                "name": "Featured Coffees",
+                "props": { "marker": "none" },
+                "repeat": { "source": "coffees", "max": 3 },
+                "style": {
+                  "base": {
+                    "direction": "row",
+                    "wrap": true,
+                    "gap": 24,
+                    "padding": [0, 0, 0, 0],
+                    "margin": [0, 0, 0, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "featcard",
+                    "kind": "column",
+                    "name": "Coffee Card",
+                    "slot": { "grow": 1, "basis": { "n": 310, "unit": "px" } },
+                    "style": {
+                      "base": {
+                        "minWidth": { "n": 270, "unit": "px" },
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 14,
+                        "padding": [18, 18, 20, 18],
+                        "gap": 12
+                      },
+                      "phone": { "width": "fill" }
+                    },
+                    "children": [
+                      {
+                        "id": "fcimg",
+                        "kind": "image",
+                        "props": { "alt": "Coffee bag", "width": 360, "height": 280 },
+                        "bind": {
+                          "src": { "from": "item", "field": "image" },
+                          "alt": { "from": "item", "field": "alt" }
+                        },
+                        "style": { "base": { "width": "fill", "radius": 10 } }
+                      },
+                      {
+                        "id": "fcmeta",
+                        "kind": "row",
+                        "style": { "base": { "justify": "between", "align": "center", "gap": 8 } },
+                        "children": [
+                          {
+                            "id": "fclot",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "lot" } }] },
+                            "style": { "base": { "color": { "style": "sage" } } }
+                          },
+                          {
+                            "id": "fcprice",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "price" } }] },
+                            "style": { "base": { "weight": 500, "color": "ink" } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "fcname",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "name" } }] }
+                      },
+                      {
+                        "id": "fcorigin",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            { "text": "", "bind": { "from": "item", "field": "origin" } },
+                            { "text": " · " },
+                            { "text": "", "bind": { "from": "item", "field": "elevation" } }
+                          ]
+                        },
+                        "style": { "base": { "size": 14, "color": "muted" } }
+                      },
+                      {
+                        "id": "fcnotes",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "notes" } }] },
+                        "style": {
+                          "base": {
+                            "size": 14,
+                            "weight": 500,
+                            "color": "ink",
+                            "padding": [10, 12, 10, 12],
+                            "radius": 8,
+                            "bg": "bg",
+                            "border": { "width": 1, "color": "line" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cartband",
+        "kind": "column",
+        "name": "Interactive Cart Band",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 24, 56, 24],
+            "bg": { "style": "paper" },
+            "borderTop": { "width": 3, "color": "brand" },
+            "borderBottom": { "width": 1, "color": "line" }
+          },
+          "phone": { "padding": [32, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "cartwrap",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 18 } },
+            "children": [
+              {
+                "id": "carthead",
+                "kind": "column",
+                "style": { "base": { "gap": 6 } },
+                "children": [
+                  { "id": "carteye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Direct-to-Door Roast Bag · WebMCP Island Acts" }] } },
+                  { "id": "carth2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Configure your dispatch box" }] } },
+                  { "id": "cartsub", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Mix single-origin micro-lots and espresso blends, pick your custom grind, or let a WebMCP-enabled browser agent manage your bag via add_bag, set_grind, get_cart, and clear_cart." }] } }
+                ]
+              },
+              {
+                "id": "homecart",
+                "kind": "island",
+                "name": "Roast Dispatch Cart",
+                "props": { "island": "roast-cart", "settings": {} },
+                "acts": ["add_bag", "set_grind", "get_cart", "clear_cart"],
+                "style": { "base": { "width": "fill" } },
+                "children": [
+                  {
+                    "id": "homecartfb",
+                    "kind": "box",
+                    "name": "Cart Static Fallback",
+                    "style": {
+                      "base": {
+                        "padding": [14, 18, 14, 18],
+                        "radius": 10,
+                        "border": { "width": 1, "color": "line" },
+                        "bg": "bg",
+                        "margin": [0, 0, 12, 0]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "homecartfbt",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            { "text": "Roast Dispatch Guarantee: ", "style": { "weight": 700 } },
+                            { "text": "Every 340g valve-sealed bag ships within 24 hours of cast-iron drum drop. Free Pacific Northwest express shipping over $45; bi-weekly subscribers save 12%." }
+                          ]
+                        },
+                        "style": { "base": { "size": 14, "color": "muted" } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "notesband",
+        "kind": "column",
+        "name": "Tasting Guide Band",
+        "props": { "as": "section" },
+        "style": {
+          "base": { "width": "fill", "align": "center", "padding": [56, 24, 64, 24] },
+          "phone": { "padding": [36, 16, 40, 16] }
+        },
+        "children": [
+          {
+            "id": "notesinner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 24 } },
+            "children": [
+              { "id": "noteseye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Flavor Architecture" }] } },
+              { "id": "notesh2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Three flavor pillars of coastal roasting" }] }, "style": { "base": { "balance": true } } },
+              {
+                "id": "notesgrid",
+                "kind": "grid",
+                "props": { "cols": 3, "tabletCols": 2, "phoneCols": 1 },
+                "style": { "base": { "gap": 20 } },
+                "children": [
+                  {
+                    "id": "ng1",
+                    "kind": "column",
+                    "style": { "base": { "padding": [24, 24, 24, 24], "radius": 12, "border": { "width": 1, "color": "line" }, "bg": { "style": "sagesoft" }, "gap": 8 } },
+                    "children": [
+                      { "id": "ng1k", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "01 · HIGH ELEVATION WASHED" }] }, "style": { "base": { "color": { "style": "sage" } } } },
+                      { "id": "ng1t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Floral & Stone Fruit" }] } },
+                      { "id": "ng1b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Washed Ethiopian and Kenyan harvests above 1,800m deliver crystalline bergamot, jasmine blossom, and juicy white peach acidity." }] } }
+                    ]
+                  },
+                  {
+                    "id": "ng2",
+                    "kind": "column",
+                    "style": { "base": { "padding": [24, 24, 24, 24], "radius": 12, "border": { "width": 1, "color": "line" }, "bg": { "style": "embersoft" }, "gap": 8 } },
+                    "children": [
+                      { "id": "ng2k", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "02 · HONEY & BOURBON LOTS" }] }, "style": { "base": { "color": "brand" } } },
+                      { "id": "ng2t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Caramel & Blood Orange" }] } },
+                      { "id": "ng2b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Andean Pink Bourbon and Costa Rican honey processes bring structured raw panela sweetness, toasted almond, and bright citrus zest." }] } }
+                    ]
+                  },
+                  {
+                    "id": "ng3",
+                    "kind": "column",
+                    "style": { "base": { "padding": [24, 24, 24, 24], "radius": 12, "border": { "width": 1, "color": "line" }, "bg": { "style": "paper" }, "gap": 8 } },
+                    "children": [
+                      { "id": "ng3k", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "03 · SLOW DRUM DEVELOPMENT" }] } },
+                      { "id": "ng3t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Dark Cocoa & Cedar" }] } },
+                      { "id": "ng3b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Extended Maillard roast curves bring syrupy dark-chocolate ganache, cedar spice, and thick crema built for morning espresso rituals." }] } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

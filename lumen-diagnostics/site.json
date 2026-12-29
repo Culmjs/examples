@@ -1,0 +1,584 @@
+// Lumen Health — Preventive Medicine & Diagnostics, Copenhagen
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "Lumen Health",
+  "centreMaxWidth": true,
+  "look": {
+    "id": "lumen-nordic",
+    "name": "Lumen Nordic Clinical",
+    "family": "Editorial",
+    "brand": "#1F6F5B",
+    "ink": "#102334",
+    "bg": "#FCFDFD",
+    "accent": "#1F6F5B",
+    "darkBg": "#0D1821",
+    "darkInk": "#EEF5F4",
+    "darkBrand": "#5EC4A8",
+    "headingFont": "up:newsreader",
+    "bodyFont": "up:plus-jakarta-sans",
+    "labelFont": "up:plus-jakarta-sans",
+    "corners": 10,
+    "dark": "auto"
+  },
+  "styles": {
+    "colors": [
+      { "id": "ink", "name": "Navy Ink", "value": "#102334", "darkValue": "#EEF5F4" },
+      { "id": "canvas", "name": "Porcelain", "value": "#FCFDFD", "darkValue": "#0D1821" },
+      { "id": "brand", "name": "Eucalyptus", "value": "#1F6F5B", "darkValue": "#5EC4A8" },
+      { "id": "on-brand", "name": "On Brand", "value": "#FCFDFD", "darkValue": "#0B1E1A" },
+      { "id": "mist", "name": "Nordic Mist", "value": "#EAF2F4", "darkValue": "#142430" },
+      { "id": "surface", "name": "Clinical Surface", "value": "#F4F8F9", "darkValue": "#12212D" },
+      { "id": "card", "name": "Card", "value": "#FFFFFF", "darkValue": "#11202B" },
+      { "id": "sage-tint", "name": "Sage Tint", "value": "#E5F2EE", "darkValue": "#132E29" },
+      { "id": "muted", "name": "Slate Muted", "value": "#435A6B", "darkValue": "#A3B8C6" },
+      { "id": "line", "name": "Hairline", "value": "#D4E2E6", "darkValue": "#243A4A" },
+      { "id": "danger", "name": "Clinical Alert", "value": "#B42318", "darkValue": "#F97066" },
+      { "id": "danger-tint", "name": "Alert Tint", "value": "#FEF3F2", "darkValue": "#2E1517" },
+      { "id": "deep-field", "name": "Deep Field Bg", "value": "#F6FAFB", "darkValue": "#162A38" },
+      { "id": "deep-border", "name": "Deep Field Border", "value": "#8FB1C4", "darkValue": "#4E728A" },
+      { "id": "deep-muted", "name": "On Deep Muted", "value": "#BDD2DD", "darkValue": "#A3B8C6" },
+      { "id": "deep-accent", "name": "On Deep Accent", "value": "#76DAC0", "darkValue": "#5EC4A8" }
+    ],
+    "text": [
+      {
+        "id": "eyebrow",
+        "name": "Eyebrow",
+        "decl": {
+          "font": "up:ibm-plex-mono",
+          "size": 12,
+          "color": "brand",
+          "weight": 500,
+          "upper": true,
+          "letterSpacing": 0.1
+        }
+      },
+      {
+        "id": "mono",
+        "name": "Clinical Mono",
+        "decl": {
+          "font": "up:ibm-plex-mono",
+          "size": 13,
+          "color": { "style": "muted" },
+          "weight": 400,
+          "lineHeight": 1.45
+        }
+      },
+      {
+        "id": "body",
+        "name": "Body",
+        "decl": {
+          "font": "up:plus-jakarta-sans",
+          "size": 16,
+          "color": "ink",
+          "weight": 400,
+          "lineHeight": 1.65
+        }
+      },
+      {
+        "id": "lead",
+        "name": "Lead",
+        "decl": {
+          "font": "up:plus-jakarta-sans",
+          "size": 19,
+          "color": { "style": "muted" },
+          "weight": 400,
+          "lineHeight": 1.55
+        }
+      },
+      {
+        "id": "h3",
+        "name": "H3",
+        "decl": {
+          "font": "up:newsreader",
+          "size": 24,
+          "color": "ink",
+          "weight": 500,
+          "lineHeight": 1.25
+        }
+      },
+      {
+        "id": "h2",
+        "name": "H2",
+        "decl": {
+          "font": "up:newsreader",
+          "size": 36,
+          "color": "ink",
+          "weight": 500,
+          "lineHeight": 1.16
+        }
+      },
+      {
+        "id": "h1",
+        "name": "H1",
+        "decl": {
+          "font": "up:newsreader",
+          "size": 52,
+          "color": "ink",
+          "weight": 500,
+          "lineHeight": 1.08
+        }
+      }
+    ],
+    "space": {
+      "xs": 4,
+      "s": 8,
+      "m": 16,
+      "l": 24,
+      "xl": 48,
+      "2xl": 80
+    },
+    "shadows": [
+      { "id": "card", "name": "Card", "value": "soft" }
+    ],
+    "textRange": {
+      "min": 11,
+      "max": 96,
+      "displayMax": 240
+    }
+  },
+  "fonts": [
+    "sys:sans",
+    "sys:serif",
+    "sys:mono",
+    "up:newsreader",
+    "up:plus-jakarta-sans",
+    "up:ibm-plex-mono"
+  ],
+  "languages": [
+    { "code": "en" }
+  ],
+  "backends": [
+    {
+      "name": "intakeApi",
+      "url": "https://intake.lumenhealth.example"
+    }
+  ],
+  "liveSources": [
+    {
+      "name": "submitIntake",
+      "backend": "intakeApi",
+      "path": "/v1/patient-intake",
+      "method": "POST"
+    }
+  ],
+  "pages": [
+    "home.json",
+    "panels.json",
+    "clinicians.json",
+    "book.json"
+  ],
+  "header": {
+    "id": "header",
+    "kind": "column",
+    "name": "Header",
+    "style": {
+      "base": {
+        "padding": [14, 24, 14, 24],
+        "align": "center",
+        "bg": "bg",
+        "border": {
+          "width": 1,
+          "color": { "style": "line" },
+          "sides": ["bottom"]
+        }
+      },
+      "phone": {
+        "padding": [12, 16, 12, 16]
+      }
+    },
+    "children": [
+      {
+        "id": "hrow",
+        "kind": "row",
+        "name": "Header bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "align": "center",
+            "justify": "between",
+            "gap": 16
+          },
+          "phone": {
+            "gap": 8
+          }
+        },
+        "children": [
+          {
+            "id": "brandwrap",
+            "kind": "row",
+            "name": "Brand lockup",
+            "style": {
+              "base": {
+                "align": "center",
+                "gap": 10
+              },
+              "phone": {
+                "gap": 6
+              }
+            },
+            "children": [
+              {
+                "id": "brandmark",
+                "kind": "shape",
+                "name": "Lumen emblem",
+                "props": {
+                  "geometry": { "type": "scene", "view": [32, 32] },
+                  "marks": [
+                    { "rect": [0, 0, 32, 32, 8], "fill": "brand" },
+                    { "circle": [16, 16, 9], "fill": "none", "stroke": { "color": { "style": "on-brand" }, "width": 1.6 }, "opacity": 0.45 },
+                    { "line": [16, 7, 16, 25], "stroke": { "color": { "style": "on-brand" }, "width": 1.8 } },
+                    { "line": [7, 16, 25, 16], "stroke": { "color": { "style": "on-brand" }, "width": 1.8 } },
+                    { "circle": [16, 16, 3], "fill": { "style": "on-brand" } }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "width": { "n": 30, "unit": "px" },
+                    "height": { "n": 30, "unit": "px" }
+                  },
+                  "phone": {
+                    "width": { "n": 24, "unit": "px" },
+                    "height": { "n": 24, "unit": "px" }
+                  }
+                }
+              },
+              {
+                "id": "brandname",
+                "kind": "text",
+                "name": "Clinic name",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    { "text": "Lumen Health", "link": { "page": "/" } }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:newsreader",
+                    "size": 21,
+                    "weight": 600,
+                    "color": "ink",
+                    "letterSpacing": -0.01
+                  },
+                  "phone": {
+                    "size": 17,
+                    "nowrap": true
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "hright",
+            "kind": "row",
+            "name": "Header navigation and theme",
+            "style": {
+              "base": {
+                "align": "center",
+                "gap": 20
+              },
+              "phone": {
+                "gap": 8
+              }
+            },
+            "children": [
+              {
+                "id": "hnav",
+                "kind": "menu",
+                "name": "Primary menu",
+                "props": {
+                  "which": "menu",
+                  "foldOn": "phone",
+                  "toggle": "outline",
+                  "currentMark": "dot"
+                },
+                "style": {
+                  "base": {
+                    "gap": 22,
+                    "size": 15,
+                    "weight": 500,
+                    "color": "ink",
+                    "linkHover": { "color": "brand", "ms": 140 }
+                  }
+                }
+              },
+              {
+                "id": "schemegrp",
+                "kind": "row",
+                "name": "Theme switcher",
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "gap": 4,
+                    "padding": [3, 3, 3, 3],
+                    "bg": { "style": "mist" },
+                    "radius": 999,
+                    "border": { "width": 1, "color": { "style": "line" } }
+                  },
+                  "phone": {
+                    "gap": 2,
+                    "padding": [2, 2, 2, 2]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "schlight",
+                    "kind": "button",
+                    "name": "Light theme",
+                    "props": {
+                      "label": "Light theme",
+                      "icon": "lucide:sun",
+                      "iconOnly": true
+                    },
+                    "on": [{ "on": "click", "do": { "scheme": "light" } }],
+                    "style": {
+                      "base": {
+                        "width": { "n": 36, "unit": "px" },
+                        "height": { "n": 36, "unit": "px" },
+                        "textAlign": "center",
+                        "radius": 999,
+                        "color": { "style": "muted" }
+                      },
+                      "phone": {
+                        "width": { "n": 44, "unit": "px" },
+                        "height": { "n": 44, "unit": "px" }
+                      },
+                      "hover": {
+                        "color": "ink"
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "schauto",
+                    "kind": "button",
+                    "name": "Auto theme",
+                    "props": {
+                      "label": "System theme",
+                      "icon": "lucide:monitor",
+                      "iconOnly": true
+                    },
+                    "on": [{ "on": "click", "do": { "scheme": "auto" } }],
+                    "style": {
+                      "base": {
+                        "width": { "n": 36, "unit": "px" },
+                        "height": { "n": 36, "unit": "px" },
+                        "textAlign": "center",
+                        "radius": 999,
+                        "color": { "style": "muted" }
+                      },
+                      "phone": {
+                        "width": { "n": 44, "unit": "px" },
+                        "height": { "n": 44, "unit": "px" }
+                      },
+                      "hover": {
+                        "color": "ink"
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "schdark",
+                    "kind": "button",
+                    "name": "Dark theme",
+                    "props": {
+                      "label": "Dark theme",
+                      "icon": "lucide:moon",
+                      "iconOnly": true
+                    },
+                    "on": [{ "on": "click", "do": { "scheme": "dark" } }],
+                    "style": {
+                      "base": {
+                        "width": { "n": 36, "unit": "px" },
+                        "height": { "n": 36, "unit": "px" },
+                        "textAlign": "center",
+                        "radius": 999,
+                        "color": { "style": "muted" }
+                      },
+                      "phone": {
+                        "width": { "n": 44, "unit": "px" },
+                        "height": { "n": 44, "unit": "px" }
+                      },
+                      "hover": {
+                        "color": "ink"
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer",
+    "kind": "column",
+    "name": "Footer",
+    "style": {
+      "base": {
+        "padding": [48, 24, 48, 24],
+        "align": "center",
+        "bg": { "style": "mist" },
+        "border": {
+          "width": 1,
+          "color": { "style": "line" },
+          "sides": ["top"]
+        }
+      },
+      "phone": {
+        "padding": [36, 16, 36, 16]
+      }
+    },
+    "children": [
+      {
+        "id": "finner",
+        "kind": "column",
+        "name": "Footer inner",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "gap": 24
+          }
+        },
+        "children": [
+          {
+            "id": "ftop",
+            "kind": "row",
+            "name": "Footer top row",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "start",
+                "wrap": true,
+                "gap": 24
+              },
+              "phone": {
+                "direction": "column"
+              }
+            },
+            "children": [
+              {
+                "id": "fbrandcol",
+                "kind": "column",
+                "name": "Clinic summary",
+                "style": {
+                  "base": {
+                    "gap": 8,
+                    "maxWidth": { "n": 420, "unit": "px" }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "fbrand",
+                    "kind": "text",
+                    "name": "Footer clinic title",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "Lumen Health — Copenhagen" }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:newsreader",
+                        "size": 20,
+                        "weight": 600,
+                        "color": "ink"
+                      }
+                    }
+                  },
+                  {
+                    "id": "fdesc",
+                    "kind": "text",
+                    "name": "Accreditation note",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Preventive medicine, physician-reviewed biomarker panels, and ISO 15189 accredited clinical laboratory diagnostics in Indre By and Hellerup."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 14,
+                        "lineHeight": 1.6,
+                        "color": { "style": "muted" }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "fnavcol",
+                "kind": "column",
+                "name": "Footer navigation",
+                "style": {
+                  "base": {
+                    "gap": 10,
+                    "align": "end"
+                  },
+                  "phone": {
+                    "align": "start"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "fnav",
+                    "kind": "menu",
+                    "name": "Footer menu",
+                    "props": {
+                      "which": "footer"
+                    },
+                    "style": {
+                      "base": {
+                        "gap": 20,
+                        "size": 15,
+                        "weight": 500,
+                        "color": "ink",
+                        "linkHover": { "color": "brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fmeta",
+                    "kind": "text",
+                    "name": "Clinic registration",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "mono",
+                      "runs": [
+                        {
+                          "text": "Bredgade 45, 1260 København K · +45 00 00 00 00 · Reg. DK-48219"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 12
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,680 @@
+// Reading Room page — keep: true #w-* + fetch: "self" Folio Viewer Island with acts, inert Vault demo, Modal <dialog>, Nested Modal & Side-by-Side Modal Security Lab
+{
+  "$schema": "../culm.schema.json",
+  "id": "manuscripts",
+  "title": "Rare Manuscript Reading Room — Athenaeum Public Library",
+  "navLabel": "Manuscripts",
+  "slug": "/manuscripts",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "msroot",
+    "kind": "column",
+    "name": "Reading Room Page",
+    "style": { "base": { "width": "fill", "align": "center", "gap": 0 } },
+    "children": [
+      {
+        "id": "mshero",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 24, 36, 24],
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+          },
+          "phone": { "padding": [28, 16, 24, 16] }
+        },
+        "children": [
+          {
+            "id": "mshead",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 10 } },
+            "children": [
+              { "id": "mseye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Rare Room IV · Archival Cradle & Security Desk" }] } },
+              { "id": "msh1", "kind": "text", "required": true, "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Manuscript Reading Room" }] }, "style": { "base": { "balance": true }, "phone": { "size": 36 } } },
+              { "id": "mslead", "kind": "text", "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Inspect illuminated folios under calibrated lamps, seal the vault with inert, and test modal isolation." }] } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cradleband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "state": [{ "name": "glovesissued", "values": "on-off", "initial": "off" }],
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [44, 24, 52, 24],
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+          },
+          "phone": { "padding": [28, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "cradleinner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 20 } },
+            "children": [
+              {
+                "id": "cradleintro",
+                "kind": "column",
+                "style": { "base": { "gap": 4 } },
+                "children": [
+                  { "id": "cradleeye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Interactive Island · keep: true #w-* · fetch: \"self\"" }] } },
+                  { "id": "cradleh2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Archival Folio Viewer & Sealed Vault" }] }, "style": { "base": { "balance": true }, "phone": { "size": 30 } } }
+                ]
+              },
+              {
+                "id": "folioviewer",
+                "kind": "island",
+                "name": "Interactive Folio Viewer",
+                "props": {
+                  "island": "folio-viewer",
+                  "settings": {
+                    "defaultCodex": "horae-1472",
+                    "defaultLighting": "daylight"
+                  }
+                },
+                "acts": [
+                  "select_folio",
+                  "set_lighting_mode",
+                  "inspect_watermark",
+                  "set_vault_seal"
+                ],
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "padding": [24, 24, 24, 24],
+                    "radius": 10,
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } }
+                  },
+                  "phone": { "padding": [16, 16, 16, 16] }
+                },
+                "children": [
+                  {
+                    "id": "fvwrap",
+                    "kind": "column",
+                    "style": { "base": { "width": "fill", "gap": 18 } },
+                    "children": [
+                  {
+                    "id": "fvstatus",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "CRADLE FALLBACK · LOADING /assets/manuscripts.json..." }] },
+                    "style": { "base": { "color": { "style": "brasstext" }, "weight": 600 } }
+                  },
+                  {
+                    "id": "fvcontrols",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": [14, 14, 14, 14],
+                        "radius": 8,
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": { "style": "line" } }
+                      }
+                    },
+                    "children": [
+                      { "id": "fvctrlhint", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Folio cradle controls hydrate automatically with codex selector, foliation counter, and conservation lamp switcher." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } }
+                    ]
+                  },
+                  {
+                    "id": "fvstage",
+                    "kind": "column",
+                    "style": { "base": { "width": "fill", "gap": 10 } },
+                    "children": [
+                      {
+                        "id": "fvfallbackimg",
+                        "kind": "image",
+                        "props": {
+                          "assetId": "folio-preview.svg",
+                          "alt": "Illuminated manuscript bifolium resting on a green-baize archival cradle with brass weights",
+                          "width": 560,
+                          "height": 320
+                        },
+                        "style": { "base": { "width": "fill", "maxWidth": { "n": 560, "unit": "px" }, "radius": 8 } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "fvnotes",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "MS. ATH. 1472.IV · Folio 14 of 120 · 5000K Museum Daylight (45 lux UV-filtered)" }] }
+                  },
+                  {
+                    "id": "fvvaultstatus",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "VAULT UNSEALED (active) — Request White Gloves tool is available" }] },
+                    "style": { "base": { "color": { "style": "forest" }, "weight": 600 } }
+                  },
+                  {
+                    "id": "fvvault",
+                    "kind": "column",
+                    "name": "Restricted Incunabula Vault Subtree",
+                    "style": {
+                      "base": {
+                        "padding": [18, 18, 18, 18],
+                        "radius": 8,
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": { "style": "brass" } },
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      { "id": "vaulthead", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Restricted Incunabula Vault Drawer" }] } },
+                      { "id": "vaultcopy", "kind": "text", "props": { "level": "p", "runs": [{ "text": "When sealed via the Seal Vault toggle or set_vault_seal act, this container receives HTML inert and its WebMCP tool immediately unregisters." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } },
+                      {
+                        "id": "glovesbadge",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "COTTON HANDLING GLOVES ISSUED AT VAULT DESK" }] },
+                        "style": {
+                          "base": {
+                            "hidden": true,
+                            "padding": [8, 12, 8, 12],
+                            "radius": 6,
+                            "bg": { "style": "greensoft" },
+                            "color": { "style": "forest" },
+                            "weight": 600
+                          },
+                          "when": [{ "state": "glovesissued", "is": "on", "decl": { "hidden": false } }]
+                        }
+                      },
+                      {
+                        "id": "vaultrow",
+                        "kind": "row",
+                        "children": [
+                          {
+                            "id": "glovesbtn",
+                            "kind": "button",
+                            "props": { "label": "Request Vault White Gloves" },
+                            "tool": {
+                              "name": "request_vault_white_gloves",
+                              "description": "Toggle cotton handling gloves issuance inside the Restricted Incunabula Vault subtree (excluded when vault is inert)."
+                            },
+                            "on": [{ "on": "click", "do": { "toggle": "glovesissued" } }],
+                            "style": {
+                              "base": {
+                                "padding": [10, 16, 10, 16],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "bg": "brand",
+                                "color": { "style": "onbrand" },
+                                "font": "up:source-sans-3",
+                                "size": 14,
+                                "weight": 600
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "modalband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "state": [
+          { "name": "handlingack", "values": "on-off", "initial": "off" },
+          { "name": "curatorescort", "values": "on-off", "initial": "off" },
+          { "name": "humidityalert", "values": "on-off", "initial": "off" }
+        ],
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 24, 68, 24],
+            "bg": { "style": "surface" }
+          },
+          "phone": { "padding": [32, 16, 48, 16] }
+        },
+        "children": [
+          {
+            "id": "modalinner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 24 } },
+            "children": [
+              {
+                "id": "modalhead",
+                "kind": "column",
+                "style": { "base": { "width": "fill", "gap": 6 } },
+                "children": [
+                  { "id": "modaleye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Conservation Protocols · Modal <dialog> Isolation" }] } },
+                  { "id": "modalh2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Handling Desk, Nested & Sibling Modals" }] }, "style": { "base": { "balance": true }, "phone": { "size": 30 } } },
+                  { "id": "modallead", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Opening a modal via showModal() hides background tools; nested dialogs narrow scope and sibling modals suppress all tools." }] }, "style": { "base": { "color": { "style": "muted" } } } }
+                ]
+              },
+              {
+                "id": "modalgrid",
+                "kind": "grid",
+                "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 24 } },
+                "children": [
+                  {
+                    "id": "handlingcard",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": [24, 24, 24, 24],
+                        "radius": 10,
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "gap": 14
+                      }
+                    },
+                    "children": [
+                      { "id": "hcardtag", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "MODAL 01 · OUTER + NESTED CHILD MODAL" }] }, "style": { "base": { "color": { "style": "brasstext" }, "weight": 600 } } },
+                      { "id": "hcardh3", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Archival Handling Protocol" }] } },
+                      { "id": "hcardp", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Launch the primary handling consent modal. From inside it you can open a nested Curator Escort modal OR a side-by-side Emergency Humidity modal." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } },
+                      {
+                        "id": "hcardbtnrow",
+                        "kind": "row",
+                        "children": [
+                          {
+                            "id": "openhandlingbtn",
+                            "kind": "button",
+                            "props": { "label": "Open Handling Protocol Modal" },
+                            "tool": {
+                              "name": "open_handling_modal",
+                              "description": "Open the outer Archival Handling Protocol modal dialog on the Reading Room page."
+                            },
+                            "on": [{ "on": "click", "do": { "open": "handlingdialog" } }],
+                            "style": {
+                              "base": {
+                                "padding": [10, 18, 10, 18],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "bg": "brand",
+                                "color": { "style": "onbrand" },
+                                "font": "up:source-sans-3",
+                                "size": 14,
+                                "weight": 600
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "siblingcard",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": [24, 24, 24, 24],
+                        "radius": 10,
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "gap": 14
+                      }
+                    },
+                    "children": [
+                      { "id": "scardtag", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "MODAL 02 · SIBLING CONSERVATION ALERT" }] }, "style": { "base": { "color": { "style": "brasstext" }, "weight": 600 } } },
+                      { "id": "scardh3", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Emergency Humidity Desk" }] } },
+                      { "id": "scardp", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Standalone sibling dialog for vault hygrometer alerts. When opened alongside the Handling modal, neither dialog contains the other." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } },
+                      {
+                        "id": "scardbtnrow",
+                        "kind": "row",
+                        "children": [
+                          {
+                            "id": "openemergbtn",
+                            "kind": "button",
+                            "props": { "label": "Open Humidity Alert Modal" },
+                            "tool": {
+                              "name": "open_emergency_modal",
+                              "description": "Open the standalone sibling Emergency Humidity Alert modal dialog."
+                            },
+                            "on": [{ "on": "click", "do": { "open": "emergencydialog" } }],
+                            "style": {
+                              "base": {
+                                "padding": [10, 18, 10, 18],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "bg": { "style": "surface" },
+                                "border": { "width": 1, "color": { "style": "brass" } },
+                                "color": { "style": "ink" },
+                                "font": "up:source-sans-3",
+                                "size": 14,
+                                "weight": 600
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "handlingdialog",
+                "kind": "column",
+                "name": "Archival Handling Protocol Modal",
+                "props": { "layer": "dialog" },
+                "style": {
+                  "base": {
+                    "maxWidth": { "n": 540, "unit": "px" },
+                    "padding": [28, 28, 28, 28],
+                    "radius": 10,
+                    "bg": { "style": "paper" },
+                    "border": { "width": 1, "color": { "style": "brass" } },
+                    "gap": 14
+                  }
+                },
+                "children": [
+                  { "id": "hdtag", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Outer Modal Dialog · Rare Room IV" }] } },
+                  { "id": "hdhead", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Archival Handling Protocol" }] } },
+                  { "id": "hdbody", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Support bound codices at 110 degrees on foam cradles. Use only brass page snakes and graphite pencils. While open, only tools inside this dialog are exposed." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } },
+                  {
+                    "id": "hdackbadge",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "HANDLING PROTOCOL SIGNED FOR READING ROOM IV" }] },
+                    "style": {
+                      "base": {
+                        "hidden": true,
+                        "padding": [8, 12, 8, 12],
+                        "radius": 6,
+                        "bg": { "style": "greensoft" },
+                        "color": { "style": "forest" },
+                        "weight": 600
+                      },
+                      "when": [{ "state": "handlingack", "is": "on", "decl": { "hidden": false } }]
+                    }
+                  },
+                  {
+                    "id": "hdactions",
+                    "kind": "row",
+                    "style": { "base": { "gap": 10, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "ackhandlingbtn",
+                        "kind": "button",
+                        "props": { "label": "Acknowledge Handling Rules" },
+                        "tool": {
+                          "name": "acknowledge_handling_rules",
+                          "description": "Acknowledge the Reading Room IV archival handling rules inside the outer modal dialog."
+                        },
+                        "on": [{ "on": "click", "do": { "toggle": "handlingack" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "bg": "brand",
+                            "color": { "style": "onbrand" },
+                            "font": "up:source-sans-3",
+                            "size": 14,
+                            "weight": 600
+                          }
+                        }
+                      },
+                      {
+                        "id": "opennestedbtn",
+                        "kind": "button",
+                        "props": { "label": "Open Nested Curator Modal" },
+                        "tool": {
+                          "name": "open_nested_curator_modal",
+                          "description": "Open the nested Curator Escort modal dialog housed inside the outer handling modal."
+                        },
+                        "on": [{ "on": "click", "do": { "open": "curatordialog" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "brass" } },
+                            "color": { "style": "ink" },
+                            "font": "up:source-sans-3",
+                            "size": 14,
+                            "weight": 600
+                          }
+                        }
+                      },
+                      {
+                        "id": "opensiblingbtn",
+                        "kind": "button",
+                        "props": { "label": "Open Sibling Humidity Modal" },
+                        "tool": {
+                          "name": "open_side_by_side_modal",
+                          "description": "Open the sibling Emergency Humidity modal dialog side-by-side while the outer handling modal stays open."
+                        },
+                        "on": [{ "on": "click", "do": { "open": "emergencydialog" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "color": { "style": "ink" },
+                            "font": "up:source-sans-3",
+                            "size": 14,
+                            "weight": 500
+                          }
+                        }
+                      },
+                      {
+                        "id": "closehandlingbtn",
+                        "kind": "button",
+                        "props": { "label": "Close Handling Modal" },
+                        "tool": {
+                          "name": "close_handling_modal",
+                          "description": "Close the outer Archival Handling Protocol modal dialog."
+                        },
+                        "on": [{ "on": "click", "do": { "close": "handlingdialog" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "bg": { "style": "paper" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "color": { "style": "ink" },
+                            "font": "up:source-sans-3",
+                            "size": 14,
+                            "weight": 500
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "curatordialog",
+                    "kind": "column",
+                    "name": "Nested Curator Escort Modal",
+                    "props": { "layer": "dialog" },
+                    "style": {
+                      "base": {
+                        "maxWidth": { "n": 440, "unit": "px" },
+                        "padding": [24, 24, 24, 24],
+                        "radius": 10,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 2, "color": "brand" },
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      { "id": "cdtag", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Nested Inner Modal · Escort Verification" }] } },
+                      { "id": "cdhead", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Curator Vault Escort" }] } },
+                      { "id": "cdbody", "kind": "text", "props": { "level": "p", "runs": [{ "text": "This modal is nested inside the Handling dialog. Only tools inside this innermost dialog remain active while it is open." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } },
+                      {
+                        "id": "cdbadge",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "CURATOR ESCORT CONFIRMED · VAULT KEY READY" }] },
+                        "style": {
+                          "base": {
+                            "hidden": true,
+                            "padding": [8, 12, 8, 12],
+                            "radius": 6,
+                            "bg": { "style": "greensoft" },
+                            "color": { "style": "forest" },
+                            "weight": 600
+                          },
+                          "when": [{ "state": "curatorescort", "is": "on", "decl": { "hidden": false } }]
+                        }
+                      },
+                      {
+                        "id": "cdactions",
+                        "kind": "row",
+                        "style": { "base": { "gap": 10, "wrap": true } },
+                        "children": [
+                          {
+                            "id": "escortbtn",
+                            "kind": "button",
+                            "props": { "label": "Confirm Curator Escort" },
+                            "tool": {
+                              "name": "confirm_curator_escort",
+                              "description": "Confirm curator vault escort inside the nested inner modal dialog."
+                            },
+                            "on": [{ "on": "click", "do": { "toggle": "curatorescort" } }],
+                            "style": {
+                              "base": {
+                                "padding": [10, 14, 10, 14],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "bg": "brand",
+                                "color": { "style": "onbrand" },
+                                "font": "up:source-sans-3",
+                                "size": 14,
+                                "weight": 600
+                              }
+                            }
+                          },
+                          {
+                            "id": "closecuratorbtn",
+                            "kind": "button",
+                            "props": { "label": "Return to Handling Modal" },
+                            "tool": {
+                              "name": "close_curator_modal",
+                              "description": "Close the nested Curator Escort modal dialog and restore outer modal tools."
+                            },
+                            "on": [{ "on": "click", "do": { "close": "curatordialog" } }],
+                            "style": {
+                              "base": {
+                                "padding": [10, 14, 10, 14],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "bg": { "style": "paper" },
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "color": { "style": "ink" },
+                                "font": "up:source-sans-3",
+                                "size": 14,
+                                "weight": 500
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "emergencydialog",
+                "kind": "column",
+                "name": "Sibling Emergency Humidity Modal",
+                "props": { "layer": "dialog" },
+                "style": {
+                  "base": {
+                    "maxWidth": { "n": 440, "unit": "px" },
+                    "padding": [24, 24, 24, 24],
+                    "radius": 10,
+                    "bg": { "style": "paper" },
+                    "border": { "width": 2, "color": { "style": "brass" } },
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  { "id": "edtag", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Sibling Modal Dialog · Vault Climate" }] } },
+                  { "id": "edhead", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Emergency Humidity Alert" }] } },
+                  { "id": "edbody", "kind": "text", "props": { "level": "p", "runs": [{ "text": "This dialog is a sibling of the Handling modal. When both open simultaneously, neither contains the other, so WebMCP offers zero tools until one closes." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } },
+                  {
+                    "id": "edbadge",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "HUMIDITY ALERT LOGGED · CONSERVATOR NOTIFIED" }] },
+                    "style": {
+                      "base": {
+                        "hidden": true,
+                        "padding": [8, 12, 8, 12],
+                        "radius": 6,
+                        "bg": { "style": "brasssoft" },
+                        "color": { "style": "brasstext" },
+                        "weight": 600
+                      },
+                      "when": [{ "state": "humidityalert", "is": "on", "decl": { "hidden": false } }]
+                    }
+                  },
+                  {
+                    "id": "edactions",
+                    "kind": "row",
+                    "style": { "base": { "gap": 10, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "logalertbtn",
+                        "kind": "button",
+                        "props": { "label": "Log Humidity Alert" },
+                        "tool": {
+                          "name": "log_humidity_alert",
+                          "description": "Log a vault hygrometer excursion alert inside the Emergency Humidity sibling modal."
+                        },
+                        "on": [{ "on": "click", "do": { "toggle": "humidityalert" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "bg": "brand",
+                            "color": { "style": "onbrand" },
+                            "font": "up:source-sans-3",
+                            "size": 14,
+                            "weight": 600
+                          }
+                        }
+                      },
+                      {
+                        "id": "closeemergbtn",
+                        "kind": "button",
+                        "props": { "label": "Close Humidity Modal" },
+                        "tool": {
+                          "name": "close_emergency_modal",
+                          "description": "Close the sibling Emergency Humidity Alert modal dialog."
+                        },
+                        "on": [{ "on": "click", "do": { "close": "emergencydialog" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "color": { "style": "ink" },
+                            "font": "up:source-sans-3",
+                            "size": 14,
+                            "weight": 500
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

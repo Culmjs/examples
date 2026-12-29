@@ -1,0 +1,23 @@
+// One line of the contents: page number, title, author, a two-line abstract.
+{
+  "$schema": "../culm.schema.json",
+  "id": "entry", "name": "Contents entry",
+  "settings": [
+    { "key": "page", "label": "Page", "type": "text", "part": "folio", "field": "text", "default": "4" },
+    { "key": "title", "label": "Title", "type": "text", "part": "title", "field": "text", "default": "Title" },
+    { "key": "by", "label": "Author", "type": "text", "part": "by", "field": "text", "default": "Author" },
+    { "key": "about", "label": "Abstract", "type": "text", "part": "about", "field": "text", "default": "Abstract" }
+  ],
+  "root": {
+    "id": "entry", "kind": "row",
+    "style": { "base": { "gap": 20, "padding": [22, 0, 24, 0], "borderTop": { "width": 1, "color": { "style": "rule" } } }, "phone": { "direction": "row", "gap": 14 } },
+    "children": [
+      { "id": "folio", "kind": "text", "props": { "level": "p", "runs": [{ "text": "4" }] }, "style": { "base": { "font": "up:libre-caslon-display", "size": 27, "lineHeight": 1.2, "color": "brand", "width": { "n": 44, "unit": "px" } } } },
+      { "id": "words", "kind": "column", "slot": { "grow": 1, "basis": { "n": 0, "unit": "px" } }, "style": { "base": { "gap": 6 } }, "children": [
+        { "id": "title", "kind": "text", "slot": { "align": "start" }, "props": { "level": "h3", "textStyle": "h3", "dir": "auto", "runs": [{ "text": "Title" }] } },
+        { "id": "by", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Author" }] }, "style": { "base": { "italic": true, "size": 16 } } },
+        { "id": "about", "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "Abstract" }] }, "style": { "base": { "clampLines": 3 } } }
+      ] }
+    ]
+  }
+}

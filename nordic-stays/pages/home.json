@@ -1,0 +1,631 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "Off-Grid Retreats & Live Availability",
+  "navLabel": "Home",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "home",
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "name": "Home Page",
+    "style": { "base": { "width": "fill", "align": "center" } },
+    "children": [
+      {
+        "id": "heroband",
+        "kind": "column",
+        "name": "Hero Band",
+        "props": {
+          "as": "section",
+          "pattern": { "tile": "topography", "color": "brand", "strength": 10, "size": 76, "fade": "bottom", "drift": "x", "driftMs": 48000 }
+        },
+        "style": {
+          "base": { "width": "fill", "align": "center", "padding": [56, 24, 52, 24], "bg": { "style": "mist" }, "border": { "width": 1, "color": "line", "sides": ["bottom"] } },
+          "phone": { "padding": [36, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "heroinner",
+            "kind": "column",
+            "name": "Hero Inner",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 22 } },
+            "children": [
+              { "id": "heroeye", "kind": "text", "name": "Hero Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "61.0742° N · 6.5844° E · SOGNEFJORD & WESTERN NORWAY" }] } },
+              {
+                "id": "herotitle",
+                "kind": "text",
+                "name": "Hero Heading",
+                "required": true,
+                "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Quiet architecture on the edge of the fjord." }] },
+                "style": { "base": { "maxWidth": { "n": 760, "unit": "px" }, "balance": true }, "phone": { "size": 36 } }
+              },
+              {
+                "id": "herolead",
+                "kind": "text",
+                "name": "Hero Lead",
+                "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Six off-grid timber and stone retreats cantilevered above glacial water, warmed by cast-iron stoves and cedar wood-fired saunas." }] },
+                "style": { "base": { "maxWidth": { "n": 640, "unit": "px" } } }
+              },
+              {
+                "id": "heroctas",
+                "kind": "row",
+                "name": "Hero Actions",
+                "style": { "base": { "gap": 14, "wrap": true, "align": "center" } },
+                "children": [
+                  {
+                    "id": "herobtn1",
+                    "kind": "button",
+                    "name": "Reserve Stay",
+                    "props": { "label": "Reserve a cabin", "link": { "page": "/reserve" }, "icon": "arrow-right", "iconAfter": true },
+                    "style": { "base": { "padding": [12, 22, 12, 22], "radius": 6, "bg": "brand", "color": "bg", "size": 15, "weight": 500 } }
+                  },
+                  {
+                    "id": "herobtn2",
+                    "kind": "button",
+                    "name": "Explore Cabins",
+                    "props": { "label": "Explore six cabins", "link": { "page": "/cabins" } },
+                    "style": { "base": { "surface": "button", "padding": [12, 22, 12, 22], "bg": "bg", "color": "ink", "size": 15, "weight": 500 } }
+                  },
+                  {
+                    "id": "herobtn3",
+                    "kind": "button",
+                    "name": "Jump to Calculator",
+                    "props": { "label": "Estimate stay quote" },
+                    "on": [{ "on": "click", "do": { "scrollTo": "calcsec" } }],
+                    "style": { "base": { "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 14, 10, 14], "color": "brand", "size": 14, "font": "sys:mono", "cursor": "pointer" } }
+                  }
+                ]
+              },
+              {
+                "id": "heroframe",
+                "kind": "box",
+                "name": "Hero Elevation Frame",
+                "style": { "base": { "surface": "card", "width": "fill", "padding": [12, 12, 12, 12], "bg": "bg", "shadow": { "style": "card" } } },
+                "children": [
+                  {
+                    "id": "heroimg",
+                    "kind": "image",
+                    "name": "Fjord Elevation Drawing",
+                    "props": { "assetId": "hero-fjord-elevation.svg", "alt": "Architectural south elevation drawing of Skygge Pavilion cantilevered forty-two metres above Sognefjord", "width": 960, "height": 440, "fit": "cover" },
+                    "style": { "base": { "width": "fill", "radius": 4 } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "weathersec",
+        "kind": "column",
+        "name": "Live Fjord Telemetry",
+        "props": { "as": "section" },
+        "style": { "base": { "width": "fill", "align": "center", "padding": [32, 24, 32, 24], "border": { "width": 1, "color": "line", "sides": ["bottom"] } } },
+        "children": [
+          {
+            "id": "weatherwrap",
+            "kind": "column",
+            "name": "Telemetry Container",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 14 } },
+            "children": [
+              {
+                "id": "weathertop",
+                "kind": "row",
+                "name": "Telemetry Header",
+                "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 8 } },
+                "children": [
+                  { "id": "weathereye", "kind": "text", "name": "Telemetry Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "LIVE FJORD CONDITIONS · FLÅM PIER STATION" }] } },
+                  { "id": "weathernote", "kind": "text", "name": "Telemetry Source", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Flåm fjord station · live telemetry" }] } }
+                ]
+              },
+              {
+                "id": "weatherlist",
+                "kind": "list",
+                "name": "Live Weather Readings",
+                "repeat": { "source": "weather", "max": 4 },
+                "live": { "source": "weather", "load": "view", "rows": "readings" },
+                "props": { "marker": "none" },
+                "style": { "base": { "direction": "row", "wrap": true, "gap": 16, "width": "fill" } },
+                "children": [
+                  {
+                    "id": "weathercard",
+                    "kind": "column",
+                    "name": "Telemetry Card",
+                    "slot": { "grow": 1, "basis": { "n": 240, "unit": "px" } },
+                    "style": {
+                      "base": { "surface": "card", "padding": [16, 18, 16, 18], "bg": "accentSoft", "gap": 4 },
+                      "phone": { "width": "fill" }
+                    },
+                    "children": [
+                      { "id": "wmetric", "kind": "text", "name": "Metric Label", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "", "bind": { "from": "item", "field": "metric" } }] } },
+                      { "id": "wreading", "kind": "text", "name": "Metric Value", "props": { "level": "p", "textStyle": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "reading" } }] } },
+                      { "id": "wdetail", "kind": "text", "name": "Metric Detail", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "detail" } }] } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "showcase",
+        "kind": "column",
+        "name": "Cabin Showcase",
+        "props": { "as": "section" },
+        "style": { "base": { "width": "fill", "align": "center", "padding": [60, 24, 60, 24] }, "phone": { "padding": [36, 16, 36, 16] } },
+        "children": [
+          {
+            "id": "showwrap",
+            "kind": "column",
+            "name": "Showcase Wrapper",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 28 } },
+            "children": [
+              {
+                "id": "showhead",
+                "kind": "row",
+                "name": "Showcase Header",
+                "style": { "base": { "justify": "between", "align": "end", "wrap": true, "gap": 16 } },
+                "children": [
+                  {
+                    "id": "showtitles",
+                    "kind": "column",
+                    "name": "Showcase Titles",
+                    "style": { "base": { "gap": 6, "maxWidth": { "n": 620, "unit": "px" } } },
+                    "children": [
+                      { "id": "showeye", "kind": "text", "name": "Showcase Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "ARCHITECTURAL COLLECTION" }] } },
+                      { "id": "showh2", "kind": "text", "name": "Showcase Heading", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Coastal studies in timber and glass." }] }, "style": { "base": { "balance": true } } }
+                    ]
+                  },
+                  {
+                    "id": "showallbtn",
+                    "kind": "button",
+                    "name": "View All Cabins",
+                    "props": { "label": "All six cabins", "link": { "page": "/cabins" }, "icon": "arrow-right", "iconAfter": true },
+                    "style": { "base": { "surface": "button", "padding": [10, 16, 10, 16], "color": "ink", "size": 14 } }
+                  }
+                ]
+              },
+              {
+                "id": "showgrid",
+                "kind": "grid",
+                "name": "Featured Cabins Grid",
+                "props": { "cols": 3, "tabletCols": 2, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 24 } },
+                "children": [
+                  {
+                    "id": "card1",
+                    "kind": "column",
+                    "name": "Skygge Card",
+                    "style": { "base": { "surface": "card", "bg": "bg", "padding": [16, 16, 20, 16], "gap": 12, "shadow": { "style": "card" } } },
+                    "children": [
+                      { "id": "c1img", "kind": "image", "name": "Skygge Drawing", "props": { "assetId": "cabin-skygge.svg", "alt": "Elevation and floorplan of Skygge Pavilion", "width": 640, "height": 360, "fit": "cover" }, "style": { "base": { "width": "fill", "radius": 4 } } },
+                      { "id": "c1eye", "kind": "text", "name": "Skygge Region", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SOGNEFJORD · 54 M²" }] } },
+                      { "id": "c1h", "kind": "text", "name": "Skygge Name", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Skygge Pavilion" }] } },
+                      { "id": "c1p", "kind": "text", "name": "Skygge Summary", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Cantilevered spruce shelter with suspended cedar sauna overlooking dark fjord water." }] } },
+                      { "id": "c1rate", "kind": "text", "name": "Skygge Rate", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "From NOK 4,200 / night · 2–4 guests" }] } }
+                    ]
+                  },
+                  {
+                    "id": "card2",
+                    "kind": "column",
+                    "name": "Varde Card",
+                    "style": { "base": { "surface": "card", "bg": "bg", "padding": [16, 16, 20, 16], "gap": 12, "shadow": { "style": "card" } } },
+                    "children": [
+                      { "id": "c2img", "kind": "image", "name": "Varde Drawing", "props": { "assetId": "cabin-varde.svg", "alt": "Elevation and floorplan of Varde Lookout", "width": 640, "height": 360, "fit": "cover" }, "style": { "base": { "width": "fill", "radius": 4 } } },
+                      { "id": "c2eye", "kind": "text", "name": "Varde Region", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "AURLAND HIGHLAND · 42 M²" }] } },
+                      { "id": "c2h", "kind": "text", "name": "Varde Name", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Varde Lookout" }] } },
+                      { "id": "c2p", "kind": "text", "name": "Varde Summary", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Steep charred-larch observatory on the snow ridge with overhead stargazing loft." }] } },
+                      { "id": "c2rate", "kind": "text", "name": "Varde Rate", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "From NOK 3,600 / night · 2–3 guests" }] } }
+                    ]
+                  },
+                  {
+                    "id": "card3",
+                    "kind": "column",
+                    "name": "Lyng Card",
+                    "style": { "base": { "surface": "card", "bg": "bg", "padding": [16, 16, 20, 16], "gap": 12, "shadow": { "style": "card" } } },
+                    "children": [
+                      { "id": "c3img", "kind": "image", "name": "Lyng Drawing", "props": { "assetId": "cabin-lyng.svg", "alt": "Elevation and floorplan of Lyng Boathouse", "width": 640, "height": 360, "fit": "cover" }, "style": { "base": { "width": "fill", "radius": 4 } } },
+                      { "id": "c3eye", "kind": "text", "name": "Lyng Region", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "HARDANGERFJORD · 62 M²" }] } },
+                      { "id": "c3h", "kind": "text", "name": "Lyng Name", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Lyng Boathouse" }] } },
+                      { "id": "c3p", "kind": "text", "name": "Lyng Summary", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Waterside timber studio with floating cedar pier, cold-plunge ladder, and bathhouse." }] } },
+                      { "id": "c3rate", "kind": "text", "name": "Lyng Rate", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "From NOK 4,800 / night · 2–4 guests" }] } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "availsec",
+        "kind": "column",
+        "name": "Live Seasonal Availability",
+        "props": { "as": "section" },
+        "state": [
+          { "name": "seasonview", "values": ["summer", "autumn", "winter", "spring"], "initial": "summer" },
+          { "name": "currency", "values": ["nok", "eur"], "initial": "nok" },
+          { "name": "availstate", "values": ["idle", "checked", "offline"], "initial": "idle" }
+        ],
+        "style": {
+          "base": { "width": "fill", "align": "center", "padding": [60, 24, 60, 24], "bg": { "style": "mist" }, "border": { "width": 1, "color": "line", "sides": ["top", "bottom"] } },
+          "phone": { "padding": [36, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "availwrap",
+            "kind": "column",
+            "name": "Availability Container",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 24 } },
+            "children": [
+              {
+                "id": "availhead",
+                "kind": "row",
+                "name": "Availability Header",
+                "style": { "base": { "justify": "between", "align": "end", "wrap": true, "gap": 16 } },
+                "children": [
+                  {
+                    "id": "availtitles",
+                    "kind": "column",
+                    "name": "Availability Titles",
+                    "style": { "base": { "gap": 6, "maxWidth": { "n": 600, "unit": "px" } } },
+                    "children": [
+                      { "id": "availeye", "kind": "text", "name": "Availability Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "LIVE SEASONAL AVAILABILITY" }] } },
+                      { "id": "availh2", "kind": "text", "name": "Availability Heading", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Open windows across four Nordic seasons." }] }, "style": { "base": { "balance": true } } }
+                    ]
+                  },
+                  {
+                    "id": "toolctrlrow",
+                    "kind": "row",
+                    "name": "WebMCP State Controls",
+                    "style": { "base": { "gap": 10, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "seasonstepbtn",
+                        "kind": "button",
+                        "name": "Cycle Season Guide",
+                        "props": { "label": "Cycle season note", "icon": "sun" },
+                        "tool": { "name": "switch_season_view", "description": "Cycle the seasonal field note between summer, autumn, winter, and spring." },
+                        "on": [{ "on": "click", "do": { "step": "seasonview", "by": 1, "over": ["summer", "autumn", "winter", "spring"] } }],
+                        "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 14, 10, 14], "bg": "bg", "color": "ink", "font": "sys:mono", "size": 12, "cursor": "pointer" } }
+                      },
+                      {
+                        "id": "currstepbtn",
+                        "kind": "button",
+                        "name": "Switch Currency Display",
+                        "props": { "label": "NOK / EUR guide" },
+                        "tool": { "name": "switch_currency", "description": "Toggle the currency reference banner between NOK and EUR." },
+                        "on": [{ "on": "click", "do": { "step": "currency", "by": 1, "over": ["nok", "eur"] } }],
+                        "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 14, 10, 14], "bg": "bg", "color": "ink", "font": "sys:mono", "size": 12, "cursor": "pointer" } }
+                      },
+                      {
+                        "id": "policybtn",
+                        "kind": "button",
+                        "name": "Open Retreat Policy",
+                        "props": { "label": "Ferry & cancellation", "icon": "info" },
+                        "tool": { "name": "open_retreat_policy", "description": "Open the Fjordline electric ferry arrival and cancellation policy popover." },
+                        "on": [{ "on": "click", "do": { "open": "retreatpol" } }],
+                        "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 14, 10, 14], "bg": "bg", "color": "brand", "font": "sys:mono", "size": 12, "cursor": "pointer" } }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "retreatpol",
+                "kind": "column",
+                "name": "Retreat Policy Popover",
+                "props": { "layer": "popover-auto" },
+                "style": { "base": { "surface": "card", "maxWidth": { "n": 440, "unit": "px" }, "padding": [24, 24, 24, 24], "bg": "bg", "shadow": "strong", "gap": 12 } },
+                "children": [
+                  { "id": "polh", "kind": "text", "name": "Policy Heading", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Arrival & Cancellation Policy" }] } },
+                  { "id": "polp1", "kind": "text", "name": "Policy Body", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Flexible cancellation up to 14 days before check-in. Electric fjord ferry departs Flåm Private Pier daily at 14:30 and 18:00; birch firewood and sauna kindling are stocked prior to arrival." }] } },
+                  {
+                    "id": "polclose",
+                    "kind": "button",
+                    "name": "Close Policy",
+                    "props": { "label": "Close" },
+                    "on": [{ "on": "click", "do": { "close": "retreatpol" } }],
+                    "style": { "base": { "padding": [8, 14, 8, 14], "radius": 6, "bg": "brand", "color": "bg", "size": 13, "cursor": "pointer" } }
+                  }
+                ]
+              },
+              {
+                "id": "notebar",
+                "kind": "row",
+                "name": "Seasonal Note Strip",
+                "style": { "base": { "surface": "card", "width": "fill", "padding": [14, 18, 14, 18], "bg": "bg", "justify": "between", "align": "center", "wrap": true, "gap": 12 } },
+                "children": [
+                  { "id": "notesum", "kind": "text", "name": "Summer Note", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SUMMER · 19h daylight · Midnight fjord swims · High-ridge trails open" }] }, "style": { "base": { "hidden": true }, "when": [{ "state": "seasonview", "is": "summer", "decl": { "hidden": false } }] } },
+                  { "id": "noteaut", "kind": "text", "name": "Autumn Note", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "AUTUMN · Amber heather · Misty mornings · Prime wood-fired sauna season" }] }, "style": { "base": { "hidden": true }, "when": [{ "state": "seasonview", "is": "autumn", "decl": { "hidden": false } }] } },
+                  { "id": "notewin", "kind": "text", "name": "Winter Note", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "WINTER · Blue twilight · Snowshoe trails · Clear northern sky views" }] }, "style": { "base": { "hidden": true }, "when": [{ "state": "seasonview", "is": "winter", "decl": { "hidden": false } }] } },
+                  { "id": "notespr", "kind": "text", "name": "Spring Note", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SPRING · Waterfall meltwater · Orchard blossom in Hardanger · Quiet fjords" }] }, "style": { "base": { "hidden": true }, "when": [{ "state": "seasonview", "is": "spring", "decl": { "hidden": false } }] } },
+                  { "id": "curnoktxt", "kind": "text", "name": "NOK Rate Note", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Rates billed in NOK (3,600–5,600 / night)" }] }, "style": { "base": { "hidden": true, "color": "brand" }, "when": [{ "state": "currency", "is": "nok", "decl": { "hidden": false } }] } },
+                  { "id": "cureurtxt", "kind": "text", "name": "EUR Rate Note", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Approx. EUR 310–482 / night (1 NOK ≈ €0.086)" }] }, "style": { "base": { "hidden": true, "color": "brand" }, "when": [{ "state": "currency", "is": "eur", "decl": { "hidden": false } }] } }
+                ]
+              },
+              {
+                "id": "seasonbar",
+                "kind": "row",
+                "name": "Live Feed Season Filter",
+                "style": { "base": { "gap": 10, "wrap": true, "align": "center" } },
+                "children": [
+                  { "id": "sfilterlbl", "kind": "text", "name": "Filter Label", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Live backend feed:" }] } },
+                  {
+                    "id": "btnssum",
+                    "kind": "button",
+                    "name": "Summer Feed",
+                    "props": { "label": "Summer" },
+                    "on": [{ "on": "click", "do": { "value": "season", "to": "summer" } }],
+                    "style": {
+                      "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "bg": "bg", "color": "ink", "size": 13, "cursor": "pointer" },
+                      "when": [{ "state": "site.season", "is": "summer", "decl": { "bg": "brand", "color": "bg" } }]
+                    }
+                  },
+                  {
+                    "id": "btnsaut",
+                    "kind": "button",
+                    "name": "Autumn Feed",
+                    "props": { "label": "Autumn" },
+                    "on": [{ "on": "click", "do": { "value": "season", "to": "autumn" } }],
+                    "style": {
+                      "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "bg": "bg", "color": "ink", "size": 13, "cursor": "pointer" },
+                      "when": [{ "state": "site.season", "is": "autumn", "decl": { "bg": "brand", "color": "bg" } }]
+                    }
+                  },
+                  {
+                    "id": "btnswin",
+                    "kind": "button",
+                    "name": "Winter Feed",
+                    "props": { "label": "Winter" },
+                    "on": [{ "on": "click", "do": { "value": "season", "to": "winter" } }],
+                    "style": {
+                      "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "bg": "bg", "color": "ink", "size": 13, "cursor": "pointer" },
+                      "when": [{ "state": "site.season", "is": "winter", "decl": { "bg": "brand", "color": "bg" } }]
+                    }
+                  },
+                  {
+                    "id": "btnsspr",
+                    "kind": "button",
+                    "name": "Spring Feed",
+                    "props": { "label": "Spring" },
+                    "on": [{ "on": "click", "do": { "value": "season", "to": "spring" } }],
+                    "style": {
+                      "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "bg": "bg", "color": "ink", "size": 13, "cursor": "pointer" },
+                      "when": [{ "state": "site.season", "is": "spring", "decl": { "bg": "brand", "color": "bg" } }]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "availlist",
+                "kind": "list",
+                "name": "Live Availability List",
+                "repeat": { "source": "availability", "max": 6 },
+                "live": { "source": "availability", "load": "view", "rows": "cabins", "send": { "season": { "value": "season" } } },
+                "props": { "marker": "none" },
+                "style": { "base": { "direction": "row", "wrap": true, "gap": 16, "width": "fill" } },
+                "children": [
+                  {
+                    "id": "availrow",
+                    "kind": "column",
+                    "name": "Availability Card",
+                    "slot": { "grow": 1, "basis": { "n": 340, "unit": "px" } },
+                    "style": {
+                      "base": { "surface": "card", "padding": [18, 20, 18, 20], "bg": "bg", "gap": 6 },
+                      "phone": { "width": "fill" }
+                    },
+                    "children": [
+                      { "id": "avreg", "kind": "text", "name": "Cabin Region", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "", "bind": { "from": "item", "field": "region" } }] } },
+                      { "id": "avname", "kind": "text", "name": "Cabin Title", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "cabin" } }] } },
+                      { "id": "avwin", "kind": "text", "name": "Open Window", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "", "bind": { "from": "item", "field": "openWindow" } }] } },
+                      {
+                        "id": "avmeta",
+                        "kind": "text",
+                        "name": "Status and Rate",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [
+                            { "text": "", "bind": { "from": "item", "field": "status" } },
+                            { "text": " · " },
+                            { "text": "", "bind": { "from": "item", "field": "rateLabel" } },
+                            { "text": " · " },
+                            { "text": "", "bind": { "from": "item", "field": "nightsLeft" } }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "availform",
+                "kind": "form",
+                "name": "Availability Query Form",
+                "tool": { "name": "check_availability", "description": "Query live Fjordline cabin availability from the backend for a specific Nordic season and guest count." },
+                "live": {
+                  "source": "availability",
+                  "load": "trigger",
+                  "send": { "season": { "field": "season" }, "guests": { "field": "guests" } },
+                  "then": [{ "show": "availstate", "is": "checked" }],
+                  "else": [{ "show": "availstate", "is": "offline" }]
+                },
+                "style": { "base": { "surface": "card", "direction": "row", "wrap": true, "align": "end", "gap": 16, "padding": [20, 22, 20, 22], "bg": "bg" } },
+                "children": [
+                  {
+                    "id": "qseason",
+                    "kind": "field",
+                    "name": "Season Query Field",
+                    "slot": { "grow": 1, "basis": { "n": 240, "unit": "px" } },
+                    "style": {
+                      "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } },
+                      "phone": { "width": "fill" }
+                    },
+                    "props": {
+                      "key": "season",
+                      "input": "select",
+                      "label": "Nordic Season",
+                      "placeholder": "Choose a Nordic season…",
+                      "description": "Nordic season to check live cabin availability: summer, autumn, winter, or spring.",
+                      "options": [
+                        { "value": "summer", "label": "Summer (Jun–Aug)" },
+                        { "value": "autumn", "label": "Autumn (Sep–Nov)" },
+                        { "value": "winter", "label": "Winter (Dec–Feb)" },
+                        { "value": "spring", "label": "Spring (Mar–May)" }
+                      ],
+                      "required": true
+                    }
+                  },
+                  {
+                    "id": "qguests",
+                    "kind": "field",
+                    "name": "Guest Count Query Field",
+                    "slot": { "grow": 0, "basis": { "n": 160, "unit": "px" } },
+                    "style": {
+                      "base": { "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 6 } },
+                      "phone": { "width": "fill" }
+                    },
+                    "props": {
+                      "key": "guests",
+                      "input": "number",
+                      "label": "Guests (1–6)",
+                      "description": "Number of guests needing accommodation (1 to 6).",
+                      "placeholder": "2",
+                      "min": 1,
+                      "max": 6,
+                      "step": 1,
+                      "required": true
+                    }
+                  },
+                  {
+                    "id": "availbtn",
+                    "kind": "button",
+                    "name": "Check Availability Button",
+                    "props": { "label": "Check live availability", "icon": "search" },
+                    "on": [{ "on": "click", "do": { "load": "availform" } }],
+                    "style": { "base": { "minHeight": { "n": 44, "unit": "px" }, "padding": [11, 20, 11, 20], "radius": 6, "bg": "brand", "color": "bg", "size": 14, "weight": 500, "cursor": "pointer" } }
+                  },
+                  { "id": "avok", "kind": "text", "name": "Availability Checked Banner", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Backend confirmed open dates for your query — proceed to Reserve to hold a cabin." }] }, "style": { "base": { "hidden": true, "color": "brand", "width": "fill" }, "when": [{ "state": "availstate", "is": "checked", "decl": { "hidden": false } }] } },
+                  { "id": "averr", "kind": "text", "name": "Availability Offline Banner", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Availability backend unavailable. Start server.mjs on localhost:4173." }] }, "style": { "base": { "hidden": true, "color": "muted", "width": "fill" }, "when": [{ "state": "availstate", "is": "offline", "decl": { "hidden": false } }] } }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "calcsec",
+        "kind": "column",
+        "name": "Stay Quote Calculator Section",
+        "props": { "as": "section" },
+        "style": { "base": { "width": "fill", "align": "center", "padding": [60, 24, 68, 24] }, "phone": { "padding": [36, 16, 44, 16] } },
+        "children": [
+          {
+            "id": "calcwrap",
+            "kind": "column",
+            "name": "Calculator Wrapper",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 20 } },
+            "children": [
+              { "id": "calceye", "kind": "text", "name": "Calculator Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "STAY QUOTE ESTIMATOR · LIVE FJORDLINE RATES" }] } },
+              { "id": "calch2", "kind": "text", "name": "Calculator Heading", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Estimate your Fjordline cabin stay." }] }, "style": { "base": { "balance": true } } },
+              {
+                "id": "staycalc",
+                "kind": "island",
+                "name": "Stay Quote Calculator Island",
+                "props": { "island": "stay-calculator", "settings": { "cabin": "skygge", "nights": 3 } },
+                "acts": ["calculate_stay", "select_cabin", "toggle_sauna"],
+                "style": { "base": { "surface": "card", "width": "fill", "padding": [28, 28, 28, 28], "bg": "accentSoft", "shadow": { "style": "card" } }, "phone": { "padding": [18, 16, 18, 16] } },
+                "children": [
+                  {
+                    "id": "calclayout",
+                    "kind": "grid",
+                    "name": "Calculator Layout Grid",
+                    "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+                    "style": { "base": { "width": "fill", "gap": 24 } },
+                    "children": [
+                      {
+                        "id": "calcctrl",
+                        "kind": "column",
+                        "name": "Calculator Controls",
+                        "style": { "base": { "gap": 16 } },
+                        "children": [
+                          { "id": "calclbl1", "kind": "text", "name": "Cabin Label", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "1 · SELECT ARCHITECTURAL CABIN" }] } },
+                          {
+                            "id": "cabinpick",
+                            "kind": "row",
+                            "name": "Cabin Buttons",
+                            "style": { "base": { "gap": 8, "wrap": true } },
+                            "children": [
+                              { "id": "skygge", "kind": "button", "name": "Pick Skygge", "props": { "label": "Skygge Pavilion" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 12, 10, 12], "bg": "bg", "color": "ink", "size": 13, "cursor": "pointer" } } },
+                              { "id": "varde", "kind": "button", "name": "Pick Varde", "props": { "label": "Varde Lookout" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 12, 10, 12], "bg": "bg", "color": "ink", "size": 13, "cursor": "pointer" } } },
+                              { "id": "lyng", "kind": "button", "name": "Pick Lyng", "props": { "label": "Lyng Boathouse" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 12, 10, 12], "bg": "bg", "color": "ink", "size": 13, "cursor": "pointer" } } },
+                              { "id": "bre", "kind": "button", "name": "Pick Bre", "props": { "label": "Bre Studio" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 12, 10, 12], "bg": "bg", "color": "ink", "size": 13, "cursor": "pointer" } } },
+                              { "id": "mose", "kind": "button", "name": "Pick Mose", "props": { "label": "Mose Sanctuary" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 12, 10, 12], "bg": "bg", "color": "ink", "size": 13, "cursor": "pointer" } } },
+                              { "id": "nord", "kind": "button", "name": "Pick Nord", "props": { "label": "Nord Fjordhouse" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 12, 10, 12], "bg": "bg", "color": "ink", "size": 13, "cursor": "pointer" } } }
+                            ]
+                          },
+                          { "id": "calclbl2", "kind": "text", "name": "Stay Options Label", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "2 · NIGHTS, GUESTS, SAUNA & CURRENCY" }] } },
+                          {
+                            "id": "steppers",
+                            "kind": "row",
+                            "name": "Stepper Controls",
+                            "style": { "base": { "gap": 10, "wrap": true, "align": "center" } },
+                            "children": [
+                              { "id": "n0", "kind": "button", "name": "Fewer Nights", "props": { "label": "− Night" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 12, 10, 12], "bg": "bg", "color": "ink", "font": "sys:mono", "size": 12, "cursor": "pointer" } } },
+                              { "id": "cn", "kind": "text", "name": "Nights Readout", "props": { "level": "span", "runs": [{ "text": "3n" }] }, "style": { "base": { "font": "sys:mono", "size": 14, "weight": 600, "color": "ink" } } },
+                              { "id": "n1", "kind": "button", "name": "More Nights", "props": { "label": "+ Night" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 12, 10, 12], "bg": "bg", "color": "ink", "font": "sys:mono", "size": 12, "cursor": "pointer" } } },
+                              { "id": "g0", "kind": "button", "name": "Fewer Guests", "props": { "label": "− Guest" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 12, 10, 12], "bg": "bg", "color": "ink", "font": "sys:mono", "size": 12, "cursor": "pointer" } } },
+                              { "id": "cg", "kind": "text", "name": "Guests Readout", "props": { "level": "span", "runs": [{ "text": "2g" }] }, "style": { "base": { "font": "sys:mono", "size": 14, "weight": 600, "color": "ink" } } },
+                              { "id": "g1", "kind": "button", "name": "More Guests", "props": { "label": "+ Guest" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 12, 10, 12], "bg": "bg", "color": "ink", "font": "sys:mono", "size": 12, "cursor": "pointer" } } }
+                            ]
+                          },
+                          {
+                            "id": "optrow",
+                            "kind": "row",
+                            "name": "Sauna and Currency Controls",
+                            "style": { "base": { "gap": 10, "wrap": true, "align": "center" } },
+                            "children": [
+                              { "id": "cs", "kind": "button", "name": "Sauna Toggle", "props": { "label": "Sauna: Off" }, "style": { "base": { "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 6, "bg": "brand", "color": "bg", "font": "sys:mono", "size": 12, "cursor": "pointer" } } },
+                              { "id": "nok", "kind": "button", "name": "Currency NOK", "props": { "label": "NOK" }, "style": { "base": { "surface": "button", "minWidth": { "n": 48, "unit": "px" }, "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 12, 10, 12], "bg": "bg", "color": "ink", "font": "sys:mono", "size": 12, "cursor": "pointer" } } },
+                              { "id": "eur", "kind": "button", "name": "Currency EUR", "props": { "label": "EUR" }, "style": { "base": { "surface": "button", "minWidth": { "n": 48, "unit": "px" }, "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 12, 10, 12], "bg": "bg", "color": "ink", "font": "sys:mono", "size": 12, "cursor": "pointer" } } },
+                              { "id": "usd", "kind": "button", "name": "Currency USD", "props": { "label": "USD" }, "style": { "base": { "surface": "button", "minWidth": { "n": 48, "unit": "px" }, "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 12, 10, 12], "bg": "bg", "color": "ink", "font": "sys:mono", "size": 12, "cursor": "pointer" } } }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "calcsum",
+                        "kind": "column",
+                        "name": "Quote Summary Panel",
+                        "style": { "base": { "surface": "card", "padding": [24, 24, 24, 24], "bg": "bg", "justify": "between", "gap": 12 } },
+                        "children": [
+                          { "id": "cm", "kind": "text", "name": "Calculator Sync Status", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "STATIC FALLBACK ESTIMATE" }] } },
+                          { "id": "ct", "kind": "text", "name": "Estimated Total", "props": { "level": "p", "runs": [{ "text": "NOK 12,600" }] }, "style": { "base": { "font": "sys:serif", "size": 42, "color": "ink", "lineHeight": 1.1 } } },
+                          { "id": "cb", "kind": "text", "name": "Quote Breakdown", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Skygge Pavilion · 3n · 2g" }] } },
+                          { "id": "calcnote", "kind": "text", "name": "Quote Footnote", "props": { "level": "p", "runs": [{ "text": "Includes electric fjord ferry, organic linens, birch firewood, and solar off-grid heating. Private wood-fired sauna +850 NOK/night." }] }, "style": { "base": { "size": 13, "color": "muted" } } },
+                          {
+                            "id": "calcgo",
+                            "kind": "button",
+                            "name": "Proceed to Reserve",
+                            "slot": { "align": "start" },
+                            "props": { "label": "Continue to reservation", "link": { "page": "/reserve" }, "icon": "arrow-right", "iconAfter": true },
+                            "style": { "base": { "minHeight": { "n": 44, "unit": "px" }, "padding": [11, 18, 11, 18], "radius": 6, "bg": "brand", "color": "bg", "size": 14, "weight": 500 } }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,555 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "exhibits",
+  "title": "Hands-On Exhibits — Spark & Wonder",
+  "navLabel": "Exhibits",
+  "slug": "/exhibits",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "sparkles",
+  "root": {
+    "id": "exroot",
+    "kind": "column",
+    "name": "Exhibits Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "align": "center",
+        "padding": [44, 20, 72, 20],
+        "gap": 32
+      },
+      "phone": {
+        "padding": [28, 16, 48, 16],
+        "gap": 24
+      }
+    },
+    "children": [
+      {
+        "id": "exhero",
+        "kind": "row",
+        "name": "Exhibits Hero",
+        "slot": { "align": "center" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "bg": { "style": "card-sky" },
+            "border": { "width": 2, "color": { "style": "bau-outline" } },
+            "shadow": { "style": "bauhaus" },
+            "radius": 20,
+            "padding": 32,
+            "align": "center",
+            "justify": "between",
+            "wrap": true,
+            "gap": 24
+          },
+          "phone": {
+            "padding": 22
+          }
+        },
+        "children": [
+          {
+            "id": "exherocopy",
+            "kind": "column",
+            "slot": { "grow": 1, "basis": { "n": 62, "unit": "%" } },
+            "style": { "base": { "gap": 10, "minWidth": { "n": 240, "unit": "px" } } },
+            "children": [
+              {
+                "id": "exeyebrow",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "eyebrow",
+                  "runs": [{ "text": "12 PERMANENT HANDS-ON EXHIBITS" }]
+                }
+              },
+              {
+                "id": "exh1",
+                "kind": "text",
+                "props": {
+                  "level": "h1",
+                  "textStyle": "h1",
+                  "runs": [{ "text": "Explore Every Discovery Hall" }]
+                },
+                "style": {
+                  "base": {
+                    "balance": true,
+                    "fluidSize": { "min": 32, "max": 48 }
+                  }
+                }
+              },
+              {
+                "id": "exlead",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    {
+                      "text": "Filter our 12 tactile labs by age group, rotate through highlights with Previous and Next, or load every station onto one page."
+                    }
+                  ]
+                },
+                "style": { "base": { "size": 18 } }
+              }
+            ]
+          },
+          {
+            "id": "exart",
+            "kind": "shape",
+            "name": "Bauhaus Gears and Prism Emblem",
+            "props": {
+              "label": "Geometric gears and prism icon",
+              "geometry": { "type": "scene", "view": [220, 140] },
+              "marks": [
+                { "circle": [66, 76, 40], "fill": { "style": "gold-solid" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 3 } },
+                { "circle": [66, 76, 14], "fill": { "style": "starlight" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 2.5 } },
+                { "circle": [132, 54, 28], "fill": { "style": "coral-solid" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 3 } },
+                { "circle": [132, 54, 9], "fill": { "style": "starlight" } },
+                { "path": "M172 34 L208 106 L136 106 Z", "fill": { "style": "emerald-solid" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 3 } },
+                { "circle": [172, 82, 8], "fill": { "style": "gold-solid" } }
+              ]
+            },
+            "style": {
+              "base": {
+                "width": { "n": 200, "unit": "px" },
+                "height": { "n": 128, "unit": "px" }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "extoolbar",
+        "kind": "row",
+        "name": "Age Filter, Turn, and Dropdown Toolbar",
+        "slot": { "align": "center" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "align": "center",
+            "justify": "between",
+            "wrap": true,
+            "gap": 16,
+            "bg": { "style": "card-cream" },
+            "border": { "width": 2, "color": { "style": "bau-outline" } },
+            "radius": 16,
+            "padding": [16, 18, 16, 18]
+          }
+        },
+        "children": [
+          {
+            "id": "exfilters",
+            "kind": "row",
+            "name": "Age Filter Pills",
+            "style": {
+              "base": {
+                "wrap": true,
+                "gap": 10,
+                "align": "center"
+              }
+            },
+            "children": [
+              {
+                "id": "fltall",
+                "kind": "button",
+                "props": { "label": "All Ages (12)" },
+                "on": [{ "on": "click", "do": { "filter": "exhibitlist" } }],
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": "ink",
+                    "border": { "width": 2, "color": { "style": "bau-outline" } },
+                    "radius": 999,
+                    "padding": [9, 16, 9, 16],
+                    "font": "up:fredoka",
+                    "size": 15,
+                    "weight": 600
+                  },
+                  "current": {
+                    "bg": { "style": "cobalt-solid" },
+                    "color": { "style": "starlight" }
+                  }
+                }
+              },
+              {
+                "id": "fltlittle",
+                "kind": "button",
+                "props": { "label": "Ages 3–5", "tag": "little" },
+                "on": [{ "on": "click", "do": { "filter": "exhibitlist" } }],
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": "ink",
+                    "border": { "width": 2, "color": { "style": "bau-outline" } },
+                    "radius": 999,
+                    "padding": [9, 16, 9, 16],
+                    "font": "up:fredoka",
+                    "size": 15,
+                    "weight": 600
+                  },
+                  "current": {
+                    "bg": { "style": "coral-solid" },
+                    "color": { "style": "starlight" }
+                  }
+                }
+              },
+              {
+                "id": "fltjunior",
+                "kind": "button",
+                "props": { "label": "Ages 6–9", "tag": "junior" },
+                "on": [{ "on": "click", "do": { "filter": "exhibitlist" } }],
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": "ink",
+                    "border": { "width": 2, "color": { "style": "bau-outline" } },
+                    "radius": 999,
+                    "padding": [9, 16, 9, 16],
+                    "font": "up:fredoka",
+                    "size": 15,
+                    "weight": 600
+                  },
+                  "current": {
+                    "bg": { "style": "gold-solid" },
+                    "color": { "style": "ink-fixed" }
+                  }
+                }
+              },
+              {
+                "id": "fltteen",
+                "kind": "button",
+                "props": { "label": "Ages 10–14", "tag": "teen" },
+                "on": [{ "on": "click", "do": { "filter": "exhibitlist" } }],
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": "ink",
+                    "border": { "width": 2, "color": { "style": "bau-outline" } },
+                    "radius": 999,
+                    "padding": [9, 16, 9, 16],
+                    "font": "up:fredoka",
+                    "size": 15,
+                    "weight": 600
+                  },
+                  "current": {
+                    "bg": { "style": "emerald-solid" },
+                    "color": { "style": "starlight" }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "exrighttools",
+            "kind": "row",
+            "name": "Turn Controls and Page Dropdown",
+            "style": {
+              "base": {
+                "align": "center",
+                "wrap": true,
+                "gap": 10
+              }
+            },
+            "children": [
+              {
+                "id": "exprev",
+                "kind": "button",
+                "props": { "label": "← Prev" },
+                "on": [{ "on": "click", "do": { "turn": "exhibitlist", "by": -1 } }],
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": "ink",
+                    "border": { "width": 2, "color": { "style": "bau-outline" } },
+                    "radius": 16,
+                    "padding": [12, 14, 12, 14],
+                    "font": "up:space-mono",
+                    "size": 12,
+                    "weight": 700
+                  },
+                  "hover": {
+                    "bg": { "style": "gold-solid" },
+                    "color": { "style": "ink-fixed" }
+                  }
+                }
+              },
+              {
+                "id": "exnext",
+                "kind": "button",
+                "props": { "label": "Next →" },
+                "on": [{ "on": "click", "do": { "turn": "exhibitlist", "by": 1 } }],
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": "ink",
+                    "border": { "width": 2, "color": { "style": "bau-outline" } },
+                    "radius": 16,
+                    "padding": [12, 14, 12, 14],
+                    "font": "up:space-mono",
+                    "size": 12,
+                    "weight": 700
+                  },
+                  "hover": {
+                    "bg": { "style": "gold-solid" },
+                    "color": { "style": "ink-fixed" }
+                  }
+                }
+              },
+              {
+                "id": "exjumpwrap",
+                "kind": "box",
+                "name": "Exhibits Dropdown Pill Frame",
+                "style": {
+                  "base": {
+                    "bg": { "style": "card-gold" },
+                    "border": { "width": 2, "color": { "style": "bau-outline" } },
+                    "radius": 16,
+                    "padding": [6, 12, 6, 12]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "exjump",
+                    "kind": "menu",
+                    "name": "Exhibits Right-Edge Dropdown",
+                    "props": {
+                      "which": "menu",
+                      "as": "dropdown",
+                      "currentMark": "dot",
+                      "links": "inherit"
+                    },
+                    "style": {
+                      "base": {
+                        "color": "ink",
+                        "font": "up:space-mono",
+                        "size": 12,
+                        "weight": 700
+                      },
+                      "current": {
+                        "color": { "style": "cobalt-ink" },
+                        "weight": 700
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "exhibitlist",
+        "kind": "list",
+        "name": "12-Exhibit Explorer List",
+        "props": {
+          "marker": "none",
+          "chunk": 6
+        },
+        "repeat": {
+          "source": "exhibits"
+        },
+        "slot": { "align": "center" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "direction": "row",
+            "wrap": true,
+            "align": "stretch",
+            "gap": 24
+          },
+          "phone": {
+            "direction": "column",
+            "gap": 18
+          }
+        },
+        "children": [
+          {
+            "id": "excard",
+            "kind": "column",
+            "name": "Exhibit Card",
+            "slot": {
+              "grow": 1,
+              "basis": { "n": 46, "unit": "%" }
+            },
+            "bind": {
+              "tag": { "from": "item", "field": "ageTag" }
+            },
+            "style": {
+              "base": {
+                "bg": { "style": "card-cream" },
+                "border": { "width": 2, "color": { "style": "bau-outline" } },
+                "shadow": { "style": "bauhaus" },
+                "radius": 16,
+                "padding": 24,
+                "gap": 12,
+                "minWidth": { "n": 300, "unit": "px" }
+              },
+              "phone": {
+                "minWidth": { "n": 0, "unit": "px" },
+                "width": "fill"
+              }
+            },
+            "children": [
+              {
+                "id": "excardmeta",
+                "kind": "row",
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "justify": "between",
+                    "wrap": true,
+                    "gap": 8
+                  }
+                },
+                "children": [
+                  {
+                    "id": "excardage",
+                    "kind": "text",
+                    "props": {
+                      "level": "span",
+                      "runs": [{ "text": "Ages", "bind": { "from": "item", "field": "ageLabel" } }]
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "cobalt-solid" },
+                        "color": { "style": "starlight" },
+                        "radius": 999,
+                        "padding": [4, 12, 4, 12],
+                        "font": "up:space-mono",
+                        "size": 11,
+                        "weight": 700
+                      }
+                    }
+                  },
+                  {
+                    "id": "excarddur",
+                    "kind": "text",
+                    "props": {
+                      "level": "span",
+                      "runs": [{ "text": "20 min", "bind": { "from": "item", "field": "duration" } }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:space-mono",
+                        "size": 11,
+                        "weight": 700,
+                        "color": { "style": "gold-ink" }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "excardhall",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "Hall", "bind": { "from": "item", "field": "hall" } }]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:space-mono",
+                    "size": 12,
+                    "weight": 700,
+                    "upper": true,
+                    "color": { "style": "emerald-ink" },
+                    "letterSpacing": 0.06
+                  }
+                }
+              },
+              {
+                "id": "excardtitle",
+                "kind": "text",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [{ "text": "Exhibit", "bind": { "from": "item", "field": "title" } }]
+                }
+              },
+              {
+                "id": "excardsum",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "body",
+                  "runs": [{ "text": "Summary", "bind": { "from": "item", "field": "summary" } }]
+                },
+                "style": {
+                  "base": {
+                    "size": 16,
+                    "lineHeight": 1.55
+                  }
+                }
+              },
+              {
+                "id": "excardhi",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    { "text": "TRY THIS: ", "style": { "weight": 700 } },
+                    { "text": "Highlight", "bind": { "from": "item", "field": "highlight" } }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 10,
+                    "padding": [8, 12, 8, 12],
+                    "size": 14,
+                    "color": "ink"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "exmorerow",
+        "kind": "row",
+        "slot": { "align": "center" },
+        "style": {
+          "base": {
+            "justify": "center",
+            "padding": [8, 0, 0, 0]
+          }
+        },
+        "children": [
+          {
+            "id": "exmore",
+            "kind": "button",
+            "props": {
+              "label": "Show More Exhibits",
+              "busy": "Opening next hall…",
+              "done": "All exhibits shown"
+            },
+            "on": [{ "on": "click", "do": { "more": "exhibitlist" } }],
+            "style": {
+              "base": {
+                "bg": { "style": "gold-solid" },
+                "color": { "style": "ink-fixed" },
+                "border": { "width": 2, "color": { "style": "bau-outline" } },
+                "shadow": { "style": "bauhaus" },
+                "radius": 16,
+                "padding": [14, 28, 14, 28],
+                "font": "up:fredoka",
+                "size": 17,
+                "weight": 600
+              },
+              "hover": {
+                "bg": { "style": "cobalt-solid" },
+                "color": { "style": "starlight" }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

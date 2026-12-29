@@ -1,0 +1,764 @@
+// Wholesale & Tasting page: Đặt Trà — Form Controls (select, radio, checkbox, date step:1, number min/max/step)
+{
+  "$schema": "../culm.schema.json",
+  "id": "order",
+  "title": "Đặt Trà Sỉ & Hẹn Thử Trà Tại Trà Quán",
+  "navLabel": "Đặt Trà",
+  "slug": "/dat-tra",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "orroot",
+    "kind": "column",
+    "name": "Page",
+    "style": {
+      "base": {
+        "padding": [
+          48,
+          24,
+          72,
+          24
+        ],
+        "align": "center",
+        "gap": 48
+      },
+      "phone": {
+        "padding": [
+          28,
+          16,
+          48,
+          16
+        ],
+        "gap": 32
+      }
+    },
+    "children": [
+      {
+        "id": "orhero",
+        "kind": "grid",
+        "name": "Order page intro",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1100,
+              "unit": "px"
+            },
+            "columns": [
+              {
+                "fr": 7
+              },
+              {
+                "fr": 5
+              }
+            ],
+            "gap": 36
+          },
+          "phone": {
+            "columns": [
+              {
+                "fr": 1
+              }
+            ],
+            "gap": 20
+          }
+        },
+        "children": [
+          {
+            "id": "orintro",
+            "kind": "column",
+            "name": "Order intro copy",
+            "style": {
+              "base": {
+                "gap": 14
+              }
+            },
+            "children": [
+              {
+                "id": "oreyebrow",
+                "kind": "text",
+                "name": "Order eyebrow",
+                "props": {
+                  "level": "p",
+                  "textStyle": "eyebrow",
+                  "runs": [
+                    {
+                      "text": "Trà Thất Đà Lạt & Cung Ứng Sỉ Toàn Quốc"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "orheading",
+                "kind": "text",
+                "name": "Order heading",
+                "required": true,
+                "style": {
+                  "base": {
+                    "balance": true,
+                    "size": 46,
+                    "lineHeight": 1.15
+                  },
+                  "phone": {
+                    "size": 32
+                  }
+                },
+                "props": {
+                  "level": "h1",
+                  "textStyle": "h1",
+                  "runs": [
+                    {
+                      "text": "Đặt Trà Đơn Vườn & Hẹn Ngồi Thử Trà"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "orlead",
+                "kind": "text",
+                "name": "Order lead",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    {
+                      "text": "Đặt chỗ cho buổi nếm ba lô Ô Long tại trà thất đường Trần Hưng Đạo, Đà Lạt, hoặc gửi yêu cầu hộp trà sỉ kèm mẫu thử từ vườn chị em "
+                    },
+                    {
+                      "text": "ดอยแม่สลอง เชียงราย",
+                      "style": {
+                        "font": "up:sarabun",
+                        "color": {
+                          "style": "amber"
+                        },
+                        "weight": 600,
+                        "nowrap": true
+                      }
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "orinfocard",
+            "kind": "column",
+            "name": "Tea room schedule card",
+            "style": {
+              "base": {
+                "bg": {
+                  "style": "parchment"
+                },
+                "border": {
+                  "width": 1,
+                  "color": "line"
+                },
+                "radius": 14,
+                "padding": [
+                  24,
+                  24,
+                  24,
+                  24
+                ],
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "orinfoh",
+                "kind": "text",
+                "name": "Tea room hours heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [
+                    {
+                      "text": "Giờ Mở Cửa Trà Quán"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "orinfop1",
+                "kind": "text",
+                "name": "Tea room address",
+                "props": {
+                  "level": "p",
+                  "textStyle": "body",
+                  "runs": [
+                    {
+                      "text": "Số 18 biệt thự thông, Trần Hưng Đạo, TP. Đà Lạt · Mở cửa Thứ Ba đến Chủ Nhật, 08:30 – 21:00."
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "orinfop2",
+                "kind": "text",
+                "name": "Wholesale dispatch note",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Đơn sỉ đóng hộp thiếc hút chân không trong 24 giờ sau khi rang, gửi nhanh tới TP. Hồ Chí Minh, Hà Nội và Bangkok."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "size": 14,
+                    "color": "muted",
+                    "lineHeight": 1.6
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "orformsgrid",
+        "kind": "grid",
+        "name": "Tasting and wholesale forms",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1100,
+              "unit": "px"
+            },
+            "columns": [
+              {
+                "fr": 1
+              },
+              {
+                "fr": 1
+              }
+            ],
+            "gap": 28
+          },
+          "phone": {
+            "columns": [
+              {
+                "fr": 1
+              }
+            ],
+            "gap": 24
+          }
+        },
+        "children": [
+          {
+            "id": "ortastingcard",
+            "kind": "column",
+            "name": "Tasting booking card",
+            "style": {
+              "base": {
+                "bg": {
+                  "style": "mist"
+                },
+                "border": {
+                  "width": 1,
+                  "color": "line"
+                },
+                "radius": 14,
+                "padding": [
+                  28,
+                  26,
+                  28,
+                  26
+                ],
+                "gap": 18
+              }
+            },
+            "children": [
+              {
+                "id": "ortastingeye",
+                "kind": "text",
+                "name": "Tasting form eyebrow",
+                "props": {
+                  "level": "p",
+                  "textStyle": "eyebrow",
+                  "runs": [
+                    {
+                      "text": "Biểu Mẫu 01 · Hẹn Thử Trà"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "ortastingh",
+                "kind": "text",
+                "name": "Tasting form heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [
+                    {
+                      "text": "Đặt Lịch Nếm Trà Tại Trà Quán"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "balance": true
+                  }
+                }
+              },
+              {
+                "id": "tastingform",
+                "kind": "form",
+                "name": "Tasting room booking form",
+                "props": {
+                  "formId": "hen-thu-tra"
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "orname",
+                    "kind": "field",
+                    "name": "Guest name field",
+                    "props": {
+                      "name": "name",
+                      "input": "text",
+                      "label": "Họ và tên khách",
+                      "placeholder": "Nguyễn Minh An",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 600,
+                        "input": {
+                          "bg": "bg",
+                          "color": "ink",
+                          "border": "line",
+                          "radius": 8
+                        }
+                      },
+                      "invalid": {
+                        "color": {
+                          "style": "amber"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "oremail",
+                    "kind": "field",
+                    "name": "Guest email field",
+                    "props": {
+                      "name": "email",
+                      "input": "email",
+                      "label": "Email nhận xác nhận",
+                      "placeholder": "minhan@example.com",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 600,
+                        "input": {
+                          "bg": "bg",
+                          "color": "ink",
+                          "border": "line",
+                          "radius": 8
+                        }
+                      },
+                      "invalid": {
+                        "color": {
+                          "style": "amber"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "ordate",
+                    "kind": "field",
+                    "name": "Preferred tasting date",
+                    "props": {
+                      "name": "subject",
+                      "input": "date",
+                      "label": "Ngày hẹn thử trà",
+                      "min": "2026-12-12",
+                      "max": "2027-06-30",
+                      "step": 1,
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 600,
+                        "input": {
+                          "bg": "bg",
+                          "color": "ink",
+                          "border": "line",
+                          "radius": 8
+                        }
+                      },
+                      "invalid": {
+                        "color": {
+                          "style": "amber"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "orsession",
+                    "kind": "field",
+                    "name": "Tasting session radio",
+                    "props": {
+                      "name": "message",
+                      "input": "radio",
+                      "label": "Chọn khung giờ thử trà",
+                      "required": true,
+                      "options": [
+                        {
+                          "value": "sang-0900",
+                          "label": "Sáng 09:00 — Ô Long Sương Sớm Cầu Đất"
+                        },
+                        {
+                          "value": "chieu-1500",
+                          "label": "Chiều 15:00 — Đối sánh Đà Lạt & ชาอู่หลง ดอยแม่สลอง"
+                        },
+                        {
+                          "value": "dem-1930",
+                          "label": "Đêm trà 19:30 — Lão Trà & Ô Long Rang Than"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:sarabun",
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 600,
+                        "bg": "bg",
+                        "border": {
+                          "width": 1,
+                          "color": "line"
+                        },
+                        "radius": 8,
+                        "padding": [
+                          14,
+                          16,
+                          14,
+                          16
+                        ],
+                        "input": {
+                          "color": "brand"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "ortastingsub",
+                    "kind": "button",
+                    "name": "Submit tasting booking",
+                    "props": {
+                      "label": "Xác nhận lịch thử trà"
+                    },
+                    "slot": {
+                      "align": "start"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "padding": [
+                          13,
+                          24,
+                          13,
+                          24
+                        ],
+                        "minHeight": {
+                          "n": 46,
+                          "unit": "px"
+                        },
+                        "bg": "brand",
+                        "color": "bg",
+                        "size": 15,
+                        "weight": 600
+                      },
+                      "hover": {
+                        "opacity": 0.9
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "orwholesalecard",
+            "kind": "column",
+            "name": "Wholesale order card",
+            "style": {
+              "base": {
+                "bg": {
+                  "style": "parchment"
+                },
+                "border": {
+                  "width": 1,
+                  "color": "line"
+                },
+                "radius": 14,
+                "padding": [
+                  28,
+                  26,
+                  28,
+                  26
+                ],
+                "gap": 18
+              }
+            },
+            "children": [
+              {
+                "id": "orwheye",
+                "kind": "text",
+                "name": "Wholesale form eyebrow",
+                "props": {
+                  "level": "p",
+                  "textStyle": "eyebrow",
+                  "runs": [
+                    {
+                      "text": "Biểu Mẫu 02 · Đặt Trà Sỉ & Hộp Quà"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "orwhh",
+                "kind": "text",
+                "name": "Wholesale form heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [
+                    {
+                      "text": "Gửi Đơn Đặt Lô Trà Đơn Vườn"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "balance": true
+                  }
+                }
+              },
+              {
+                "id": "wholesaleform",
+                "kind": "form",
+                "name": "Wholesale order form",
+                "props": {
+                  "formId": "dat-tra-si"
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "orlotselect",
+                    "kind": "field",
+                    "name": "Tea lot select",
+                    "props": {
+                      "name": "name",
+                      "input": "select",
+                      "label": "Chọn lô trà đặt mua",
+                      "placeholder": "— Chọn một lô vụ 2026 —",
+                      "required": true,
+                      "options": [
+                        {
+                          "value": "CD-01",
+                          "label": "CD-01 · Ô Long Tứ Quý Sương Sớm (1,650 m)"
+                        },
+                        {
+                          "value": "CD-03",
+                          "label": "CD-03 · Ô Long Rang Than Củi Nhãn 18 Giờ"
+                        },
+                        {
+                          "value": "CR-04",
+                          "label": "CR-04 · ชาอู่หลงก้านอ่อน ดอยแม่สลอง #17"
+                        },
+                        {
+                          "value": "CD-06",
+                          "label": "CD-06 · Hồng Ô Long Mật Rừng Langbiang"
+                        },
+                        {
+                          "value": "CR-09",
+                          "label": "CR-09 · Ô Long Tuyết Đông Doi Tung"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:sarabun",
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 600,
+                        "input": {
+                          "bg": "bg",
+                          "color": "ink",
+                          "border": "line",
+                          "radius": 8
+                        }
+                      },
+                      "invalid": {
+                        "color": {
+                          "style": "amber"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "orwhemail",
+                    "kind": "field",
+                    "name": "Wholesale email field",
+                    "props": {
+                      "name": "email",
+                      "input": "email",
+                      "label": "Email quán trà / nhà hàng",
+                      "placeholder": "bep@traquan.example",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 600,
+                        "input": {
+                          "bg": "bg",
+                          "color": "ink",
+                          "border": "line",
+                          "radius": 8
+                        }
+                      },
+                      "invalid": {
+                        "color": {
+                          "style": "amber"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "orqty",
+                    "kind": "field",
+                    "name": "Tin quantity number field",
+                    "props": {
+                      "name": "subject",
+                      "input": "number",
+                      "label": "Số lượng hộp thiếc 50g (bội số 2)",
+                      "placeholder": "10",
+                      "min": 2,
+                      "max": 100,
+                      "step": 2,
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 600,
+                        "input": {
+                          "bg": "bg",
+                          "color": "ink",
+                          "border": "line",
+                          "radius": 8
+                        }
+                      },
+                      "invalid": {
+                        "color": {
+                          "style": "amber"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "orsamplebox",
+                    "kind": "field",
+                    "name": "Chiang Rai tasting pack checkbox",
+                    "props": {
+                      "name": "message",
+                      "input": "checkbox",
+                      "label": "Kèm 3 mẫu thử ชาดอยตุง Chiang Rai (3×15g)"
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:sarabun",
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 600,
+                        "bg": "bg",
+                        "border": {
+                          "width": 1,
+                          "color": "line"
+                        },
+                        "radius": 8,
+                        "padding": [
+                          14,
+                          16,
+                          14,
+                          16
+                        ],
+                        "input": {
+                          "color": "brand"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "orwhsub",
+                    "kind": "button",
+                    "name": "Submit wholesale order",
+                    "props": {
+                      "label": "Gửi yêu cầu báo giá sỉ"
+                    },
+                    "slot": {
+                      "align": "start"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "padding": [
+                          13,
+                          24,
+                          13,
+                          24
+                        ],
+                        "minHeight": {
+                          "n": 46,
+                          "unit": "px"
+                        },
+                        "bg": "brand",
+                        "color": "bg",
+                        "size": 15,
+                        "weight": 600
+                      },
+                      "hover": {
+                        "opacity": 0.9
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

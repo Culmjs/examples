@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Itinera, a trip planner you talk to</title>
+    <meta name="description" content="Ask for a trip and Itinera draws it: days, hours, costs, rooms and a map.">
+    <link rel="icon" href="/mark.svg">
+    <link rel="stylesheet" href="/app.css">
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/"><img src="/mark.svg" alt="" width="30" height="30">Itinera</a>
+      <fieldset class="scheme">
+        <legend>Colours</legend>
+        <label><input type="radio" name="scheme" value="auto" checked><span>Auto</span></label>
+        <label><input type="radio" name="scheme" value="light"><span>Light</span></label>
+        <label><input type="radio" name="scheme" value="dark"><span>Dark</span></label>
+      </fieldset>
+    </header>
+    <main>
+      <section class="chat" aria-label="Conversation">
+        <div class="talk" id="talk" role="log" tabindex="0" aria-label="Messages">
+          <p class="them">Hello, Maya. Where to? I can plan Lisbon with you today: ask for the days, the cost, a room or a map.</p>
+        </div>
+        <div class="ideas" id="ideas" role="group" aria-label="Things to ask">
+          <button>Plan five slow days in Lisbon</button>
+          <button>What does day two look like, hour by hour?</button>
+          <button>What will it cost us?</button>
+          <button>Book the guesthouse for those dates</button>
+          <button>Compare three neighbourhoods</button>
+          <button>Show me the route on a map</button>
+        </div>
+        <form id="ask">
+          <label for="question" class="hidden">Ask Itinera</label>
+          <input id="question" autocomplete="off" maxlength="300" placeholder="Ask about your trip">
+          <button>Ask</button>
+        </form>
+      </section>
+      <section class="stage" id="stage" aria-label="Your trip page" aria-busy="false">
+        <div class="empty" id="empty">
+          <img src="/postcard.svg" alt="" width="560" height="350">
+          <h1>Your trip, drawn as you talk</h1>
+          <p>Ask a question and the answer appears here as a page you can use, not only read.</p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

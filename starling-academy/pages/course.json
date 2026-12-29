@@ -1,0 +1,533 @@
+{
+ "$schema": "../culm.schema.json",
+ "id": "course",
+ "title": "The course",
+ "navLabel": "Course",
+ "slug": "/course",
+ "on": true,
+ "inMenu": true,
+ "inFooter": true,
+ "icon": "",
+ "root": {
+  "id": "courseroot",
+  "kind": "column",
+  "name": "Page",
+  "style": {
+   "base": {
+    "align": "center"
+   }
+  },
+  "children": [
+   {
+    "id": "coursechead",
+    "kind": "grid",
+    "name": "Opening",
+    "props": {
+     "cols": 2,
+     "phoneCols": 1
+    },
+    "style": {
+     "base": {
+      "width": "fill",
+      "maxWidth": {
+       "n": 1352,
+       "unit": "px"
+      },
+      "columns": [
+       {
+        "fr": 7
+       },
+       {
+        "fr": 4
+       }
+      ],
+      "gap": 40,
+      "padding": [
+       64,
+       56,
+       40,
+       56
+      ]
+     },
+     "phone": {
+      "columns": [
+       {
+        "fr": 1
+       }
+      ],
+      "padding": [
+       32,
+       20,
+       24,
+       20
+      ],
+      "gap": 20
+     }
+    },
+    "children": [
+     {
+      "id": "coursecw",
+      "kind": "column",
+      "name": "Words",
+      "style": {
+       "base": {
+        "gap": 20
+       }
+      },
+      "children": [
+       {
+        "id": "courseh1",
+        "kind": "text",
+        "name": "Heading",
+        "props": {
+         "level": "h1",
+         "textStyle": "h1",
+         "runs": [
+          {
+           "text": "Nine nights, nine pages"
+          }
+         ]
+        },
+        "required": true,
+        "style": {
+         "base": {
+          "balance": true
+         },
+         "phone": {
+          "size": 44
+         }
+        }
+       },
+       {
+        "id": "courseclead",
+        "kind": "text",
+        "name": "Text",
+        "props": {
+         "level": "p",
+         "textStyle": "lead",
+         "runs": [
+          {
+           "text": "Take them in order or jump about. Each needs about half an hour, most of it outdoors."
+          }
+         ]
+        },
+        "style": {
+         "base": {
+          "maxWidth": {
+           "n": 520,
+           "unit": "px"
+          }
+         }
+        }
+       }
+      ]
+     },
+     {
+      "use": "../pieces/scrawl.json",
+      "id": "coursecnote",
+      "text": "winter is best: long nights, and Orion does half the teaching"
+     }
+    ]
+   },
+   {
+    "id": "coursecbody",
+    "kind": "column",
+    "name": "Lessons",
+    "props": {
+     "as": "section"
+    },
+    "style": {
+     "base": {
+      "width": "fill",
+      "maxWidth": {
+       "n": 1352,
+       "unit": "px"
+      },
+      "padding": [
+       0,
+       56,
+       40,
+       56
+      ],
+      "gap": 24
+     },
+     "phone": {
+      "padding": [
+       0,
+       20,
+       20,
+       20
+      ]
+     }
+    },
+    "children": [
+     {
+      "id": "coursefilters",
+      "kind": "row",
+      "name": "Filter",
+      "style": {
+       "base": {
+        "gap": 10,
+        "wrap": true
+       }
+      },
+      "children": [
+       {
+        "id": "coursefall",
+        "kind": "button",
+        "name": "All nine",
+        "props": {
+         "label": "All nine"
+        },
+        "on": [
+         {
+          "on": "click",
+          "do": {
+           "filter": "rows"
+          }
+         }
+        ],
+        "tool": {
+         "name": "show_all_lessons",
+         "description": "Show every lesson in the course list."
+        },
+        "style": {
+         "base": {
+          "bg": "#00000000",
+          "color": "ink",
+          "border": {
+           "width": 1,
+           "color": "line"
+          },
+          "radius": 3,
+          "padding": [
+           10,
+           16,
+           10,
+           16
+          ],
+          "size": 16
+         },
+         "hover": {
+          "borderColor": "brand"
+         },
+         "current": {
+          "bg": "ink",
+          "color": {
+           "style": "canvas"
+          },
+          "borderColor": "ink"
+         }
+        }
+       },
+       {
+        "id": "coursefopen",
+        "kind": "button",
+        "name": "Open now",
+        "props": {
+         "label": "Open now",
+         "tag": "open"
+        },
+        "on": [
+         {
+          "on": "click",
+          "do": {
+           "filter": "rows"
+          }
+         }
+        ],
+        "tool": {
+         "name": "show_open_lessons",
+         "description": "Show only the lessons that are open now."
+        },
+        "style": {
+         "base": {
+          "bg": "#00000000",
+          "color": "ink",
+          "border": {
+           "width": 1,
+           "color": "line"
+          },
+          "radius": 3,
+          "padding": [
+           10,
+           16,
+           10,
+           16
+          ],
+          "size": 16
+         },
+         "hover": {
+          "borderColor": "brand"
+         },
+         "current": {
+          "bg": "ink",
+          "color": {
+           "style": "canvas"
+          },
+          "borderColor": "ink"
+         }
+        }
+       },
+       {
+        "id": "coursefeyes",
+        "kind": "button",
+        "name": "Just your eyes",
+        "props": {
+         "label": "Just your eyes",
+         "tag": "eyes"
+        },
+        "on": [
+         {
+          "on": "click",
+          "do": {
+           "filter": "rows"
+          }
+         }
+        ],
+        "tool": {
+         "name": "show_naked_eye_lessons",
+         "description": "Show only the lessons that need no binoculars or telescope."
+        },
+        "style": {
+         "base": {
+          "bg": "#00000000",
+          "color": "ink",
+          "border": {
+           "width": 1,
+           "color": "line"
+          },
+          "radius": 3,
+          "padding": [
+           10,
+           16,
+           10,
+           16
+          ],
+          "size": 16
+         },
+         "hover": {
+          "borderColor": "brand"
+         },
+         "current": {
+          "bg": "ink",
+          "color": {
+           "style": "canvas"
+          },
+          "borderColor": "ink"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "rows",
+      "kind": "list",
+      "name": "Lesson list",
+      "props": {
+       "marker": "none",
+       "divide": true
+      },
+      "style": {
+       "base": {
+        "gap": 0,
+        "border": {
+         "width": 1,
+         "color": "ink",
+         "sides": [
+          "top",
+          "bottom"
+         ]
+        }
+       }
+      },
+      "repeat": {
+       "source": "lessons"
+      },
+      "children": [
+       {
+        "id": "courselrow",
+        "kind": "grid",
+        "name": "Lesson",
+        "props": {
+         "cols": 2,
+         "phoneCols": 2
+        },
+        "bind": {
+         "tag": {
+          "from": "item",
+          "field": "tag"
+         }
+        },
+        "style": {
+         "base": {
+          "columns": [
+           {
+            "n": 56,
+            "unit": "px"
+           },
+           {
+            "fr": 1
+           }
+          ],
+          "gap": 24,
+          "padding": [
+           20,
+           0,
+           20,
+           0
+          ]
+         },
+         "phone": {
+          "columns": [
+           {
+            "n": 40,
+            "unit": "px"
+           },
+           {
+            "fr": 1
+           }
+          ],
+          "gap": 10,
+          "padding": [
+           18,
+           0,
+           18,
+           0
+          ]
+         }
+        },
+        "children": [
+         {
+          "id": "courselno",
+          "kind": "text",
+          "name": "Number",
+          "props": {
+           "level": "p",
+           "textStyle": "hand",
+           "runs": [
+            {
+             "text": "1",
+             "bind": {
+              "from": "item",
+              "field": "no"
+             }
+            }
+           ]
+          },
+          "style": {
+           "base": {
+            "size": 40
+           }
+          }
+         },
+         {
+          "id": "courselin",
+          "kind": "grid",
+          "name": "About it",
+          "props": {
+           "cols": 3,
+           "phoneCols": 1
+          },
+          "style": {
+           "base": {
+            "columns": [
+             {
+              "fr": 5
+             },
+             {
+              "fr": 6
+             },
+             {
+              "fr": 3
+             }
+            ],
+            "gap": 24
+           },
+           "phone": {
+            "columns": [
+             {
+              "fr": 1
+             }
+            ],
+            "gap": 6
+           }
+          },
+          "children": [
+           {
+            "id": "courseltitle",
+            "kind": "text",
+            "name": "Title",
+            "props": {
+             "level": "h2",
+             "textStyle": "h3",
+             "runs": [
+              {
+               "text": "Title",
+               "bind": {
+                "from": "item",
+                "field": "title"
+               },
+               "bindHref": {
+                "from": "item",
+                "field": "href"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "id": "courselwhat",
+            "kind": "text",
+            "name": "What you do",
+            "props": {
+             "level": "p",
+             "textStyle": "body",
+             "runs": [
+              {
+               "text": "What",
+               "bind": {
+                "from": "item",
+                "field": "what"
+               }
+              }
+             ]
+            },
+            "style": {
+             "base": {
+              "size": 17
+             },
+             "phone": {
+              "size": 16
+             }
+            }
+           },
+           {
+            "id": "courselneed",
+            "kind": "text",
+            "name": "What you need",
+            "props": {
+             "level": "p",
+             "textStyle": "small",
+             "runs": [
+              {
+               "text": "Needs",
+               "bind": {
+                "from": "item",
+                "field": "need"
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

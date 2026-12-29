@@ -1,0 +1,2022 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "cart",
+  "title": "Cart and checkout",
+  "slug": "/cart",
+  "icon": "",
+  "on": true,
+  "inMenu": false,
+  "inFooter": true,
+  "navLabel": "Cart",
+  "root": {
+    "id": "n5",
+    "kind": "column",
+    "name": "Page",
+    "slot": {},
+    "children": [
+      {
+        "id": "carttop",
+        "kind": "column",
+        "style": {
+          "base": {
+            "align": "center",
+            "padding": [
+              28,
+              56,
+              28,
+              56
+            ],
+            "width": "fill"
+          },
+          "phone": {
+            "padding": [
+              32,
+              16,
+              32,
+              16
+            ]
+          },
+          "tablet": {
+            "padding": [
+              28,
+              32,
+              20,
+              32
+            ]
+          }
+        },
+        "slot": {
+          "grow": 0,
+          "align": "stretch"
+        },
+        "name": "Stack",
+        "children": [
+          {
+            "id": "carttopin",
+            "kind": "column",
+            "style": {
+              "base": {
+                "gap": 28,
+                "maxWidth": {
+                  "n": 1240,
+                  "unit": "px"
+                },
+                "width": "fill"
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Stack",
+            "children": [
+              {
+                "id": "carth",
+                "kind": "text",
+                "props": {
+                  "level": "h1",
+                  "runs": [
+                    {
+                      "text": "Nearly yours"
+                    }
+                  ],
+                  "textStyle": "h1"
+                },
+                "style": {
+                  "base": {
+                    "balance": true
+                  },
+                  "phone": {
+                    "size": 52
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Text"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cartmain",
+        "kind": "column",
+        "state": [
+          {
+            "initial": "off",
+            "name": "placed",
+            "values": "on-off"
+          }
+        ],
+        "style": {
+          "base": {
+            "align": "center",
+            "padding": [
+              8,
+              56,
+              80,
+              56
+            ],
+            "width": "fill"
+          },
+          "phone": {
+            "padding": [
+              32,
+              16,
+              32,
+              16
+            ]
+          },
+          "tablet": {
+            "padding": [
+              8,
+              32,
+              80,
+              32
+            ]
+          }
+        },
+        "slot": {
+          "grow": 0,
+          "align": "stretch"
+        },
+        "name": "Stack",
+        "children": [
+          {
+            "id": "cartmainin",
+            "kind": "column",
+            "style": {
+              "base": {
+                "gap": 28,
+                "maxWidth": {
+                  "n": 1240,
+                  "unit": "px"
+                },
+                "width": "fill"
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Stack",
+            "children": [
+              {
+                "id": "cartcols",
+                "kind": "row",
+                "style": {
+                  "base": {
+                    "align": "start",
+                    "gap": 48,
+                    "width": "fill"
+                  },
+                  "tablet": {
+                    "direction": "column"
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Side by side",
+                "children": [
+                  {
+                    "id": "cartleft",
+                    "kind": "column",
+                    "slot": {
+                      "basis": {
+                        "n": 0,
+                        "unit": "px"
+                      },
+                      "grow": 1
+                    },
+                    "style": {
+                      "base": {
+                        "gap": 20,
+                        "width": "fill"
+                      }
+                    },
+                    "name": "Stack",
+                    "children": [
+                      {
+                        "id": "pay",
+                        "kind": "form",
+                        "on": [
+                          {
+                            "do": {
+                              "set": "placed",
+                              "to": "on"
+                            },
+                            "on": "submit"
+                          },
+                          {
+                            "do": {
+                              "scrollTo": "done"
+                            },
+                            "on": "submit"
+                          }
+                        ],
+                        "props": {
+                          "formId": "Order"
+                        },
+                        "required": false,
+                        "style": {
+                          "base": {
+                            "gap": 18,
+                            "width": "fill"
+                          },
+                          "when": [
+                            {
+                              "decl": {
+                                "hidden": true
+                              },
+                              "is": "on",
+                              "state": "placed"
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Form",
+                        "children": [
+                          {
+                            "id": "p1",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "gap": 14,
+                                "padding": [
+                                  0,
+                                  0,
+                                  14,
+                                  0
+                                ],
+                                "width": "fill"
+                              }
+                            },
+                            "slot": {},
+                            "name": "Stack",
+                            "children": [
+                              {
+                                "id": "p1h",
+                                "kind": "text",
+                                "props": {
+                                  "level": "h2",
+                                  "runs": [
+                                    {
+                                      "text": "Who is it for?"
+                                    }
+                                  ],
+                                  "textStyle": "h3"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 28
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "p1g",
+                                "kind": "grid",
+                                "props": {
+                                  "cols": 2,
+                                  "phoneCols": 1,
+                                  "tabletCols": 2
+                                },
+                                "style": {
+                                  "base": {
+                                    "gap": 14,
+                                    "width": "fill"
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Grid",
+                                "children": [
+                                  {
+                                    "id": "fname1",
+                                    "kind": "field",
+                                    "props": {
+                                      "label": "Your name",
+                                      "placeholder": "Sam Okafor",
+                                      "post": "fullname",
+                                      "required": true
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "bg": {
+                                          "style": "paper"
+                                        },
+                                        "border": {
+                                          "color": {
+                                            "style": "ink"
+                                          },
+                                          "width": 2
+                                        },
+                                        "gap": 7,
+                                        "padding": [
+                                          13,
+                                          16,
+                                          13,
+                                          16
+                                        ],
+                                        "radius": 16,
+                                        "size": 16,
+                                        "weight": 600
+                                      },
+                                      "focus": {
+                                        "outline": {
+                                          "color": {
+                                            "style": "cobalt"
+                                          },
+                                          "offset": 2,
+                                          "width": 3
+                                        }
+                                      },
+                                      "hover": {
+                                        "borderColor": {
+                                          "style": "cobalt"
+                                        }
+                                      },
+                                      "invalid": {
+                                        "borderColor": {
+                                          "style": "terra"
+                                        }
+                                      }
+                                    },
+                                    "slot": {
+                                      "cols": 1,
+                                      "rows": 1
+                                    },
+                                    "name": "Field"
+                                  },
+                                  {
+                                    "id": "femail",
+                                    "kind": "field",
+                                    "props": {
+                                      "input": "email",
+                                      "label": "Email for the receipt",
+                                      "name": "email",
+                                      "placeholder": "you@example.com",
+                                      "required": true
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "bg": {
+                                          "style": "paper"
+                                        },
+                                        "border": {
+                                          "color": {
+                                            "style": "ink"
+                                          },
+                                          "width": 2
+                                        },
+                                        "gap": 7,
+                                        "padding": [
+                                          13,
+                                          16,
+                                          13,
+                                          16
+                                        ],
+                                        "radius": 16,
+                                        "size": 16,
+                                        "weight": 600
+                                      },
+                                      "focus": {
+                                        "outline": {
+                                          "color": {
+                                            "style": "cobalt"
+                                          },
+                                          "offset": 2,
+                                          "width": 3
+                                        }
+                                      },
+                                      "hover": {
+                                        "borderColor": {
+                                          "style": "cobalt"
+                                        }
+                                      },
+                                      "invalid": {
+                                        "borderColor": {
+                                          "style": "terra"
+                                        }
+                                      }
+                                    },
+                                    "slot": {
+                                      "cols": 1,
+                                      "rows": 1
+                                    },
+                                    "name": "Field"
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "fnews",
+                                "kind": "field",
+                                "props": {
+                                  "checked": true,
+                                  "input": "checkbox",
+                                  "label": "Write to me when a new batch lands",
+                                  "post": "news"
+                                },
+                                "style": {
+                                  "base": {
+                                    "appearance": "none",
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "border": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 2
+                                    },
+                                    "gap": 11,
+                                    "input": {
+                                      "height": 24,
+                                      "width": 24
+                                    },
+                                    "mark": {
+                                      "color": {
+                                        "style": "cream"
+                                      },
+                                      "size": 16
+                                    },
+                                    "padding": [
+                                      5,
+                                      0,
+                                      5,
+                                      0
+                                    ],
+                                    "radius": 7,
+                                    "size": 16,
+                                    "transition": {
+                                      "ease": "out",
+                                      "ms": 120,
+                                      "what": "colour"
+                                    }
+                                  },
+                                  "checked": {
+                                    "bg": {
+                                      "style": "cobalt"
+                                    },
+                                    "border": {
+                                      "color": {
+                                        "style": "cobalt"
+                                      },
+                                      "width": 2
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "offset": 3,
+                                      "width": 3
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Field"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "p2",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "gap": 14,
+                                "padding": [
+                                  0,
+                                  0,
+                                  14,
+                                  0
+                                ],
+                                "width": "fill"
+                              }
+                            },
+                            "slot": {},
+                            "name": "Stack",
+                            "children": [
+                              {
+                                "id": "p2h",
+                                "kind": "text",
+                                "props": {
+                                  "level": "h2",
+                                  "runs": [
+                                    {
+                                      "text": "Where should it go?"
+                                    }
+                                  ],
+                                  "textStyle": "h3"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 28
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "fcountry",
+                                "kind": "field",
+                                "props": {
+                                  "icon": "chevron-down",
+                                  "input": "select",
+                                  "label": "Country",
+                                  "options": [
+                                    {
+                                      "group": "Two working days",
+                                      "label": "United Kingdom",
+                                      "value": "gb"
+                                    },
+                                    {
+                                      "group": "Two working days",
+                                      "label": "Ireland",
+                                      "value": "ie"
+                                    },
+                                    {
+                                      "group": "Four working days",
+                                      "label": "France",
+                                      "value": "fr"
+                                    },
+                                    {
+                                      "group": "Four working days",
+                                      "label": "Germany",
+                                      "value": "de"
+                                    }
+                                  ],
+                                  "post": "country",
+                                  "value": "gb"
+                                },
+                                "style": {
+                                  "base": {
+                                    "appearance": "none",
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "border": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 2
+                                    },
+                                    "direction": "row",
+                                    "gap": 16,
+                                    "mark": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "size": 18
+                                    },
+                                    "padding": [
+                                      13,
+                                      16,
+                                      13,
+                                      16
+                                    ],
+                                    "radius": 16,
+                                    "size": 16,
+                                    "weight": 600
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "cobalt"
+                                      },
+                                      "offset": 2,
+                                      "width": 3
+                                    }
+                                  },
+                                  "hover": {
+                                    "borderColor": {
+                                      "style": "cobalt"
+                                    }
+                                  },
+                                  "invalid": {
+                                    "borderColor": {
+                                      "style": "terra"
+                                    }
+                                  },
+                                  "sm": {
+                                    "direction": "column",
+                                    "gap": 7
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Field"
+                              },
+                              {
+                                "id": "fstreet",
+                                "kind": "field",
+                                "props": {
+                                  "label": "Street address",
+                                  "post": "street",
+                                  "required": true
+                                },
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "border": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 2
+                                    },
+                                    "gap": 7,
+                                    "padding": [
+                                      13,
+                                      16,
+                                      13,
+                                      16
+                                    ],
+                                    "radius": 16,
+                                    "size": 16,
+                                    "weight": 600
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "cobalt"
+                                      },
+                                      "offset": 2,
+                                      "width": 3
+                                    }
+                                  },
+                                  "hover": {
+                                    "borderColor": {
+                                      "style": "cobalt"
+                                    }
+                                  },
+                                  "invalid": {
+                                    "borderColor": {
+                                      "style": "terra"
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Field"
+                              },
+                              {
+                                "id": "p2g",
+                                "kind": "grid",
+                                "props": {
+                                  "cols": 2,
+                                  "phoneCols": 1,
+                                  "tabletCols": 2
+                                },
+                                "style": {
+                                  "base": {
+                                    "gap": 14,
+                                    "width": "fill"
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Grid",
+                                "children": [
+                                  {
+                                    "id": "fcity",
+                                    "kind": "field",
+                                    "props": {
+                                      "label": "Town or city",
+                                      "post": "city",
+                                      "required": true
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "bg": {
+                                          "style": "paper"
+                                        },
+                                        "border": {
+                                          "color": {
+                                            "style": "ink"
+                                          },
+                                          "width": 2
+                                        },
+                                        "gap": 7,
+                                        "padding": [
+                                          13,
+                                          16,
+                                          13,
+                                          16
+                                        ],
+                                        "radius": 16,
+                                        "size": 16,
+                                        "weight": 600
+                                      },
+                                      "focus": {
+                                        "outline": {
+                                          "color": {
+                                            "style": "cobalt"
+                                          },
+                                          "offset": 2,
+                                          "width": 3
+                                        }
+                                      },
+                                      "hover": {
+                                        "borderColor": {
+                                          "style": "cobalt"
+                                        }
+                                      },
+                                      "invalid": {
+                                        "borderColor": {
+                                          "style": "terra"
+                                        }
+                                      }
+                                    },
+                                    "slot": {
+                                      "cols": 1,
+                                      "rows": 1
+                                    },
+                                    "name": "Field"
+                                  },
+                                  {
+                                    "id": "fpost",
+                                    "kind": "field",
+                                    "props": {
+                                      "label": "Postcode",
+                                      "post": "postcode",
+                                      "required": true
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "bg": {
+                                          "style": "paper"
+                                        },
+                                        "border": {
+                                          "color": {
+                                            "style": "ink"
+                                          },
+                                          "width": 2
+                                        },
+                                        "gap": 7,
+                                        "padding": [
+                                          13,
+                                          16,
+                                          13,
+                                          16
+                                        ],
+                                        "radius": 16,
+                                        "size": 16,
+                                        "weight": 600
+                                      },
+                                      "focus": {
+                                        "outline": {
+                                          "color": {
+                                            "style": "cobalt"
+                                          },
+                                          "offset": 2,
+                                          "width": 3
+                                        }
+                                      },
+                                      "hover": {
+                                        "borderColor": {
+                                          "style": "cobalt"
+                                        }
+                                      },
+                                      "invalid": {
+                                        "borderColor": {
+                                          "style": "terra"
+                                        }
+                                      }
+                                    },
+                                    "slot": {
+                                      "cols": 1,
+                                      "rows": 1
+                                    },
+                                    "name": "Field"
+                                  }
+                                ]
+                              },
+                              {
+                                "id": "fday",
+                                "kind": "field",
+                                "props": {
+                                  "input": "date",
+                                  "label": "Not before",
+                                  "min": "2027-01-04",
+                                  "post": "day",
+                                  "value": "2027-01-04"
+                                },
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "border": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 2
+                                    },
+                                    "direction": "row",
+                                    "gap": 16,
+                                    "padding": [
+                                      13,
+                                      16,
+                                      13,
+                                      16
+                                    ],
+                                    "radius": 16,
+                                    "size": 16,
+                                    "weight": 600
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "cobalt"
+                                      },
+                                      "offset": 2,
+                                      "width": 3
+                                    }
+                                  },
+                                  "hover": {
+                                    "borderColor": {
+                                      "style": "cobalt"
+                                    }
+                                  },
+                                  "invalid": {
+                                    "borderColor": {
+                                      "style": "terra"
+                                    }
+                                  },
+                                  "sm": {
+                                    "direction": "column",
+                                    "gap": 7
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Field"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "p3",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "gap": 14,
+                                "padding": [
+                                  0,
+                                  0,
+                                  14,
+                                  0
+                                ],
+                                "width": "fill"
+                              }
+                            },
+                            "slot": {},
+                            "name": "Stack",
+                            "children": [
+                              {
+                                "id": "p3h",
+                                "kind": "text",
+                                "props": {
+                                  "level": "h2",
+                                  "runs": [
+                                    {
+                                      "text": "How fast?"
+                                    }
+                                  ],
+                                  "textStyle": "h3"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 28
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "fspeed",
+                                "kind": "field",
+                                "props": {
+                                  "input": "radio",
+                                  "label": "Delivery",
+                                  "options": [
+                                    {
+                                      "label": "Standard, two working days. Free",
+                                      "value": "standard"
+                                    },
+                                    {
+                                      "label": "Next working day. £6",
+                                      "value": "next"
+                                    },
+                                    {
+                                      "label": "Collect from the workshop. Free",
+                                      "value": "collect"
+                                    }
+                                  ],
+                                  "post": "speed",
+                                  "value": "standard"
+                                },
+                                "style": {
+                                  "base": {
+                                    "appearance": "none",
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "border": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 2
+                                    },
+                                    "gap": 11,
+                                    "input": {
+                                      "height": 24,
+                                      "width": 24
+                                    },
+                                    "mark": {
+                                      "color": {
+                                        "style": "terra"
+                                      },
+                                      "size": 12
+                                    },
+                                    "padding": [
+                                      5,
+                                      0,
+                                      5,
+                                      0
+                                    ],
+                                    "radius": 999,
+                                    "size": 16,
+                                    "transition": {
+                                      "ease": "out",
+                                      "ms": 120,
+                                      "what": "colour"
+                                    }
+                                  },
+                                  "checked": {
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "border": {
+                                      "color": {
+                                        "style": "terra"
+                                      },
+                                      "width": 2
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "offset": 3,
+                                      "width": 3
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Field"
+                              },
+                              {
+                                "id": "fgift",
+                                "kind": "field",
+                                "props": {
+                                  "checked": true,
+                                  "input": "switch",
+                                  "label": "Wrap it as a present",
+                                  "post": "gift"
+                                },
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "muted"
+                                    },
+                                    "gap": 12,
+                                    "input": {
+                                      "height": 28,
+                                      "width": 50
+                                    },
+                                    "mark": {
+                                      "color": {
+                                        "style": "paper"
+                                      },
+                                      "size": 20
+                                    },
+                                    "padding": [
+                                      6,
+                                      0,
+                                      6,
+                                      0
+                                    ],
+                                    "radius": 999,
+                                    "size": 16,
+                                    "transition": {
+                                      "ease": "out",
+                                      "ms": 180,
+                                      "what": "all"
+                                    }
+                                  },
+                                  "checked": {
+                                    "bg": {
+                                      "style": "terra"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "offset": 3,
+                                      "width": 3
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Field"
+                              },
+                              {
+                                "id": "fnote",
+                                "kind": "field",
+                                "props": {
+                                  "label": "Words for the card",
+                                  "name": "message",
+                                  "rows": 3,
+                                  "value": "Happy new home. Mind the seams."
+                                },
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "border": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 2
+                                    },
+                                    "gap": 7,
+                                    "padding": [
+                                      13,
+                                      16,
+                                      13,
+                                      16
+                                    ],
+                                    "radius": 16,
+                                    "size": 16,
+                                    "weight": 600
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "cobalt"
+                                      },
+                                      "offset": 2,
+                                      "width": 3
+                                    }
+                                  },
+                                  "hover": {
+                                    "borderColor": {
+                                      "style": "cobalt"
+                                    }
+                                  },
+                                  "invalid": {
+                                    "borderColor": {
+                                      "style": "terra"
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Field"
+                              },
+                              {
+                                "id": "fcode",
+                                "kind": "field",
+                                "props": {
+                                  "disabled": true,
+                                  "label": "Offer code, already used",
+                                  "post": "code",
+                                  "value": "WINTER10"
+                                },
+                                "style": {
+                                  "base": {
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "border": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 2
+                                    },
+                                    "gap": 7,
+                                    "padding": [
+                                      13,
+                                      16,
+                                      13,
+                                      16
+                                    ],
+                                    "radius": 16,
+                                    "size": 16,
+                                    "weight": 600
+                                  },
+                                  "disabled": {
+                                    "bg": {
+                                      "style": "mint"
+                                    },
+                                    "borderColor": {
+                                      "style": "muted"
+                                    },
+                                    "color": {
+                                      "style": "muted"
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "cobalt"
+                                      },
+                                      "offset": 2,
+                                      "width": 3
+                                    }
+                                  },
+                                  "hover": {
+                                    "borderColor": {
+                                      "style": "cobalt"
+                                    }
+                                  },
+                                  "invalid": {
+                                    "borderColor": {
+                                      "style": "terra"
+                                    }
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Field"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "fgo",
+                            "kind": "button",
+                            "props": {
+                              "label": "Place the order"
+                            },
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "terra"
+                                },
+                                "color": {
+                                  "style": "cream"
+                                },
+                                "gap": 8,
+                                "justify": "center",
+                                "padding": [
+                                  18,
+                                  34,
+                                  18,
+                                  34
+                                ],
+                                "radius": 999,
+                                "size": 19,
+                                "transition": {
+                                  "ease": "out",
+                                  "ms": 160,
+                                  "what": "all"
+                                },
+                                "weight": 700
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "offset": 3,
+                                  "width": 3
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "ink"
+                                }
+                              },
+                              "pressed": {
+                                "scale": 0.96
+                              }
+                            },
+                            "slot": {},
+                            "name": "Button"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "done",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "mint"
+                            },
+                            "gap": 12,
+                            "hidden": true,
+                            "opacity": 0,
+                            "padding": 36,
+                            "radius": 36,
+                            "scale": 0.94,
+                            "transition": {
+                              "ease": "out",
+                              "ms": 360,
+                              "opening": true,
+                              "what": "all"
+                            }
+                          },
+                          "when": [
+                            {
+                              "decl": {
+                                "hidden": false,
+                                "opacity": 1,
+                                "scale": 1
+                              },
+                              "is": "on",
+                              "state": "placed"
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "doneh",
+                            "kind": "text",
+                            "props": {
+                              "level": "h2",
+                              "runs": [
+                                {
+                                  "text": "That is that."
+                                }
+                              ],
+                              "textStyle": "h2"
+                            },
+                            "style": {
+                              "base": {
+                                "balance": true
+                              },
+                              "phone": {
+                                "size": 38
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "donep",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "This is a demonstration shop, so no order was placed and nothing was charged. In a real one, a receipt would be on its way."
+                                }
+                              ]
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "doneb",
+                            "kind": "button",
+                            "props": {
+                              "label": "Back to the shop",
+                              "link": {
+                                "page": "/shop"
+                              }
+                            },
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "cream"
+                                },
+                                "gap": 8,
+                                "justify": "center",
+                                "padding": [
+                                  14,
+                                  24,
+                                  14,
+                                  24
+                                ],
+                                "radius": 999,
+                                "size": 16,
+                                "transition": {
+                                  "ease": "out",
+                                  "ms": 160,
+                                  "what": "all"
+                                },
+                                "weight": 700,
+                                "width": "fit"
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "offset": 3,
+                                  "width": 3
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "cobalt"
+                                }
+                              },
+                              "pressed": {
+                                "scale": 0.96
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Button"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cartside",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "bg": {
+                          "style": "butter"
+                        },
+                        "gap": 14,
+                        "padding": 30,
+                        "radius": 36,
+                        "width": {
+                          "n": 400,
+                          "unit": "px"
+                        }
+                      },
+                      "phone": {
+                        "padding": 22
+                      },
+                      "tablet": {
+                        "order": -1,
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Stack",
+                    "children": [
+                      {
+                        "id": "sideh",
+                        "kind": "text",
+                        "props": {
+                          "level": "h2",
+                          "runs": [
+                            {
+                              "text": "In your cart"
+                            }
+                          ],
+                          "textStyle": "h3"
+                        },
+                        "style": {
+                          "base": {
+                            "size": 28
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      },
+                      {
+                        "id": "li1",
+                        "kind": "row",
+                        "style": {
+                          "base": {
+                            "align": "center",
+                            "border": {
+                              "color": {
+                                "style": "line"
+                              },
+                              "sides": [
+                                "bottom"
+                              ],
+                              "width": 2
+                            },
+                            "gap": 0,
+                            "padding": [
+                              14,
+                              0,
+                              14,
+                              0
+                            ],
+                            "width": "fill"
+                          },
+                          "phone": {
+                            "direction": "row"
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Side by side",
+                        "children": [
+                          {
+                            "id": "li1i",
+                            "kind": "image",
+                            "props": {
+                              "alt": "",
+                              "assetId": "basinmugs-card.svg",
+                              "height": 600,
+                              "width": 600
+                            },
+                            "style": {
+                              "base": {
+                                "minWidth": {
+                                  "n": 92,
+                                  "unit": "px"
+                                },
+                                "radius": 18,
+                                "width": {
+                                  "n": 92,
+                                  "unit": "px"
+                                }
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Image"
+                          },
+                          {
+                            "id": "li1t",
+                            "kind": "column",
+                            "slot": {
+                              "basis": {
+                                "n": 0,
+                                "unit": "px"
+                              },
+                              "grow": 1
+                            },
+                            "style": {
+                              "base": {
+                                "gap": 2
+                              },
+                              "has": [
+                                {
+                                  "before": "image",
+                                  "decl": {
+                                    "padding": [
+                                      0,
+                                      12,
+                                      0,
+                                      18
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            "name": "Stack",
+                            "children": [
+                              {
+                                "id": "li1n",
+                                "kind": "text",
+                                "props": {
+                                  "level": "h3",
+                                  "runs": [
+                                    {
+                                      "text": "Basin Mugs, pair"
+                                    }
+                                  ],
+                                  "textStyle": "h3"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 21
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "li1q",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Quantity 1"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "size": 16
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "li1p",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "£32"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 18,
+                                "weight": 700
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "li2",
+                        "kind": "row",
+                        "style": {
+                          "base": {
+                            "align": "center",
+                            "border": {
+                              "color": {
+                                "style": "line"
+                              },
+                              "sides": [
+                                "bottom"
+                              ],
+                              "width": 2
+                            },
+                            "gap": 0,
+                            "padding": [
+                              14,
+                              0,
+                              14,
+                              0
+                            ],
+                            "width": "fill"
+                          },
+                          "phone": {
+                            "direction": "row"
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Side by side",
+                        "children": [
+                          {
+                            "id": "li2i",
+                            "kind": "image",
+                            "props": {
+                              "alt": "",
+                              "assetId": "faultcushion-card.svg",
+                              "height": 600,
+                              "width": 600
+                            },
+                            "style": {
+                              "base": {
+                                "minWidth": {
+                                  "n": 92,
+                                  "unit": "px"
+                                },
+                                "radius": 18,
+                                "width": {
+                                  "n": 92,
+                                  "unit": "px"
+                                }
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Image"
+                          },
+                          {
+                            "id": "li2t",
+                            "kind": "column",
+                            "slot": {
+                              "basis": {
+                                "n": 0,
+                                "unit": "px"
+                              },
+                              "grow": 1
+                            },
+                            "style": {
+                              "base": {
+                                "gap": 2
+                              },
+                              "has": [
+                                {
+                                  "before": "image",
+                                  "decl": {
+                                    "padding": [
+                                      0,
+                                      12,
+                                      0,
+                                      18
+                                    ]
+                                  }
+                                }
+                              ]
+                            },
+                            "name": "Stack",
+                            "children": [
+                              {
+                                "id": "li2n",
+                                "kind": "text",
+                                "props": {
+                                  "level": "h3",
+                                  "runs": [
+                                    {
+                                      "text": "Fault Cushion"
+                                    }
+                                  ],
+                                  "textStyle": "h3"
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 21
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "li2q",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Quantity 1"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "size": 16
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "li2p",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "£48"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 18,
+                                "weight": 700
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "su1",
+                        "kind": "row",
+                        "style": {
+                          "base": {
+                            "align": "baseline",
+                            "justify": "between",
+                            "width": "fill"
+                          },
+                          "phone": {
+                            "direction": "row"
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Side by side",
+                        "children": [
+                          {
+                            "id": "su1a",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Subtotal"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 17,
+                                "weight": 400
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "su1b",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "£80"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 17,
+                                "weight": 700
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "su2",
+                        "kind": "row",
+                        "style": {
+                          "base": {
+                            "align": "baseline",
+                            "justify": "between",
+                            "width": "fill"
+                          },
+                          "phone": {
+                            "direction": "row"
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Side by side",
+                        "children": [
+                          {
+                            "id": "su2a",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Delivery"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 17,
+                                "weight": 400
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "su2b",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Free"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 17,
+                                "weight": 700
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "su3",
+                        "kind": "row",
+                        "style": {
+                          "base": {
+                            "align": "baseline",
+                            "justify": "between",
+                            "width": "fill"
+                          },
+                          "phone": {
+                            "direction": "row"
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Side by side",
+                        "children": [
+                          {
+                            "id": "su3a",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "To pay"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 20,
+                                "weight": 700
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          },
+                          {
+                            "id": "su3b",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "£80"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:bagel-fat-one",
+                                "lineHeight": 1,
+                                "size": 34
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Text"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "sidep",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "Prices include VAT."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 15
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

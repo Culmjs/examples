@@ -1,0 +1,593 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "devlog",
+  "title": "Devlog & Patch Notes",
+  "navLabel": "Devlog",
+  "slug": "/devlog",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "devroot",
+    "kind": "column",
+    "name": "Devlog Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "align": "center"
+      }
+    },
+    "children": [
+      {
+        "id": "progtrack",
+        "kind": "box",
+        "name": "Scroll Progress Track",
+        "style": {
+          "base": {
+            "width": "fill",
+            "height": { "n": 4, "unit": "px" },
+            "bg": { "style": "surface" },
+            "sticky": "top",
+            "z": 10
+          }
+        },
+        "children": [
+          {
+            "id": "progfill",
+            "kind": "box",
+            "name": "Scroll Progress Fill",
+            "on": [{ "on": "scroll", "do": { "progress": "page" } }],
+            "style": {
+              "base": {
+                "width": { "n": 0, "unit": "%" },
+                "height": { "n": 4, "unit": "px" },
+                "bg": { "style": "amber" }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "devhero",
+        "kind": "column",
+        "name": "Contours Field Survey Banner",
+        "motion": {
+          "trigger": "enter-view",
+          "gpu": "contours",
+          "settings": { "speed": 0.7 }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "minHeight": { "n": 360, "unit": "px" },
+            "bg": { "style": "canvas" },
+            "padding": [60, 32, 60, 32],
+            "align": "center",
+            "justify": "center"
+          },
+          "phone": {
+            "padding": [40, 20, 40, 20],
+            "minHeight": { "n": 300, "unit": "px" }
+          }
+        },
+        "children": [
+          {
+            "id": "devherocard",
+            "kind": "column",
+            "name": "Devlog Banner Card",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 920, "unit": "px" },
+                "bg": { "style": "surface-deep" },
+                "border": { "width": 1, "color": { "style": "line-gold" } },
+                "radius": 16,
+                "padding": [36, 38, 36, 38],
+                "gap": 16
+              },
+              "phone": { "padding": [26, 20, 26, 20] }
+            },
+            "children": [
+              {
+                "id": "devtitle",
+                "kind": "text",
+                "name": "Devlog Title",
+                "props": {
+                  "level": "h1",
+                  "runs": [
+                    { "text": "Craftsman's Devlog & " },
+                    { "text": "Patch Notes", "style": { "italic": true, "color": { "style": "amber" } } }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:cormorant-garamond",
+                    "size": 54,
+                    "weight": 600,
+                    "lineHeight": 1.06,
+                    "color": "ink"
+                  },
+                  "phone": { "size": 36 }
+                }
+              },
+              {
+                "id": "devlead",
+                "kind": "text",
+                "name": "Devlog Lead",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Monthly engineering notes from Nightjar Interactive covering gouache lighting passes, 60fps Steam Deck tuning, combat parry frame data, and closed playtest releases."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "size": 17,
+                    "lineHeight": 1.62,
+                    "color": { "style": "ink-soft" },
+                    "maxWidth": { "n": 64, "unit": "ch" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "copybar",
+        "kind": "column",
+        "name": "Build & Press Quick Copy Strip",
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "surface-deep" },
+            "padding": [32, 24, 32, 24],
+            "align": "center",
+            "border": {
+              "width": 1,
+              "color": { "style": "line-plum" },
+              "sides": ["top", "bottom"]
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "copygrid",
+            "kind": "grid",
+            "name": "Copy Links Grid",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1060, "unit": "px" },
+                "columns": [
+                  { "fr": 1 },
+                  { "fr": 1 },
+                  { "fr": 0.7 }
+                ],
+                "gap": 18
+              },
+              "tablet": { "columns": [{ "fr": 1 }] },
+              "phone": { "columns": [{ "fr": 1 }] }
+            },
+            "children": [
+              {
+                "id": "steambox",
+                "kind": "row",
+                "name": "Steam AppID Copy Box",
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line-plum" } },
+                    "radius": 12,
+                    "padding": [14, 16, 14, 16],
+                    "justify": "between",
+                    "align": "center",
+                    "wrap": true,
+                    "gap": 12
+                  },
+                  "phone": {
+                    "direction": "column",
+                    "align": "start"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "steamid",
+                    "kind": "text",
+                    "name": "Steam Playtest ID",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "steam://run/2948110 • v0.9.4" }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 13,
+                        "color": { "style": "teal" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "copysteam",
+                    "kind": "button",
+                    "name": "Copy Steam Launch URI",
+                    "props": {
+                      "label": "Copy Steam URI",
+                      "done": "Copied URI",
+                      "icon": "lucide:copy"
+                    },
+                    "on": [{ "on": "click", "do": { "copy": "steamid" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface-raised" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line-teal" } },
+                        "size": 13,
+                        "weight": 600,
+                        "padding": [11, 14, 11, 14],
+                        "radius": 8
+                      },
+                      "hover": {
+                        "bg": { "style": "teal" },
+                        "color": { "style": "ink-dark" }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "kitbox",
+                "kind": "row",
+                "name": "Press Kit Mirror Copy Box",
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line-plum" } },
+                    "radius": 12,
+                    "padding": [14, 16, 14, 16],
+                    "justify": "between",
+                    "align": "center",
+                    "wrap": true,
+                    "gap": 12
+                  },
+                  "phone": {
+                    "direction": "column",
+                    "align": "start"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "presskitref",
+                    "kind": "text",
+                    "name": "Press Kit Mirror URL",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "nightjar.games/velvet-kit.zip" }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 13,
+                        "color": { "style": "amber" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "copykit",
+                    "kind": "button",
+                    "name": "Copy Press Kit Link",
+                    "props": {
+                      "label": "Copy Kit Link",
+                      "done": "Copied link",
+                      "icon": "lucide:copy"
+                    },
+                    "on": [{ "on": "click", "do": { "copy": "presskitref" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface-raised" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line-gold" } },
+                        "size": 13,
+                        "weight": 600,
+                        "padding": [11, 14, 11, 14],
+                        "radius": 8
+                      },
+                      "hover": {
+                        "bg": { "style": "amber" },
+                        "color": { "style": "ink-dark" }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "copyaddrwrap",
+                "kind": "row",
+                "name": "Copy Permalink Slot",
+                "style": { "base": { "align": "center", "justify": "start" } },
+                "children": [
+                  {
+                    "id": "copyaddr",
+                    "kind": "button",
+                    "name": "Copy Devlog Permalink",
+                    "props": {
+                      "label": "Copy Page URL",
+                      "done": "Page URL copied",
+                      "icon": "lucide:scroll-text"
+                    },
+                    "on": [{ "on": "click", "do": { "copy": "address" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "amber" },
+                        "color": { "style": "ink-dark" },
+                        "size": 14,
+                        "weight": 600,
+                        "padding": [14, 20, 14, 20],
+                        "radius": 12
+                      },
+                      "hover": {
+                        "bg": { "style": "teal" },
+                        "color": { "style": "ink-dark" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "logentries",
+        "kind": "column",
+        "name": "Patch Notes Articles",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 860, "unit": "px" },
+            "padding": [68, 24, 92, 24],
+            "gap": 48
+          },
+          "phone": { "padding": [48, 20, 64, 20], "gap": 36 }
+        },
+        "children": [
+          {
+            "id": "entry1",
+            "kind": "column",
+            "name": "Dispatch v0.9.4",
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": { "style": "line-gold" } },
+                "radius": 16,
+                "padding": [32, 32, 32, 32],
+                "gap": 16
+              },
+              "phone": { "padding": [22, 18, 22, 18] }
+            },
+            "children": [
+              {
+                "id": "e1meta",
+                "kind": "text",
+                "name": "v0.9.4 Date & Tag",
+                "props": { "level": "p", "runs": [{ "text": "PATCH v0.9.4  •  DECEMBER 2026  •  LIGHTING & ACOUSTICS" }] },
+                "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "color": { "style": "amber" } } }
+              },
+              {
+                "id": "e1title",
+                "kind": "text",
+                "name": "v0.9.4 Heading",
+                "props": { "level": "h2", "runs": [{ "text": "Volumetric Lantern Fog & Cathedral Acoustics" }] },
+                "style": { "base": { "font": "up:cormorant-garamond", "size": 36, "weight": 600, "lineHeight": 1.15, "color": "ink", "balance": true }, "phone": { "size": 28 } }
+              },
+              {
+                "id": "e1body",
+                "kind": "text",
+                "name": "v0.9.4 Narrative",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Every room in Velvet Hollow composites up to nine hand-painted parallax plates beneath a dynamic two-tone lantern buffer. In v0.9.4 we replaced radial alpha sprites with an analytical fog pass that preserves crisp ink outlines at 1440p and locks to 60fps on Steam Deck OLED at 8W TDP."
+                    }
+                  ]
+                },
+                "style": { "base": { "size": 16, "lineHeight": 1.68, "color": { "style": "ink-soft" } } }
+              },
+              {
+                "id": "e1code",
+                "kind": "text",
+                "name": "Lantern Falloff Kernel Code",
+                "props": {
+                  "level": "code",
+                  "runs": [
+                    {
+                      "text": "// Velvet Hollow Lantern Falloff (v0.9.4)\nfloat lanternHalo = pow(1.0 - smoothstep(0.0, u_lanternRadius * 1.45, distToWick), 2.15);\nvec3 lit = mix(sampleGouachePlate(uv) * vec3(0.32, 0.28, 0.44), u_lanternAmber * 1.28, lanternHalo * 0.72);"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "size": 13,
+                    "color": { "style": "teal" },
+                    "bg": { "style": "surface-deep" },
+                    "padding": [16, 18, 16, 18],
+                    "radius": 10,
+                    "border": { "width": 1, "color": { "style": "line-plum" } }
+                  }
+                }
+              },
+              {
+                "id": "e1details",
+                "kind": "details",
+                "name": "v0.9.4 Full Changelog",
+                "props": { "summary": "Read complete v0.9.4 playtest changelog (14 fixes)", "marker": "chevron-end" },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "surface-deep" },
+                    "border": { "width": 1, "color": { "style": "line-plum" } },
+                    "radius": 10,
+                    "padding": [14, 18, 14, 18],
+                    "color": "ink",
+                    "size": 14
+                  }
+                },
+                "children": [
+                  {
+                    "id": "e1list",
+                    "kind": "text",
+                    "name": "v0.9.4 Items",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        { "text": "• Added dual-tone amber/teal refraction across all 34 rooms of The Glass Ossuary." },
+                        { "br": true },
+                        { "text": "• Tuned Bramble Nave cathedral reverb tail from 2.4s to 1.65s so bell parry cues stay crisp." },
+                        { "br": true },
+                        { "text": "• Fixed an edge case where Silk-Dashing into a hanging censer during hit-stop skipped oil refill." }
+                      ]
+                    },
+                    "style": { "base": { "size": 14, "lineHeight": 1.7, "color": { "style": "ink-soft" }, "margin": [10, 0, 0, 0] } }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "entry2",
+            "kind": "column",
+            "name": "Dispatch v0.9.2",
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": { "style": "line-plum" } },
+                "radius": 16,
+                "padding": [32, 32, 32, 32],
+                "gap": 16
+              },
+              "phone": { "padding": [22, 18, 22, 18] }
+            },
+            "children": [
+              {
+                "id": "e2meta",
+                "kind": "text",
+                "name": "v0.9.2 Date & Tag",
+                "props": { "level": "p", "runs": [{ "text": "PATCH v0.9.2  •  OCTOBER 2026  •  COMBAT & MOVEMENT" }] },
+                "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "color": { "style": "teal" } } }
+              },
+              {
+                "id": "e2title",
+                "kind": "text",
+                "name": "v0.9.2 Heading",
+                "props": { "level": "h2", "runs": [{ "text": "Wick-Blade Parry Buffers & Censer Chains" }] },
+                "style": { "base": { "font": "up:cormorant-garamond", "size": 36, "weight": 600, "lineHeight": 1.15, "color": "ink", "balance": true }, "phone": { "size": 28 } }
+              },
+              {
+                "id": "e2body",
+                "kind": "text",
+                "name": "v0.9.2 Narrative",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Playtester telemetry across 640 runs against the Thorn-Choir Bellringer showed players instinctively attempting upward Silk-Dashes 4 frames before landing. We widened parry input buffering to 110ms, expanded downward pogo spark hitboxes, and made hanging censer chains smoothly snap aim within a 22-degree cone."
+                    }
+                  ]
+                },
+                "style": { "base": { "size": 16, "lineHeight": 1.68, "color": { "style": "ink-soft" } } }
+              },
+              {
+                "id": "e2details",
+                "kind": "details",
+                "name": "v0.9.2 Combat Tuning Notes",
+                "props": { "summary": "Inspect v0.9.2 frame-data adjustments", "marker": "chevron-end" },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "surface-deep" },
+                    "border": { "width": 1, "color": { "style": "line-plum" } },
+                    "radius": 10,
+                    "padding": [14, 18, 14, 18],
+                    "color": "ink",
+                    "size": 14
+                  }
+                },
+                "children": [
+                  {
+                    "id": "e2list",
+                    "kind": "text",
+                    "name": "v0.9.2 Items",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        { "text": "• Wick-Blade active parry window: 7 frames -> 9 frames at 60Hz (150ms)." },
+                        { "br": true },
+                        { "text": "• Silk-Dash recovery cancel into jump: reduced by 2 frames on ledge-grab." },
+                        { "br": true },
+                        { "text": "• Added optional accessibility slider for parry timing tolerance (100% to 160%)." }
+                      ]
+                    },
+                    "style": { "base": { "size": 14, "lineHeight": 1.7, "color": { "style": "ink-soft" }, "margin": [10, 0, 0, 0] } }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "entry3",
+            "kind": "column",
+            "name": "Dispatch v0.8.9",
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": { "style": "line-plum" } },
+                "radius": 16,
+                "padding": [32, 32, 32, 32],
+                "gap": 16
+              },
+              "phone": { "padding": [22, 18, 22, 18] }
+            },
+            "children": [
+              {
+                "id": "e3meta",
+                "kind": "text",
+                "name": "v0.8.9 Date & Tag",
+                "props": { "level": "p", "runs": [{ "text": "PATCH v0.8.9  •  AUGUST 2026  •  WORLD STREAMING" }] },
+                "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "color": { "style": "amber" } } }
+              },
+              {
+                "id": "e3title",
+                "kind": "text",
+                "name": "v0.8.9 Heading",
+                "props": { "level": "h2", "runs": [{ "text": "Zero-Cut Subterranean Room Transitions & Lanternmere Reflections" }] },
+                "style": { "base": { "font": "up:cormorant-garamond", "size": 36, "weight": 600, "lineHeight": 1.15, "color": "ink" }, "phone": { "size": 28 } }
+              },
+              {
+                "id": "e3body",
+                "kind": "text",
+                "name": "v0.8.9 Narrative",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Descending from the dry stone pews of The Bramble Nave into the submerged causeways of Lanternmere now streams adjacent room textures in the background without fading to black. Acoustic reverb crossfades dynamically as your lantern dips toward the water surface."
+                    }
+                  ]
+                },
+                "style": { "base": { "size": 16, "lineHeight": 1.68, "color": { "style": "ink-soft" } } }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

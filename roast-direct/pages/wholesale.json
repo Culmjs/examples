@@ -1,0 +1,544 @@
+// Wholesale & Tasting Bar — four agent tools:
+// 1. Trigger-loaded non-form live `read` tool WITH `returns: "text"` (`read_green_allocations`)
+// 2. Trigger-loaded live form `read` tool with `select` enum (`check_roast_stock`)
+// 3. Live form `send` tool (`request_wholesale_sample`: number min/max/step, optional select, date min/max/step: 7, style.invalid)
+// 4. Static form `send` tool with `confirm: "visitor"` + pre-validation + `select` (`book_tasting_session`)
+{
+  "$schema": "../culm.schema.json",
+  "id": "wholesale",
+  "title": "Wholesale Roastery & Pier 11 Tasting Bar",
+  "navLabel": "Wholesale",
+  "slug": "/wholesale",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "whroot",
+    "kind": "column",
+    "name": "Wholesale Page",
+    "style": { "base": { "width": "fill", "align": "center", "gap": 0 } },
+    "children": [
+      {
+        "id": "whhero",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 24, 36, 24],
+            "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+          },
+          "phone": { "padding": [28, 16, 24, 16] }
+        },
+        "children": [
+          {
+            "id": "whhead",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 12 } },
+            "children": [
+              { "id": "wheye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Cafe Partners & Astoria Cupping Bar · Live WebMCP Tools" }] } },
+              { "id": "whh1", "kind": "text", "required": true, "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Wholesale & Cupping Bar" }] }, "style": { "base": { "balance": true }, "phone": { "size": 34 } } },
+              { "id": "whlead", "kind": "text", "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Query live weekly roast stock, load warehouse green-lot allocations as readable text, request a wholesale sample box, or book a guided Friday cupping at Pier 11." }] }, "style": { "base": { "maxWidth": { "n": 720, "unit": "px" } } } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stockband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [44, 24, 48, 24],
+            "bg": { "style": "paper" },
+            "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+          },
+          "phone": { "padding": [28, 16, 32, 16] }
+        },
+        "children": [
+          {
+            "id": "stockinner",
+            "kind": "grid",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 32 } },
+            "children": [
+              {
+                "id": "stockleft",
+                "kind": "column",
+                "style": { "base": { "gap": 14, "padding": [24, 24, 24, 24], "radius": 14, "bg": "bg", "border": { "width": 1, "color": "line" } } },
+                "children": [
+                  { "id": "stkeye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Trigger-Loaded Read Form · Select Enum" }] }, "style": { "base": { "color": { "style": "sage" } } } },
+                  { "id": "stkh2", "kind": "text", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Check Live Roast-Lot Stock" }] } },
+                  { "id": "stkp", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Select a single-origin harvest or blend to verify availability on Thursday's 12 kg cast-iron roast run. Exposed as check_roast_stock with schema-enforced enum options." }] } },
+                  {
+                    "id": "stockcheck",
+                    "kind": "form",
+                    "name": "Live Roast Stock Check",
+                    "tool": {
+                      "name": "check_roast_stock",
+                      "description": "Check live green and roasted batch availability for a Tide & Ember coffee origin."
+                    },
+                    "state": [{ "name": "checked", "values": "on-off", "initial": "off" }],
+                    "live": {
+                      "source": "stock",
+                      "load": "trigger",
+                      "send": { "origin": { "field": "origin" } },
+                      "then": [{ "show": "checked", "is": "on" }]
+                    },
+                    "style": { "base": { "direction": "column", "gap": 12 } },
+                    "children": [
+                      {
+                        "id": "originf",
+                        "kind": "field",
+                        "name": "Origin Query",
+                        "props": {
+                          "key": "origin",
+                          "input": "select",
+                          "label": "Origin or Blend",
+                          "description": "Origin keyword to verify live Astoria roastery stock.",
+                          "required": true,
+                          "options": [
+                            { "value": "huila", "label": "Huila Pink Bourbon (Colombia)" },
+                            { "value": "ethiopia", "label": "Yirgacheffe Worka Sakaro (Ethiopia)" },
+                            { "value": "kenya", "label": "Nyeri Kamwangi AA (Kenya)" },
+                            { "value": "guatemala", "label": "Huehuetenango El Injerto (Guatemala)" },
+                            { "value": "espresso", "label": "Tide Line Espresso Blend" },
+                            { "value": "mars-crater", "label": "Out-of-Stock Test Lot" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 14,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 8 }
+                          }
+                        }
+                      },
+                      {
+                        "id": "stockbtn",
+                        "kind": "button",
+                        "name": "Check Stock Button",
+                        "props": { "label": "Check Live Roastery Stock" },
+                        "on": [{ "on": "click", "do": { "load": "stockcheck" } }],
+                        "style": {
+                          "base": {
+                            "padding": [12, 20, 12, 20],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 8,
+                            "bg": { "style": "sagebtn" },
+                            "color": { "style": "cream" },
+                            "weight": 600,
+                            "size": 14
+                          }
+                        }
+                      },
+                      {
+                        "id": "stkok",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "✓ Live roastery ledger confirmed this origin is in stock for Thursday's 12 kg cast-iron roast run." }] },
+                        "style": {
+                          "base": { "hidden": true, "padding": [12, 14, 12, 14], "radius": 8, "bg": { "style": "sagesoft" }, "color": { "style": "sage" }, "size": 14, "weight": 600 },
+                          "when": [{ "state": "live", "is": "ready", "decl": { "hidden": false } }]
+                        }
+                      },
+                      {
+                        "id": "stkerr",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "Origin currently sold out or mock roastery API offline (run node mock-api.mjs on port 4399)." }] },
+                        "style": {
+                          "base": { "hidden": true, "padding": [12, 14, 12, 14], "radius": 8, "bg": { "style": "embersoft" }, "color": "brand", "size": 14, "weight": 600 },
+                          "when": [{ "state": "live", "is": "error", "decl": { "hidden": false } }]
+                        }
+                      }
+                    ]
+                  },
+                  { "id": "allocdiv", "kind": "divider", "style": { "base": { "margin": [8, 0, 4, 0], "border": { "width": 1, "color": "line" } } } },
+                  {
+                    "id": "allochead",
+                    "kind": "row",
+                    "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 10 } },
+                    "children": [
+                      {
+                        "id": "alloctitle",
+                        "kind": "column",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "alloceye", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "RETURNS: TEXT · GET /api/allocations" }] }, "style": { "base": { "color": "brand" } } },
+                          { "id": "alloclbl", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Green-Coffee Warehouse Allocations" }] }, "style": { "base": { "size": 16, "weight": 600, "color": "ink" } } }
+                        ]
+                      },
+                      {
+                        "id": "allocbtn",
+                        "kind": "button",
+                        "name": "Load Allocations",
+                        "props": { "label": "Load Allocations" },
+                        "on": [{ "on": "click", "do": { "load": "alloclist" } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 8,
+                            "border": { "width": 1, "color": "ink" },
+                            "color": "ink",
+                            "weight": 600,
+                            "size": 13
+                          },
+                          "hover": { "border": { "width": 1, "color": "brand" }, "color": "brand" }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "alloclist",
+                    "kind": "list",
+                    "name": "Green Allocations Feed",
+                    "props": { "marker": "none" },
+                    "repeat": { "source": "allocations", "max": 4 },
+                    "live": { "source": "allocations", "load": "trigger", "rows": "allocations" },
+                    "tool": {
+                      "name": "read_green_allocations",
+                      "description": "Load live Astoria green-coffee warehouse allocations, sack counts, and cupping scores as readable text.",
+                      "returns": "text"
+                    },
+                    "style": { "base": { "direction": "column", "gap": 8, "padding": [0, 0, 0, 0], "margin": [0, 0, 0, 0] } },
+                    "children": [
+                      {
+                        "id": "allocrow",
+                        "kind": "row",
+                        "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 8, "padding": [10, 12, 10, 12], "radius": 8, "bg": { "style": "paper" }, "border": { "width": 1, "color": "line" } } },
+                        "children": [
+                          {
+                            "id": "alleft",
+                            "kind": "text",
+                            "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "lotCode" } }, { "text": " · " }, { "text": "", "bind": { "from": "item", "field": "farm" } }] },
+                            "style": { "base": { "size": 14, "weight": 600, "color": "ink" } }
+                          },
+                          {
+                            "id": "alright",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "sacks" } }, { "text": " · SCA " }, { "text": "", "bind": { "from": "item", "field": "cupping" } }] },
+                            "style": { "base": { "color": { "style": "sage" } } }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "batchright",
+                "kind": "column",
+                "style": { "base": { "gap": 14, "padding": [24, 24, 24, 24], "radius": 14, "bg": "bg", "border": { "width": 1, "color": "line" } } },
+                "children": [
+                  { "id": "beye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Live Roastery Board · GET /api/batches" }] } },
+                  { "id": "bh2", "kind": "text", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "This Week's Drum Schedule" }] } },
+                  {
+                    "id": "batchlist",
+                    "kind": "list",
+                    "name": "Live Batch Board",
+                    "props": { "marker": "none" },
+                    "repeat": { "source": "batches", "max": 6 },
+                    "live": { "source": "batches", "load": "view", "rows": "batches" },
+                    "style": { "base": { "direction": "column", "gap": 10, "padding": [0, 0, 0, 0], "margin": [0, 0, 0, 0] } },
+                    "children": [
+                      {
+                        "id": "batchrow",
+                        "kind": "row",
+                        "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 8, "padding": [12, 14, 12, 14], "radius": 8, "bg": { "style": "paper" }, "border": { "width": 1, "color": "line" } } },
+                        "children": [
+                          {
+                            "id": "brleft",
+                            "kind": "column",
+                            "style": { "base": { "gap": 2 } },
+                            "children": [
+                              { "id": "brcof", "kind": "text", "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "coffee" } }] }, "style": { "base": { "weight": 600, "size": 15, "color": "ink" } } },
+                              { "id": "brmeta", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "batchId" } }, { "text": " · " }, { "text": "", "bind": { "from": "item", "field": "roastDate" } }] } }
+                            ]
+                          },
+                          {
+                            "id": "brstat",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "bagsLeft" } }, { "text": " · " }, { "text": "", "bind": { "from": "item", "field": "status" } }] },
+                            "style": { "base": { "color": { "style": "sage" }, "weight": 500 } }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "formsband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": { "width": "fill", "align": "center", "padding": [52, 24, 68, 24] },
+          "phone": { "padding": [32, 16, 44, 16] }
+        },
+        "children": [
+          {
+            "id": "formsgrid",
+            "kind": "grid",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 32 } },
+            "children": [
+              {
+                "id": "whformcard",
+                "kind": "column",
+                "style": { "base": { "gap": 16, "padding": [28, 28, 28, 28], "radius": 14, "bg": { "style": "paper" }, "border": { "width": 1, "color": "line" } } },
+                "children": [
+                  { "id": "wfeye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Live Submit Tool · POST /api/wholesale" }] } },
+                  { "id": "wfh2", "kind": "text", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Wholesale Sample Box" }] }, "style": { "base": { "balance": true } } },
+                  { "id": "wfp", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "We ship 3 × 250g roaster's choice sample tins to Pacific Northwest cafes every Friday. Exposed as request_wholesale_sample with stepped number bounds, select enum, and weekly Friday delivery dates." }] } },
+                  {
+                    "id": "wholesaleform",
+                    "kind": "form",
+                    "name": "Wholesale Sample Form",
+                    "tool": {
+                      "name": "request_wholesale_sample",
+                      "description": "Submit a live wholesale coffee sample box request for a cafe, bakery, or restaurant partner."
+                    },
+                    "state": [{ "name": "sent", "values": "on-off", "initial": "off" }],
+                    "live": {
+                      "source": "wholesale",
+                      "load": "submit",
+                      "send": {
+                        "cafe": { "field": "cafe" },
+                        "email": { "field": "email" },
+                        "weeklyKg": { "field": "weeklykg" },
+                        "roastFocus": { "field": "roastfocus" },
+                        "startDate": { "field": "startdate" },
+                        "notes": { "field": "notes" },
+                        "channel": { "text": "web-wholesale" }
+                      },
+                      "then": [{ "show": "sent", "is": "on" }]
+                    },
+                    "style": { "base": { "direction": "column", "gap": 14 } },
+                    "children": [
+                      {
+                        "id": "wfcafe",
+                        "kind": "field",
+                        "props": {
+                          "key": "cafe",
+                          "input": "text",
+                          "label": "Cafe or Business Name",
+                          "placeholder": "e.g. Harbor & Pine Bakery",
+                          "description": "Name of the cafe, bakery, restaurant, or office requesting wholesale samples.",
+                          "required": true
+                        },
+                        "style": { "base": { "size": 14, "weight": 600, "color": "ink", "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 8 } } }
+                      },
+                      {
+                        "id": "wfemail",
+                        "kind": "field",
+                        "props": {
+                          "key": "email",
+                          "input": "email",
+                          "label": "Buyer Email",
+                          "placeholder": "buyer@cafe.example",
+                          "description": "Email address for sample shipping tracking and wholesale pricing sheet.",
+                          "required": true
+                        },
+                        "style": {
+                          "base": { "size": 14, "weight": 600, "color": "ink", "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 8 } },
+                          "invalid": { "color": "brand" }
+                        }
+                      },
+                      {
+                        "id": "wfkg",
+                        "kind": "field",
+                        "props": {
+                          "key": "weeklykg",
+                          "input": "number",
+                          "min": 5,
+                          "max": 500,
+                          "step": 5,
+                          "label": "Estimated Weekly Volume (5–500 kg)",
+                          "placeholder": "20",
+                          "description": "Estimated kilograms of roasted coffee needed per week (5 to 500).",
+                          "required": true
+                        },
+                        "style": { "base": { "size": 14, "weight": 600, "color": "ink", "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 8 } } }
+                      },
+                      {
+                        "id": "wffocus",
+                        "kind": "field",
+                        "props": {
+                          "key": "roastfocus",
+                          "input": "select",
+                          "label": "Primary Program Focus (Optional)",
+                          "description": "Optional program style for sample curation.",
+                          "options": [
+                            { "value": "espresso-milk", "label": "Espresso & Milk Drinks" },
+                            { "value": "single-origin-filter", "label": "Single-Origin Pour-Over & Batch" },
+                            { "value": "full-program", "label": "Full Espresso + Rotating Micro-Lots" }
+                          ]
+                        },
+                        "style": { "base": { "size": 14, "weight": 600, "color": "ink", "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 8 } } }
+                      },
+                      {
+                        "id": "wfdate",
+                        "kind": "field",
+                        "props": {
+                          "key": "startdate",
+                          "input": "date",
+                          "min": "2026-01-02",
+                          "max": "2027-12-31",
+                          "step": 7,
+                          "label": "First Friday Delivery Date",
+                          "description": "Optional ISO Friday date (YYYY-MM-DD) for starting weekly wholesale deliveries."
+                        },
+                        "style": { "base": { "size": 14, "weight": 600, "color": "ink", "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 8 } } }
+                      },
+                      {
+                        "id": "wfnotes",
+                        "kind": "field",
+                        "props": {
+                          "key": "notes",
+                          "name": "message",
+                          "label": "Program & Equipment Notes",
+                          "placeholder": "Espresso machine, filter style, preferred tasting profiles...",
+                          "description": "Optional notes on espresso equipment, milk drinks, or single-origin filter needs."
+                        },
+                        "style": { "base": { "size": 14, "weight": 600, "color": "ink", "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 8 } } }
+                      },
+                      {
+                        "id": "wfsubmit",
+                        "kind": "button",
+                        "props": { "label": "Send Wholesale Sample Request" },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "emberbtn" },
+                            "color": { "style": "cream" },
+                            "border": { "width": 1, "color": { "style": "emberbtn" } },
+                            "radius": 8,
+                            "padding": [12, 20, 12, 20],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "weight": 600,
+                            "size": 15
+                          }
+                        }
+                      },
+                      {
+                        "id": "wfok",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "✓ Sample box request logged! Our Astoria roasters will pack your Wednesday dispatch and email tracking." }] },
+                        "style": {
+                          "base": { "hidden": true, "padding": [12, 14, 12, 14], "radius": 8, "bg": { "style": "sagesoft" }, "color": { "style": "sage" }, "size": 14, "weight": 600 },
+                          "when": [{ "state": "sent", "is": "on", "decl": { "hidden": false } }]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "tastingcard",
+                "kind": "column",
+                "style": { "base": { "gap": 16, "padding": [28, 28, 28, 28], "radius": 14, "bg": { "style": "paper" }, "border": { "width": 1, "color": "line" } } },
+                "children": [
+                  { "id": "tfeye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Static Form Tool · confirm: visitor + Pre-Validation" }] }, "style": { "base": { "color": { "style": "sage" } } } },
+                  { "id": "tfh2", "kind": "text", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Book a Pier 11 Tasting" }] }, "style": { "base": { "balance": true } } },
+                  { "id": "tfp", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Reserve a 45-minute guided table cupping for up to 6 guests. When an AI agent invokes book_tasting_session, Culm validates fields first, then focuses the submit button for human confirmation." }] } },
+                  {
+                    "id": "tastingform",
+                    "kind": "form",
+                    "name": "Tasting Bar Booking Form",
+                    "props": { "formId": "tasting-booking" },
+                    "tool": {
+                      "name": "book_tasting_session",
+                      "description": "Pre-fill a private Friday cupping & tasting bar booking at Tide & Ember Astoria; validates inputs then waits for visitor confirmation.",
+                      "confirm": "visitor"
+                    },
+                    "style": { "base": { "direction": "column", "gap": 14 } },
+                    "children": [
+                      {
+                        "id": "tfname",
+                        "kind": "field",
+                        "props": {
+                          "name": "name",
+                          "label": "Guest Name",
+                          "placeholder": "Your full name",
+                          "description": "Full name of the guest reserving the tasting session.",
+                          "required": true
+                        },
+                        "style": { "base": { "size": 14, "weight": 600, "color": "ink", "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 8 } } }
+                      },
+                      {
+                        "id": "tfemail",
+                        "kind": "field",
+                        "props": {
+                          "name": "email",
+                          "label": "Confirmation Email",
+                          "placeholder": "you@example.com",
+                          "description": "Email address where Pier 11 tasting confirmation will be sent.",
+                          "required": true
+                        },
+                        "style": { "base": { "size": 14, "weight": 600, "color": "ink", "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 8 } } }
+                      },
+                      {
+                        "id": "tfsubj",
+                        "kind": "field",
+                        "props": {
+                          "name": "subject",
+                          "input": "select",
+                          "label": "Friday Cupping Slot",
+                          "description": "Choose a Friday Pier 11 cupping time slot.",
+                          "required": true,
+                          "options": [
+                            { "value": "fri-11am", "label": "Friday 11:00 AM · Morning Harvest Table" },
+                            { "value": "fri-2pm", "label": "Friday 2:00 PM · Single-Origin Flight" },
+                            { "value": "fri-4pm", "label": "Friday 4:00 PM · Espresso & Micro-Lots" }
+                          ]
+                        },
+                        "style": { "base": { "size": 14, "weight": 600, "color": "ink", "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 8 } } }
+                      },
+                      {
+                        "id": "tfmsg",
+                        "kind": "field",
+                        "props": {
+                          "name": "message",
+                          "label": "Origins You Want to Taste",
+                          "placeholder": "Tell us if you'd like to compare washed vs natural lots or dial in espresso...",
+                          "description": "Requested coffees, guest count, or tasting focus for the cupping table.",
+                          "required": true
+                        },
+                        "style": { "base": { "size": 14, "weight": 600, "color": "ink", "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 8 } } }
+                      },
+                      {
+                        "id": "tfsubmit",
+                        "kind": "button",
+                        "props": { "label": "Confirm & Reserve Cupping Table" },
+                        "style": {
+                          "base": {
+                            "bg": "ink",
+                            "color": "bg",
+                            "border": { "width": 1, "color": "ink" },
+                            "radius": 8,
+                            "padding": [12, 20, 12, 20],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "weight": 600,
+                            "size": 15
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

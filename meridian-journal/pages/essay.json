@@ -1,0 +1,697 @@
+// The Essay page: Longform reading with scroll progress bar, blur + unitHover title, pull quotes, copy citation & share URL, and related essays.
+{
+  "$schema": "../culm.schema.json",
+  "id": "essay",
+  "title": "Architecture After Permanence",
+  "navLabel": "Essay",
+  "slug": "/essay",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "essayroot",
+    "kind": "column",
+    "name": "Page",
+    "style": {
+      "base": {
+        "padding": [0, 0, 0, 0],
+        "gap": 0,
+        "align": "stretch",
+        "bg": "bg"
+      }
+    },
+    "children": [
+      {
+        "id": "readprog",
+        "kind": "box",
+        "name": "Reading Progress Bar",
+        "on": [{ "on": "scroll", "do": { "progress": "essaybody" } }],
+        "style": {
+          "base": {
+            "position": "fixed",
+            "inset": { "top": { "n": 0, "unit": "px" }, "left": { "n": 0, "unit": "px" } },
+            "z": 60,
+            "width": { "n": 0, "unit": "px" },
+            "height": { "n": 4, "unit": "px" },
+            "bg": "brand"
+          }
+        }
+      },
+      {
+        "id": "essayhead",
+        "kind": "column",
+        "name": "Essay Header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1168, "unit": "px" },
+            "place": "center",
+            "padding": [40, 24, 44, 24],
+            "gap": 24
+          },
+          "phone": {
+            "padding": [24, 16, 28, 16],
+            "gap": 18
+          }
+        },
+        "children": [
+          {
+            "id": "essayfolio",
+            "kind": "row",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 12,
+                "padding": [0, 0, 12, 0],
+                "borderBottom": { "width": 1, "color": "line" }
+              }
+            },
+            "children": [
+              {
+                "id": "essayfoliol",
+                "kind": "text",
+                "props": { "level": "p", "runs": [{ "text": "ISSUE NO. 14  ·  COVER ESSAY  ·  FOLIO 014–037" }] },
+                "style": { "base": { "font": "sys:mono", "size": 11, "color": "brand", "weight": 600, "letterSpacing": 0.14 } }
+              },
+              {
+                "id": "essayfolior",
+                "kind": "text",
+                "props": { "level": "p", "runs": [{ "text": "BASEL & GRAUBÜNDEN  ·  18 MIN READ" }] },
+                "style": { "base": { "font": "sys:mono", "size": 11, "color": "muted", "letterSpacing": 0.14 } }
+              }
+            ]
+          },
+          {
+            "id": "essayh1",
+            "kind": "text",
+            "props": { "level": "h1", "runs": [{ "text": "Architecture After Permanence" }] },
+            "style": {
+              "base": {
+                "size": 68,
+                "weight": 600,
+                "lineHeight": 0.98,
+                "letterSpacing": -0.03,
+                "maxWidth": { "n": 18, "unit": "ch" },
+                "balance": true,
+                "unitHover": { "yPx": -5, "color": "brand" }
+              },
+              "tablet": { "size": 52 },
+              "phone": { "size": 38, "lineHeight": 1.04 }
+            },
+            "motion": {
+              "trigger": "load",
+              "steps": [
+                {
+                  "target": "words",
+                  "from": { "opacity": 0, "yPx": 14, "blur": 7 },
+                  "to": { "opacity": 1, "yPx": 0, "blur": 0 },
+                  "durationMs": 680,
+                  "staggerMs": 70,
+                  "ease": "expo-out"
+                }
+              ]
+            }
+          },
+          {
+            "id": "essaydek",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "text": "Across Val Bregaglia, Kyoto, and the Alentejo, a quiet alliance of architects and masons is dismantling the twentieth-century fantasy of the sealed building—replacing waterproofing membranes with thick, breathable envelopes meant to erode, mend, and outlast their makers."
+                }
+              ]
+            },
+            "style": {
+              "base": { "size": 21, "lineHeight": 1.5, "color": "muted", "maxWidth": { "n": 56, "unit": "ch" } },
+              "phone": { "size": 17 }
+            }
+          },
+          {
+            "id": "essaybar",
+            "kind": "row",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 16,
+                "padding": [16, 0, 0, 0],
+                "borderTop": { "width": 1, "color": "line" }
+              }
+            },
+            "children": [
+              {
+                "id": "essaybyline",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    { "text": "By Clara Lindholm", "style": { "weight": 600, "color": "ink" } },
+                    { "text": "  ·  Published Autumn 2026  ·  Drawings by Studio Vermeer" }
+                  ]
+                },
+                "style": { "base": { "size": 14, "color": "muted" } }
+              },
+              {
+                "id": "essaytools",
+                "kind": "row",
+                "style": { "base": { "gap": 10, "wrap": true } },
+                "children": [
+                  {
+                    "id": "essaycitebtn",
+                    "kind": "button",
+                    "props": {
+                      "label": "Copy Citation",
+                      "done": "Citation copied",
+                      "busy": "Copying...",
+                      "icon": "lucide:quote"
+                    },
+                    "on": [{ "on": "click", "do": { "copy": "citeblock" } }],
+                    "style": {
+                      "base": {
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.08,
+                        "color": "ink",
+                        "bg": "bg",
+                        "border": { "width": 1, "color": "line" },
+                        "padding": [10, 14, 10, 14],
+                        "minHeight": { "n": 44, "unit": "px" }
+                      },
+                      "hover": { "borderColor": "brand", "color": "brand" }
+                    }
+                  },
+                  {
+                    "id": "essaysharebtn",
+                    "kind": "button",
+                    "props": {
+                      "label": "Share URL",
+                      "done": "Link copied",
+                      "busy": "Copying...",
+                      "icon": "lucide:link"
+                    },
+                    "on": [{ "on": "click", "do": { "copy": "address" } }],
+                    "style": {
+                      "base": {
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.08,
+                        "color": "ink",
+                        "bg": "bg",
+                        "border": { "width": 1, "color": "line" },
+                        "padding": [10, 14, 10, 14],
+                        "minHeight": { "n": 44, "unit": "px" }
+                      },
+                      "hover": { "borderColor": "brand", "color": "brand" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "essayplate1wrap",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "gap": 10, "padding": [8, 0, 0, 0] } },
+            "children": [
+              {
+                "id": "essayplate1box",
+                "kind": "box",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "padding": 20,
+                    "border": { "width": 1, "color": "line" },
+                    "bg": { "style": "surface" }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "essayplate1",
+                    "kind": "shape",
+                    "props": {
+                      "geometry": { "type": "scene", "view": [720, 240] },
+                      "marks": [
+                        { "grid": { "cols": 16, "rows": 6 }, "stroke": { "color": "line", "width": 0.6 } },
+                        { "rect": [24, 24, 672, 192], "fill": "none", "stroke": { "color": "ink", "width": 1.2 } },
+                        { "rect": [64, 52, 180, 136], "fill": "none", "stroke": { "color": "ink", "width": 1.5 } },
+                        { "line": [64, 72, 244, 72], "stroke": { "color": "muted", "width": 0.9 }, "repeat": { "count": 6, "step": [0, 18], "opacity": [0.9, 0.3] } },
+                        { "line": [244, 52, 656, 52], "stroke": { "color": "ink", "width": 1.2 } },
+                        { "line": [244, 188, 656, 188], "stroke": { "color": "ink", "width": 1.5 } },
+                        { "path": "M284 188 L284 114 A62 62 0 0 1 408 114 L408 188", "fill": "none", "stroke": { "color": "ink", "width": 1.4 } },
+                        { "path": "M448 188 L448 114 A62 62 0 0 1 572 114 L572 188", "fill": "none", "stroke": { "color": "ink", "width": 1.4 } },
+                        { "line": [428, 12, 428, 228], "stroke": { "color": "brand", "width": 1.6 } },
+                        { "line": [44, 114, 676, 114], "stroke": { "color": "brand", "width": 0.9 } },
+                        { "circle": [428, 114, 5], "fill": "brand" },
+                        { "circle": [346, 114, 3], "fill": "ink" },
+                        { "circle": [510, 114, 3], "fill": "ink" },
+                        { "label": "FIG. 01  RAMMED EARTH MONOLITH (680MM)", "at": [36, 206], "fill": "muted" }
+                      ]
+                    },
+                    "style": { "base": { "width": "fill", "height": { "n": 260, "unit": "px" } }, "phone": { "height": { "n": 160, "unit": "px" } } }
+                  }
+                ]
+              },
+              {
+                "id": "essayplate1cap",
+                "kind": "row",
+                "style": { "base": { "width": "fill", "justify": "between", "wrap": true, "gap": 8 } },
+                "children": [
+                  {
+                    "id": "ep1cl",
+                    "kind": "text",
+                    "props": { "level": "p", "runs": [{ "text": "PLATE I — LONGITUDINAL SECTION, UNFIRED EARTH ARCHIVE, VAL BREGAGLIA" }] },
+                    "style": { "base": { "font": "sys:mono", "size": 11, "color": "muted", "letterSpacing": 0.06 } }
+                  },
+                  {
+                    "id": "ep1cr",
+                    "kind": "text",
+                    "props": { "level": "p", "runs": [{ "text": "SCALE 1:20" }] },
+                    "style": { "base": { "font": "sys:mono", "size": 11, "color": "brand", "weight": 600, "letterSpacing": 0.08 } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "essaybody",
+        "kind": "column",
+        "name": "Essay Reading Column",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 720, "unit": "px" },
+            "place": "center",
+            "padding": [20, 24, 64, 24],
+            "gap": 24
+          },
+          "phone": {
+            "padding": [12, 16, 44, 16],
+            "gap": 18
+          }
+        },
+        "children": [
+          {
+            "id": "ep1",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "text": "Every October, when the first wet snow sweeps down from the Maloja Pass into Val Bregaglia, the south facade of the municipal herbarium darkens by three shades. Rain does not bead off silicone here. It enters the upper millimeter of compacted marl and river gravel, pauses along horizontal courses of hand-laid terracotta erosion checks, and evaporates cleanly into the afternoon foehn. Five years after completion, the wall carries a soft topographic record of every storm since its formwork was stripped."
+                }
+              ]
+            },
+            "style": { "base": { "size": 18, "lineHeight": 1.72 }, "phone": { "size": 16 } }
+          },
+          {
+            "id": "ep2",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "text": "To a building physicist trained on late-modern curtain walls, this permeability reads at first like a specification failure. For nearly seventy years, commercial construction equated durability with hermetic isolation: vapor barriers, neoprene gaskets, fluoropolymer coatings, and double-sealed insulating glass units promised buildings frozen in the pristine condition of their opening-day monograph. Yet those assemblies share a brittle irony. Because they rely on thin petrochemical seals that fail invisibly behind composite cladding, a single breached joint can condemn an entire facade within twenty-five years."
+                }
+              ]
+            },
+            "style": { "base": { "size": 17, "lineHeight": 1.72 }, "phone": { "size": 16 } }
+          },
+          {
+            "id": "eh21",
+            "kind": "text",
+            "props": { "level": "h2", "runs": [{ "text": "I. The Myth of the Sealed Facade" }] },
+            "style": { "base": { "size": 32, "weight": 600, "padding": [16, 0, 0, 0], "balance": true }, "phone": { "size": 26 } }
+          },
+          {
+            "id": "ep3",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "text": "Walk through any mid-century administrative district in Zurich, Rotterdam, or Osaka and you can trace the true lifecycle of hermetic architecture: scaffolding draped over forty-year-old towers whose aluminum mullions cannot be unbolted without fracturing their thermal breaks, sending tons of laminated glass and adhesive-bound foam to landfill. Permanence was never achieved; maintenance was merely postponed until it became demolition."
+                }
+              ]
+            },
+            "style": { "base": { "size": 17, "lineHeight": 1.72 }, "phone": { "size": 16 } }
+          },
+          {
+            "id": "epull1",
+            "kind": "column",
+            "name": "Pull Quote One",
+            "style": {
+              "base": {
+                "width": "fill",
+                "padding": [28, 0, 28, 0],
+                "margin": [8, 0, 8, 0],
+                "gap": 10,
+                "borderTop": { "width": 1, "color": "ink" },
+                "borderBottom": { "width": 1, "color": "line" }
+              }
+            },
+            "children": [
+              {
+                "id": "epull1t",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "“Hermetic architecture never defeated weather; it only hid moisture behind glued assemblies until repair became indistinguishable from demolition.”"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": { "font": "up:newsreader", "size": 28, "italic": true, "lineHeight": 1.32, "balance": true },
+                  "phone": { "size": 22 }
+                }
+              },
+              {
+                "id": "epull1a",
+                "kind": "text",
+                "props": { "level": "p", "runs": [{ "text": "FOLIO 019  ·  FIELD NOTES, VAL BREGAGLIA" }] },
+                "style": { "base": { "font": "sys:mono", "size": 11, "color": "brand", "weight": 600, "letterSpacing": 0.12 } }
+              }
+            ]
+          },
+          {
+            "id": "eh22",
+            "kind": "text",
+            "props": { "level": "h2", "runs": [{ "text": "II. Patina as Structural Record" }] },
+            "style": { "base": { "size": 32, "weight": 600, "padding": [12, 0, 0, 0], "balance": true }, "phone": { "size": 26 } }
+          },
+          {
+            "id": "ep4",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "text": "By contrast, monolithic earth, lime-washed limestone, and charred larch operate through sacrificial depth. When a mason in Campania mixes slaked lime with volcanic pozzolan, the resulting mortar stays softer than the stone blocks it binds. Thermal expansion relieves itself through hairline fissures inside the sacrificial joint, where circulating rainwater dissolves trace calcium hydroxide and recrystallizes new calcite across the crack. The wall literally mends itself."
+                }
+              ]
+            },
+            "style": { "base": { "size": 17, "lineHeight": 1.72 }, "phone": { "size": 16 } }
+          },
+          {
+            "id": "ep5",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "text": "This material intelligence demands a different aesthetic sensibility from clients and critics alike. A weathered building does not remain uniform. Its eaves cast darker moisture shadows on north elevations; bronze hardware oxidizes wherever hands turn a latch; unfinished cedar turns silver within two summers before stabilizing for a century. Reading those gradients as visual richness rather than decay unlocks a far calmer environmental politics."
+                }
+              ]
+            },
+            "style": { "base": { "size": 17, "lineHeight": 1.72 }, "phone": { "size": 16 } }
+          },
+          {
+            "id": "essayplate2wrap",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "gap": 10, "padding": [12, 0, 12, 0] } },
+            "children": [
+              {
+                "id": "essayplate2box",
+                "kind": "box",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "padding": 18,
+                    "border": { "width": 1, "color": "line" },
+                    "bg": { "style": "surface" }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "essayplate2",
+                    "kind": "shape",
+                    "props": {
+                      "geometry": { "type": "scene", "view": [560, 200] },
+                      "marks": [
+                        { "rect": [16, 16, 528, 168], "fill": "none", "stroke": { "color": "line", "width": 1 } },
+                        { "rect": [48, 70, 200, 56], "fill": "none", "stroke": { "color": "ink", "width": 1.5 } },
+                        { "rect": [248, 86, 54, 24], "fill": "none", "stroke": { "color": "brand", "width": 1.6 } },
+                        { "rect": [302, 70, 210, 56], "fill": "none", "stroke": { "color": "ink", "width": 1.5 } },
+                        { "line": [275, 34, 275, 164], "stroke": { "color": "brand", "width": 1.4 } },
+                        { "rect": [269, 44, 12, 112], "fill": "none", "stroke": { "color": "ink", "width": 1.2 } },
+                        { "circle": [275, 98, 4], "fill": "brand" },
+                        { "line": [48, 148, 512, 148], "stroke": { "color": "muted", "width": 0.8 } },
+                        { "label": "KANAWATSUGI SCARF JOINT  ·  DRY-PINNED HINOKI  ·  ZERO ADHESIVE", "at": [48, 170], "fill": "muted" }
+                      ]
+                    },
+                    "style": { "base": { "width": "fill", "height": { "n": 200, "unit": "px" } }, "phone": { "height": { "n": 140, "unit": "px" } } }
+                  }
+                ]
+              },
+              {
+                "id": "ep2cap",
+                "kind": "text",
+                "props": { "level": "p", "runs": [{ "text": "PLATE II — REVERSIBLE SCARF MORTISE DETAIL, KYOTO BATHHOUSE RESTORATION (SCALE 1:5)" }] },
+                "style": { "base": { "font": "sys:mono", "size": 11, "color": "muted", "letterSpacing": 0.06 } }
+              }
+            ]
+          },
+          {
+            "id": "eh23",
+            "kind": "text",
+            "props": { "level": "h2", "runs": [{ "text": "III. Building for Disassembly" }] },
+            "style": { "base": { "size": 32, "weight": 600, "padding": [12, 0, 0, 0], "balance": true }, "phone": { "size": 26 } }
+          },
+          {
+            "id": "ep6",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "text": "In Kyoto's Sakyo ward, carpenter Kenji Morimoto recently replaced a water-worn sill beam beneath a 1928 communal bathhouse without lifting the roof tiles above it. Because the original frame relied on wedged kanawatsugi scarf joints rather than epoxy anchors or galvanized steel plates, three craftspeople drove out two oak keys, slid out the decayed cedar member, and tapped a seasoned replacement into place in a single afternoon. The old timber returned to a neighborhood kiln."
+                }
+              ]
+            },
+            "style": { "base": { "size": 17, "lineHeight": 1.72 }, "phone": { "size": 16 } }
+          },
+          {
+            "id": "epull2",
+            "kind": "column",
+            "name": "Pull Quote Two",
+            "style": {
+              "base": {
+                "width": "fill",
+                "padding": [28, 0, 28, 0],
+                "margin": [8, 0, 8, 0],
+                "gap": 10,
+                "borderTop": { "width": 1, "color": "ink" },
+                "borderBottom": { "width": 1, "color": "line" }
+              }
+            },
+            "children": [
+              {
+                "id": "epull2t",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "“The most enduring buildings are never the hardest ones; they are the ones whose vulnerable pieces know how to leave without tearing down the rest.”"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": { "font": "up:newsreader", "size": 28, "italic": true, "lineHeight": 1.32, "balance": true },
+                  "phone": { "size": 22 }
+                }
+              },
+              {
+                "id": "epull2a",
+                "kind": "text",
+                "props": { "level": "p", "runs": [{ "text": "FOLIO 034  ·  SAKYO WARD, KYOTO" }] },
+                "style": { "base": { "font": "sys:mono", "size": 11, "color": "brand", "weight": 600, "letterSpacing": 0.12 } }
+              }
+            ]
+          },
+          {
+            "id": "ep7",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "text": "Designing after permanence does not mean building flimsily. It means sorting every component by its honest tempo of renewal—separating deep stone foundations and thick earth walls that can stand for centuries from replaceable shutters, lime coats, and dry-pinned sills that invite human care every twenty years. When a structure welcomes repair, it ceases to be a depreciating asset and becomes an ongoing civic conversation."
+                }
+              ]
+            },
+            "style": { "base": { "size": 17, "lineHeight": 1.72 }, "phone": { "size": 16 } }
+          },
+          {
+            "id": "citecard",
+            "kind": "column",
+            "name": "Citation Box",
+            "style": {
+              "base": {
+                "width": "fill",
+                "gap": 14,
+                "padding": 24,
+                "margin": [16, 0, 0, 0],
+                "border": { "width": 1, "color": "line" },
+                "bg": { "style": "surface" }
+              }
+            },
+            "children": [
+              {
+                "id": "citehead",
+                "kind": "row",
+                "style": { "base": { "width": "fill", "justify": "between", "align": "center", "wrap": true, "gap": 12 } },
+                "children": [
+                  {
+                    "id": "citelabel",
+                    "kind": "text",
+                    "props": { "level": "p", "runs": [{ "text": "ARCHIVAL CITATION  ·  CHICAGO 17TH" }] },
+                    "style": { "base": { "font": "sys:mono", "size": 11, "color": "brand", "weight": 600, "letterSpacing": 0.12 } }
+                  },
+                  {
+                    "id": "citecopybtn2",
+                    "kind": "button",
+                    "props": {
+                      "label": "Copy Citation",
+                      "done": "Copied to clipboard",
+                      "busy": "Copying...",
+                      "icon": "lucide:copy"
+                    },
+                    "on": [{ "on": "click", "do": { "copy": "citeblock" } }],
+                    "style": {
+                      "base": {
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.08,
+                        "color": "bg",
+                        "bg": "ink",
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" }
+                      },
+                      "hover": { "bg": "brand", "color": "#FAF7F0" }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "citeblock",
+                "kind": "text",
+                "name": "Citation Text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    { "text": "Lindholm, Clara. “Architecture After Permanence.”" },
+                    { "br": true },
+                    { "text": "Meridian: Quarterly of Architecture & Material Culture, no. 14 (Autumn 2026): 14–37." },
+                    { "br": true },
+                    { "text": "ISSN 2814-0932 · Zurich & Lisbon." }
+                  ]
+                },
+                "style": { "base": { "font": "sys:mono", "size": 13, "lineHeight": 1.65, "color": "muted" } }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "relatedsec",
+        "kind": "column",
+        "name": "Related Essays",
+        "style": {
+          "base": {
+            "width": "fill",
+            "borderTop": { "width": 1, "color": "line" },
+            "align": "center",
+            "padding": [56, 24, 68, 24]
+          },
+          "phone": {
+            "padding": [36, 16, 48, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "relatedin",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1120, "unit": "px" }, "gap": 28 } },
+            "children": [
+              {
+                "id": "relhead",
+                "kind": "row",
+                "style": { "base": { "width": "fill", "justify": "between", "align": "center", "wrap": true, "gap": 12 } },
+                "children": [
+                  {
+                    "id": "relh2",
+                    "kind": "text",
+                    "props": { "level": "h2", "runs": [{ "text": "Further Reading in Issue 14" }] },
+                    "style": { "base": { "size": 30, "weight": 600, "balance": true } }
+                  },
+                  {
+                    "id": "relall",
+                    "kind": "button",
+                    "props": { "label": "View Full Index", "link": { "page": "/archive" }, "icon": "lucide:arrow-right", "iconAfter": true },
+                    "style": { "base": { "size": 12, "weight": 600, "upper": true, "letterSpacing": 0.08, "color": "brand", "minHeight": { "n": 44, "unit": "px" } } }
+                  }
+                ]
+              },
+              {
+                "id": "relgrid",
+                "kind": "grid",
+                "style": {
+                  "base": { "width": "fill", "columns": [{ "fr": 1 }, { "fr": 1 }, { "fr": 1 }], "gap": 28 },
+                  "tablet": { "columns": [{ "fr": 1 }, { "fr": 1 }] },
+                  "phone": { "columns": [{ "fr": 1 }], "gap": 20 }
+                },
+                "children": [
+                  {
+                    "id": "rel1",
+                    "kind": "column",
+                    "style": { "base": { "gap": 10, "padding": [20, 0, 0, 0], "borderTop": { "width": 1, "color": "ink" } } },
+                    "children": [
+                      { "id": "rel1m", "kind": "text", "props": { "level": "p", "runs": [{ "text": "P. 038  ·  MATERIALITY" }] }, "style": { "base": { "font": "sys:mono", "size": 11, "color": "brand", "weight": 600, "letterSpacing": 0.1 } } },
+                      { "id": "rel1t", "kind": "text", "props": { "level": "h3", "runs": [{ "text": "The Grammar of Lime and Pumice", "link": { "url": "/archive#tag=materiality" }, "style": { "color": "ink", "underlineColor": "line", "underlineOffset": 4 } }] }, "style": { "base": { "size": 22, "weight": 600, "lineHeight": 1.25 } } },
+                      { "id": "rel1d", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Volcanic pozzolan mortars and self-healing lime joints along coastal Campania." }] }, "style": { "base": { "size": 14, "lineHeight": 1.55, "color": "muted" } } }
+                    ]
+                  },
+                  {
+                    "id": "rel2",
+                    "kind": "column",
+                    "style": { "base": { "gap": 10, "padding": [20, 0, 0, 0], "borderTop": { "width": 1, "color": "ink" } } },
+                    "children": [
+                      { "id": "rel2m", "kind": "text", "props": { "level": "p", "runs": [{ "text": "P. 064  ·  ARCHITECTURE" }] }, "style": { "base": { "font": "sys:mono", "size": 11, "color": "brand", "weight": 600, "letterSpacing": 0.1 } } },
+                      { "id": "rel2t", "kind": "text", "props": { "level": "h3", "runs": [{ "text": "Joinery Without Fasteners: Kyoto Bathhouses", "link": { "url": "/archive#tag=architecture" }, "style": { "color": "ink", "underlineColor": "line", "underlineOffset": 4 } }] }, "style": { "base": { "size": 22, "weight": 600, "lineHeight": 1.25 } } },
+                      { "id": "rel2d", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Dry-pinned hinoki timber joinery engineered for multi-century repair." }] }, "style": { "base": { "size": 14, "lineHeight": 1.55, "color": "muted" } } }
+                    ]
+                  },
+                  {
+                    "id": "rel3",
+                    "kind": "column",
+                    "style": { "base": { "gap": 10, "padding": [20, 0, 0, 0], "borderTop": { "width": 1, "color": "ink" } } },
+                    "children": [
+                      { "id": "rel3m", "kind": "text", "props": { "level": "p", "runs": [{ "text": "P. 092  ·  URBANISM" }] }, "style": { "base": { "font": "sys:mono", "size": 11, "color": "brand", "weight": 600, "letterSpacing": 0.1 } } },
+                      { "id": "rel3t", "kind": "text", "props": { "level": "h3", "runs": [{ "text": "Cooling the Stone Courtyard", "link": { "url": "/archive#tag=urbanism" }, "style": { "color": "ink", "underlineColor": "line", "underlineOffset": 4 } }] }, "style": { "base": { "size": 22, "weight": 600, "lineHeight": 1.25 } } },
+                      { "id": "rel3d", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Passive nocturnal cooling in whitewashed Alentejo stone courtyards." }] }, "style": { "base": { "size": 14, "lineHeight": 1.55, "color": "muted" } } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

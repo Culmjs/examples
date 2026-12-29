@@ -1,0 +1,563 @@
+// Manual & Support page: static, so navigation swaps it in place.
+{
+  "$schema": "../culm.schema.json",
+  "id": "manual",
+  "title": "Technical Manual & Support",
+  "navLabel": "Manual",
+  "slug": "/manual",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "manroot",
+    "kind": "column",
+    "name": "Manual Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "padding": [44, 24, 64, 24],
+        "gap": 44
+      },
+      "phone": {
+        "padding": [28, 16, 44, 16],
+        "gap": 28
+      }
+    },
+    "children": [
+      {
+        "id": "manhero",
+        "kind": "grid",
+        "name": "Manual Overview and Rear I/O Panel",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "columns": [{ "fr": 6 }, { "fr": 6 }],
+            "gap": 28
+          },
+          "tablet": {
+            "columns": [{ "fr": 1 }]
+          }
+        },
+        "children": [
+          {
+            "id": "manintro",
+            "kind": "column",
+            "name": "Manual Title Column",
+            "style": {
+              "base": { "gap": 14, "align": "start" }
+            },
+            "children": [
+              {
+                "id": "manh1",
+                "kind": "text",
+                "name": "Manual Heading",
+                "required": true,
+                "props": {
+                  "level": "h1",
+                  "textStyle": "h1",
+                  "runs": [{ "text": "TAKT-8 Technical Manual & Support" }]
+                },
+                "style": {
+                  "base": { "size": 44, "balance": true },
+                  "phone": { "size": 32 }
+                }
+              },
+              {
+                "id": "manlead",
+                "kind": "text",
+                "name": "Manual Lead",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    { "text": "Complete electrical specifications, rear-panel I/O wiring, calibration procedures, and direct Stockholm bench service booking." }
+                  ]
+                }
+              },
+              {
+                "id": "mantoatelier",
+                "kind": "button",
+                "name": "Read Stockholm Atelier Notes",
+                "props": {
+                  "label": "Stockholm Atelier",
+                  "link": { "page": "/atelier" }
+                },
+                "style": {
+                  "base": {
+                    "width": "fit",
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "padding": [12, 18, 12, 18],
+                    "bg": { "style": "panel" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "upper": true,
+                    "letterSpacing": 0.05,
+                    "radius": 4
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "rearpanelbox",
+            "kind": "column",
+            "name": "Rear Panel Schematic Enclosure",
+            "style": {
+              "base": {
+                "padding": [18, 18, 16, 18],
+                "bg": { "style": "panel" },
+                "border": { "width": 1, "color": { "style": "hairline" } },
+                "radius": 6,
+                "gap": 10
+              }
+            },
+            "children": [
+              {
+                "id": "rearlbl",
+                "kind": "text",
+                "name": "Rear Panel Legend",
+                "props": {
+                  "level": "p",
+                  "textStyle": "tech",
+                  "runs": [{ "text": "REAR I/O BUS · TRANSFORMER-COUPLED OUTPUTS" }]
+                },
+                "style": { "base": { "color": { "style": "signal-ink" } } }
+              },
+              {
+                "id": "rearpanel",
+                "kind": "shape",
+                "name": "TAKT-8 Rear Panel Schematic",
+                "props": {
+                  "label": "TAKT-8 rear panel I/O schematic with power, 12V DC, USB-C, MIDI trio, pedal, and balanced XLR outputs",
+                  "geometry": { "type": "scene", "view": [520, 170] },
+                  "marks": [
+                    { "rect": [4, 16, 512, 138, 6], "fill": { "style": "oled" }, "stroke": { "color": { "style": "hairline" }, "width": 1.2 } },
+                    { "rect": [24, 58, 36, 48, 3], "fill": { "style": "signal" } },
+                    { "label": "PWR", "at": [42, 128], "anchor": "middle", "size": 9, "font": "up:ibm-plex-mono", "fill": { "style": "oled-ink" } },
+
+                    { "circle": [96, 82, 14], "fill": { "style": "knob" }, "stroke": { "color": { "style": "oled-ink" }, "width": 1.4 } },
+                    { "circle": [96, 82, 4], "fill": { "style": "signal" } },
+                    { "label": "12V DC", "at": [96, 128], "anchor": "middle", "size": 9, "font": "up:ibm-plex-mono", "fill": { "style": "oled-muted" } },
+
+                    { "rect": [134, 72, 34, 18, 8], "fill": { "style": "knob" }, "stroke": { "color": { "style": "oled-ink" }, "width": 1.4 } },
+                    { "label": "USB-C", "at": [151, 128], "anchor": "middle", "size": 9, "font": "up:ibm-plex-mono", "fill": { "style": "oled-muted" } },
+
+                    { "circle": [210, 82, 17], "fill": { "style": "knob" }, "stroke": { "color": { "style": "oled-ink" }, "width": 1.4 }, "repeat": { "count": 3, "step": [46, 0] } },
+                    { "circle": [210, 82, 3], "fill": { "style": "oled-muted" }, "repeat": { "count": 3, "step": [46, 0] } },
+                    { "label": "MIDI IN", "at": [210, 128], "anchor": "middle", "size": 8.5, "font": "up:ibm-plex-mono", "fill": { "style": "oled-muted" } },
+                    { "label": "OUT", "at": [256, 128], "anchor": "middle", "size": 8.5, "font": "up:ibm-plex-mono", "fill": { "style": "oled-muted" } },
+                    { "label": "THRU", "at": [302, 128], "anchor": "middle", "size": 8.5, "font": "up:ibm-plex-mono", "fill": { "style": "oled-muted" } },
+
+                    { "circle": [368, 82, 14], "fill": { "style": "knob" }, "stroke": { "color": { "style": "oled-ink" }, "width": 1.4 } },
+                    { "label": "PEDAL", "at": [368, 128], "anchor": "middle", "size": 9, "font": "up:ibm-plex-mono", "fill": { "style": "oled-muted" } },
+
+                    { "circle": [428, 82, 20], "fill": { "style": "knob" }, "stroke": { "color": { "style": "signal" }, "width": 1.8 } },
+                    { "circle": [478, 82, 20], "fill": { "style": "knob" }, "stroke": { "color": { "style": "signal" }, "width": 1.8 } },
+                    { "label": "XLR L", "at": [428, 128], "anchor": "middle", "size": 9, "font": "up:ibm-plex-mono", "fill": { "style": "oled-ink" } },
+                    { "label": "XLR R", "at": [478, 128], "anchor": "middle", "size": 9, "font": "up:ibm-plex-mono", "fill": { "style": "oled-ink" } }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "height": { "n": 156, "unit": "px" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "specsec",
+        "kind": "column",
+        "name": "Technical Specifications Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "spech2",
+            "kind": "text",
+            "name": "Specifications Heading",
+            "props": {
+              "level": "h2",
+              "textStyle": "h2",
+              "runs": [{ "text": "Hardware specifications and tolerances" }]
+            },
+            "style": { "base": { "balance": true } }
+          },
+          {
+            "id": "spectbl",
+            "kind": "table",
+            "name": "Hardware Spec Table",
+            "props": { "header": true },
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "panel" },
+                "border": { "width": 1, "color": { "style": "hairline" } },
+                "radius": 4
+              }
+            },
+            "children": [
+              {
+                "id": "tr0",
+                "kind": "table-row",
+                "name": "Header Row",
+                "children": [
+                  { "id": "th1", "kind": "table-cell", "children": [{ "id": "th1t", "kind": "text", "props": { "level": "p", "textStyle": "tech", "runs": [{ "text": "SUBSYSTEM" }] }, "style": { "base": { "textAlign": "start" } } }] },
+                  { "id": "th2", "kind": "table-cell", "children": [{ "id": "th2t", "kind": "text", "props": { "level": "p", "textStyle": "tech", "runs": [{ "text": "SPECIFICATION" }] }, "style": { "base": { "textAlign": "start" } } }] },
+                  { "id": "th3", "kind": "table-cell", "children": [{ "id": "th3t", "kind": "text", "props": { "level": "p", "textStyle": "tech", "runs": [{ "text": "TOLERANCE / NOTES" }] }, "style": { "base": { "textAlign": "start" } } }] }
+                ]
+              },
+              {
+                "id": "tr1",
+                "kind": "table-row",
+                "name": "Polyphony Row",
+                "children": [
+                  { "id": "td1a", "kind": "table-cell", "children": [{ "id": "td1at", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Polyphony" }] } }] },
+                  { "id": "td1b", "kind": "table-cell", "children": [{ "id": "td1bt", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "8 discrete analog voices (16 VCOs + 8 sub)" }] } }] },
+                  { "id": "td1c", "kind": "table-cell", "children": [{ "id": "td1ct", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Unison / Dual-Layer / Poly" }] } }] }
+                ]
+              },
+              {
+                "id": "tr2",
+                "kind": "table-row",
+                "name": "Filter Row",
+                "children": [
+                  { "id": "td2a", "kind": "table-cell", "children": [{ "id": "td2at", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Ladder VCF" }] } }] },
+                  { "id": "td2b", "kind": "table-cell", "children": [{ "id": "td2bt", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "24 dB/oct matched transistor ladder" }] } }] },
+                  { "id": "td2c", "kind": "table-cell", "children": [{ "id": "td2ct", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "20 Hz – 22 kHz · 1V/oct tracking" }] } }] }
+                ]
+              },
+              {
+                "id": "tr3",
+                "kind": "table-row",
+                "name": "Audio Out Row",
+                "children": [
+                  { "id": "td3a", "kind": "table-cell", "children": [{ "id": "td3at", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Line Output" }] } }] },
+                  { "id": "td3b", "kind": "table-cell", "children": [{ "id": "td3bt", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Transformer-balanced stereo XLR (+4 dBu)" }] } }] },
+                  { "id": "td3c", "kind": "table-cell", "children": [{ "id": "td3ct", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "-102 dBu noise floor (A-wt)" }] } }] }
+                ]
+              },
+              {
+                "id": "tr4",
+                "kind": "table-row",
+                "name": "Chassis Row",
+                "children": [
+                  { "id": "td4a", "kind": "table-cell", "children": [{ "id": "td4at", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Enclosure" }] } }] },
+                  { "id": "td4b", "kind": "table-cell", "children": [{ "id": "td4bt", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "CNC 6061-T6 aluminum · 480 × 270 × 68 mm" }] } }] },
+                  { "id": "td4c", "kind": "table-cell", "children": [{ "id": "td4ct", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "4.6 kg · 12V 2.5A linear PSU" }] } }] }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "supportgrid",
+        "kind": "grid",
+        "name": "FAQ and Bench Service Split",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "columns": [{ "fr": 6 }, { "fr": 6 }],
+            "gap": 28
+          },
+          "tablet": {
+            "columns": [{ "fr": 1 }]
+          }
+        },
+        "children": [
+          {
+            "id": "faqcol",
+            "kind": "column",
+            "name": "Calibration & Maintenance FAQ",
+            "style": { "base": { "gap": 12 } },
+            "children": [
+              {
+                "id": "faqh2",
+                "kind": "text",
+                "name": "Maintenance Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h2",
+                  "runs": [{ "text": "Field calibration & maintenance" }]
+                },
+                "style": { "base": { "size": 28, "balance": true } }
+              },
+              {
+                "id": "faq1",
+                "kind": "details",
+                "name": "Warm-up Calibration FAQ",
+                "props": {
+                  "name": "takt-faq",
+                  "open": true,
+                  "summary": "How do I run the 8-voice VCO auto-calibration routine?"
+                },
+                "style": {
+                  "base": {
+                    "padding": [14, 16, 14, 16],
+                    "bg": { "style": "panel" },
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "radius": 4
+                  }
+                },
+                "children": [
+                  {
+                    "id": "faq1t",
+                    "kind": "text",
+                    "name": "Warm-up Answer",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [{ "text": "Allow TAKT-8 to warm for 12 minutes, then hold SHIFT + TUNE for two seconds. Each voice card sweeps 0–8V and logs its curve to non-volatile FRAM in 18 seconds." }]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "faq2",
+                "kind": "details",
+                "name": "Eurorack CV Safety FAQ",
+                "props": {
+                  "name": "takt-faq",
+                  "summary": "Are the front-panel 3.5 mm jacks protected against ±12V Eurorack gates?"
+                },
+                "style": {
+                  "base": {
+                    "padding": [14, 16, 14, 16],
+                    "bg": { "style": "panel" },
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "radius": 4
+                  }
+                },
+                "children": [
+                  {
+                    "id": "faq2t",
+                    "kind": "text",
+                    "name": "CV Safety Answer",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [{ "text": "Yes. Every input jack uses precision Schottky clamping diodes and 100 kΩ input impedance, tolerating sustained ±15 V Eurorack modulation signals safely." }]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "faq3",
+                "kind": "details",
+                "name": "Spare Parts FAQ",
+                "props": {
+                  "name": "takt-faq",
+                  "summary": "Can studios replace potentiometers or voice cards locally?"
+                },
+                "style": {
+                  "base": {
+                    "padding": [14, 16, 14, 16],
+                    "bg": { "style": "panel" },
+                    "border": { "width": 1, "color": { "style": "hairline" } },
+                    "radius": 4
+                  }
+                },
+                "children": [
+                  {
+                    "id": "faq3t",
+                    "kind": "text",
+                    "name": "Spare Parts Answer",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [{ "text": "All voice cards socket via gold-plated headers with zero ribbon adhesive. Service manuals and BOM part numbers are published for every hardware revision." }]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "formcol",
+            "kind": "column",
+            "name": "Bench Service Booking Column",
+            "style": {
+              "base": {
+                "padding": [24, 24, 24, 24],
+                "bg": { "style": "panel" },
+                "border": { "width": 1, "color": { "style": "hairline" } },
+                "radius": 6,
+                "gap": 14
+              }
+            },
+            "children": [
+              {
+                "id": "formh2",
+                "kind": "text",
+                "name": "Service Request Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [{ "text": "Stockholm bench service" }]
+                },
+                "style": { "base": { "balance": true } }
+              },
+              {
+                "id": "formdesc",
+                "kind": "text",
+                "name": "Service Request Note",
+                "props": {
+                  "level": "p",
+                  "textStyle": "body",
+                  "runs": [{ "text": "Request an annual thermal calibration, spare voice card, or custom studio commissioning." }]
+                }
+              },
+              {
+                "id": "svcform",
+                "kind": "form",
+                "name": "Stockholm Bench Service Form",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "fname",
+                    "kind": "field",
+                    "name": "Studio Name Field",
+                    "props": {
+                      "name": "name",
+                      "label": "Studio or Engineer Name",
+                      "input": "text",
+                      "placeholder": "Södermalm Sound Lab",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "input": {
+                          "bg": { "style": "chassis" },
+                          "color": "ink",
+                          "border": { "style": "hairline" },
+                          "radius": 4
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "femail",
+                    "kind": "field",
+                    "name": "Contact Email Field",
+                    "props": {
+                      "name": "email",
+                      "label": "Return Email",
+                      "input": "email",
+                      "placeholder": "engineer@studio.example",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "input": {
+                          "bg": { "style": "chassis" },
+                          "color": "ink",
+                          "border": { "style": "hairline" },
+                          "radius": 4
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fsvc",
+                    "kind": "field",
+                    "name": "Service Category Field",
+                    "props": {
+                      "name": "subject",
+                      "label": "Service Type",
+                      "input": "select",
+                      "placeholder": "Select bench service",
+                      "required": true,
+                      "options": [
+                        { "value": "calibration", "label": "8-Voice Thermal Calibration" },
+                        { "value": "firmware", "label": "Firmware 2.4 & SysEx Support" },
+                        { "value": "eurorack", "label": "Eurorack Skiff Commissioning" },
+                        { "value": "spares", "label": "Spare Voice Card / Potentiometers" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "input": {
+                          "bg": { "style": "chassis" },
+                          "color": "ink",
+                          "border": { "style": "hairline" },
+                          "radius": 4
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fdate",
+                    "kind": "field",
+                    "name": "Preferred Bench Date Field",
+                    "props": {
+                      "name": "message",
+                      "label": "Preferred Drop-off Date",
+                      "input": "date",
+                      "min": "2026-01-01",
+                      "max": "2027-12-31",
+                      "step": 7,
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "input": {
+                          "bg": { "style": "chassis" },
+                          "color": "ink",
+                          "border": { "style": "hairline" },
+                          "radius": 4
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fsub",
+                    "kind": "button",
+                    "name": "Submit Calibration Request",
+                    "props": {
+                      "label": "Request Bench Slot"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [13, 20, 13, 20],
+                        "bg": { "style": "signal" },
+                        "color": { "style": "on-signal" },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.06,
+                        "radius": 4
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

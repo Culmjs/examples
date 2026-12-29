@@ -1,0 +1,650 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "visit",
+  "title": "Plan Your Visit & Hall Acoustics",
+  "navLabel": "Visit",
+  "slug": "/visit",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "visitroot",
+    "kind": "column",
+    "name": "Visit Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "padding": [48, 24, 64, 24],
+        "gap": 36
+      },
+      "phone": {
+        "padding": [32, 16, 48, 16]
+      }
+    },
+    "children": [
+      {
+        "id": "visithead",
+        "kind": "column",
+        "name": "Visit Header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 10,
+            "padding": [0, 0, 20, 0],
+            "borderBottom": { "width": 1, "color": "line" }
+          }
+        },
+        "children": [
+          {
+            "id": "visiteye",
+            "kind": "text",
+            "name": "Visitor Eyebrow",
+            "props": {
+              "level": "p",
+              "textStyle": "eyebrow",
+              "runs": [{ "text": "301 Harborfront Promenade · Boston, MA" }]
+            }
+          },
+          {
+            "id": "visittitle",
+            "kind": "text",
+            "name": "Visit Heading",
+            "required": true,
+            "props": {
+              "level": "h1",
+              "textStyle": "h1",
+              "runs": [{ "text": "Acoustics, Arrival & Patron Services" }]
+            },
+            "style": {
+              "base": { "balance": true },
+              "phone": { "size": 38 }
+            }
+          },
+          {
+            "id": "visitlead",
+            "kind": "text",
+            "name": "Visit Lead",
+            "props": {
+              "level": "p",
+              "textStyle": "lead",
+              "runs": [
+                {
+                  "text": "Doors open 75 minutes prior to downbeat. Explore our shoebox acoustics profile, transit guidance, step-free accessibility services, and seasonal dispatch preferences."
+                }
+              ]
+            },
+            "style": { "base": { "maxWidth": { "n": 760, "unit": "px" } } }
+          }
+        ]
+      },
+      {
+        "id": "acousticgrid",
+        "kind": "grid",
+        "name": "Acoustics and Transit Grid",
+        "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 28
+          }
+        },
+        "children": [
+          {
+            "id": "acousticcard",
+            "kind": "column",
+            "name": "Hall Acoustics Guide",
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": "line" },
+                "borderTop": { "width": 3, "color": { "style": "brass" } },
+                "radius": 6,
+                "padding": [24, 24, 24, 24],
+                "gap": 14
+              }
+            },
+            "children": [
+              {
+                "id": "aceye",
+                "kind": "text",
+                "name": "Acoustic Curve Eyebrow",
+                "props": {
+                  "level": "p",
+                  "textStyle": "eyebrow",
+                  "runs": [{ "text": "Measured Occupied Reverberation (Milliseconds)" }]
+                }
+              },
+              {
+                "id": "actitle",
+                "kind": "text",
+                "name": "Acoustics Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [{ "text": "Reverberation Curve" }]
+                },
+                "style": { "base": { "balance": true } }
+              },
+              {
+                "id": "acchart",
+                "kind": "shape",
+                "name": "Reverberation Chart",
+                "props": {
+                  "geometry": {
+                    "type": "chart",
+                    "chart": "bar",
+                    "labels": ["125Hz", "250Hz", "500Hz", "1kHz", "2kHz", "4kHz"],
+                    "series": [
+                      {
+                        "name": "RT60 (ms)",
+                        "values": [2240, 2120, 2050, 2020, 1940, 1780],
+                        "color": "brand"
+                      }
+                    ],
+                    "grid": true,
+                    "view": [460, 220]
+                  },
+                  "label": "Bar chart of occupied reverberation times in milliseconds across six frequency bands from 125Hz to 4kHz"
+                },
+                "style": { "base": { "width": "fill" } }
+              },
+              {
+                "id": "acdesc",
+                "kind": "text",
+                "name": "Acoustics Description",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Deeply coffered plaster ceilings and sculpted sidewall niches produce warm bass lift (2.24s at 125Hz) while preserving crystalline upper-register definition across all 2,420 seats."
+                    }
+                  ]
+                },
+                "style": { "base": { "size": 14, "color": "muted", "lineHeight": 1.6 } }
+              }
+            ]
+          },
+          {
+            "id": "transitbox",
+            "kind": "column",
+            "name": "Arrival and Directions",
+            "state": [
+              {
+                "name": "arrival",
+                "values": ["transit", "parking", "dropoff"],
+                "initial": "transit"
+              }
+            ],
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": "line" },
+                "borderTop": { "width": 3, "color": "brand" },
+                "radius": 6,
+                "padding": [24, 24, 24, 24],
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "transeye",
+                "kind": "text",
+                "name": "Arrival Eyebrow",
+                "props": {
+                  "level": "p",
+                  "textStyle": "eyebrow",
+                  "runs": [{ "text": "Getting to Harborfront Promenade" }]
+                }
+              },
+              {
+                "id": "transtitle",
+                "kind": "text",
+                "name": "Arrival Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [{ "text": "Transit, Parking & Drop-Off" }]
+                }
+              },
+              {
+                "id": "transitbtn",
+                "kind": "button",
+                "name": "Cycle Arrival Mode",
+                "props": { "label": "Switch Arrival Directions (MBTA / Garage / Drop-Off)" },
+                "on": [
+                  {
+                    "on": "click",
+                    "do": {
+                      "step": "arrival",
+                      "by": 1,
+                      "over": ["transit", "parking", "dropoff"]
+                    }
+                  }
+                ],
+                "tool": {
+                  "name": "showTransitDirections",
+                  "description": "Step through MBTA subway transit, concert parking garage, and accessible curbside drop-off directions."
+                },
+                "style": {
+                  "base": {
+                    "bg": "brand",
+                    "color": "bg",
+                    "radius": 4,
+                    "padding": [10, 16, 10, 16],
+                    "size": 14,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  },
+                  "hover": {
+                    "bg": { "style": "velvet" },
+                    "color": { "style": "ivory" }
+                  }
+                }
+              },
+              {
+                "id": "paneltransit",
+                "kind": "box",
+                "name": "MBTA Transit Panel",
+                "style": {
+                  "base": {
+                    "hidden": true,
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [16, 18, 16, 18]
+                  },
+                  "when": [{ "state": "arrival", "is": "transit", "decl": { "hidden": false } }]
+                },
+                "children": [
+                  {
+                    "id": "ptranstxt",
+                    "kind": "text",
+                    "name": "MBTA Info",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "MBTA Subway & Silver Line: Take the Red Line to South Station (6-minute covered harborwalk) or Silver Line SL1/SL2 to Courthouse Station directly opposite the West Arcade."
+                        }
+                      ]
+                    },
+                    "style": { "base": { "size": 15, "color": "ink", "lineHeight": 1.6 } }
+                  }
+                ]
+              },
+              {
+                "id": "panelparking",
+                "kind": "box",
+                "name": "Parking Panel",
+                "style": {
+                  "base": {
+                    "hidden": true,
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [16, 18, 16, 18]
+                  },
+                  "when": [{ "state": "arrival", "is": "parking", "decl": { "hidden": false } }]
+                },
+                "children": [
+                  {
+                    "id": "pparktxt",
+                    "kind": "text",
+                    "name": "Garage Info",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Pre-Paid Concert Parking: Harbor Wharf Garage (240 Congress St) offers validated $18 evening rates starting at 5:30 PM with direct elevator access to the promenade."
+                        }
+                      ]
+                    },
+                    "style": { "base": { "size": 15, "color": "ink", "lineHeight": 1.6 } }
+                  }
+                ]
+              },
+              {
+                "id": "paneldropoff",
+                "kind": "box",
+                "name": "Accessible Drop-Off Panel",
+                "style": {
+                  "base": {
+                    "hidden": true,
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [16, 18, 16, 18]
+                  },
+                  "when": [{ "state": "arrival", "is": "dropoff", "decl": { "hidden": false } }]
+                },
+                "children": [
+                  {
+                    "id": "pdroptxt",
+                    "kind": "text",
+                    "name": "Drop-Off Info",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Step-Free Curbside Drop-Off: Dedicated heated canopy bay on the Huntington Lobby Plaza with courtesy wheelchairs and usher escort available from 6:30 PM."
+                        }
+                      ]
+                    },
+                    "style": { "base": { "size": 15, "color": "ink", "lineHeight": 1.6 } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "accesssection",
+        "kind": "column",
+        "name": "Accessibility Accordion Section",
+        "state": [
+          { "name": "largeprint", "values": "on-off", "initial": "off" }
+        ],
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 14
+          }
+        },
+        "children": [
+          {
+            "id": "accessdetails",
+            "kind": "details",
+            "name": "Accessibility Services Disclosure",
+            "props": {
+              "summary": "Wheelchair Access, Assisted Listening & Large-Print Programs",
+              "marker": "chevron-end"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": "line" },
+                "borderLeft": { "width": 4, "color": { "style": "brass" } },
+                "radius": 6,
+                "padding": [20, 24, 20, 24],
+                "size": 17,
+                "weight": 600,
+                "color": "ink"
+              }
+            },
+            "children": [
+              {
+                "id": "accessinner",
+                "kind": "column",
+                "name": "Accessibility Details Content",
+                "style": {
+                  "base": {
+                    "padding": [16, 0, 4, 0],
+                    "gap": 14
+                  }
+                },
+                "children": [
+                  {
+                    "id": "accesstext",
+                    "kind": "text",
+                    "name": "Accessibility Overview",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Every auditorium tier is reachable via high-speed patron elevators. Infrared and T-coil hearing loops operate throughout Orchestra and Dress Circle seats, and complimentary assisted listening receivers are issued at Coat Check."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": { "size": 15, "weight": 400, "color": "muted", "lineHeight": 1.6 }
+                    }
+                  },
+                  {
+                    "id": "largeprintbtn",
+                    "kind": "button",
+                    "name": "Toggle Large Print Notice",
+                    "props": { "label": "Show Large-Print & Braille Pickup Desk" },
+                    "on": [{ "on": "click", "do": { "toggle": "largeprint" } }],
+                    "tool": {
+                      "name": "toggleLargePrintNotice",
+                      "description": "Toggle the large-print and Braille concert program pickup instructions inside the accessibility panel."
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "radius": 4,
+                        "padding": [9, 18, 9, 18],
+                        "size": 14,
+                        "weight": 600,
+                        "cursor": "pointer"
+                      }
+                    }
+                  },
+                  {
+                    "id": "largeprintbox",
+                    "kind": "box",
+                    "name": "Large Print Pickup Note",
+                    "style": {
+                      "base": {
+                        "hidden": true,
+                        "bg": "bg",
+                        "border": { "width": 1, "color": { "style": "brass" } },
+                        "radius": 4,
+                        "padding": [14, 16, 14, 16]
+                      },
+                      "when": [
+                        { "state": "largeprint", "is": "on", "decl": { "hidden": false } }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "id": "largeprinttxt",
+                        "kind": "text",
+                        "name": "Pickup Desk Details",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "18-point Large-Print and Grade-2 Braille program books are held at the Huntington Lobby Patron Desk beginning 60 minutes before concert downbeat."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": { "size": 14, "weight": 500, "color": "ink", "lineHeight": 1.55 }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "newsband",
+        "kind": "column",
+        "name": "Newsletter Dispatch Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "bg": { "style": "surface" },
+            "border": { "width": 1, "color": "line" },
+            "borderTop": { "width": 3, "color": "brand" },
+            "radius": 6,
+            "padding": [28, 28, 28, 28],
+            "gap": 18
+          }
+        },
+        "children": [
+          {
+            "id": "newseye",
+            "kind": "text",
+            "name": "Newsletter Eyebrow",
+            "props": {
+              "level": "p",
+              "textStyle": "eyebrow",
+              "runs": [{ "text": "Visitor-Only Subscription Preferences" }]
+            }
+          },
+          {
+            "id": "newstitle",
+            "kind": "text",
+            "name": "Newsletter Heading",
+            "props": {
+              "level": "h2",
+              "textStyle": "h3",
+              "runs": [{ "text": "Harbor Symphony Dispatch & Rehearsal Notes" }]
+            }
+          },
+          {
+            "id": "newslead",
+            "kind": "text",
+            "name": "Newsletter Lead",
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "text": "Choose your preferred newsletter cadence and opt-in interests below. Forms containing radio or checkbox consent choices are completed directly by visitors rather than automated agents."
+                }
+              ]
+            },
+            "style": { "base": { "size": 14, "color": "muted", "maxWidth": { "n": 720, "unit": "px" } } }
+          },
+          {
+            "id": "newsletterform",
+            "kind": "form",
+            "name": "Newsletter Preferences Form",
+            "props": { "formId": "season-dispatch" },
+            "style": {
+              "base": {
+                "width": "fill",
+                "direction": "column",
+                "gap": 16,
+                "maxWidth": { "n": 640, "unit": "px" }
+              }
+            },
+            "children": [
+              {
+                "id": "nname",
+                "kind": "field",
+                "name": "Subscriber Name",
+                "props": {
+                  "name": "name",
+                  "input": "text",
+                  "label": "Your Name",
+                  "placeholder": "Elena Vance"
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "size": 14,
+                    "weight": 600,
+                    "color": "ink",
+                    "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                  }
+                }
+              },
+              {
+                "id": "nemail",
+                "kind": "field",
+                "name": "Subscriber Email",
+                "props": {
+                  "name": "email",
+                  "input": "email",
+                  "required": true,
+                  "label": "Email Address",
+                  "placeholder": "patron@boston.example"
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "size": 14,
+                    "weight": 600,
+                    "color": "ink",
+                    "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                  }
+                }
+              },
+              {
+                "id": "nfreq",
+                "kind": "field",
+                "name": "Dispatch Cadence Radio",
+                "props": {
+                  "name": "subject",
+                  "input": "radio",
+                  "required": true,
+                  "label": "Dispatch Frequency",
+                  "options": [
+                    { "value": "weekly-program", "label": "Weekly Concert & Rush Ticket Alert" },
+                    { "value": "monthly-notes", "label": "Monthly Season Magazine" },
+                    { "value": "gala-releases", "label": "Opening Gala & Premiere Releases Only" }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "size": 14,
+                    "weight": 600,
+                    "color": "ink",
+                    "input": { "bg": "bg", "color": "brand", "border": "line", "radius": 4 }
+                  }
+                }
+              },
+              {
+                "id": "nrehearsal",
+                "kind": "field",
+                "name": "Open Rehearsal Checkbox",
+                "props": {
+                  "name": "message",
+                  "input": "checkbox",
+                  "label": "Include invitations to open dress rehearsals and acoustic lectures"
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "size": 14,
+                    "weight": 500,
+                    "color": "ink",
+                    "input": { "bg": "bg", "color": "brand", "border": "line", "radius": 4 }
+                  }
+                }
+              },
+              {
+                "id": "nsubbtn",
+                "kind": "button",
+                "name": "Subscribe Button",
+                "props": { "label": "Save Dispatch Preferences" },
+                "style": {
+                  "base": {
+                    "bg": "brand",
+                    "color": "bg",
+                    "radius": 4,
+                    "padding": [11, 22, 11, 22],
+                    "size": 14,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  },
+                  "hover": {
+                    "bg": { "style": "velvet" },
+                    "color": { "style": "ivory" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

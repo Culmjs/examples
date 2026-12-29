@@ -1,0 +1,859 @@
+{
+ "$schema": "../culm.schema.json",
+ "id": "home",
+ "title": "Learn the sky by drawing it",
+ "slug": "/",
+ "on": true,
+ "inMenu": false,
+ "inFooter": false,
+ "icon": "",
+ "root": {
+  "id": "homeroot",
+  "kind": "column",
+  "name": "Page",
+  "style": {
+   "base": {
+    "align": "center"
+   }
+  },
+  "children": [
+   {
+    "id": "hero",
+    "kind": "column",
+    "name": "Hero",
+    "props": {
+     "as": "section"
+    },
+    "style": {
+     "base": {
+      "width": "fill",
+      "bg": {
+       "style": "starling-plate"
+      },
+      "align": "center",
+      "padding": [
+       0,
+       56,
+       0,
+       56
+      ]
+     },
+     "phone": {
+      "padding": [
+       36,
+       20,
+       0,
+       20
+      ]
+     }
+    },
+    "children": [
+     {
+      "id": "herogrid",
+      "kind": "grid",
+      "name": "Hero grid",
+      "props": {
+       "cols": 2,
+       "phoneCols": 1
+      },
+      "style": {
+       "base": {
+        "width": "fill",
+        "maxWidth": {
+         "n": 1240,
+         "unit": "px"
+        },
+        "columns": [
+         {
+          "fr": 5
+         },
+         {
+          "fr": 7
+         }
+        ],
+        "gap": 24
+       },
+       "tablet": {
+        "columns": [
+         {
+          "fr": 1
+         },
+         {
+          "fr": 1
+         }
+        ]
+       },
+       "phone": {
+        "columns": [
+         {
+          "fr": 1
+         }
+        ],
+        "gap": 8
+       }
+      },
+      "children": [
+       {
+        "id": "herotext",
+        "kind": "column",
+        "name": "Words",
+        "style": {
+         "base": {
+          "justify": "center",
+          "gap": 24,
+          "padding": [
+           56,
+           0,
+           56,
+           0
+          ]
+         },
+         "phone": {
+          "padding": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        },
+        "children": [
+         {
+          "id": "h1",
+          "kind": "text",
+          "name": "Heading",
+          "required": true,
+          "props": {
+           "level": "h1",
+           "textStyle": "h1",
+           "runs": [
+            {
+             "text": "Learn the sky by drawing it"
+            }
+           ]
+          },
+          "style": {
+           "base": {
+            "color": {
+             "style": "starling-chalk"
+            },
+            "size": 76,
+            "balance": true
+           },
+           "tablet": {
+            "size": 52
+           },
+           "phone": {
+            "size": 47
+           }
+          }
+         },
+         {
+          "id": "herolead",
+          "kind": "text",
+          "name": "Lead",
+          "props": {
+           "level": "p",
+           "textStyle": "lead",
+           "runs": [
+            {
+             "text": "A free astronomy course for teenagers. Go outside, plot what you see, then work out what it means. No telescope needed until lesson seven."
+            }
+           ]
+          },
+          "style": {
+           "base": {
+            "color": {
+             "style": "starling-chalk"
+            },
+            "maxWidth": {
+             "n": 440,
+             "unit": "px"
+            }
+           },
+           "phone": {
+            "size": 18
+           }
+          }
+         },
+         {
+          "id": "heroact",
+          "kind": "row",
+          "name": "Actions",
+          "style": {
+           "base": {
+            "gap": 22,
+            "align": "center",
+            "wrap": true
+           }
+          },
+          "children": [
+           {
+            "id": "startbtn",
+            "kind": "button",
+            "name": "Start",
+            "props": {
+             "label": "Start with north",
+             "link": {
+              "page": "/lessons/finding-north"
+             }
+            },
+            "style": {
+             "base": {
+              "bg": {
+               "style": "starling-torch"
+              },
+              "color": "#0b1730",
+              "padding": [
+               15,
+               24,
+               15,
+               24
+              ],
+              "radius": 3,
+              "size": 18,
+              "weight": 700
+             },
+             "hover": {
+              "bg": {
+               "style": "starling-chalk"
+              }
+             }
+            }
+           },
+           {
+            "id": "courselink",
+            "kind": "button",
+            "name": "Course",
+            "props": {
+             "label": "See all nine lessons",
+             "link": {
+              "page": "/course"
+             }
+            },
+            "style": {
+             "base": {
+              "bg": "#00000000",
+              "color": {
+               "style": "starling-chalk"
+              },
+              "padding": [
+               15,
+               0,
+               15,
+               0
+              ],
+              "size": 18,
+              "underline": true,
+              "underlineOffset": 5
+             },
+             "hover": {
+              "color": {
+               "style": "starling-torch"
+              }
+             }
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "herochartbox",
+        "kind": "column",
+        "name": "Chart",
+        "hide": {
+         "phone": true
+        },
+        "children": [
+         {
+          "id": "herochart",
+          "block": "starling.plot",
+          "look": "bare",
+          "size": "880 800",
+          "label": "The winter sky facing south: Orion in the middle, Sirius low left, Aldebaran high right, the Twins top left.",
+          "draw": "grid 10 10; star Betelgeuse 453 314 9 hot left; star Rigel 569 495 8.4; star .bel 539 326 5.5; star .sai 474 512 4.7; star .a1 495 423 5.2; star .a2 508 414 5.4; star .a3 520 403 4.4; star Sirius 313 594 11.4 left; star Aldebaran 672 208 7; star .eln 523 68 5.5; star .zt 499 155 3; star Procyon 152 339 8 below; star .go 188 304 3.1; star Pollux 168 75 6.4 left; star Castor 204 34 5.6; star .alh 333 210 4.9; star .adh 289 736 5.8; star .we 260 706 5.1; star .mi 376 608 4.8; join Betelgeuse .bel; join Betelgeuse .a1; join .bel .a3; join .a1 .a2; join .a2 .a3; join .a1 .sai; join .a3 Rigel; join .sai Rigel; join Aldebaran .eln; join Aldebaran .zt; join Procyon .go; join Pollux Castor; join Castor .alh; join Sirius .mi; join Sirius .we; join .we .adh; ring 508 414 44; arrow 640 420 562 416; note 652 404 38 hot start with; note 652 440 38 hot the belt; note 590 640 32 15 January, 21:00; note 590 672 32 facing south, no Moon; arrow 474 452 350 566; note 432 584 34 hot follow it down"
+         }
+        ]
+       },
+       {
+        "id": "herophbox",
+        "kind": "column",
+        "name": "Chart",
+        "hide": {
+         "desktop": true,
+         "tablet": true
+        },
+        "children": [
+         {
+          "id": "heroph",
+          "block": "starling.plot",
+          "look": "bare",
+          "size": "420 470",
+          "label": "Orion with its belt ringed in red and a line running down to Sirius.",
+          "draw": "star Betelgeuse 223 64 9 hot left; star Rigel 339 245 8.4 below; star .bel 309 76 5.5; star .sai 244 262 4.7; star .a1 265 173 5.2; star .a2 278 164 5.4; star .a3 290 153 4.4; star Sirius 83 344 11.4 below; star .mi 146 358 4.8; join Betelgeuse .bel; join Betelgeuse .a1; join .bel .a3; join .a1 .a2; join .a2 .a3; join .a1 .sai; join .a3 Rigel; join .sai Rigel; join Sirius .mi; ring 278 164 42; arrow 240 200 112 322; note 14 150 34 hot start with; note 60 182 34 hot the belt; note 210 420 30 facing south, 21:00"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "how",
+    "kind": "grid",
+    "name": "How it works",
+    "props": {
+     "cols": 2,
+     "tabletCols": 1,
+     "phoneCols": 1
+    },
+    "style": {
+     "base": {
+      "width": "fill",
+      "maxWidth": {
+       "n": 1352,
+       "unit": "px"
+      },
+      "columns": [
+       {
+        "fr": 4
+       },
+       {
+        "fr": 8
+       }
+      ],
+      "gap": 48,
+      "padding": [
+       96,
+       56,
+       40,
+       56
+      ]
+     },
+     "tablet": {
+      "columns": [
+       {
+        "fr": 1
+       }
+      ],
+      "gap": 24,
+      "padding": [
+       64,
+       56,
+       24,
+       56
+      ]
+     },
+     "phone": {
+      "padding": [
+       48,
+       20,
+       16,
+       20
+      ]
+     }
+    },
+    "children": [
+     {
+      "id": "howhead",
+      "kind": "text",
+      "name": "Heading",
+      "props": {
+       "level": "h2",
+       "textStyle": "h2",
+       "runs": [
+        {
+         "text": "Every lesson is one page of a notebook"
+        }
+       ]
+      },
+      "style": {
+       "base": {
+        "balance": true
+       },
+       "phone": {
+        "size": 31
+       }
+      }
+     },
+     {
+      "id": "howlist",
+      "kind": "list",
+      "name": "Steps",
+      "props": {
+       "marker": "none",
+       "divide": true
+      },
+      "style": {
+       "base": {
+        "gap": 0
+       }
+      },
+      "children": [
+       {
+        "use": "../pieces/step.json",
+        "id": "s1",
+        "title": "Read it",
+        "body": "Five minutes of plain words and one chart, plotted by hand so you can copy it."
+       },
+       {
+        "use": "../pieces/step.json",
+        "id": "s2",
+        "title": "Try it",
+        "body": "A practice panel that answers you: turn the sky by the hour, measure your own star, or test your eye for colour."
+       },
+       {
+        "use": "../pieces/step.json",
+        "id": "s3",
+        "title": "Go and look",
+        "body": "A job for the next clear night. Draw what you see, even if it looks wrong. Especially if it looks wrong."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "open",
+    "kind": "column",
+    "name": "Open lessons",
+    "props": {
+     "as": "section"
+    },
+    "style": {
+     "base": {
+      "width": "fill",
+      "maxWidth": {
+       "n": 1352,
+       "unit": "px"
+      },
+      "padding": [
+       40,
+       56,
+       40,
+       56
+      ],
+      "gap": 28
+     },
+     "phone": {
+      "padding": [
+       24,
+       20,
+       24,
+       20
+      ]
+     }
+    },
+    "children": [
+     {
+      "id": "openhead",
+      "kind": "text",
+      "name": "Heading",
+      "props": {
+       "level": "h2",
+       "textStyle": "h2",
+       "runs": [
+        {
+         "text": "Three pages are open now"
+        }
+       ]
+      },
+      "style": {
+       "phone": {
+        "size": 31
+       },
+       "base": {
+        "balance": true
+       }
+      }
+     },
+     {
+      "id": "opengrid",
+      "kind": "grid",
+      "name": "Lessons",
+      "props": {
+       "cols": 2,
+       "phoneCols": 1
+      },
+      "style": {
+       "base": {
+        "columns": [
+         {
+          "fr": 7
+         },
+         {
+          "fr": 5
+         }
+        ],
+        "gap": 28
+       },
+       "tablet": {
+        "columns": [
+         {
+          "fr": 1
+         },
+         {
+          "fr": 1
+         }
+        ]
+       },
+       "phone": {
+        "columns": [
+         {
+          "fr": 1
+         }
+        ]
+       }
+      },
+      "children": [
+       {
+        "id": "l1",
+        "kind": "column",
+        "name": "North",
+        "props": {
+         "link": {
+          "page": "/lessons/finding-north"
+         }
+        },
+        "style": {
+         "base": {
+          "bg": {
+           "style": "sheet"
+          },
+          "border": {
+           "width": 1,
+           "color": "line"
+          },
+          "radius": 3,
+          "gap": 18,
+          "padding": [
+           0,
+           0,
+           26,
+           0
+          ],
+          "transition": {
+           "ms": 180,
+           "what": "colour",
+           "ease": "out"
+          }
+         },
+         "hover": {
+          "borderColor": "brand"
+         }
+        },
+        "children": [
+         {
+          "id": "l1c",
+          "block": "starling.plot",
+          "look": "bare",
+          "size": "700 520",
+          "label": "The Plough with a pointer line running to Polaris.",
+          "draw": "star Polaris 470 90 8 hot; star .du 330 250 6; star .me 294 296 6; star .ph 196 268 5.5; star .mg 232 224 4.4; star .al 160 176 6; star .mi 118 140 6; star .ak 50 128 6; join .du .me; join .me .ph; join .ph .mg; join .mg .du; join .mg .al; join .al .mi; join .mi .ak; arrow 340 236 452 110; note 392 214 40 hot five times the gap; line 0 470 700 462; line 90 470 90 432; line 520 466 520 446; note 540 436 40 north"
+         },
+         {
+          "id": "l1t",
+          "kind": "text",
+          "name": "Title",
+          "props": {
+           "level": "h3",
+           "textStyle": "h3",
+           "runs": [
+            {
+             "text": "1. Find north without a compass"
+            }
+           ]
+          },
+          "style": {
+           "base": {
+            "padding": [
+             0,
+             26,
+             0,
+             26
+            ],
+            "size": 30
+           }
+          }
+         },
+         {
+          "id": "l1p",
+          "kind": "text",
+          "name": "Text",
+          "props": {
+           "level": "p",
+           "textStyle": "body",
+           "runs": [
+            {
+             "text": "Seven stars point at one that never moves. Turn the sky and watch it happen."
+            }
+           ]
+          },
+          "style": {
+           "base": {
+            "padding": [
+             0,
+             26,
+             0,
+             26
+            ]
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "l23",
+        "kind": "column",
+        "name": "Two lessons",
+        "style": {
+         "base": {
+          "gap": 28
+         }
+        },
+        "children": [
+         {
+          "id": "l2",
+          "kind": "column",
+          "name": "Distance",
+          "props": {
+           "link": {
+            "page": "/lessons/how-far"
+           }
+          },
+          "style": {
+           "base": {
+            "bg": {
+             "style": "sheet"
+            },
+            "border": {
+             "width": 1,
+             "color": "line"
+            },
+            "radius": 3,
+            "gap": 16,
+            "padding": [
+             0,
+             0,
+             22,
+             0
+            ],
+            "transition": {
+             "ms": 180,
+             "what": "colour",
+             "ease": "out"
+            }
+           },
+           "hover": {
+            "borderColor": "brand"
+           }
+          },
+          "children": [
+           {
+            "id": "l2c",
+            "block": "starling.plot",
+            "look": "bare",
+            "size": "520 252",
+            "label": "Two sight lines from either side of the Sun meeting at a near star.",
+            "draw": "star .sun 100 126 13; arc 100 126 80 0 360; star .e1 100 46 5; star .e2 100 206 5; star .s 420 126 8 hot; line 108 47 410 122; line 108 205 410 130; note 400 84 38 hot near"
+           },
+           {
+            "id": "l2t",
+            "kind": "text",
+            "name": "Title",
+            "props": {
+             "level": "h3",
+             "textStyle": "h3",
+             "runs": [
+              {
+               "text": "2. How far is that star?"
+              }
+             ]
+            },
+            "style": {
+             "base": {
+              "padding": [
+               0,
+               22,
+               0,
+               22
+              ]
+             }
+            }
+           }
+          ]
+         },
+         {
+          "id": "l3",
+          "kind": "column",
+          "name": "Colour",
+          "props": {
+           "link": {
+            "page": "/lessons/star-colours"
+           }
+          },
+          "style": {
+           "base": {
+            "bg": {
+             "style": "sheet"
+            },
+            "border": {
+             "width": 1,
+             "color": "line"
+            },
+            "radius": 3,
+            "gap": 16,
+            "padding": [
+             0,
+             0,
+             22,
+             0
+            ],
+            "transition": {
+             "ms": 180,
+             "what": "colour",
+             "ease": "out"
+            }
+           },
+           "hover": {
+            "borderColor": "brand"
+           }
+          },
+          "children": [
+           {
+            "id": "l3c",
+            "block": "starling.plot",
+            "look": "bare",
+            "size": "520 252",
+            "label": "Stars from hot to cool in a row, the last one red.",
+            "draw": "star .a 80 126 6; star .b 170 131 9; star .c 268 123 13; star .d 400 118 28 hot; note 40 214 36 blue, hottest; note 330 222 36 hot cool red"
+           },
+           {
+            "id": "l3t",
+            "kind": "text",
+            "name": "Title",
+            "props": {
+             "level": "h3",
+             "textStyle": "h3",
+             "runs": [
+              {
+               "text": "3. Why stars have colours"
+              }
+             ]
+            },
+            "style": {
+             "base": {
+              "padding": [
+               0,
+               22,
+               0,
+               22
+              ]
+             }
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "kit",
+    "kind": "row",
+    "name": "What you need",
+    "style": {
+     "base": {
+      "width": "fill",
+      "maxWidth": {
+       "n": 1352,
+       "unit": "px"
+      },
+      "padding": [
+       56,
+       56,
+       24,
+       56
+      ],
+      "gap": 56,
+      "align": "start"
+     },
+     "tablet": {
+      "gap": 32
+     },
+     "phone": {
+      "direction": "column",
+      "padding": [
+       32,
+       20,
+       16,
+       20
+      ],
+      "gap": 18
+     }
+    },
+    "children": [
+     {
+      "id": "kitnote",
+      "use": "../pieces/scrawl.json",
+      "text": "red light only! white light costs you twenty minutes"
+     },
+     {
+      "id": "kittext",
+      "kind": "column",
+      "name": "Words",
+      "style": {
+       "base": {
+        "gap": 14,
+        "maxWidth": {
+         "n": 680,
+         "unit": "px"
+        }
+       }
+      },
+      "children": [
+       {
+        "id": "kithead",
+        "kind": "text",
+        "name": "Heading",
+        "props": {
+         "level": "h2",
+         "textStyle": "h2",
+         "runs": [
+          {
+           "text": "Pack a pencil and a red torch"
+          }
+         ]
+        },
+        "style": {
+         "phone": {
+          "size": 31
+         },
+         "base": {
+          "balance": true
+         }
+        }
+       },
+       {
+        "id": "kitbody",
+        "kind": "text",
+        "name": "Text",
+        "props": {
+         "level": "p",
+         "textStyle": "body",
+         "runs": [
+          {
+           "text": "Your eyes take about twenty minutes to get used to the dark, and one white screen undoes it. Tape red film over a torch. If you read this outside, press Lights out at the top of the page and turn your screen right down."
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

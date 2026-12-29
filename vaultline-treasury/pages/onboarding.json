@@ -1,0 +1,606 @@
+// Onboarding page: Multi-field institutional onboarding form with select, radio, checkbox, date, number (min/max/step), and input styling
+{
+  "$schema": "../culm.schema.json",
+  "id": "onboarding",
+  "title": "Institutional Account Onboarding — Vaultline",
+  "navLabel": "Open Account",
+  "slug": "/onboarding",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "onbroot",
+    "kind": "column",
+    "name": "Onboarding Page",
+    "style": {
+      "base": {
+        "align": "stretch",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "onbhero",
+        "kind": "column",
+        "name": "Onboarding Banner",
+        "style": {
+          "base": {
+            "bg": { "style": "forest" },
+            "padding": [48, 24, 48, 24],
+            "align": "center",
+            "border": {
+              "width": 2,
+              "color": { "style": "brass" },
+              "sides": ["bottom"]
+            }
+          },
+          "phone": { "padding": [32, 16, 32, 16] }
+        },
+        "children": [
+          {
+            "id": "onbherowrap",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "onbeye",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "INSTITUTIONAL ONBOARDING · KYB & CUSTODY ALLOCATION" }]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "letterSpacing": 0.12,
+                    "color": { "style": "forest-brass" }
+                  }
+                }
+              },
+              {
+                "id": "onbh1",
+                "kind": "text",
+                "required": true,
+                "props": {
+                  "level": "h1",
+                  "textStyle": "h1",
+                  "runs": [{ "text": "Open a segregated corporate treasury vault." }]
+                },
+                "style": {
+                  "base": { "color": { "style": "on-forest" }, "balance": true },
+                  "phone": { "size": 34 }
+                }
+              },
+              {
+                "id": "onblead",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    { "text": "Submit your institutional profile for dedicated coverage desk onboarding. Segregated multi-currency vaults typically settle within 48 hours of KYB verification." }
+                  ]
+                },
+                "style": {
+                  "base": { "color": { "style": "forest-muted" }, "maxWidth": { "n": 64, "unit": "ch" } },
+                  "phone": { "size": 16 }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "onbmain",
+        "kind": "column",
+        "name": "Onboarding Form Section",
+        "style": {
+          "base": {
+            "padding": [56, 24, 72, 24],
+            "align": "center"
+          },
+          "phone": { "padding": [36, 16, 48, 16] }
+        },
+        "children": [
+          {
+            "id": "onbgrid",
+            "kind": "grid",
+            "name": "Onboarding Layout Grid",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "columns": [{ "fr": 1.35 }, { "fr": 0.85 }],
+                "gap": 32
+              },
+              "tablet": {
+                "columns": [{ "fr": 1 }]
+              }
+            },
+            "children": [
+              {
+                "id": "formcard",
+                "kind": "column",
+                "name": "Application Form Card",
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 4,
+                    "padding": [28, 28, 28, 28],
+                    "gap": 20,
+                    "shadow": { "style": "card" }
+                  },
+                  "phone": { "padding": [18, 16, 18, 16] }
+                },
+                "children": [
+                  {
+                    "id": "formhead",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      {
+                        "id": "formh2",
+                        "kind": "text",
+                        "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Entity & Custody Mandate Intake" }] }
+                      },
+                      {
+                        "id": "formsub",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "small",
+                          "runs": [{ "text": "All fields marked required are verified by our London and New York institutional compliance desks." }]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "onbform",
+                    "kind": "form",
+                    "name": "Institutional Onboarding Form",
+                    "props": {
+                      "formId": "vaultline-institutional-onboarding"
+                    },
+                    "style": {
+                      "base": {
+                        "gap": 18
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "fentity",
+                        "kind": "field",
+                        "name": "Legal Entity Field",
+                        "props": {
+                          "name": "name",
+                          "input": "text",
+                          "label": "Corporate Legal Entity Name",
+                          "placeholder": "e.g., Meridian Industrial Holdings Ltd.",
+                          "description": "Full registered corporate legal name for KYB screening",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-sans",
+                            "size": 14,
+                            "weight": 500,
+                            "color": "ink",
+                            "input": {
+                              "bg": { "style": "surface" },
+                              "color": "ink",
+                              "border": { "style": "line" },
+                              "radius": 4
+                            }
+                          },
+                          "invalid": {
+                            "color": { "style": "danger" },
+                            "input": {
+                              "border": { "style": "danger" }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "femail",
+                        "kind": "field",
+                        "name": "Treasury Officer Email Field",
+                        "props": {
+                          "name": "email",
+                          "input": "email",
+                          "label": "Authorized Treasury Officer Email",
+                          "placeholder": "treasury@meridian-holdings.example",
+                          "description": "Corporate domain email of the CFO, Treasurer, or Controller",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-sans",
+                            "size": 14,
+                            "weight": 500,
+                            "color": "ink",
+                            "input": {
+                              "bg": { "style": "surface" },
+                              "color": "ink",
+                              "border": { "style": "line" },
+                              "radius": 4
+                            }
+                          },
+                          "invalid": {
+                            "color": { "style": "danger" },
+                            "input": {
+                              "border": { "style": "danger" }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fjurisdiction",
+                        "kind": "field",
+                        "name": "Incorporation Jurisdiction Select",
+                        "props": {
+                          "name": "name",
+                          "input": "select",
+                          "label": "Primary Jurisdiction of Incorporation",
+                          "placeholder": "Select primary regulatory jurisdiction…",
+                          "description": "Entity domicile determining segregated custodian legal wrapper",
+                          "required": true,
+                          "options": [
+                            { "value": "US-DE", "label": "United States (Delaware / Federal)" },
+                            { "value": "UK-EW", "label": "United Kingdom (England & Wales)" },
+                            { "value": "CH-ZH", "label": "Switzerland (Canton of Zurich / FINMA)" },
+                            { "value": "IE-DU", "label": "Ireland (EU / Central Bank of Ireland)" },
+                            { "value": "LU-LU", "label": "Luxembourg (CSSF Institutional)" },
+                            { "value": "SG-SG", "label": "Singapore (MAS Regulated)" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-sans",
+                            "size": 14,
+                            "weight": 500,
+                            "color": "ink",
+                            "input": {
+                              "bg": { "style": "surface" },
+                              "color": "ink",
+                              "border": { "style": "line" },
+                              "radius": 4
+                            }
+                          },
+                          "invalid": {
+                            "color": { "style": "danger" },
+                            "input": {
+                              "border": { "style": "danger" }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fallocation",
+                        "kind": "field",
+                        "name": "Initial Treasury Allocation Number",
+                        "props": {
+                          "name": "name",
+                          "input": "number",
+                          "label": "Estimated Initial Treasury Allocation (USD)",
+                          "placeholder": "10000000",
+                          "description": "Initial funding tranche between $250,000 and $500,000,000 in $250,000 increments",
+                          "min": 250000,
+                          "max": 500000000,
+                          "step": 250000,
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-sans",
+                            "size": 14,
+                            "weight": 500,
+                            "color": "ink",
+                            "input": {
+                              "bg": { "style": "surface" },
+                              "color": "ink",
+                              "border": { "style": "line" },
+                              "radius": 4
+                            }
+                          },
+                          "invalid": {
+                            "color": { "style": "danger" },
+                            "input": {
+                              "border": { "style": "danger" }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fgolive",
+                        "kind": "field",
+                        "name": "Target Settlement Go-Live Date",
+                        "props": {
+                          "name": "name",
+                          "input": "date",
+                          "label": "Target First Settlement Date (Weekly Monday Cycle)",
+                          "description": "Target Monday settlement date for opening segregated custodial accounts and initial wire",
+                          "min": "2026-12-14",
+                          "max": "2028-12-25",
+                          "step": 7,
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-sans",
+                            "size": 14,
+                            "weight": 500,
+                            "color": "ink",
+                            "input": {
+                              "bg": { "style": "surface" },
+                              "color": "ink",
+                              "border": { "style": "line" },
+                              "radius": 4
+                            }
+                          },
+                          "invalid": {
+                            "color": { "style": "danger" },
+                            "input": {
+                              "border": { "style": "danger" }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "ftier",
+                        "kind": "field",
+                        "name": "Custody Program Tier Radio Group",
+                        "props": {
+                          "name": "subject",
+                          "input": "radio",
+                          "label": "Custody & Liquidity Mandate Tier",
+                          "description": "Select the custody model aligned with your treasury policy",
+                          "required": true,
+                          "options": [
+                            { "value": "core-sweep", "label": "Core Liquidity ($1M–$25M) · Overnight Sovereign Sweeps & T+0 FX" },
+                            { "value": "direct-cusip", "label": "Direct Custody ($25M–$150M) · Direct-Titled T-Bill Ladders & Dual HSM" },
+                            { "value": "sovereign-desk", "label": "Dedicated Sovereign Desk ($150M+) · Custom ERP API & Multi-Entity Netting" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-sans",
+                            "size": 14,
+                            "weight": 500,
+                            "color": "ink",
+                            "bg": { "style": "surface-alt" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "radius": 4,
+                            "padding": [14, 16, 14, 16],
+                            "input": {
+                              "color": "brand"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fattest",
+                        "kind": "field",
+                        "name": "Institutional Eligibility Checkbox",
+                        "props": {
+                          "name": "message",
+                          "input": "checkbox",
+                          "label": "I confirm this entity can supply UBO records and board treasury resolutions.",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-sans",
+                            "size": 14,
+                            "weight": 400,
+                            "color": "ink",
+                            "bg": { "style": "surface-alt" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "radius": 4,
+                            "padding": [12, 16, 12, 16],
+                            "input": {
+                              "color": "brand"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "onbsubmit",
+                        "kind": "button",
+                        "name": "Submit Application Button",
+                        "props": {
+                          "label": "Request Institutional Vault Review",
+                          "icon": "arrow-right",
+                          "iconAfter": true
+                        },
+                        "style": {
+                          "base": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "font": "up:ibm-plex-sans",
+                            "size": 15,
+                            "weight": 600,
+                            "padding": [13, 22, 13, 22],
+                            "radius": 4,
+                            "cursor": "pointer"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "onbside",
+                "kind": "column",
+                "name": "Onboarding Checklist Sidebar",
+                "style": {
+                  "base": {
+                    "gap": 20
+                  }
+                },
+                "children": [
+                  {
+                    "id": "checkcard",
+                    "kind": "column",
+                    "name": "48-Hour Onboarding Timeline",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [24, 24, 24, 24],
+                        "gap": 16,
+                        "shadow": { "style": "card" }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "checkeye",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "48-HOUR ACTIVATION PROTOCOL" }] }
+                      },
+                      {
+                        "id": "checkh3",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Required KYB dossier" }] }
+                      },
+                      {
+                        "id": "checklist",
+                        "kind": "list",
+                        "props": {
+                          "marker": "decimal-leading-zero",
+                          "divide": true
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 12,
+                            "padding": [0, 0, 0, 22],
+                            "font": "up:ibm-plex-sans",
+                            "size": 14,
+                            "color": "ink"
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "cl1box",
+                            "kind": "box",
+                            "children": [
+                              {
+                                "id": "cl1",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "small", "runs": [{ "text": "Certificate of Incorporation & Good Standing (issued within 90 days)." }] }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "cl2box",
+                            "kind": "box",
+                            "children": [
+                              {
+                                "id": "cl2",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "small", "runs": [{ "text": "Ultimate Beneficial Ownership (UBO) register for >= 25% equity holders." }] }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "cl3box",
+                            "kind": "box",
+                            "children": [
+                              {
+                                "id": "cl3",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "small", "runs": [{ "text": "Board Treasury Resolution naming authorized FIDO2/HSM signers and quorum tiers." }] }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "cl4box",
+                            "kind": "box",
+                            "children": [
+                              {
+                                "id": "cl4",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "small", "runs": [{ "text": "W-9 or W-8BEN-E tax certification and Legal Entity Identifier (LEI)." }] }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "deskcard",
+                    "kind": "column",
+                    "name": "Coverage Desk Contact Card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "forest" },
+                        "border": { "width": 1, "color": { "style": "brass" } },
+                        "radius": 4,
+                        "padding": [24, 24, 24, 24],
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "deskeye",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "DIRECT COVERAGE DESK" }] },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "letterSpacing": 0.12,
+                            "color": { "style": "forest-brass" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "deskh3",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Speak with a treasury director" }] },
+                        "style": { "base": { "color": { "style": "on-forest" } } }
+                      },
+                      {
+                        "id": "deskp",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "small",
+                          "runs": [{ "text": "For mandates above $100M, multi-subsidiary sweeps, or bespoke central-bank collateral agreements, request an encrypted briefing." }]
+                        },
+                        "style": { "base": { "color": { "style": "forest-muted" } } }
+                      },
+                      {
+                        "id": "deskline",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "London +44 20 7946 0821 · NY +1 212 555 0194" }]
+                        },
+                        "style": { "base": { "size": 12, "color": { "style": "forest-brass" } } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

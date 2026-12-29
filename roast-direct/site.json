@@ -1,0 +1,366 @@
+// Tide & Ember Roasters — Pacific Northwest Single-Origin Coffee
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "Tide & Ember Roasters",
+  "centreMaxWidth": true,
+  "agents": { "tools": true },
+  "look": {
+    "id": "roastery",
+    "name": "Kraft & Ember",
+    "family": "Editorial",
+    "brand": "#A43D1C",
+    "ink": "#1F1713",
+    "bg": "#F6F1E7",
+    "darkBg": "#17120F",
+    "darkInk": "#F3ECE0",
+    "darkBrand": "#E88462",
+    "headingFont": "up:newsreader",
+    "bodyFont": "up:dm-sans",
+    "corners": 8,
+    "dark": "auto"
+  },
+  "styles": {
+    "colors": [
+      { "id": "paper", "name": "Warm Parchment", "value": "#EFE8DA", "darkValue": "#231B16" },
+      { "id": "sand", "name": "Unbleached Sand", "value": "#E4DAC6", "darkValue": "#2E241E" },
+      { "id": "sage", "name": "Botanical Sage", "value": "#3A5A40", "darkValue": "#9FD1A7" },
+      { "id": "sagesoft", "name": "Sage Wash", "value": "#E3EAE2", "darkValue": "#213024" },
+      { "id": "embersoft", "name": "Ember Wash", "value": "#F4E2D8", "darkValue": "#30211B" },
+      { "id": "emberbtn", "name": "Ember Button Fill", "value": "#A43D1C", "darkValue": "#B84A27" },
+      { "id": "sagebtn", "name": "Sage Button Fill", "value": "#3A5A40", "darkValue": "#2F5036" },
+      { "id": "cream", "name": "Warm Cream Text", "value": "#FAF7F0", "darkValue": "#FAF7F0" }
+    ],
+    "text": [
+      {
+        "id": "eyebrow",
+        "name": "Eyebrow",
+        "decl": {
+          "font": "up:jetbrains-mono",
+          "size": 12,
+          "color": "brand",
+          "weight": 500,
+          "upper": true,
+          "letterSpacing": 0.12
+        }
+      },
+      {
+        "id": "mono",
+        "name": "Lot Mono",
+        "decl": {
+          "font": "up:jetbrains-mono",
+          "size": 12,
+          "color": "muted",
+          "weight": 400,
+          "letterSpacing": 0.04
+        }
+      },
+      {
+        "id": "body",
+        "name": "Body",
+        "decl": {
+          "font": "up:dm-sans",
+          "size": 16,
+          "color": "ink",
+          "weight": 400,
+          "lineHeight": 1.6
+        }
+      },
+      {
+        "id": "lead",
+        "name": "Lead",
+        "decl": {
+          "font": "up:dm-sans",
+          "size": 19,
+          "color": "muted",
+          "weight": 400,
+          "lineHeight": 1.55
+        }
+      },
+      {
+        "id": "h3",
+        "name": "H3",
+        "decl": {
+          "font": "up:newsreader",
+          "size": 24,
+          "color": "ink",
+          "weight": 600,
+          "lineHeight": 1.22
+        }
+      },
+      {
+        "id": "h2",
+        "name": "H2",
+        "decl": {
+          "font": "up:newsreader",
+          "size": 36,
+          "color": "ink",
+          "weight": 600,
+          "lineHeight": 1.15
+        }
+      },
+      {
+        "id": "h1",
+        "name": "H1",
+        "decl": {
+          "font": "up:newsreader",
+          "size": 56,
+          "color": "ink",
+          "weight": 600,
+          "lineHeight": 1.06,
+          "letterSpacing": -0.02
+        }
+      }
+    ],
+    "space": {
+      "xs": 4,
+      "s": 8,
+      "m": 16,
+      "l": 24,
+      "xl": 40,
+      "2xl": 64
+    },
+    "shadows": [
+      { "id": "card", "name": "Card", "value": "soft" }
+    ],
+    "textRange": {
+      "min": 11,
+      "max": 96,
+      "displayMax": 240
+    }
+  },
+  "fonts": [
+    "up:newsreader",
+    "up:dm-sans",
+    "up:jetbrains-mono"
+  ],
+  "languages": [
+    { "code": "en" }
+  ],
+  "backends": [
+    { "name": "roastery", "url": "http://localhost:4399" }
+  ],
+  "liveSources": [
+    { "name": "stock", "backend": "roastery", "path": "/api/stock", "method": "GET" },
+    { "name": "batches", "backend": "roastery", "path": "/api/batches", "method": "GET" },
+    { "name": "allocations", "backend": "roastery", "path": "/api/allocations", "method": "GET" },
+    { "name": "wholesale", "backend": "roastery", "path": "/api/wholesale", "method": "POST" }
+  ],
+  "pages": [
+    "home.json",
+    "coffees.json",
+    "wholesale.json",
+    "story.json"
+  ],
+  "header": {
+    "id": "header",
+    "kind": "column",
+    "name": "Header",
+    "style": {
+      "base": {
+        "padding": [14, 24, 14, 24],
+        "align": "center",
+        "bg": "bg",
+        "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+      },
+      "phone": {
+        "padding": [12, 16, 12, 16]
+      }
+    },
+    "children": [
+      {
+        "id": "hrow",
+        "kind": "row",
+        "name": "Navigation Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "align": "center",
+            "justify": "between",
+            "wrap": true,
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "brandwrap",
+            "kind": "row",
+            "name": "Brand",
+            "style": {
+              "base": { "align": "center", "gap": 10 }
+            },
+            "children": [
+              {
+                "id": "brandlogo",
+                "kind": "image",
+                "name": "Logo mark",
+                "props": {
+                  "assetId": "favicon.svg",
+                  "alt": "Tide & Ember Roasters emblem",
+                  "width": 32,
+                  "height": 32,
+                  "link": { "page": "/" }
+                },
+                "style": {
+                  "base": { "width": { "n": 32, "unit": "px" }, "height": { "n": 32, "unit": "px" }, "radius": 8 }
+                }
+              },
+              {
+                "id": "brandname",
+                "kind": "text",
+                "name": "Site Name",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    { "text": "Tide & Ember", "link": { "page": "/" }, "style": { "color": "ink" } }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:newsreader",
+                    "size": 22,
+                    "weight": 700,
+                    "color": "ink",
+                    "letterSpacing": -0.01
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "hright",
+            "kind": "row",
+            "name": "Links & Controls",
+            "style": {
+              "base": { "align": "center", "gap": 20, "wrap": true }
+            },
+            "children": [
+              {
+                "id": "hnav",
+                "kind": "menu",
+                "name": "Primary Menu",
+                "props": {
+                  "which": "menu",
+                  "foldOn": "phone",
+                  "toggle": "outline",
+                  "currentMark": "dot"
+                },
+                "style": {
+                  "base": {
+                    "gap": 22,
+                    "font": "up:dm-sans",
+                    "size": 15,
+                    "weight": 500,
+                    "color": "ink",
+                    "linkHover": { "color": "brand", "underline": true }
+                  },
+                  "current": {
+                    "color": "brand",
+                    "weight": 600
+                  }
+                }
+              },
+              {
+                "id": "schemebtn",
+                "kind": "button",
+                "name": "Theme toggle",
+                "props": { "label": "Dark / Light" },
+                "tool": {
+                  "name": "toggle_color_scheme",
+                  "description": "Toggle Tide & Ember Roasters between kraft linen light mode and espresso dark mode."
+                },
+                "on": [{ "on": "click", "do": { "scheme": "toggle" } }],
+                "style": {
+                  "base": {
+                    "padding": [10, 14, 10, 14],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "radius": 999,
+                    "border": { "width": 1, "color": "line" },
+                    "font": "up:jetbrains-mono",
+                    "size": 12,
+                    "weight": 500,
+                    "color": "ink"
+                  },
+                  "hover": {
+                    "border": { "width": 1, "color": "brand" },
+                    "color": "brand"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer",
+    "kind": "column",
+    "name": "Footer",
+    "style": {
+      "base": {
+        "padding": [40, 24, 40, 24],
+        "align": "center",
+        "bg": { "style": "paper" },
+        "border": { "width": 1, "color": "line", "sides": ["top"] }
+      }
+    },
+    "children": [
+      {
+        "id": "frow",
+        "kind": "row",
+        "name": "Footer Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "align": "start",
+            "justify": "between",
+            "wrap": true,
+            "gap": 24
+          }
+        },
+        "children": [
+          {
+            "id": "fcol1",
+            "kind": "column",
+            "name": "Roastery Info",
+            "style": { "base": { "gap": 6, "maxWidth": { "n": 420, "unit": "px" } } },
+            "children": [
+              {
+                "id": "ftitle",
+                "kind": "text",
+                "name": "Footer Title",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "Tide & Ember Roasters · Astoria & Portland, OR" }]
+                },
+                "style": { "base": { "font": "up:newsreader", "size": 18, "weight": 600, "color": "ink" } }
+              },
+              {
+                "id": "fnote",
+                "kind": "text",
+                "name": "Footer Note",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "Small-batch single-origin coffee roasted Monday through Thursday on a 12 kg cast-iron drum. Direct trade since 2019 · WebMCP agent-ready storefront." }]
+                },
+                "style": { "base": { "size": 14, "color": "muted", "lineHeight": 1.55 } }
+              }
+            ]
+          },
+          {
+            "id": "fnav",
+            "kind": "menu",
+            "name": "Footer Menu",
+            "props": { "which": "footer" },
+            "style": {
+              "base": { "gap": 20, "size": 14, "weight": 500, "color": "ink" }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

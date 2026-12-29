@@ -1,0 +1,18 @@
+// یک سطر از فهرست: شمارهٔ صفحه، عنوان، نویسنده، چکیده
+{
+  "$schema": "../culm.schema.json", "id": "entry", "name": "Contents entry",
+  "settings": [
+    { "key": "page", "label": "Page", "type": "text", "part": "folio", "field": "text", "default": "۴" },
+    { "key": "title", "label": "Title", "type": "text", "part": "title", "field": "text", "default": "عنوان" },
+    { "key": "by", "label": "Author", "type": "text", "part": "by", "field": "text", "default": "نویسنده" },
+    { "key": "about", "label": "Abstract", "type": "text", "part": "about", "field": "text", "default": "چکیده" }
+  ],
+  "root": { "id": "entry", "kind": "row", "style": { "base": { "gap": 20, "padding": [22, 0, 24, 0], "borderTop": { "width": 1, "color": { "style": "rule" } } }, "phone": { "direction": "row", "gap": 14 } }, "children": [
+    { "id": "folio", "kind": "text", "props": { "level": "p", "runs": [{ "text": "۴" }] }, "style": { "base": { "font": "up:markazi-text", "size": 31, "lineHeight": 1.25, "color": "brand", "width": { "n": 44, "unit": "px" } } } },
+    { "id": "words", "kind": "column", "slot": { "grow": 1, "basis": { "n": 0, "unit": "px" } }, "style": { "base": { "gap": 4 } }, "children": [
+      { "id": "title", "kind": "text", "slot": { "align": "start" }, "props": { "level": "h3", "textStyle": "h3", "dir": "auto", "runs": [{ "text": "عنوان" }] }, "style": { "base": { "font": "up:markazi-text" } } },
+      { "id": "by", "kind": "text", "props": { "level": "p", "runs": [{ "text": "نویسنده" }] }, "style": { "base": { "size": 16 } } },
+      { "id": "about", "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "چکیده" }] }, "style": { "base": { "clampLines": 3 } } }
+    ] }
+  ] }
+}

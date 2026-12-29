@@ -1,0 +1,36 @@
+// A story with its picture. "size" is the picture's shape and the size of the title.
+{
+  "id": "card", "name": "Story card",
+  "settings": [
+    { "key": "src", "label": "Picture address", "type": "image", "part": "ci", "field": "asset" },
+    { "key": "alt", "label": "What it shows", "type": "text", "part": "ci", "field": "alt" },
+    { "key": "section", "label": "Section", "type": "text", "part": "cs", "field": "text" },
+    { "key": "title", "label": "Title", "type": "text", "part": "ct", "field": "text", "run": 0 },
+    { "key": "link", "label": "Story", "type": "link", "part": "ct", "field": "link", "run": 0 },
+    { "key": "dek", "label": "Standfirst", "type": "text", "part": "cd", "field": "text" },
+    { "key": "author", "label": "Author", "type": "text", "part": "ca", "field": "text", "run": 0 },
+    { "key": "day", "label": "Date", "type": "text", "part": "ca", "field": "text", "run": 2 },
+    { "key": "size", "label": "Size", "type": "choice", "options": ["mid", "tall", "row"], "default": "mid" },
+    { "key": "on", "label": "Laid out on", "type": "choice", "options": ["paper", "deep"], "default": "paper" }
+  ],
+  "variants": [
+    { "when": { "on": "deep" }, "patch": { "ct": { "props": { "runs": [{ "text": "Title", "link": { "page": "/" }, "style": { "color": { "style": "foam" }, "underline": false } }] } } } },
+    { "when": { "size": "tall" }, "patch": { "ci": { "style": { "base": { "aspect": 0.8 } } }, "ct": { "style": { "base": { "size": 30 } } } } },
+    { "when": { "size": "row" }, "patch": { "card": { "style": { "base": { "direction": "row", "gap": 40, "align": "start" }, "phone": { "direction": "column", "gap": 14 } } }, "ci": { "style": { "base": { "width": { "n": 38, "unit": "%" }, "aspect": 1.4 }, "phone": { "width": { "n": 100, "unit": "%" } } } }, "ct": { "style": { "base": { "size": 40, "lineHeight": 1.05 }, "phone": { "size": 28 } } } } }
+  ],
+  "root": {
+    "id": "card", "kind": "column", "style": { "base": { "gap": 14 } },
+    "children": [
+      { "id": "ci", "kind": "image", "props": { "alt": "" }, "style": { "base": { "width": "fill", "aspect": 1.4, "fit": "cover", "bg": { "style": "flat" } } } },
+      {
+        "id": "cw", "kind": "column", "slot": { "grow": 1, "basis": { "n": 0, "unit": "px" } }, "style": { "base": { "gap": 8 } },
+        "children": [
+          { "id": "cs", "kind": "text", "props": { "level": "p", "textStyle": "label", "runs": [{ "text": "" }] } },
+          { "id": "ct", "kind": "text", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Title", "link": { "page": "/" }, "style": { "color": "ink", "underline": false } }] }, "style": { "base": { "balance": true }, "hover": { "underline": true }, "hover": { "underline": true }, "hover": { "underline": true }, "hover": { "underline": true }, "hover": { "underline": true }, "hover": { "underline": true }, "hover": { "underline": true }, "hover": { "underline": true } } },
+          { "id": "cd", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "" }] }, "style": { "base": { "size": 17, "lineHeight": 1.5 } } },
+          { "id": "ca", "kind": "text", "props": { "level": "p", "textStyle": "meta", "runs": [{ "text": "" }, { "text": ", " }, { "text": "" }] } }
+        ]
+      }
+    ]
+  }
+}

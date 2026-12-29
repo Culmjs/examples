@@ -1,0 +1,982 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "tickets",
+  "title": "Submit an Incident Ticket — Beacon Cloud",
+  "navLabel": "Tickets",
+  "slug": "/tickets",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "ticketsroot",
+    "kind": "column",
+    "name": "Tickets Page Root",
+    "style": {
+      "base": {
+        "padding": [40, 24, 64, 24],
+        "align": "center",
+        "gap": 32
+      },
+      "phone": {
+        "padding": [24, 16, 48, 16],
+        "gap": 24
+      }
+    },
+    "children": [
+      {
+        "id": "ticketshero",
+        "kind": "column",
+        "name": "Tickets Page Intro",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 10
+          }
+        },
+        "children": [
+          {
+            "id": "ticketskicker",
+            "kind": "text",
+            "name": "Tickets Kicker",
+            "props": {
+              "level": "p",
+              "textStyle": "kicker",
+              "runs": [{ "text": "INCIDENT DESK · POST /API/TICKETS · CONFIRM: VISITOR" }]
+            }
+          },
+          {
+            "id": "ticketsh1",
+            "kind": "text",
+            "name": "Tickets Title",
+            "required": true,
+            "props": {
+              "level": "h1",
+              "textStyle": "h1",
+              "runs": [{ "text": "Submit an Engineering Incident Ticket" }]
+            },
+            "style": {
+              "base": { "balance": true },
+              "phone": { "size": 30 }
+            }
+          },
+          {
+            "id": "ticketslead",
+            "kind": "text",
+            "name": "Tickets Lead",
+            "props": {
+              "level": "p",
+              "textStyle": "lead",
+              "runs": [
+                {
+                  "text": "Structured intake routed directly to regional Beacon Cloud SREs. When invoked by a WebMCP agent, inputs are validated upfront and queued for explicit visitor confirmation before dispatch."
+                }
+              ]
+            },
+            "style": {
+              "base": { "maxWidth": { "n": 780, "unit": "px" } }
+            }
+          }
+        ]
+      },
+      {
+        "id": "ticketsgrid",
+        "kind": "grid",
+        "name": "Ticket Form and SLA Grid",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "columns": [{ "fr": 7 }, { "fr": 5 }],
+            "gap": 24
+          },
+          "tablet": {
+            "columns": [{ "fr": 1 }]
+          },
+          "phone": {
+            "columns": [{ "fr": 1 }]
+          }
+        },
+        "children": [
+          {
+            "id": "formcard",
+            "kind": "column",
+            "name": "Ticket Form Card",
+            "style": {
+              "base": {
+                "width": "fill",
+                "padding": [28, 28, 28, 28],
+                "bg": { "style": "surface" },
+                "radius": 12,
+                "gap": 18,
+                "border": {
+                  "width": 1,
+                  "color": { "style": "hairline" }
+                }
+              },
+              "phone": {
+                "padding": [18, 16, 18, 16]
+              }
+            },
+            "children": [
+              {
+                "id": "formcardh2",
+                "kind": "text",
+                "name": "Form Card Title",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h2",
+                  "runs": [{ "text": "Incident Details" }]
+                }
+              },
+              {
+                "id": "ticketform",
+                "kind": "form",
+                "name": "Incident Ticket Form",
+                "state": [
+                  {
+                    "name": "submitted",
+                    "values": "on-off",
+                    "initial": "off"
+                  }
+                ],
+                "live": {
+                  "source": "submitTicketApi",
+                  "load": "submit",
+                  "send": {
+                    "accountId": { "field": "accountId" },
+                    "email": { "field": "email" },
+                    "region": { "field": "region" },
+                    "severity": { "field": "severity" },
+                    "incidentDate": { "field": "incidentDate" },
+                    "summary": { "field": "summary" },
+                    "details": { "field": "details" }
+                  },
+                  "then": [{ "show": "submitted", "is": "on" }]
+                },
+                "tool": {
+                  "name": "submit_incident_ticket",
+                  "description": "Validate and pre-fill a Beacon Cloud incident ticket for visitor review and confirmation before sending to /api/tickets.",
+                  "confirm": "visitor"
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "faccountid",
+                    "kind": "field",
+                    "name": "Account ID Field",
+                    "props": {
+                      "key": "accountId",
+                      "input": "number",
+                      "label": "Beacon Account ID",
+                      "description": "Numeric Beacon Cloud organization account ID from 1000 to 999999.",
+                      "placeholder": "482910",
+                      "min": 1000,
+                      "max": 999999,
+                      "step": 1,
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 500,
+                        "input": {
+                          "bg": { "style": "control-bg" },
+                          "color": "ink",
+                          "border": { "style": "hairline" },
+                          "radius": 8
+                        }
+                      },
+                      "invalid": {
+                        "color": { "style": "danger-ink" },
+                        "input": {
+                          "border": { "style": "danger-ink" }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "femail",
+                    "kind": "field",
+                    "name": "Contact Email Field",
+                    "props": {
+                      "name": "email",
+                      "key": "email",
+                      "input": "email",
+                      "label": "On-Call Engineer Email",
+                      "description": "Primary email address for incident bridge invites and status updates.",
+                      "placeholder": "sre@company.example",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 500,
+                        "input": {
+                          "bg": { "style": "control-bg" },
+                          "color": "ink",
+                          "border": { "style": "hairline" },
+                          "radius": 8
+                        }
+                      },
+                      "invalid": {
+                        "color": { "style": "danger-ink" },
+                        "input": {
+                          "border": { "style": "danger-ink" }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fregion",
+                    "kind": "field",
+                    "name": "Affected Region Field",
+                    "props": {
+                      "key": "region",
+                      "input": "select",
+                      "label": "Affected Cloud Region",
+                      "description": "Primary Beacon Cloud region impacted by the incident.",
+                      "placeholder": "Select a cloud region...",
+                      "required": true,
+                      "options": [
+                        { "value": "us-east-1", "label": "US East (N. Virginia) — us-east-1" },
+                        { "value": "us-west-2", "label": "US West (Oregon) — us-west-2" },
+                        { "value": "eu-west-1", "label": "EU West (Dublin) — eu-west-1" },
+                        { "value": "ap-northeast-1", "label": "AP Northeast (Tokyo) — ap-northeast-1" },
+                        { "value": "global", "label": "Global / Multi-Region Control Plane" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 500,
+                        "input": {
+                          "bg": { "style": "control-bg" },
+                          "color": "ink",
+                          "border": { "style": "hairline" },
+                          "radius": 8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fseverity",
+                    "kind": "field",
+                    "name": "Severity Field",
+                    "props": {
+                      "key": "severity",
+                      "input": "select",
+                      "label": "Incident Severity & SLA Tier",
+                      "description": "Incident urgency level from sev1 (critical outage) to sev4 (guidance).",
+                      "placeholder": "Select severity tier...",
+                      "required": true,
+                      "options": [
+                        { "value": "sev1", "label": "SEV-1 — Critical Production Outage (15m SLA)" },
+                        { "value": "sev2", "label": "SEV-2 — Major Service Degradation (1h SLA)" },
+                        { "value": "sev3", "label": "SEV-3 — Partial Impact / Workaround (4h SLA)" },
+                        { "value": "sev4", "label": "SEV-4 — Technical Question / Guidance (24h SLA)" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 500,
+                        "input": {
+                          "bg": { "style": "control-bg" },
+                          "color": "ink",
+                          "border": { "style": "hairline" },
+                          "radius": 8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fdate",
+                    "kind": "field",
+                    "name": "Incident Start Date Field",
+                    "props": {
+                      "key": "incidentDate",
+                      "input": "date",
+                      "label": "Incident Start Date (UTC)",
+                      "description": "UTC date when the incident started in YYYY-MM-DD format.",
+                      "min": "2026-01-01",
+                      "max": "2026-12-31",
+                      "step": 1,
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 500,
+                        "input": {
+                          "bg": { "style": "control-bg" },
+                          "color": "ink",
+                          "border": { "style": "hairline" },
+                          "radius": 8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fsummary",
+                    "kind": "field",
+                    "name": "Incident Summary Field",
+                    "props": {
+                      "name": "subject",
+                      "key": "summary",
+                      "input": "text",
+                      "label": "Incident Summary",
+                      "description": "Concise one-line description of the failure mode or error code.",
+                      "placeholder": "504 Gateway Timeout on eu-west-1 Postgres pooler",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 500,
+                        "input": {
+                          "bg": { "style": "control-bg" },
+                          "color": "ink",
+                          "border": { "style": "hairline" },
+                          "radius": 8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fdetails",
+                    "kind": "field",
+                    "name": "Trace IDs and Notes Field",
+                    "props": {
+                      "name": "message",
+                      "key": "details",
+                      "label": "Trace IDs & Reproduction Notes (Optional)",
+                      "description": "Optional trace IDs (trc_*), CLI bundle output, and impacted service scope.",
+                      "placeholder": "Paste trc_* trace IDs, cluster names, or deploy SHAs...",
+                      "required": false
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "color": "ink",
+                        "size": 14,
+                        "weight": 500,
+                        "input": {
+                          "bg": { "style": "control-bg" },
+                          "color": "ink",
+                          "border": { "style": "hairline" },
+                          "radius": 8
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "ticketsubmitbtn",
+                    "kind": "button",
+                    "name": "Submit Incident Ticket",
+                    "props": {
+                      "label": "Submit Incident Ticket"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "padding": [12, 22, 12, 22],
+                        "radius": 8,
+                        "size": 14,
+                        "weight": 600,
+                        "width": "fit"
+                      }
+                    }
+                  },
+                  {
+                    "id": "ticketsuccess",
+                    "kind": "box",
+                    "name": "Ticket Submitted Banner",
+                    "style": {
+                      "base": {
+                        "hidden": true,
+                        "width": "fill",
+                        "padding": [14, 16, 14, 16],
+                        "bg": { "style": "teal-bg" },
+                        "radius": 8,
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "teal-dot" }
+                        }
+                      },
+                      "when": [
+                        {
+                          "state": "submitted",
+                          "is": "on",
+                          "decl": { "hidden": false }
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "id": "ticketsuccesstxt",
+                        "kind": "text",
+                        "name": "Ticket Confirmation Copy",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "Incident ticket received and logged in /api/tickets. Refresh the Live Ticket Queue to confirm its assigned BCN reference ID."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 14,
+                            "weight": 600,
+                            "color": { "style": "teal-ink" }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ticketerr",
+                    "kind": "box",
+                    "name": "Ticket Error Banner",
+                    "style": {
+                      "base": {
+                        "hidden": true,
+                        "width": "fill",
+                        "padding": [14, 16, 14, 16],
+                        "bg": { "style": "danger-bg" },
+                        "radius": 8,
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "danger-ink" }
+                        }
+                      },
+                      "when": [
+                        {
+                          "state": "live",
+                          "is": "error",
+                          "decl": { "hidden": false }
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "id": "ticketerrtxt",
+                        "kind": "text",
+                        "name": "Ticket Error Copy",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "Ticket dispatch failed. Verify the companion /api/tickets endpoint is reachable and retry."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 14,
+                            "weight": 600,
+                            "color": { "style": "danger-ink" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ticketsside",
+            "kind": "column",
+            "name": "SLA and Live Queue Sidebar",
+            "style": {
+              "base": {
+                "width": "fill",
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "slacard",
+                "kind": "column",
+                "name": "Response SLA Matrix",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "padding": [22, 22, 22, 22],
+                    "bg": "bg",
+                    "radius": 12,
+                    "gap": 12,
+                    "border": {
+                      "width": 1,
+                      "color": { "style": "hairline" }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "slakicker",
+                    "kind": "text",
+                    "name": "SLA Kicker",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "kicker",
+                      "runs": [{ "text": "ENTERPRISE RESPONSE COMMITMENTS" }]
+                    }
+                  },
+                  {
+                    "id": "slah2",
+                    "kind": "text",
+                    "name": "SLA Heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h3",
+                      "runs": [{ "text": "Target Initial Engineering Response" }]
+                    }
+                  },
+                  {
+                    "id": "slarow1",
+                    "kind": "row",
+                    "name": "SEV-1 SLA",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "padding": [8, 0, 8, 0],
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" },
+                          "sides": ["bottom"]
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "sla1l",
+                        "kind": "text",
+                        "name": "SEV-1 Label",
+                        "props": {
+                          "level": "span",
+                          "runs": [{ "text": "SEV-1 · Critical Outage" }]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 14,
+                            "weight": 600,
+                            "color": { "style": "danger-ink" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "sla1r",
+                        "kind": "text",
+                        "name": "SEV-1 Time",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [{ "text": "<= 15 min · 24x7" }]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "slarow2",
+                    "kind": "row",
+                    "name": "SEV-2 SLA",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "padding": [8, 0, 8, 0],
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" },
+                          "sides": ["bottom"]
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "sla2l",
+                        "kind": "text",
+                        "name": "SEV-2 Label",
+                        "props": {
+                          "level": "span",
+                          "runs": [{ "text": "SEV-2 · Major Degradation" }]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 14,
+                            "weight": 600,
+                            "color": { "style": "warn-ink" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "sla2r",
+                        "kind": "text",
+                        "name": "SEV-2 Time",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [{ "text": "<= 1 hour · 24x7" }]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "slarow3",
+                    "kind": "row",
+                    "name": "SEV-3 SLA",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "padding": [8, 0, 8, 0],
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" },
+                          "sides": ["bottom"]
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "sla3l",
+                        "kind": "text",
+                        "name": "SEV-3 Label",
+                        "props": {
+                          "level": "span",
+                          "runs": [{ "text": "SEV-3 · Partial Impact" }]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 14,
+                            "weight": 600,
+                            "color": "ink"
+                          }
+                        }
+                      },
+                      {
+                        "id": "sla3r",
+                        "kind": "text",
+                        "name": "SEV-3 Time",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [{ "text": "<= 4 business hrs" }]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "slarow4",
+                    "kind": "row",
+                    "name": "SEV-4 SLA",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "padding": [8, 0, 0, 0]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "sla4l",
+                        "kind": "text",
+                        "name": "SEV-4 Label",
+                        "props": {
+                          "level": "span",
+                          "runs": [{ "text": "SEV-4 · Technical Guidance" }]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 14,
+                            "weight": 600,
+                            "color": { "style": "subtle" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "sla4r",
+                        "kind": "text",
+                        "name": "SEV-4 Time",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [{ "text": "<= 24 business hrs" }]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "queuecard",
+                "kind": "column",
+                "name": "Live Ticket Queue Card",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "padding": [22, 22, 22, 22],
+                    "bg": "bg",
+                    "radius": 12,
+                    "gap": 14,
+                    "border": {
+                      "width": 1,
+                      "color": { "style": "hairline" }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "queuetop",
+                    "kind": "row",
+                    "name": "Queue Header Bar",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "align": "center",
+                        "gap": 10,
+                        "wrap": true
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "queueh2",
+                        "kind": "text",
+                        "name": "Queue Heading",
+                        "props": {
+                          "level": "h2",
+                          "textStyle": "h3",
+                          "runs": [{ "text": "Live Ticket Queue" }]
+                        }
+                      },
+                      {
+                        "id": "refreshticketsbtn",
+                        "kind": "button",
+                        "name": "Load Ticket Queue",
+                        "props": {
+                          "label": "Load Queue"
+                        },
+                        "on": [
+                          {
+                            "on": "click",
+                            "do": { "load": "ticketqueuelist" }
+                          }
+                        ],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "brand-soft" },
+                            "color": "brand",
+                            "padding": [8, 12, 8, 12],
+                            "radius": 6,
+                            "size": 12,
+                            "weight": 600
+                          },
+                          "phone": {
+                            "minHeight": { "n": 44, "unit": "px" }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "queuenote",
+                    "kind": "text",
+                    "name": "Queue Caption",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "meta",
+                      "runs": [
+                        { "text": "Queries GET /api/tickets live (WebMCP tool: list_recent_tickets)." }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "ticketqueuelist",
+                    "kind": "list",
+                    "name": "Recent Tickets List",
+                    "props": {
+                      "marker": "none"
+                    },
+                    "repeat": {
+                      "source": "ticketsqueue"
+                    },
+                    "live": {
+                      "source": "ticketsListApi",
+                      "load": "trigger",
+                      "rows": "tickets"
+                    },
+                    "tool": {
+                      "name": "list_recent_tickets",
+                      "description": "Fetch the current Beacon Cloud incident ticket queue from /api/tickets and return visible ticket records.",
+                      "returns": "text"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "direction": "column",
+                        "gap": 10
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "qitem",
+                        "kind": "column",
+                        "name": "Ticket Queue Row",
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "padding": [12, 14, 12, 14],
+                            "bg": { "style": "surface" },
+                            "radius": 8,
+                            "gap": 4,
+                            "border": {
+                              "width": 1,
+                              "color": { "style": "hairline" }
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "qitemtop",
+                            "kind": "row",
+                            "name": "Ticket ID and Severity",
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "justify": "between",
+                                "align": "center",
+                                "gap": 8
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "qitemid",
+                                "kind": "text",
+                                "name": "Ticket ID",
+                                "props": {
+                                  "level": "span",
+                                  "runs": [
+                                    {
+                                      "text": "",
+                                      "bind": { "from": "item", "field": "ticketId" }
+                                    },
+                                    { "text": " · " },
+                                    {
+                                      "text": "",
+                                      "bind": { "from": "item", "field": "severity" }
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "sys:mono",
+                                    "size": 12,
+                                    "weight": 700,
+                                    "color": "brand"
+                                  }
+                                }
+                              },
+                              {
+                                "id": "qitemst",
+                                "kind": "text",
+                                "name": "Ticket Status",
+                                "props": {
+                                  "level": "span",
+                                  "runs": [
+                                    {
+                                      "text": "",
+                                      "bind": { "from": "item", "field": "status" }
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "sys:mono",
+                                    "size": 11,
+                                    "weight": 600,
+                                    "color": { "style": "teal-ink" },
+                                    "bg": { "style": "teal-bg" },
+                                    "padding": [2, 7, 2, 7],
+                                    "radius": 6
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "qitemsum",
+                            "kind": "text",
+                            "name": "Ticket Summary",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "body",
+                              "runs": [
+                                {
+                                  "text": "",
+                                  "bind": { "from": "item", "field": "summary" }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "qitemmeta",
+                            "kind": "text",
+                            "name": "Ticket Meta",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "meta",
+                              "runs": [
+                                {
+                                  "text": "",
+                                  "bind": { "from": "item", "field": "region" }
+                                },
+                                { "text": " · " },
+                                {
+                                  "text": "",
+                                  "bind": { "from": "item", "field": "accountId" }
+                                },
+                                { "text": " · " },
+                                {
+                                  "text": "",
+                                  "bind": { "from": "item", "field": "incidentDate" }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

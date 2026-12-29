@@ -1,0 +1,1371 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "KINETIK '26 — Experimental Sound, Code & Kinetic Type Festival",
+  "navLabel": "Home",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "name": "Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "align": "center",
+        "padding": [0, 0, 0, 0],
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "heroband",
+        "kind": "column",
+        "name": "Hero Poster Band",
+        "props": {
+          "as": "section",
+          "pattern": {
+            "tile": "grid",
+            "color": "brand",
+            "strength": 24,
+            "size": 32,
+            "drift": "xy",
+            "driftMs": 26000
+          }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "bg": "deep",
+            "color": "on-deep",
+            "padding": [44, 60, 56, 60],
+            "borderBottom": { "width": 4, "color": "ink" }
+          },
+          "tablet": {
+            "padding": [36, 28, 44, 28]
+          },
+          "phone": {
+            "padding": [28, 16, 36, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "herocanvas",
+            "kind": "free",
+            "name": "Kinetic Poster Canvas",
+            "props": {
+              "cols": 24,
+              "track": true
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" }
+              }
+            },
+            "children": [
+              {
+                "id": "herobgshape",
+                "kind": "shape",
+                "name": "Swiss Poster Geometry",
+                "hide": { "phone": true },
+                "placement": {
+                  "mode": "behind",
+                  "x": 0,
+                  "y": 0
+                },
+                "slot": {
+                  "x": 12,
+                  "y": 0,
+                  "w": 12,
+                  "h": 17,
+                  "z": 1,
+                  "tablet": { "x": 13, "y": 0, "w": 11, "h": 15, "z": 1 }
+                },
+                "props": {
+                  "geometry": { "type": "scene", "view": [540, 440] },
+                  "fit": "cover",
+                  "marks": [
+                    { "rect": [36, 24, 468, 392], "fill": "none", "stroke": { "color": "accent", "width": 3, "dash": [10, 6] }, "opacity": 0.45 },
+                    { "line": [20, 420, 520, 20], "stroke": { "color": "brand", "width": 4 }, "opacity": 0.55 },
+                    { "line": [36, 24, 504, 416], "stroke": { "color": { "style": "cobalt" }, "width": 3 }, "opacity": 0.55 },
+                    { "circle": [390, 210, 128], "fill": "none", "stroke": { "color": "accent", "width": 4 }, "opacity": 0.4 },
+                    { "circle": [390, 210, 82], "fill": "none", "stroke": { "color": "brand", "width": 3, "dash": [6, 6] }, "opacity": 0.6 },
+                    { "rect": [362, 182, 56, 56], "fill": "accent", "opacity": 0.22, "rotate": 45 }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "follow": { "x": -18, "y": -12, "rotate": -2, "lag": 0.35 }
+                  }
+                }
+              },
+              {
+                "id": "herolive",
+                "kind": "row",
+                "name": "Live Signal Status",
+                "slot": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 15,
+                  "h": 2,
+                  "z": 3,
+                  "tablet": { "x": 0, "y": 0, "w": 15, "h": 2, "z": 3 },
+                  "phone": { "x": 0, "y": 0, "w": 24, "h": 2, "z": 3 }
+                },
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "gap": 12,
+                    "padding": [6, 0, 6, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "liveping",
+                    "kind": "box",
+                    "name": "Live Pulse Dot",
+                    "style": {
+                      "base": {
+                        "width": { "n": 12, "unit": "px" },
+                        "height": { "n": 12, "unit": "px" },
+                        "radius": 999,
+                        "bg": "accent",
+                        "color": "accent",
+                        "pulse": { "kind": "ping", "ms": 1400 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "livetxt",
+                    "kind": "text",
+                    "name": "Festival Coordinates",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        { "text": "LIVE SIGNAL // KRAFTWERK BERLIN // 16–18 OCT 2026" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:space-mono",
+                        "size": 13,
+                        "weight": 700,
+                        "upper": true,
+                        "letterSpacing": 0.08,
+                        "color": "accent"
+                      },
+                      "phone": {
+                        "size": 11
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "herotitle",
+                "kind": "text",
+                "name": "Festival Title",
+                "required": true,
+                "slot": {
+                  "x": 0,
+                  "y": 2,
+                  "w": 15,
+                  "h": 7,
+                  "z": 4,
+                  "tablet": { "x": 0, "y": 2, "w": 14, "h": 6, "z": 4 },
+                  "phone": { "x": 0, "y": 2, "w": 24, "h": 4, "z": 4 }
+                },
+                "props": {
+                  "level": "h1",
+                  "runs": [
+                    { "text": "KINETIK" },
+                    { "br": true },
+                    { "text": "BERLIN '26" }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:syne",
+                    "fluidSize": { "min": 42, "max": 76, "vw": 5.9 },
+                    "weight": 800,
+                    "lineHeight": 0.92,
+                    "letterSpacing": -0.04,
+                    "upper": true,
+                    "color": "accent",
+                    "unitHover": { "yPx": -14, "color": "brand" }
+                  },
+                  "tablet": {
+                    "size": 48
+                  },
+                  "phone": {
+                    "size": 36,
+                    "lineHeight": 0.96
+                  }
+                },
+                "motion": {
+                  "trigger": "load",
+                  "steps": [
+                    {
+                      "target": "letters",
+                      "from": { "opacity": 0, "yPx": 28 },
+                      "to": { "opacity": 1, "yPx": 0 },
+                      "durationMs": 420,
+                      "staggerMs": 28,
+                      "ease": "expo-out"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "herosub",
+                "kind": "text",
+                "name": "Manifesto Copy",
+                "slot": {
+                  "x": 0,
+                  "y": 9,
+                  "w": 15,
+                  "h": 4,
+                  "z": 4,
+                  "tablet": { "x": 0, "y": 8, "w": 14, "h": 4, "z": 4 },
+                  "phone": { "x": 0, "y": 6, "w": 24, "h": 4, "z": 4 }
+                },
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    { "text": "THREE NIGHTS OF ALGORITHMIC SOUND, LIVE-CODED VISUALS & KINETIC TYPE INSIDE KRAFTWERK BERLIN." }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:space-grotesk",
+                    "size": 21,
+                    "weight": 700,
+                    "lineHeight": 1.35,
+                    "color": "on-deep",
+                    "maxWidth": { "n": 44, "unit": "ch" }
+                  },
+                  "tablet": {
+                    "size": 18
+                  },
+                  "phone": {
+                    "size": 16
+                  }
+                }
+              },
+              {
+                "id": "heroctas",
+                "kind": "row",
+                "name": "Hero Actions",
+                "slot": {
+                  "x": 0,
+                  "y": 14,
+                  "w": 15,
+                  "h": 3,
+                  "z": 5,
+                  "tablet": { "x": 0, "y": 13, "w": 14, "h": 3, "z": 5 },
+                  "phone": { "x": 0, "y": 11, "w": 24, "h": 4, "z": 5 }
+                },
+                "style": {
+                  "base": {
+                    "gap": 16,
+                    "wrap": true,
+                    "align": "center"
+                  },
+                  "phone": {
+                    "direction": "column",
+                    "align": "start",
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "hbtnpass",
+                    "kind": "button",
+                    "name": "Claim 3-Day Pass",
+                    "props": {
+                      "label": "CLAIM 3-DAY PASS",
+                      "link": { "page": "/passes" }
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "accent",
+                        "color": "on-accent",
+                        "font": "up:space-mono",
+                        "size": 14,
+                        "weight": 700,
+                        "upper": true,
+                        "padding": [12, 24, 12, 24],
+                        "minHeight": { "n": 50, "unit": "px" },
+                        "border": { "width": 3, "color": "on-deep" },
+                        "shadow": { "style": "brutal-mag" }
+                      },
+                      "hover": {
+                        "bg": "brand",
+                        "color": "bg"
+                      }
+                    }
+                  },
+                  {
+                    "id": "hbtntimetable",
+                    "kind": "button",
+                    "name": "Explore Timetable",
+                    "props": {
+                      "label": "TIMETABLE ->",
+                      "link": { "page": "/schedule" }
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "deep",
+                        "color": "on-deep",
+                        "font": "up:space-mono",
+                        "size": 14,
+                        "weight": 700,
+                        "upper": true,
+                        "padding": [12, 24, 12, 24],
+                        "minHeight": { "n": 50, "unit": "px" },
+                        "border": { "width": 3, "color": "accent" },
+                        "shadow": { "style": "brutal-lime" }
+                      },
+                      "hover": {
+                        "bg": "accent",
+                        "color": "on-accent"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "herospec",
+                "kind": "column",
+                "name": "Festival Spec Card",
+                "slot": {
+                  "x": 16,
+                  "y": 3,
+                  "w": 8,
+                  "h": 14,
+                  "z": 6,
+                  "tablet": { "x": 15, "y": 3, "w": 9, "h": 13, "z": 6 },
+                  "phone": { "x": 0, "y": 16, "w": 24, "h": 10, "z": 6 }
+                },
+                "style": {
+                  "base": {
+                    "bg": "brand",
+                    "color": "bg",
+                    "border": { "width": 3, "color": "on-deep" },
+                    "shadow": { "style": "brutal-lime" },
+                    "padding": [32, 22, 22, 22],
+                    "gap": 14,
+                    "justify": "between",
+                    "follow": { "x": 10, "y": 8, "rotate": 2, "lag": 0.25 }
+                  },
+                  "phone": {
+                    "padding": [20, 18, 20, 18]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "specrow",
+                    "kind": "row",
+                    "name": "Spec Header",
+                    "style": {
+                      "base": {
+                        "justify": "between",
+                        "align": "center",
+                        "width": "fill",
+                        "padding": [4, 4, 4, 0]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "speclbl",
+                        "kind": "text",
+                        "name": "Edition Label",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "BERLIN // ED.04" }]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:space-mono",
+                            "size": 12,
+                            "weight": 700,
+                            "color": "bg"
+                          }
+                        }
+                      },
+                      {
+                        "id": "specseal",
+                        "kind": "shape",
+                        "name": "Rotating Seal",
+                        "props": {
+                          "geometry": {
+                            "type": "stamp",
+                            "text": "KINETIK 26 • BERLIN • SOUND + CODE •",
+                            "center": "26",
+                            "rings": 2,
+                            "teeth": 24,
+                            "view": [140, 140]
+                          },
+                          "fill": "bg",
+                          "stroke": { "color": "bg", "width": 2 }
+                        },
+                        "style": {
+                          "base": {
+                            "width": { "n": 86, "unit": "px" },
+                            "height": { "n": 86, "unit": "px" }
+                          }
+                        },
+                        "motion": {
+                          "trigger": "load",
+                          "repeat": "loop",
+                          "steps": [
+                            {
+                              "target": "self",
+                              "from": { "rotateDeg": 0 },
+                              "to": { "rotateDeg": 360 },
+                              "durationMs": 10000,
+                              "ease": "linear"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "specnums",
+                    "kind": "text",
+                    "name": "Spec Metrics",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        { "text": "03 STAGES" },
+                        { "br": true },
+                        { "text": "28 LIVE ACTS" },
+                        { "br": true },
+                        { "text": "72 HRS SOUND" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:syne",
+                        "size": 26,
+                        "weight": 800,
+                        "lineHeight": 1.08,
+                        "upper": true,
+                        "color": "bg"
+                      },
+                      "tablet": {
+                        "size": 20
+                      }
+                    }
+                  },
+                  {
+                    "id": "specfoot",
+                    "kind": "text",
+                    "name": "Venue Spec",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        { "text": "52.5108° N 13.4197° E // KÖPENICKER 70" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:space-mono",
+                        "size": 11,
+                        "weight": 700,
+                        "color": "bg"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "herosticker",
+                "kind": "box",
+                "name": "Floating Demand Sticker",
+                "placement": {
+                  "mode": "front",
+                  "x": 0,
+                  "y": 0,
+                  "phone": { "mode": "normal" }
+                },
+                "slot": {
+                  "x": 16,
+                  "y": 1,
+                  "w": 8,
+                  "h": 3,
+                  "z": 12,
+                  "tablet": { "x": 15, "y": 1, "w": 9, "h": 3, "z": 12 },
+                  "phone": { "x": 0, "y": 27, "w": 24, "h": 2, "z": 7 }
+                },
+                "style": {
+                  "base": {
+                    "bg": "accent",
+                    "color": "on-accent",
+                    "border": { "width": 3, "color": "ink" },
+                    "shadow": { "style": "brutal" },
+                    "padding": [10, 12, 10, 12],
+                    "height": "fit",
+                    "rotate": -3,
+                    "pulse": { "kind": "beat", "ms": 2200 }
+                  },
+                  "phone": {
+                    "rotate": 0
+                  }
+                },
+                "children": [
+                  {
+                    "id": "stickertxt",
+                    "kind": "text",
+                    "name": "Sticker Text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        { "text": "FINAL BATCH // 84% CLAIMED" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:space-mono",
+                        "size": 12,
+                        "weight": 700,
+                        "upper": true,
+                        "textAlign": "center",
+                        "color": "on-accent"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tickerband",
+        "kind": "column",
+        "name": "Drifting Stage Signal Band",
+        "props": {
+          "as": "section",
+          "pattern": {
+            "tile": "diagonal",
+            "color": "ink",
+            "strength": 14,
+            "size": 16,
+            "drift": "x",
+            "driftMs": 9000
+          }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "bg": "accent",
+            "color": "on-accent",
+            "padding": [36, 60, 36, 60],
+            "borderBottom": { "width": 4, "color": "ink" }
+          },
+          "tablet": {
+            "padding": [28, 28, 28, 28]
+          },
+          "phone": {
+            "padding": [24, 16, 24, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "stagegrid",
+            "kind": "grid",
+            "name": "Live Stage Matrix",
+            "props": {
+              "cols": 3,
+              "tabletCols": 3,
+              "phoneCols": 1
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "stg1",
+                "kind": "column",
+                "name": "Stage Card",
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": "ink",
+                    "border": { "width": 3, "color": "ink" },
+                    "shadow": { "style": "brutal" },
+                    "padding": [18, 20, 18, 20],
+                    "gap": 8
+                  }
+                },
+                "children": [
+                  {
+                    "id": "stg1head",
+                    "kind": "row",
+                    "name": "Stage 1 Status",
+                    "style": {
+                      "base": { "align": "center", "gap": 10 }
+                    },
+                    "children": [
+                      {
+                        "id": "stg1dot",
+                        "kind": "box",
+                        "name": "Ping 1",
+                        "style": {
+                          "base": {
+                            "width": { "n": 10, "unit": "px" },
+                            "height": { "n": 10, "unit": "px" },
+                            "radius": 999,
+                            "bg": "brand",
+                            "color": "brand",
+                            "pulse": { "kind": "ping", "ms": 1500 }
+                          }
+                        }
+                      },
+                      {
+                        "id": "stg1tag",
+                        "kind": "text",
+                        "name": "Stage 1 Code",
+                        "props": { "level": "p", "runs": [{ "text": "STAGE 01 // MAIN HALL" }] },
+                        "style": { "base": { "font": "up:space-mono", "size": 12, "weight": 700, "color": "brand" } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "stg1name",
+                    "kind": "text",
+                    "name": "Stage 1 Title",
+                    "props": { "level": "h2", "runs": [{ "text": "TURBINE HALL" }] },
+                    "style": { "base": { "font": "up:syne", "size": 24, "weight": 800, "color": "ink" }, "tablet": { "size": 15 } }
+                  },
+                  {
+                    "id": "stg1desc",
+                    "kind": "text",
+                    "name": "Stage 1 Spec",
+                    "props": { "level": "p", "runs": [{ "text": "Quadraphonic L-Acoustics rig + 22m concrete laser projection wall." }] },
+                    "style": { "base": { "font": "up:space-grotesk", "size": 15, "color": "ink" } }
+                  }
+                ]
+              },
+              {
+                "id": "stg2",
+                "kind": "column",
+                "name": "Stage Card",
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": "ink",
+                    "border": { "width": 3, "color": "ink" },
+                    "shadow": { "style": "brutal" },
+                    "padding": [18, 20, 18, 20],
+                    "gap": 8
+                  }
+                },
+                "children": [
+                  {
+                    "id": "stg2head",
+                    "kind": "row",
+                    "name": "Stage 2 Status",
+                    "style": {
+                      "base": { "align": "center", "gap": 10 }
+                    },
+                    "children": [
+                      {
+                        "id": "stg2dot",
+                        "kind": "box",
+                        "name": "Ping 2",
+                        "style": {
+                          "base": {
+                            "width": { "n": 10, "unit": "px" },
+                            "height": { "n": 10, "unit": "px" },
+                            "radius": 999,
+                            "bg": { "style": "cobalt" },
+                            "color": { "style": "cobalt" },
+                            "pulse": { "kind": "ping", "ms": 1800 }
+                          }
+                        }
+                      },
+                      {
+                        "id": "stg2tag",
+                        "kind": "text",
+                        "name": "Stage 2 Code",
+                        "props": { "level": "p", "runs": [{ "text": "STAGE 02 // BASEMENT" }] },
+                        "style": { "base": { "font": "up:space-mono", "size": 12, "weight": 700, "color": { "style": "cobalt" } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "stg2name",
+                    "kind": "text",
+                    "name": "Stage 2 Title",
+                    "props": { "level": "h2", "runs": [{ "text": "SUB-VAULT" }] },
+                    "style": { "base": { "font": "up:syne", "size": 24, "weight": 800, "color": "ink" }, "tablet": { "size": 17 } }
+                  },
+                  {
+                    "id": "stg2desc",
+                    "kind": "text",
+                    "name": "Stage 2 Spec",
+                    "props": { "level": "p", "runs": [{ "text": "Algorave bunker: TidalCycles, live WebAudio synthesis & 8-channel subs." }] },
+                    "style": { "base": { "font": "up:space-grotesk", "size": 15, "color": "ink" } }
+                  }
+                ]
+              },
+              {
+                "id": "stg3",
+                "kind": "column",
+                "name": "Stage Card",
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": "ink",
+                    "border": { "width": 3, "color": "ink" },
+                    "shadow": { "style": "brutal" },
+                    "padding": [18, 20, 18, 20],
+                    "gap": 8
+                  }
+                },
+                "children": [
+                  {
+                    "id": "stg3head",
+                    "kind": "row",
+                    "name": "Stage 3 Status",
+                    "style": {
+                      "base": { "align": "center", "gap": 10 }
+                    },
+                    "children": [
+                      {
+                        "id": "stg3dot",
+                        "kind": "box",
+                        "name": "Ping 3",
+                        "style": {
+                          "base": {
+                            "width": { "n": 10, "unit": "px" },
+                            "height": { "n": 10, "unit": "px" },
+                            "radius": 999,
+                            "bg": "ink",
+                            "color": "ink",
+                            "pulse": { "kind": "ping", "ms": 2100 }
+                          }
+                        }
+                      },
+                      {
+                        "id": "stg3tag",
+                        "kind": "text",
+                        "name": "Stage 3 Code",
+                        "props": { "level": "p", "runs": [{ "text": "STAGE 03 // STUDIO" }] },
+                        "style": { "base": { "font": "up:space-mono", "size": 12, "weight": 700, "color": "ink" } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "stg3name",
+                    "kind": "text",
+                    "name": "Stage 3 Title",
+                    "props": { "level": "h2", "runs": [{ "text": "TYPE LAB" }] },
+                    "style": { "base": { "font": "up:syne", "size": 24, "weight": 800, "color": "ink" }, "tablet": { "size": 17 } }
+                  },
+                  {
+                    "id": "stg3desc",
+                    "kind": "text",
+                    "name": "Stage 3 Spec",
+                    "props": { "level": "p", "runs": [{ "text": "Daytime variable-font clinics, shader poster labs & pen-plotter scores." }] },
+                    "style": { "base": { "font": "up:space-grotesk", "size": 15, "color": "ink" } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "actsband",
+        "kind": "column",
+        "name": "Featured Lineup Section",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "bg": "bg",
+            "padding": [64, 60, 68, 60],
+            "borderBottom": { "width": 4, "color": "ink" }
+          },
+          "tablet": {
+            "padding": [48, 28, 52, 28]
+          },
+          "phone": {
+            "padding": [36, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "actswrap",
+            "kind": "column",
+            "name": "Featured Acts Column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 32
+              }
+            },
+            "children": [
+              {
+                "id": "actshead",
+                "kind": "row",
+                "name": "Featured Header",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "center",
+                    "wrap": true,
+                    "gap": 16
+                  },
+                  "phone": {
+                    "direction": "column",
+                    "align": "start"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "actstitle",
+                    "kind": "text",
+                    "name": "Headliners Title",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "WAVE 01 // LIVE ACTS" }]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 38,
+                        "balance": true,
+                        "unitHover": { "yPx": -8, "color": "brand" }
+                      },
+                      "phone": {
+                        "size": 26
+                      }
+                    },
+                    "motion": {
+                      "trigger": "enter-view",
+                      "steps": [
+                        {
+                          "target": "words",
+                          "from": { "opacity": 0, "yPx": 18 },
+                          "to": { "opacity": 1, "yPx": 0 },
+                          "durationMs": 360,
+                          "staggerMs": 55,
+                          "ease": "expo-out"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "actsallbtn",
+                    "kind": "button",
+                    "name": "Full Lineup Link",
+                    "props": {
+                      "label": "FULL ROSTER ->",
+                      "link": { "page": "/lineup" }
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "deep",
+                        "color": "accent",
+                        "font": "up:space-mono",
+                        "size": 13,
+                        "weight": 700,
+                        "upper": true,
+                        "padding": [12, 20, 12, 20],
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "border": { "width": 3, "color": "ink" },
+                        "shadow": { "style": "brutal-mag" }
+                      },
+                      "hover": {
+                        "bg": "brand",
+                        "color": "bg"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "actsgrid",
+                "kind": "grid",
+                "name": "Featured Acts Grid",
+                "props": {
+                  "cols": 3,
+                  "tabletCols": 2,
+                  "phoneCols": 1
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 24
+                  }
+                },
+                "children": [
+                  {
+                    "id": "act1",
+                    "kind": "box",
+                    "name": "Artist Frame",
+                    "props": { "track": true },
+                    "style": {
+                      "base": {
+                        "spotlight": { "size": 240, "color": "accent", "strength": 0.25 }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "act1in",
+                        "kind": "column",
+                        "name": "Artist Card",
+                        "style": {
+                          "base": {
+                            "bg": "deep",
+                            "color": "on-deep",
+                            "border": { "width": 3, "color": "ink" },
+                            "shadow": { "style": "brutal-lime" },
+                            "padding": [24, 22, 24, 22],
+                            "gap": 12,
+                            "height": "fill",
+                            "follow": { "x": 8, "y": 6, "rotate": 2, "scale": 0.02, "lag": 0.22 }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "act1meta",
+                            "kind": "text",
+                            "name": "Act 1 Meta",
+                            "props": { "level": "p", "runs": [{ "text": "SAT 21:30 // TURBINE HALL" }] },
+                            "style": { "base": { "font": "up:space-mono", "size": 12, "weight": 700, "color": "accent" } }
+                          },
+                          {
+                            "id": "act1name",
+                            "kind": "text",
+                            "name": "Act 1 Name",
+                            "props": { "level": "h3", "runs": [{ "text": "ZORA VELDT" }] },
+                            "style": { "base": { "font": "up:syne", "size": 28, "weight": 800, "color": "on-deep" } }
+                          },
+                          {
+                            "id": "act1bio",
+                            "kind": "text",
+                            "name": "Act 1 Bio",
+                            "props": { "level": "p", "runs": [{ "text": "Architectural typography rigs driven by raw CV pulses from custom Buchla & Eurorack racks." }] },
+                            "style": { "base": { "font": "up:space-grotesk", "size": 15, "lineHeight": 1.5, "color": "on-deep" } }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "act2",
+                    "kind": "box",
+                    "name": "Artist Frame",
+                    "props": { "track": true },
+                    "style": {
+                      "base": {
+                        "spotlight": { "size": 240, "color": "brand", "strength": 0.2 }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "act2in",
+                        "kind": "column",
+                        "name": "Artist Card",
+                        "style": {
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "border": { "width": 3, "color": "ink" },
+                            "shadow": { "style": "brutal-mag" },
+                            "padding": [24, 22, 24, 22],
+                            "gap": 12,
+                            "height": "fill",
+                            "follow": { "x": 8, "y": 6, "rotate": -2, "scale": 0.02, "lag": 0.22 }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "act2meta",
+                            "kind": "text",
+                            "name": "Act 2 Meta",
+                            "props": { "level": "p", "runs": [{ "text": "FRI 19:00 // TURBINE HALL" }] },
+                            "style": { "base": { "font": "up:space-mono", "size": 12, "weight": 700, "color": "brand" } }
+                          },
+                          {
+                            "id": "act2name",
+                            "kind": "text",
+                            "name": "Act 2 Name",
+                            "props": { "level": "h3", "runs": [{ "text": "MARTA KOWALSKA" }] },
+                            "style": { "base": { "font": "up:syne", "size": 28, "weight": 800, "color": "ink" } }
+                          },
+                          {
+                            "id": "act2bio",
+                            "kind": "text",
+                            "name": "Act 2 Bio",
+                            "props": { "level": "p", "runs": [{ "text": "Maps Kraftwerk's 22-meter concrete reverb directly into real-time raymarched glyph sculptures." }] },
+                            "style": { "base": { "font": "up:space-grotesk", "size": 15, "lineHeight": 1.5, "color": "ink" } }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "act3",
+                    "kind": "box",
+                    "name": "Artist Frame",
+                    "props": { "track": true },
+                    "style": {
+                      "base": {
+                        "spotlight": { "size": 240, "color": "accent", "strength": 0.25 }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "act3in",
+                        "kind": "column",
+                        "name": "Artist Card",
+                        "style": {
+                          "base": {
+                            "bg": { "style": "cobalt" },
+                            "color": "bg",
+                            "border": { "width": 3, "color": "ink" },
+                            "shadow": { "style": "brutal" },
+                            "padding": [24, 22, 24, 22],
+                            "gap": 12,
+                            "height": "fill",
+                            "follow": { "x": 8, "y": 6, "rotate": 2, "scale": 0.02, "lag": 0.22 }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "act3meta",
+                            "kind": "text",
+                            "name": "Act 3 Meta",
+                            "props": { "level": "p", "runs": [{ "text": "FRI 22:00 // SUB-VAULT" }] },
+                            "style": { "base": { "font": "up:space-mono", "size": 12, "weight": 700, "color": "bg" } }
+                          },
+                          {
+                            "id": "act3name",
+                            "kind": "text",
+                            "name": "Act 3 Name",
+                            "props": { "level": "h3", "runs": [{ "text": "NULL_PTR" }] },
+                            "style": { "base": { "font": "up:syne", "size": 28, "weight": 800, "color": "bg" } }
+                          },
+                          {
+                            "id": "act3bio",
+                            "kind": "text",
+                            "name": "Act 3 Bio",
+                            "props": { "level": "p", "runs": [{ "text": "High-BPM polyrhythmic TidalCycles sets projected as giant 180pt terminal diffs on concrete." }] },
+                            "style": { "base": { "font": "up:space-grotesk", "size": 15, "lineHeight": 1.5, "color": "bg" } }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tiersband",
+        "kind": "column",
+        "name": "Pass Tiers Band",
+        "props": {
+          "as": "section",
+          "pattern": {
+            "tile": "dots",
+            "color": "brand",
+            "strength": 28,
+            "size": 20,
+            "drift": "y",
+            "driftMs": 18000
+          }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "bg": "deep",
+            "color": "on-deep",
+            "padding": [64, 60, 72, 60]
+          },
+          "tablet": {
+            "padding": [48, 28, 56, 28]
+          },
+          "phone": {
+            "padding": [40, 16, 48, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "tierswrap",
+            "kind": "column",
+            "name": "Pass Tiers Column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 32
+              }
+            },
+            "children": [
+              {
+                "id": "tierstitle",
+                "kind": "text",
+                "name": "Passes Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h2",
+                  "runs": [{ "text": "ACCESS PASSES // BERLIN 2026" }]
+                },
+                "style": {
+                  "base": {
+                    "color": "on-deep",
+                    "balance": true
+                  },
+                  "phone": {
+                    "size": 26
+                  }
+                }
+              },
+              {
+                "id": "tiersgrid",
+                "kind": "grid",
+                "name": "Pass Tiers Grid",
+                "props": {
+                  "cols": 3,
+                  "tabletCols": 1,
+                  "phoneCols": 1
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 24
+                  }
+                },
+                "children": [
+                  {
+                    "id": "tier1",
+                    "kind": "column",
+                    "name": "Tier Card",
+                    "style": {
+                      "base": {
+                        "bg": "bg",
+                        "color": "ink",
+                        "border": { "width": 3, "color": "on-deep" },
+                        "shadow": { "style": "brutal-cob" },
+                        "padding": [26, 24, 26, 24],
+                        "gap": 14,
+                        "justify": "between"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "t1tag",
+                        "kind": "text",
+                        "name": "Tier 1 Tag",
+                        "props": { "level": "p", "runs": [{ "text": "PASS // 01" }] },
+                        "style": { "base": { "font": "up:space-mono", "size": 12, "weight": 700, "color": { "style": "cobalt" } } }
+                      },
+                      {
+                        "id": "t1name",
+                        "kind": "text",
+                        "name": "Tier 1 Name",
+                        "props": { "level": "h3", "runs": [{ "text": "SINGLE NIGHT" }] },
+                        "style": { "base": { "font": "up:syne", "size": 26, "weight": 800, "color": "ink" } }
+                      },
+                      {
+                        "id": "t1price",
+                        "kind": "text",
+                        "name": "Tier 1 Price",
+                        "props": { "level": "p", "runs": [{ "text": "€45" }] },
+                        "style": { "base": { "font": "up:syne", "size": 48, "weight": 800, "lineHeight": 1, "color": "ink" } }
+                      },
+                      {
+                        "id": "t1desc",
+                        "kind": "text",
+                        "name": "Tier 1 Perks",
+                        "props": { "level": "p", "runs": [{ "text": "Entry to Turbine Hall + Sub-Vault for one festival night (Fri, Sat or Sun)." }] },
+                        "style": { "base": { "font": "up:space-grotesk", "size": 15, "color": "ink" } }
+                      },
+                      {
+                        "id": "t1btn",
+                        "kind": "button",
+                        "name": "Select Night Pass",
+                        "slot": { "align": "start" },
+                        "props": { "label": "RESERVE NIGHT", "link": { "page": "/passes" } },
+                        "style": {
+                          "base": {
+                            "bg": "deep",
+                            "color": "on-deep",
+                            "font": "up:space-mono",
+                            "size": 13,
+                            "weight": 700,
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "border": { "width": 2, "color": "ink" }
+                          },
+                          "hover": { "bg": "brand", "color": "bg" }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tier2",
+                    "kind": "column",
+                    "name": "Tier Card",
+                    "style": {
+                      "base": {
+                        "bg": "accent",
+                        "color": "on-accent",
+                        "border": { "width": 3, "color": "on-deep" },
+                        "shadow": { "style": "brutal-mag" },
+                        "padding": [26, 24, 26, 24],
+                        "gap": 14,
+                        "justify": "between"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "t2tag",
+                        "kind": "text",
+                        "name": "Tier 2 Tag",
+                        "props": { "level": "p", "runs": [{ "text": "PASS // 02 — MOST DEMANDED" }] },
+                        "style": { "base": { "font": "up:space-mono", "size": 12, "weight": 700, "color": "on-accent" } }
+                      },
+                      {
+                        "id": "t2name",
+                        "kind": "text",
+                        "name": "Tier 2 Name",
+                        "props": { "level": "h3", "runs": [{ "text": "FULL 3-DAY KINETIK" }] },
+                        "style": { "base": { "font": "up:syne", "size": 26, "weight": 800, "color": "on-accent" } }
+                      },
+                      {
+                        "id": "t2price",
+                        "kind": "text",
+                        "name": "Tier 2 Price",
+                        "props": { "level": "p", "runs": [{ "text": "€115" }] },
+                        "style": { "base": { "font": "up:syne", "size": 48, "weight": 800, "lineHeight": 1, "color": "on-accent" } }
+                      },
+                      {
+                        "id": "t2desc",
+                        "kind": "text",
+                        "name": "Tier 2 Perks",
+                        "props": { "level": "p", "runs": [{ "text": "All 3 stages, daytime Type Lab workshops, shader zine & priority Kraftwerk entry." }] },
+                        "style": { "base": { "font": "up:space-grotesk", "size": 15, "color": "on-accent" } }
+                      },
+                      {
+                        "id": "t2btn",
+                        "kind": "button",
+                        "name": "Claim Full Pass",
+                        "slot": { "align": "start" },
+                        "props": { "label": "CLAIM FULL PASS", "link": { "page": "/passes" } },
+                        "style": {
+                          "base": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "font": "up:space-mono",
+                            "size": 13,
+                            "weight": 700,
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "border": { "width": 3, "color": "on-accent" },
+                            "shadow": { "style": "brutal" }
+                          },
+                          "hover": { "bg": "deep", "color": "accent" }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tier3",
+                    "kind": "column",
+                    "name": "Tier Card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "cobalt" },
+                        "color": "bg",
+                        "border": { "width": 3, "color": "on-deep" },
+                        "shadow": { "style": "brutal-lime" },
+                        "padding": [26, 24, 26, 24],
+                        "gap": 14,
+                        "justify": "between"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "t3tag",
+                        "kind": "text",
+                        "name": "Tier 3 Tag",
+                        "props": { "level": "p", "runs": [{ "text": "PASS // 03 — REDUCED" }] },
+                        "style": { "base": { "font": "up:space-mono", "size": 12, "weight": 700, "color": "bg" } }
+                      },
+                      {
+                        "id": "t3name",
+                        "kind": "text",
+                        "name": "Tier 3 Name",
+                        "props": { "level": "h3", "runs": [{ "text": "STUDENT / HACKER" }] },
+                        "style": { "base": { "font": "up:syne", "size": 26, "weight": 800, "color": "bg" } }
+                      },
+                      {
+                        "id": "t3price",
+                        "kind": "text",
+                        "name": "Tier 3 Price",
+                        "props": { "level": "p", "runs": [{ "text": "€65" }] },
+                        "style": { "base": { "font": "up:syne", "size": 48, "weight": 800, "lineHeight": 1, "color": "bg" } }
+                      },
+                      {
+                        "id": "t3desc",
+                        "kind": "text",
+                        "name": "Tier 3 Perks",
+                        "props": { "level": "p", "runs": [{ "text": "Full 3-day access for students, open-source maintainers & independent artists." }] },
+                        "style": { "base": { "font": "up:space-grotesk", "size": 15, "color": "bg" } }
+                      },
+                      {
+                        "id": "t3btn",
+                        "kind": "button",
+                        "name": "Apply Hacker Pass",
+                        "slot": { "align": "start" },
+                        "props": { "label": "APPLY REDUCED", "link": { "page": "/passes" } },
+                        "style": {
+                          "base": {
+                            "bg": "accent",
+                            "color": "on-accent",
+                            "font": "up:space-mono",
+                            "size": 13,
+                            "weight": 700,
+                            "padding": [10, 18, 10, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "border": { "width": 3, "color": "on-accent" }
+                          },
+                          "hover": { "bg": "deep", "color": "accent" }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

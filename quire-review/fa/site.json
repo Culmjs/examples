@@ -1,0 +1,97 @@
+{
+  "$schema": "../culm.schema.json",
+  "schemaVersion": 2,
+  "name": "کُرّاسه",
+  "centreMaxWidth": true,
+  "navigation": "swap",
+  "cache": true,
+  "dnsPrefetch": false,
+  "look": {
+    "id": "quire", "name": "Quire", "family": "Editorial",
+    "brand": "#6e1423", "ink": "#1b1714", "bg": "#f5efe2",
+    "darkBg": "#17130f", "darkInk": "#ece3d2", "darkBrand": "#dd8b8f",
+    "headingFont": "up:markazi-text", "bodyFont": "up:noto-naskh-arabic", "corners": 0, "dark": "auto"
+  },
+  "styles": {
+    "colors": [
+      { "id": "panel", "name": "Panel", "value": "#ebe2cd", "darkValue": "#231c16" },
+      { "id": "rule", "name": "Rule", "value": "#c9bb9f", "darkValue": "#45392d" },
+      { "id": "quiet", "name": "Quiet ink", "value": "#5f5548", "darkValue": "#b3a692" },
+      { "id": "oxblood", "name": "Oxblood ground", "value": "#6e1423", "darkValue": "#4f0e19" },
+      { "id": "onox", "name": "Paper on oxblood", "value": "#f5efe2", "darkValue": "#f5efe2" },
+      { "id": "blush", "name": "Blush on oxblood", "value": "#e8b9b0", "darkValue": "#e8b9b0" }
+    ],
+    "text": [
+      { "id": "body", "name": "Body", "decl": { "size": 19, "lineHeight": 2 } },
+      { "id": "deck", "name": "Deck", "decl": { "size": 22, "lineHeight": 1.8 } },
+      { "id": "note", "name": "Note", "decl": { "size": 15, "lineHeight": 1.85, "color": { "style": "quiet" } } },
+      { "id": "h2", "name": "Section title", "decl": { "size": 44, "lineHeight": 1.2, "weight": 400 } },
+      { "id": "h3", "name": "Entry title", "decl": { "size": 31, "lineHeight": 1.25, "weight": 400 } }
+    ],
+    "space": { "xs": 4, "s": 8, "m": 16, "l": 28, "xl": 56, "2xl": 112 },
+    "textRange": { "min": 14, "max": 140, "displayMax": 240 }
+  },
+  "fonts": ["up:markazi-text", "up:noto-naskh-arabic", "up:libre-caslon-text"],
+  "languages": [
+    {
+      "code": "fa", "dir": "rtl",
+      "labels": { "siteMenu": "فهرست سایت", "footerMenu": "فهرست پایین صفحه", "menu": "فهرست", "languages": "زبان‌ها", "breadcrumb": "مسیر", "skip": "رفتن به متن اصلی", "trap": "این خانه را خالی بگذارید" }
+    }
+  ],
+  "pages": ["gateway.json", "home.json", "hashieh.json", "darbareh.json"],
+  "header": {
+    "id": "header", "kind": "column",
+    "style": { "base": { "bg": "bg", "padding": [0, 40, 0, 40], "borderBottom": { "width": 1, "color": { "style": "rule" } } }, "phone": { "padding": [0, 20, 0, 20] } },
+    "children": [
+      {
+        "id": "bar", "kind": "row",
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "align": "center", "gap": 28, "minHeight": { "n": 64, "unit": "px" } }, "phone": { "direction": "row", "gap": 8, "minHeight": { "n": 56, "unit": "px" } } },
+        "children": [
+          { "id": "wordmark", "kind": "text", "slot": { "grow": 1 }, "props": { "level": "p", "runs": [{ "text": "کُرّاسه", "link": { "page": "/fa" }, "style": { "color": "ink", "underline": false } }] }, "style": { "base": { "font": "up:markazi-text", "size": 30, "lineHeight": 1.4 }, "phone": { "size": 27 } } },
+          { "id": "nav", "kind": "menu", "props": { "which": "menu", "foldOn": "phone", "links": "inherit" }, "style": { "base": { "gap": 26, "size": 16 }, "current": { "underline": true, "underlineOffset": 6, "underlineColor": "brand" } } },
+          {
+            "id": "langbtn", "kind": "button",
+            "props": { "label": "فارسی", "opens": "langs", "command": "toggle-popover" },
+            "style": {
+              "base": { "bg": "#00000000", "color": "ink", "size": 16, "weight": 400, "padding": [8, 34, 8, 14], "minHeight": { "n": 44, "unit": "px" }, "border": { "width": 1, "color": { "style": "rule" } }, "transition": { "what": "colour", "ms": 150, "ease": "out" } },
+              "hover": { "color": "brand" }, "expanded": { "bg": { "style": "panel" } }
+            },
+            "children": [
+              { "id": "langchev", "kind": "shape", "placement": { "mode": "behind", "x": 13, "y": 19, "from": "end" }, "props": { "geometry": { "type": "polygon", "sides": 3 }, "fill": "currentColor" }, "style": { "base": { "width": { "n": 9, "unit": "px" }, "height": { "n": 7, "unit": "px" }, "flip": { "y": true } } } }
+            ]
+          },
+          { "id": "scheme", "kind": "button", "props": { "label": "روشنایی صفحه", "icon": "moon", "iconOnly": true, "tip": "روشن یا تاریک" }, "on": [{ "on": "click", "do": { "scheme": "toggle" } }], "style": { "base": { "bg": "#00000000", "color": "ink", "iconSize": 20, "padding": 11, "width": { "n": 44, "unit": "px" }, "height": { "n": 44, "unit": "px" } }, "hover": { "color": "brand" } } }
+        ]
+      },
+      {
+        "id": "langs", "kind": "column", "props": { "layer": "popover-auto", "keys": "arrows" },
+        "style": { "base": { "anchor": { "side": "bottom", "align": "end", "gap": 6, "width": "min-button" }, "bg": "bg", "color": "ink", "border": { "width": 1, "color": { "style": "rule" } }, "padding": 6, "gap": 2, "opacity": 0, "transition": { "what": "opacity", "ms": 160, "ease": "out", "opening": true } }, "open": { "opacity": 1 } },
+        "children": [
+          { "id": "langen", "kind": "button", "props": { "label": "English", "link": { "url": "/" } }, "style": { "base": { "bg": "#00000000", "color": "ink", "weight": 400, "size": 16, "justify": "start", "padding": [10, 16, 10, 16] }, "hover": { "bg": { "style": "panel" } }, "current": { "color": "brand" } } },
+          { "id": "langfa", "kind": "button", "props": { "label": "فارسی", "link": { "page": "/fa" }, "current": true }, "style": { "base": { "bg": "#00000000", "color": "ink", "font": "up:markazi-text", "weight": 400, "size": 18, "justify": "start", "padding": [10, 16, 10, 16] }, "hover": { "bg": { "style": "panel" } } } }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer", "kind": "column",
+    "style": { "base": { "padding": [56, 40, 40, 40], "bg": { "style": "panel" } }, "phone": { "padding": [40, 20, 32, 20] } },
+    "children": [
+      {
+        "id": "frow", "kind": "grid", "props": { "cols": 3, "phoneCols": 1 },
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "gap": 40, "columns": [{ "fr": 2 }, { "fr": 1 }, { "fr": 1 }] }, "phone": { "columns": [{ "fr": 1 }], "gap": 28 } },
+        "children": [
+          { "id": "fcol", "kind": "column", "style": { "base": { "gap": 14 } }, "children": [
+            { "id": "fmark", "kind": "text", "props": { "level": "p", "runs": [{ "text": "کُرّاسه" }] }, "style": { "base": { "font": "up:markazi-text", "size": 44, "lineHeight": 1.1 } } },
+            { "id": "fnote", "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "کُرّاسه دستهٔ کوچکی از ورق‌های تاشده است که با یک نخ به هم دوخته می‌شود. چهار کُرّاسهٔ ما یک شماره است." }] }, "style": { "base": { "maxWidth": { "n": 40, "unit": "ch" } } } }
+          ] },
+          { "id": "fnav", "kind": "menu", "props": { "which": "footer", "links": "inherit" }, "style": { "base": { "direction": "column", "gap": 10, "size": 16 } } },
+          { "id": "fcontact", "kind": "column", "style": { "base": { "gap": 10, "size": 16 } }, "children": [
+            { "id": "fmail", "kind": "text", "props": { "level": "p", "runs": [{ "text": "نامه به سردبیران", "link": { "email": "editors@quire.example" } }] } },
+            { "id": "ffa", "kind": "text", "slot": { "align": "start" }, "props": { "level": "p", "dir": "ltr", "runs": [{ "text": "English edition", "link": { "url": "/" } }] }, "style": { "base": { "font": "up:libre-caslon-text", "size": 16 } } }
+          ] }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PulseDesk — Generative Operations Surface</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="2 12 6 12 9 4 14 20 17 12 22 12" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <div class="brand-name">PulseDesk</div>
+            <div class="brand-sub"><span>@culmjs/surface</span></div>
+          </div>
+        </div>
+
+        <div class="telemetry-strip" aria-label="Surface Runtime Telemetry">
+          <div class="metric-pill">
+            <span class="k">SURFACE</span>
+            <span class="v mono" id="stat-surface">—</span>
+          </div>
+          <div class="metric-pill">
+            <span class="k">REV</span>
+            <span class="v mono" id="stat-rev">0</span>
+          </div>
+          <div class="metric-pill">
+            <span class="k">PATCH</span>
+            <span class="v mono cyan" id="stat-v">v1</span>
+          </div>
+          <div class="metric-pill">
+            <span class="k">ELEMENTS</span>
+            <span class="v mono" id="stat-el">0/160</span>
+          </div>
+          <div class="metric-pill">
+            <span class="k">DEPTH</span>
+            <span class="v mono" id="stat-depth">0/8</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="segmented" role="group" aria-label="Surface Look Theme">
+            <button type="button" class="seg-btn active" id="look-dark" data-look="dark">Dark Look</button>
+            <button type="button" class="seg-btn" id="look-light" data-look="light">Light Look</button>
+          </div>
+          <button type="button" class="ctrl-btn emerald" id="btn-telemetry-tick" title="Push live setData() row update without rebuilding the tree">
+            <span class="dot"></span>setData() Tick
+          </button>
+          <button type="button" class="ctrl-btn" id="btn-telemetry-auto" title="Toggle 2.5s auto-streaming setData() ticks">
+            Auto: Off
+          </button>
+          <button type="button" class="ctrl-btn" id="btn-save-restore" title="Save surface.state() and restore via new createSurface()">
+            Save / Restore
+          </button>
+          <button type="button" class="ctrl-btn amber" id="btn-missed-patch" title="Drop a patch to prove view.patch() returns false and recovers via snapshot()">
+            Missed-Patch Recovery
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <section class="panel-section">
+            <div class="section-head">
+              <h2>Scenarios · Server Stream</h2>
+              <span class="badge cyan" id="stream-state-badge">READY</span>
+            </div>
+            <div class="scenario-list" id="scenario-list">
+              <button type="button" class="scenario-card active" data-scenario="incident">
+                <div class="sc-top">
+                  <span class="sc-title">Incident Triage Room</span>
+                  <span class="pill cyan">JSON-lines</span>
+                </div>
+                <p class="sc-desc">Live <code>setData()</code> KPIs &amp; keyed service rows, pulse beacon, SVG area chart, interactive actions &amp; postmortem form.</p>
+              </button>
+
+              <button type="button" class="scenario-card" data-scenario="capacity">
+                <div class="sc-top">
+                  <span class="sc-title">Cluster Capacity Brief</span>
+                  <span class="pill amber">Outline</span>
+                </div>
+                <p class="sc-desc">Streamed via <code>outline</code> spelling with 1-line-late section flush, SVG bar chart, allocation table &amp; details diagnostics.</p>
+              </button>
+
+              <button type="button" class="scenario-card" data-scenario="rollback">
+                <div class="sc-top">
+                  <span class="sc-title">Deployment Rollback Approval</span>
+                  <span class="pill emerald">required + rev</span>
+                </div>
+                <p class="sc-desc">Pre-seeded <code>required: true</code> SOC-2 audit notice, canary regression chart, approval form, <code>baseRevision</code> &amp; idempotency <code>key</code>.</p>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-head">
+              <h2>Guardrails</h2>
+              <span class="muted mono">server.apply()</span>
+            </div>
+            <div class="guardrail-grid">
+              <button type="button" class="guardrail-btn" data-guardrail="remove-required">Remove required</button>
+              <button type="button" class="guardrail-btn" data-guardrail="base-revision-conflict">baseRevision Conflict</button>
+              <button type="button" class="guardrail-btn" data-guardrail="idempotency-key">Idempotency key</button>
+              <button type="button" class="guardrail-btn" data-guardrail="surface-control">surface.control</button>
+            </div>
+          </section>
+
+          <section class="panel-section stream-section">
+            <div class="section-head">
+              <h2>Live Stream &amp; Patch Inspector</h2>
+              <span class="muted mono" id="stream-summary">idle</span>
+            </div>
+            <div class="stream-feed mono" id="stream-feed" aria-live="polite"></div>
+          </section>
+        </aside>
+
+        <section class="center-column">
+          <div class="stage-card">
+            <div class="stage-bar">
+              <div class="stage-bar-left">
+                <span class="live-indicator"></span>
+                <span class="stage-title" id="stage-title">Incident Triage Room</span>
+                <span class="pill subtle mono" id="stage-spelling">JSON-lines</span>
+                <span class="pill subtle mono" id="stage-look">Obsidian Ops</span>
+                <span class="pill emerald mono" id="stage-csp" title="Pure style-src 'self' CSP with zero 'unsafe-inline' via s-at<n> classes">style-src 'self' · 0 inline</span>
+              </div>
+              <div class="stage-bar-right">
+                <div class="segmented small" role="group" aria-label="Surface Layout Profile">
+                  <button type="button" class="seg-btn active" data-layout="desktop">Desktop</button>
+                  <button type="button" class="seg-btn" data-layout="tablet">Tablet</button>
+                  <button type="button" class="seg-btn" data-layout="phone">Phone</button>
+                </div>
+                <span class="muted mono nowrap" id="stage-frame-stats">rAF: 0f</span>
+                <button type="button" class="mini-btn nowrap" id="btn-replay">↺ Replay</button>
+              </div>
+            </div>
+            <div class="stage-viewport" id="stage-viewport">
+              <div id="surface-host" class="surface-host"></div>
+            </div>
+          </div>
+
+          <section class="drawer" id="drawer">
+            <div class="drawer-tabs">
+              <div class="tab-group" role="tablist">
+                <button type="button" role="tab" class="tab-btn active" data-tab="actions" aria-selected="true">
+                  Action Event Log <span class="count-pill" id="action-count">0</span>
+                </button>
+                <button type="button" role="tab" class="tab-btn" data-tab="describe" aria-selected="false">
+                  describeSurface() Prompt
+                </button>
+              </div>
+              <button type="button" class="mini-btn" id="btn-drawer-toggle">Expand</button>
+            </div>
+
+            <div class="drawer-body">
+              <div class="tab-pane active" id="pane-actions">
+                <div class="action-log" id="action-log">
+                  <div class="empty-note">Click any button, submit a form, or follow a link inside the mounted Culm Surface to inspect its <code>onAction</code> events here.</div>
+                </div>
+              </div>
+
+              <div class="tab-pane" id="pane-describe">
+                <div class="describe-toolbar">
+                  <div class="segmented small">
+                    <button type="button" class="seg-btn active" data-desc="core">Core JSON-lines</button>
+                    <button type="button" class="seg-btn" data-desc="outline">Outline Spelling</button>
+                  </div>
+                  <div class="desc-stats mono" id="desc-stats">Loading...</div>
+                </div>
+                <pre class="code-box mono" id="desc-output"></pre>
+              </div>
+
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

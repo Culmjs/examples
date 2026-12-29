@@ -1,0 +1,366 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "routes",
+  "title": "Archipelago & Baltic Seaplane Routes",
+  "navLabel": "Routes",
+  "slug": "/routes",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "map-pin",
+  "root": {
+    "id": "routesroot",
+    "kind": "column",
+    "name": "Routes Page",
+    "state": [
+      { "name": "customsdetail", "values": "on-off", "initial": "off" }
+    ],
+    "style": { "base": { "width": "fill", "align": "center" } },
+    "children": [
+      {
+        "id": "rhero",
+        "kind": "column",
+        "name": "Routes Header Band",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [44, 24, 40, 24],
+            "bg": { "style": "deck" },
+            "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+          },
+          "phone": { "padding": [28, 16, 28, 16] }
+        },
+        "children": [
+          {
+            "id": "rheroin",
+            "kind": "column",
+            "name": "Routes Header Inner",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1140, "unit": "px" }, "gap": 18 } },
+            "children": [
+              { "id": "reye", "kind": "text", "name": "Routes Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "ARCHIPELAGO & BALTIC NETWORK · TEN WATERDROMES" }] } },
+              {
+                "id": "rh1",
+                "kind": "text",
+                "name": "Routes Headline",
+                "required": true,
+                "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Stockholm Skärgård, Åland, Rīga, and Gdańsk waterdromes." }] },
+                "style": { "base": { "maxWidth": { "n": 820, "unit": "px" }, "balance": true }, "phone": { "size": 32 } }
+              },
+              {
+                "id": "rlead",
+                "kind": "text",
+                "name": "Routes Lead",
+                "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Filter our ten certified island moorings and Baltic Sea crossings by sector, step through the active flight window, or expand all destinations below." }] },
+                "style": { "base": { "maxWidth": { "n": 720, "unit": "px" } } }
+              },
+              {
+                "id": "rmapimg",
+                "kind": "image",
+                "name": "Archipelago Route Chart SVG",
+                "props": {
+                  "src": "/assets/archipelago-map.svg",
+                  "alt": "Nautical aviation chart showing NordAir Charter seaplane corridors from Stockholm Nybroviken to Sandhamn, Utö, Mariehamn Åland, Kökar, Korpo, Rīga, and Gdańsk",
+                  "width": 920,
+                  "height": 340,
+                  "fit": "contain"
+                },
+                "style": { "base": { "width": "fill", "radius": 8, "shadow": { "style": "card" } } }
+              },
+              {
+                "id": "rtoolbar",
+                "kind": "row",
+                "name": "Filter and Turn Toolbar",
+                "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 14 } },
+                "children": [
+                  {
+                    "id": "rfilters",
+                    "kind": "row",
+                    "name": "Sector Filter Buttons",
+                    "style": { "base": { "gap": 8, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "rfall",
+                        "kind": "button",
+                        "name": "Filter All Routes",
+                        "props": { "label": "All 10 routes" },
+                        "tool": {
+                          "name": "show_all_routes",
+                          "description": "Clear sector filters and display all ten NordAir seaplane routes."
+                        },
+                        "on": [{ "on": "click", "do": { "filter": "routelist" } }],
+                        "style": {
+                          "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 20, "bg": "bg", "color": "ink", "size": 13, "weight": 500, "cursor": "pointer" },
+                          "current": { "bg": "brand", "color": "bg" }
+                        }
+                      },
+                      {
+                        "id": "rfskg",
+                        "kind": "button",
+                        "name": "Filter Stockholm Skärgård",
+                        "props": { "label": "Stockholm Skärgård", "tag": "skargard" },
+                        "tool": {
+                          "name": "filter_skargard_routes",
+                          "description": "Filter the route board to Stockholm Skärgård island destinations (Sandhamn, Vaxholm, Utö, Nynäshamn, Grisslehamn)."
+                        },
+                        "on": [{ "on": "click", "do": { "filter": "routelist" } }],
+                        "style": {
+                          "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 20, "bg": "bg", "color": "ink", "size": 13, "weight": 500, "cursor": "pointer" },
+                          "current": { "bg": "brand", "color": "bg" }
+                        }
+                      },
+                      {
+                        "id": "rfala",
+                        "kind": "button",
+                        "name": "Filter Åland",
+                        "props": { "label": "Åland & Turku", "tag": "aland" },
+                        "tool": {
+                          "name": "filter_aland_routes",
+                          "description": "Filter the route board to Åland archipelago destinations (Mariehamn, Kökar, Korpo)."
+                        },
+                        "on": [{ "on": "click", "do": { "filter": "routelist" } }],
+                        "style": {
+                          "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 20, "bg": "bg", "color": "ink", "size": 13, "weight": 500, "cursor": "pointer" },
+                          "current": { "bg": "brand", "color": "bg" }
+                        }
+                      },
+                      {
+                        "id": "rfbal",
+                        "kind": "button",
+                        "name": "Filter Baltic Crossings",
+                        "props": { "label": "Baltic Crossings", "tag": "baltic" },
+                        "tool": {
+                          "name": "filter_baltic_routes",
+                          "description": "Filter the route board to cross-Baltic Twin Otter routes (Rīga Waterdrome, Gdańsk Bay & Klaipėda)."
+                        },
+                        "on": [{ "on": "click", "do": { "filter": "routelist" } }],
+                        "style": {
+                          "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 20, "bg": "bg", "color": "ink", "size": 13, "weight": 500, "cursor": "pointer" },
+                          "current": { "bg": "brand", "color": "bg" }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "rturns",
+                    "kind": "row",
+                    "name": "Route Window Turn Controls",
+                    "style": { "base": { "gap": 8 } },
+                    "children": [
+                      {
+                        "id": "rprevbtn",
+                        "kind": "button",
+                        "name": "Previous Route Window",
+                        "props": { "label": "Prev leg", "icon": "chevron-left" },
+                        "tool": {
+                          "name": "turn_routes_prev",
+                          "description": "Rotate the visible seaplane route board window backward by one destination."
+                        },
+                        "on": [{ "on": "click", "do": { "turn": "routelist", "by": -1 } }],
+                        "style": {
+                          "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 14, 10, 14], "radius": 6, "bg": "bg", "color": "ink", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" }
+                        }
+                      },
+                      {
+                        "id": "rnextbtn",
+                        "kind": "button",
+                        "name": "Next Route Window",
+                        "props": { "label": "Next leg", "icon": "chevron-right", "iconAfter": true },
+                        "tool": {
+                          "name": "turn_routes_next",
+                          "description": "Rotate the visible seaplane route board window forward by one destination."
+                        },
+                        "on": [{ "on": "click", "do": { "turn": "routelist", "by": 1 } }],
+                        "style": {
+                          "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 14, 10, 14], "radius": 6, "bg": "bg", "color": "ink", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rboardsec",
+        "kind": "column",
+        "name": "Route Board List Section",
+        "props": { "as": "section" },
+        "style": { "base": { "width": "fill", "align": "center", "padding": [44, 24, 60, 24] }, "phone": { "padding": [28, 16, 40, 16] } },
+        "children": [
+          {
+            "id": "rboardwrap",
+            "kind": "column",
+            "name": "Route Board Container",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1140, "unit": "px" }, "gap": 24 } },
+            "children": [
+              {
+                "id": "routelist",
+                "kind": "list",
+                "name": "Ten-Island Route Board",
+                "repeat": { "source": "routes", "max": 10 },
+                "props": { "marker": "none", "chunk": 4, "showFirst": true },
+                "style": { "base": { "direction": "row", "wrap": true, "gap": 20, "width": "fill" } },
+                "children": [
+                  {
+                    "id": "routecard",
+                    "kind": "column",
+                    "name": "Route Card",
+                    "slot": { "grow": 1, "basis": { "n": 480, "unit": "px" } },
+                    "bind": { "tag": { "from": "item", "field": "tags" } },
+                    "style": {
+                      "base": { "surface": "card", "padding": [22, 22, 22, 22], "bg": "bg", "shadow": { "style": "card" }, "gap": 10 },
+                      "phone": { "width": "fill" }
+                    },
+                    "children": [
+                      {
+                        "id": "rctop",
+                        "kind": "row",
+                        "name": "Route Card Top Bar",
+                        "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 8 } },
+                        "children": [
+                          { "id": "rccode", "kind": "text", "name": "ICAO Waterdrome Code", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "", "bind": { "from": "item", "field": "code" } }] } },
+                          {
+                            "id": "rctime",
+                            "kind": "text",
+                            "name": "Flight Duration and Distance",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                { "text": "", "bind": { "from": "item", "field": "duration" } },
+                                { "text": " · " },
+                                { "text": "", "bind": { "from": "item", "field": "distance" } }
+                              ]
+                            },
+                            "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "weight": 700, "color": { "style": "amber-ink" } } }
+                          }
+                        ]
+                      },
+                      { "id": "rcname", "kind": "text", "name": "Island Name", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "island" } }] } },
+                      { "id": "rcsec", "kind": "text", "name": "Route Sector", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "sector" } }] } },
+                      { "id": "rcnotes", "kind": "text", "name": "Approach Notes", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "", "bind": { "from": "item", "field": "notes" } }] } },
+                      {
+                        "id": "rcmeta",
+                        "kind": "text",
+                        "name": "Aircraft and Dock",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [
+                            { "text": "", "bind": { "from": "item", "field": "aircraft" } },
+                            { "text": " · " },
+                            { "text": "", "bind": { "from": "item", "field": "dock" } }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "rcfoot",
+                        "kind": "row",
+                        "name": "Route Card Footer",
+                        "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 10, "padding": [6, 0, 0, 0] } },
+                        "children": [
+                          { "id": "rcfare", "kind": "text", "name": "Charter Fare", "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "fare" } }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 14, "weight": 700, "color": "ink" } } },
+                          {
+                            "id": "rcbook",
+                            "kind": "button",
+                            "name": "Book Route Button",
+                            "props": { "label": "Book leg", "link": { "page": "/book" }, "icon": "arrow-right", "iconAfter": true },
+                            "style": { "base": { "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 6, "bg": "brand", "color": "bg", "size": 13, "weight": 600 } }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "rmorerow",
+                "kind": "row",
+                "name": "Load More Routes Row",
+                "style": { "base": { "justify": "center", "width": "fill" } },
+                "children": [
+                  {
+                    "id": "rmorebtn",
+                    "kind": "button",
+                    "name": "Show More Routes",
+                    "props": { "label": "Show more routes", "busy": "Charting next sector…", "done": "All 10 seaplane routes shown" },
+                    "tool": {
+                      "name": "show_more_routes",
+                      "description": "Reveal the next batch of hidden seaplane routes on the NordAir route board."
+                    },
+                    "on": [{ "on": "click", "do": { "more": "routelist" } }],
+                    "style": {
+                      "base": {
+                        "surface": "button",
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [12, 24, 12, 24],
+                        "radius": 6,
+                        "bg": { "style": "deck" },
+                        "color": "ink",
+                        "font": "up:jetbrains-mono",
+                        "size": 13,
+                        "weight": 600,
+                        "cursor": "pointer"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "customsdet",
+                "kind": "details",
+                "name": "Waterdrome Customs Dossier",
+                "props": { "summary": "Åland & Cross-Baltic Customs Clearance Procedures (Rīga / Gdańsk / Mariehamn)", "marker": "chevron-end" },
+                "style": { "base": { "surface": "card", "width": "fill", "padding": [20, 22, 20, 22], "bg": { "style": "deck" } } },
+                "children": [
+                  {
+                    "id": "cdetcol",
+                    "kind": "column",
+                    "name": "Customs Content",
+                    "style": { "base": { "gap": 12, "padding": [12, 0, 0, 0] } },
+                    "children": [
+                      {
+                        "id": "cdetp",
+                        "kind": "text",
+                        "name": "Customs Copy",
+                        "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Although Åland sits within the Schengen zone, its tax-exempt customs boundary requires a manifest declaration for Mariehamn and Kökar flights. Cross-Baltic departures to Rīga and Gdańsk file ICAO flight plans 60 minutes prior to slipway release." }] }
+                      },
+                      {
+                        "id": "cdetextra",
+                        "kind": "text",
+                        "name": "Customs Radio Frequencies",
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SWEDEN CONTROL 131.130 MHz · MARIEHAMN TOWER 119.600 MHz · RĪGA INFO 124.250 MHz · GDAŃSK APPROACH 127.255 MHz" }] },
+                        "style": {
+                          "base": { "hidden": true, "color": "brand" },
+                          "when": [{ "state": "customsdetail", "is": "on", "decl": { "hidden": false } }]
+                        }
+                      },
+                      {
+                        "id": "cdetbtn",
+                        "kind": "button",
+                        "name": "Toggle ATC Frequencies",
+                        "props": { "label": "Toggle ATC frequencies" },
+                        "tool": {
+                          "name": "toggle_atc_frequencies",
+                          "description": "Show or hide regional ATC VHF radio frequencies inside the customs clearance dossier."
+                        },
+                        "slot": { "align": "start" },
+                        "on": [{ "on": "click", "do": { "toggle": "customsdetail" } }],
+                        "style": {
+                          "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "bg": "bg", "color": "brand", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

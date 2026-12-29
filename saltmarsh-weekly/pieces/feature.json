@@ -1,0 +1,140 @@
+// A long feature: a huge headline, a picture that runs off the right edge, text in a column with a hanging margin.
+{
+  "id": "feature",
+  "name": "Feature",
+  "settings": [
+    { "key": "section", "label": "Section", "type": "text", "part": "kick", "field": "text", "run": 0 },
+    { "key": "sectionlink", "label": "Section page", "type": "link", "part": "kick", "field": "link", "run": 0 },
+    { "key": "title", "label": "Title", "type": "text", "part": "title", "field": "text" },
+    { "key": "dek", "label": "Standfirst", "type": "text", "part": "dek", "field": "text" },
+    { "key": "author", "label": "Author", "type": "text", "part": "by", "field": "text", "run": 1 },
+    { "key": "authorlink", "label": "Author page", "type": "link", "part": "by", "field": "link", "run": 1 },
+    { "key": "day", "label": "Date", "type": "text", "part": "when", "field": "text", "run": 0 },
+    { "key": "minutes", "label": "Reading time", "type": "text", "part": "when", "field": "text", "run": 2 },
+    { "key": "hero", "label": "Lead picture, a file in assets/", "type": "image", "part": "hero", "field": "asset" },
+    { "key": "heroalt", "label": "What it shows", "type": "text", "part": "hero", "field": "alt" },
+    { "key": "herocap", "label": "Its caption", "type": "text", "part": "hcap", "field": "text", "run": 0 },
+    { "key": "herocredit", "label": "Its credit", "type": "text", "part": "hcap", "field": "text", "run": 1 },
+    { "key": "body", "label": "Article", "type": "slot", "part": "body" }
+  ],
+  "root": {
+    "id": "feature",
+    "kind": "column",
+    "children": [
+      {
+        "id": "art",
+        "kind": "column",
+        "props": { "as": "article" },
+        "children": [
+          {
+            "id": "fhead",
+            "kind": "row",
+            "style": {
+              "base": { "padding": [56, 40, 48, 40], "gap": 56, "align": "end", "justify": "between" },
+              "tablet": { "direction": "column", "align": "start", "gap": 28 },
+              "phone": { "padding": [28, 20, 28, 20], "gap": 20 }
+            },
+            "children": [
+              {
+                "id": "fh1",
+                "kind": "column",
+                "slot": { "grow": 1, "basis": {"n": 0, "unit": "px"} },
+                "style": { "base": {"gap": 18} },
+                "children": [
+                  {
+                    "id": "kick",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "label", "runs": [{"text": "Section", "link": {"page": "/"}, "style": {"underline": false}}] },
+                    "style": { "hover": {"underline": true} }
+                  },
+                  {
+                    "id": "title",
+                    "kind": "text",
+                    "props": { "level": "h1", "textStyle": "h1", "runs": [{"text": ""}] },
+                    "style": { "base": {"fluidSize": {"min": 44, "max": 116}, "balance": true, "maxWidth": {"n": 960, "unit": "px"}} }
+                  }
+                ]
+              },
+              {
+                "id": "fh2",
+                "kind": "column",
+                "style": { "base": {"gap": 20, "width": {"n": 340, "unit": "px"}}, "tablet": {"width": "fill", "maxWidth": {"n": 620, "unit": "px"}} },
+                "children": [
+                  {
+                    "id": "dek",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "dek", "runs": [{"text": ""}] },
+                    "style": { "base": {"size": 22}, "phone": {"size": 20} }
+                  },
+                  {
+                    "id": "byl",
+                    "kind": "column",
+                    "style": { "base": {"gap": 2} },
+                    "children": [
+                      {
+                        "id": "by",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "meta",
+                          "runs": [{"text": "By "}, {"text": "Author", "link": {"page": "/"}, "style": {"weight": 600, "color": "ink"}}]
+                        }
+                      },
+                      {
+                        "id": "when",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "meta", "runs": [{"text": ""}, {"text": ", "}, {"text": ""}] }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fhero",
+            "kind": "row",
+            "style": {
+              "base": { "align": "end", "gap": 32, "padding": [0, 0, 0, 40] },
+              "tablet": { "direction": "column", "align": "stretch", "gap": 10, "padding": 0 }
+            },
+            "children": [
+              {
+                "id": "fcap",
+                "kind": "box",
+                "style": {
+                  "base": { "width": {"n": 230, "unit": "px"} },
+                  "tablet": { "width": "fill", "order": 2, "padding": [0, 40, 0, 40] },
+                  "phone": { "padding": [0, 20, 0, 20] }
+                },
+                "children": [{"id": "hcap", "kind": "text", "props": {"level": "p", "textStyle": "meta", "runs": [{"text": ""}, {"text": ""}]}}]
+              },
+              {
+                "id": "hero",
+                "kind": "image",
+                "props": { "alt": "" },
+                "style": { "base": {"width": "fill", "fit": "cover", "bg": {"style": "flat"}, "aspect": 1.9}, "phone": {"aspect": 1.25} }
+              }
+            ]
+          },
+          {
+            "id": "body",
+            "kind": "box",
+            "style": {
+              "base": {
+                "width": { "n": 100, "unit": "%" },
+                "maxWidth": { "n": 640, "unit": "px" },
+                "place": "start",
+                "margin": [72, 0, 80, {"n": 32, "unit": "%"}]
+              },
+              "tablet": { "margin": [56, 0, 64, {"n": 12, "unit": "%"}], "maxWidth": {"n": 620, "unit": "px"} },
+              "phone": { "margin": [36, 0, 48, 0], "padding": [0, 20, 0, 20], "maxWidth": "none" }
+            },
+            "children": []
+          }
+        ]
+      },
+      { "use": "latest.json", "id": "end" }
+    ]
+  }
+}

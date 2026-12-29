@@ -1,0 +1,51 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "tomaszrudd",
+  "title": "Tomasz Rudd",
+  "slug": "/tomasz-rudd",
+  "on": true,
+  "inMenu": false,
+  "inFooter": true,
+  "root": {
+    "id": "tomaszruddroot",
+    "kind": "column",
+    "children": [
+      {
+        "use": "../pieces/author.json",
+        "id": "tomaszrudda",
+        "name": "Tomasz Rudd",
+        "role": "Correspondent, Harrow Sound",
+        "bio": "Tomasz Rudd has covered the harbour, the lifeboat and the tides for eleven years. He keeps a notebook for every boat he has been sick in. He is on his third notebook."
+      },
+      {
+        "id": "tomaszruddl",
+        "kind": "list",
+        "style": { "base": {"padding": [8, 40, 88, 40], "gap": 44}, "phone": {"padding": [8, 20, 56, 20], "gap": 36} },
+        "repeat": { "source": "articles", "filter": {"field": "author", "is": "Tomasz Rudd"}, "sort": {"field": "date", "dir": "desc"} },
+        "children": [
+          {
+            "id": "tomaszruddi",
+            "kind": "box",
+            "children": [
+              {
+                "use": "../pieces/card.json",
+                "id": "tomaszruddc",
+                "size": "row",
+                "bind": {
+                  "src": { "from": "item", "field": "img" },
+                  "alt": { "from": "item", "field": "alt" },
+                  "section": { "from": "item", "field": "section" },
+                  "title": { "from": "item", "field": "title" },
+                  "link": { "from": "item", "field": "href" },
+                  "dek": { "from": "item", "field": "dek" },
+                  "author": { "from": "item", "field": "author" },
+                  "day": { "from": "item", "field": "day" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

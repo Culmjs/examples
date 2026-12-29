@@ -1,0 +1,787 @@
+// Instruct page: compact Calendly + Google Forms embeds, two static forms (select with latin-ext, radio, checkbox, date step:1, style.invalid, style.input), and OfficeBlock pieces
+{
+  "$schema": "../culm.schema.json",
+  "id": "instruct",
+  "title": "Instruct Counsel & Clerks' Room",
+  "navLabel": "Instruct",
+  "slug": "/instruct",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "instructroot",
+    "kind": "column",
+    "name": "Instruct Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "align": "center"
+      }
+    },
+    "children": [
+      {
+        "id": "iheroband",
+        "kind": "column",
+        "name": "Instruct Header Band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "paper" },
+            "padding": [56, 56, 48, 56],
+            "align": "center",
+            "borderBottom": { "width": 1, "color": "line" }
+          },
+          "phone": {
+            "padding": [36, 20, 32, 20]
+          }
+        },
+        "children": [
+          {
+            "id": "iherowrap",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 14
+              }
+            },
+            "children": [
+              {
+                "id": "ieye",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CLERKS' ROOM & CONFLICT CLEARANCE" }] }
+              },
+              {
+                "id": "ititle",
+                "kind": "text",
+                "required": true,
+                "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Instruct Chambers" }] },
+                "style": {
+                  "base": { "balance": true },
+                  "phone": { "size": 36 }
+                }
+              },
+              {
+                "id": "ilead",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    {
+                      "text": "Our senior clerks respond to conflict checks and urgent Admiralty instructions within two hours. Reserve a clerks' diary slot, file an intake clearance form, or transmit written instructions below."
+                    }
+                  ]
+                },
+                "style": { "base": { "maxWidth": { "n": 66, "unit": "ch" } } }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "iembedband",
+        "kind": "column",
+        "name": "Direct Scheduling and Clearance Embeds",
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": "bg",
+            "padding": [48, 56, 40, 56],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [32, 20, 28, 20]
+          }
+        },
+        "children": [
+          {
+            "id": "iembedwrap",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "iembedeye",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "DIRECT PORTALS" }] }
+              },
+              {
+                "id": "iembedtitle",
+                "kind": "text",
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Clerks' Diary & Pre-Instruction Clearance" }] }
+              },
+              {
+                "id": "iembedgrid",
+                "kind": "grid",
+                "name": "Compact Embeds Grid",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "columns": [{ "fr": 1 }, { "fr": 1 }],
+                    "gap": 24
+                  },
+                  "phone": {
+                    "columns": [{ "fr": 1 }]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "icalcard",
+                    "kind": "column",
+                    "name": "Calendly Portal Card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "paper" },
+                        "padding": [24, 24, 24, 24],
+                        "gap": 14,
+                        "border": { "width": 1, "color": "line" },
+                        "borderTop": { "width": 2, "color": "brand" },
+                        "radius": 2
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "icalh",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Schedule a Clerks' Consultation" }] }
+                      },
+                      {
+                        "id": "icalp",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "Book a 20-minute diary and fee-structure call with Senior Clerk Alistair Finch (London) or Kenneth Tan (Singapore)."
+                            }
+                          ]
+                        },
+                        "style": { "base": { "size": 15, "lineHeight": 1.55, "color": "muted" } }
+                      },
+                      {
+                        "id": "calendlyembed",
+                        "kind": "embed",
+                        "name": "Calendly Scheduling Embed",
+                        "props": {
+                          "provider": "calendly",
+                          "id": "vance-sterling-lin/clerks-consultation"
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "border": { "width": 1, "color": "line" },
+                            "radius": 2
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "igfcard",
+                    "kind": "column",
+                    "name": "Google Forms Portal Card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "paper" },
+                        "padding": [24, 24, 24, 24],
+                        "gap": 14,
+                        "border": { "width": 1, "color": "line" },
+                        "borderTop": { "width": 2, "color": "ink" },
+                        "radius": 2
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "igfh",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Multi-Party Conflict Register" }] }
+                      },
+                      {
+                        "id": "igfp",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "Submit vessel IMO numbers, counterparties, P&I Clubs, and arbitral institutions for rapid chambers-wide conflict screening."
+                            }
+                          ]
+                        },
+                        "style": { "base": { "size": 15, "lineHeight": 1.55, "color": "muted" } }
+                      },
+                      {
+                        "id": "gformsembed",
+                        "kind": "embed",
+                        "name": "Google Forms Conflict Embed",
+                        "props": {
+                          "provider": "google-forms",
+                          "id": "1FAIpQLSeVanceSterlingLinConflictClearance2026"
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "border": { "width": 1, "color": "line" },
+                            "radius": 2
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "iformsband",
+        "kind": "column",
+        "name": "Instruction Forms Band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "paper" },
+            "padding": [56, 56, 64, 56],
+            "align": "center",
+            "borderTop": { "width": 1, "color": "line" },
+            "borderBottom": { "width": 1, "color": "line" }
+          },
+          "phone": {
+            "padding": [36, 20, 44, 20]
+          }
+        },
+        "children": [
+          {
+            "id": "iformswrap",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "iformseye",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "WRITTEN INSTRUCTIONS" }] }
+              },
+              {
+                "id": "iformstitle",
+                "kind": "text",
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Written Briefs & Hearing Dates" }] },
+                "style": { "base": { "balance": true }, "phone": { "size": 28 } }
+              },
+              {
+                "id": "iformsgrid",
+                "kind": "grid",
+                "name": "Two Forms Grid",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "columns": [{ "fr": 1 }, { "fr": 1 }],
+                    "gap": 28
+                  },
+                  "tablet": { "columns": [{ "fr": 1 }] },
+                  "phone": { "columns": [{ "fr": 1 }] }
+                },
+                "children": [
+                  {
+                    "id": "briefformbox",
+                    "kind": "column",
+                    "name": "Brief Form Card",
+                    "style": {
+                      "base": {
+                        "bg": "bg",
+                        "padding": [28, 28, 28, 28],
+                        "gap": 18,
+                        "border": { "width": 1, "color": "line" },
+                        "borderTop": { "width": 2, "color": "brand" },
+                        "radius": 2
+                      },
+                      "phone": { "padding": [20, 18, 20, 18] }
+                    },
+                    "children": [
+                      {
+                        "id": "briefh",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Formal Brief & Lead Counsel" }] }
+                      },
+                      {
+                        "id": "briefform",
+                        "kind": "form",
+                        "name": "Formal Instruction Form",
+                        "props": { "formId": "formal-instruction" },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "gap": 16
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "bfname",
+                            "kind": "field",
+                            "name": "Solicitor Name Field",
+                            "props": {
+                              "name": "name",
+                              "input": "text",
+                              "label": "Instructing Solicitor & Firm",
+                              "placeholder": "e.g. Dr. Marek Kowalski, Baltic Maritime Legal",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "label": true,
+                                "size": 13,
+                                "weight": 600,
+                                "color": "ink",
+                                "input": {
+                                  "bg": "bg",
+                                  "color": "ink",
+                                  "border": "line",
+                                  "radius": 2
+                                }
+                              },
+                              "invalid": {
+                                "color": { "style": "danger" },
+                                "input": {
+                                  "border": { "style": "danger" }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "bfemail",
+                            "kind": "field",
+                            "name": "Solicitor Email Field",
+                            "props": {
+                              "name": "email",
+                              "input": "email",
+                              "label": "Professional Email",
+                              "placeholder": "instructions@firm.example",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "label": true,
+                                "size": 13,
+                                "weight": 600,
+                                "color": "ink",
+                                "input": {
+                                  "bg": "bg",
+                                  "color": "ink",
+                                  "border": "line",
+                                  "radius": 2
+                                }
+                              },
+                              "invalid": {
+                                "color": { "style": "danger" },
+                                "input": {
+                                  "border": { "style": "danger" }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "bfcounsel",
+                            "kind": "field",
+                            "name": "Lead Counsel Select",
+                            "props": {
+                              "name": "subject",
+                              "input": "select",
+                              "label": "Requested Lead Counsel",
+                              "placeholder": "Select counsel or practice desk",
+                              "required": true,
+                              "options": [
+                                { "value": "lukasz-zielinski", "label": "Łukasz Zieliński KC — Admiralty & Baltic Shipping" },
+                                { "value": "sarka-dvorakova", "label": "Šárka Dvořáková — Commercial & Treaty Arbitration" },
+                                { "value": "soren-ostergaard", "label": "Søren Østergaard — Offshore Energy & Nordic Charter" },
+                                { "value": "gerard-lefevre", "label": "Gérard Lefèvre — Marine Insurance & General Average" },
+                                { "value": "zoltan-szucs", "label": "Zoltán Szűcs — Commodities & Danube-Black Sea" },
+                                { "value": "cestmir-novak", "label": "Čestmír Novák — Shipbuilding & Finance" },
+                                { "value": "zaneta-kowalczyk", "label": "Żaneta Kowalczyk — Port & LNG Terminals" },
+                                { "value": "mei-ling-lin", "label": "Mei-Ling Lin SC — Singapore SIAC & SICC" }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "label": true,
+                                "size": 13,
+                                "weight": 600,
+                                "color": "ink",
+                                "input": {
+                                  "bg": "bg",
+                                  "color": "ink",
+                                  "border": "line",
+                                  "radius": 2
+                                }
+                              },
+                              "invalid": {
+                                "color": { "style": "danger" },
+                                "input": {
+                                  "border": { "style": "danger" }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "bfmsg",
+                            "kind": "field",
+                            "name": "Brief Summary Field",
+                            "props": {
+                              "name": "message",
+                              "input": "text",
+                              "label": "Non-Privileged Matter Outline",
+                              "placeholder": "Vessel name, charterparty form, seat of arbitration, and upcoming deadlines.",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "label": true,
+                                "size": 13,
+                                "weight": 600,
+                                "color": "ink",
+                                "input": {
+                                  "bg": "bg",
+                                  "color": "ink",
+                                  "border": "line",
+                                  "radius": 2
+                                }
+                              },
+                              "invalid": {
+                                "color": { "style": "danger" },
+                                "input": {
+                                  "border": { "style": "danger" }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "bfsubmit",
+                            "kind": "button",
+                            "name": "Submit Formal Brief",
+                            "props": { "label": "Transmit Brief to Clerks" },
+                            "style": {
+                              "base": {
+                                "width": "fit",
+                                "label": true,
+                                "size": 12,
+                                "weight": 600,
+                                "upper": true,
+                                "letterSpacing": 0.1,
+                                "bg": "brand",
+                                "color": "bg",
+                                "padding": [13, 22, 13, 22]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hearingformbox",
+                    "kind": "column",
+                    "name": "Hearing Availability Card",
+                    "style": {
+                      "base": {
+                        "bg": "bg",
+                        "padding": [28, 28, 28, 28],
+                        "gap": 18,
+                        "border": { "width": 1, "color": "line" },
+                        "borderTop": { "width": 2, "color": "ink" },
+                        "radius": 2
+                      },
+                      "phone": { "padding": [20, 18, 20, 18] }
+                    },
+                    "children": [
+                      {
+                        "id": "hearingh",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Hearing Window & Emergency Arrest" }] }
+                      },
+                      {
+                        "id": "hearingform",
+                        "kind": "form",
+                        "name": "Hearing Availability Form",
+                        "props": { "formId": "hearing-availability" },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "gap": 16
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "hfseat",
+                            "kind": "field",
+                            "name": "Arbitral Seat Radio Group",
+                            "props": {
+                              "name": "name",
+                              "input": "radio",
+                              "label": "Tribunal Seat & Urgency",
+                              "required": true,
+                              "options": [
+                                { "value": "london-lmaa", "label": "London — LMAA / Commercial Court" },
+                                { "value": "singapore-siac", "label": "Singapore — SIAC / SICC Admiralty" },
+                                { "value": "gdansk-baltic", "label": "Gdańsk & Łódź — Baltic Ad Hoc / SCC" },
+                                { "value": "emergency-arrest", "label": "24-Hour Vessel Arrest / Freezing Relief" }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "label": true,
+                                "size": 13,
+                                "weight": 500,
+                                "color": "ink",
+                                "bg": { "style": "paper" },
+                                "border": { "width": 1, "color": "line" },
+                                "radius": 2,
+                                "padding": [14, 16, 14, 16],
+                                "input": {
+                                  "color": "brand"
+                                }
+                              },
+                              "invalid": {
+                                "borderColor": { "style": "danger" },
+                                "color": { "style": "danger" }
+                              }
+                            }
+                          },
+                          {
+                            "id": "hfemail",
+                            "kind": "field",
+                            "name": "Return Email Field",
+                            "props": {
+                              "name": "email",
+                              "input": "email",
+                              "label": "Clerk Return Email",
+                              "placeholder": "solicitor@maritime.example",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "label": true,
+                                "size": 13,
+                                "weight": 600,
+                                "color": "ink",
+                                "input": {
+                                  "bg": "bg",
+                                  "color": "ink",
+                                  "border": "line",
+                                  "radius": 2
+                                }
+                              },
+                              "invalid": {
+                                "color": { "style": "danger" },
+                                "input": {
+                                  "border": { "style": "danger" }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "hfdate",
+                            "kind": "field",
+                            "name": "Target Hearing Date",
+                            "props": {
+                              "name": "subject",
+                              "input": "date",
+                              "label": "Target Hearing or Arrest Date",
+                              "min": "2026-01-01",
+                              "max": "2028-12-31",
+                              "step": 1,
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "label": true,
+                                "size": 13,
+                                "weight": 600,
+                                "color": "ink",
+                                "input": {
+                                  "bg": "bg",
+                                  "color": "ink",
+                                  "border": "line",
+                                  "radius": 2
+                                }
+                              },
+                              "invalid": {
+                                "color": { "style": "danger" },
+                                "input": {
+                                  "border": { "style": "danger" }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "hfconf",
+                            "kind": "field",
+                            "name": "Conflict Acknowledgement Checkbox",
+                            "props": {
+                              "name": "message",
+                              "input": "checkbox",
+                              "label": "Confirm no privileged documents are enclosed prior to conflict clearance.",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "size": 14,
+                                "lineHeight": 1.45,
+                                "color": "ink",
+                                "bg": { "style": "paper" },
+                                "border": { "width": 1, "color": "line" },
+                                "radius": 2,
+                                "padding": [12, 14, 12, 14],
+                                "input": {
+                                  "color": "brand"
+                                }
+                              },
+                              "invalid": {
+                                "borderColor": { "style": "danger" },
+                                "color": { "style": "danger" }
+                              }
+                            }
+                          },
+                          {
+                            "id": "hfsubmit",
+                            "kind": "button",
+                            "name": "Request Availability",
+                            "props": { "label": "Check Clerks' Availability" },
+                            "style": {
+                              "base": {
+                                "width": "fit",
+                                "label": true,
+                                "size": 12,
+                                "weight": 600,
+                                "upper": true,
+                                "letterSpacing": 0.1,
+                                "bg": "ink",
+                                "color": "bg",
+                                "padding": [13, 22, 13, 22]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "iofficeband",
+        "kind": "column",
+        "name": "Instruct Offices Band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": "bg",
+            "padding": [56, 56, 72, 56],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [36, 20, 48, 20]
+          }
+        },
+        "children": [
+          {
+            "id": "iofficewrap",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "iofficeeye",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CHAMBERS ADDRESSES" }] }
+              },
+              {
+                "id": "iofficetitle",
+                "kind": "text",
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "London, Singapore & European Clerks" }] }
+              },
+              {
+                "id": "iofficegrid",
+                "kind": "grid",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "columns": [{ "fr": 1 }, { "fr": 1 }, { "fr": 1 }],
+                    "gap": 22
+                  },
+                  "tablet": { "columns": [{ "fr": 1 }] },
+                  "phone": { "columns": [{ "fr": 1 }] }
+                },
+                "children": [
+                  {
+                    "use": "../pieces/office-block.json",
+                    "id": "iofflon",
+                    "role": "flagship",
+                    "eyebrow": "PRINCIPAL CHAMBERS · LONDON",
+                    "city": "London — Temple",
+                    "address": "4 King's Bench Walk, Temple, London EC4Y 7DL",
+                    "clerks": "Senior Clerk: Alistair Finch",
+                    "phone": "+44 (0)20 7946 0418",
+                    "email": "clerks.london@vancechambers.example",
+                    "hours": "08:00–19:30 GMT · 24h Vessel Arrest"
+                  },
+                  {
+                    "use": "../pieces/office-block.json",
+                    "id": "ioffsgp",
+                    "role": "flagship",
+                    "eyebrow": "ASIA-PACIFIC CHAMBERS · SINGAPORE",
+                    "city": "Singapore — Maxwell Chambers",
+                    "address": "28 Maxwell Road, #03-14, Singapore 069120",
+                    "clerks": "Practice Director: Kenneth Tan",
+                    "phone": "+65 0000 0000",
+                    "email": "clerks.singapore@vancechambers.example",
+                    "hours": "08:30–19:00 SGT · SIAC & SICC"
+                  },
+                  {
+                    "use": "../pieces/office-block.json",
+                    "id": "ioffeu",
+                    "role": "regional",
+                    "eyebrow": "EUROPEAN LIAISON DESK",
+                    "city": "Gdańsk & Łódź Desk",
+                    "address": "Baltic & Central European Admiralty Coordination via Temple",
+                    "clerks": "Desk Clerk: Tomasz Wiśniewski",
+                    "phone": "+44 (0)20 7946 0429",
+                    "email": "europe@vancechambers.example",
+                    "hours": "07:30–18:30 CET · Polish, Czech & Danish"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

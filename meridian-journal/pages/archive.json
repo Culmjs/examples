@@ -1,0 +1,646 @@
+// The Archive page: Print Backlist (turn) + Filterable, Chunked Essay Index (filter + more).
+{
+  "$schema": "../culm.schema.json",
+  "id": "archive",
+  "title": "The Archive — Volumes I–IV",
+  "navLabel": "Archive",
+  "slug": "/archive",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "archroot",
+    "kind": "column",
+    "name": "Page",
+    "style": {
+      "base": {
+        "padding": [0, 0, 0, 0],
+        "gap": 0,
+        "align": "stretch",
+        "bg": "bg"
+      }
+    },
+    "children": [
+      {
+        "id": "archhero",
+        "kind": "column",
+        "name": "Archive Masthead",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1168, "unit": "px" },
+            "place": "center",
+            "padding": [44, 24, 48, 24],
+            "gap": 24
+          },
+          "phone": {
+            "padding": [28, 16, 32, 16],
+            "gap": 18
+          }
+        },
+        "children": [
+          {
+            "id": "archfolio",
+            "kind": "row",
+            "name": "Archive Folio Bar",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 12,
+                "padding": [0, 0, 12, 0],
+                "borderBottom": { "width": 1, "color": "line" }
+              }
+            },
+            "children": [
+              {
+                "id": "archfoliol",
+                "kind": "text",
+                "props": { "level": "p", "runs": [{ "text": "INDEX  ·  VOLUMES I–IV (2023–2026)" }] },
+                "style": { "base": { "font": "sys:mono", "size": 11, "letterSpacing": 0.14, "color": "brand", "weight": 600 } }
+              },
+              {
+                "id": "archfolior",
+                "kind": "text",
+                "props": { "level": "p", "runs": [{ "text": "14 INDEXED ESSAYS  ·  6 PRINT EDITIONS" }] },
+                "style": { "base": { "font": "sys:mono", "size": 11, "letterSpacing": 0.14, "color": "muted" } }
+              }
+            ]
+          },
+          {
+            "id": "archheadgrid",
+            "kind": "grid",
+            "style": {
+              "base": {
+                "width": "fill",
+                "columns": [{ "fr": 1.3 }, { "fr": 1 }],
+                "gap": 40
+              },
+              "phone": {
+                "columns": [{ "fr": 1 }],
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "archh1",
+                "kind": "text",
+                "props": { "level": "h1", "runs": [{ "text": "The Archive" }] },
+                "style": {
+                  "base": {
+                    "size": 60,
+                    "weight": 600,
+                    "lineHeight": 1.0,
+                    "letterSpacing": -0.03,
+                    "unitHover": { "yPx": -5, "color": "brand" }
+                  },
+                  "phone": { "size": 40 }
+                },
+                "motion": {
+                  "trigger": "load",
+                  "steps": [
+                    {
+                      "target": "words",
+                      "from": { "opacity": 0, "yPx": 14, "blur": 6 },
+                      "to": { "opacity": 1, "yPx": 0, "blur": 0 },
+                      "durationMs": 640,
+                      "staggerMs": 70,
+                      "ease": "expo-out"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "archdek",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Every essay, measured monograph, and urban study published across four volumes of Meridian. Filter by discipline or browse the print backlist below."
+                    }
+                  ]
+                },
+                "style": { "base": { "size": 17, "lineHeight": 1.6, "color": "muted" } }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "archbacklist",
+        "kind": "column",
+        "name": "Print Editions Shelf",
+        "style": {
+          "base": {
+            "width": "fill",
+            "borderTop": { "width": 1, "color": "line" },
+            "borderBottom": { "width": 1, "color": "line" },
+            "align": "center",
+            "padding": [40, 24, 44, 24]
+          },
+          "phone": {
+            "padding": [28, 16, 32, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "archbackin",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "archbackbar",
+                "kind": "row",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "center",
+                    "wrap": true,
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "archbackh2",
+                    "kind": "text",
+                    "props": { "level": "h2", "runs": [{ "text": "Print Backlist" }] },
+                    "style": { "base": { "size": 28, "weight": 600, "balance": true } }
+                  },
+                  {
+                    "id": "archturnbar",
+                    "kind": "row",
+                    "style": { "base": { "gap": 10 } },
+                    "children": [
+                      {
+                        "id": "turnprev",
+                        "kind": "button",
+                        "props": { "label": "Previous", "icon": "lucide:arrow-left" },
+                        "on": [{ "on": "click", "do": { "turn": "issueslist", "by": -1 } }],
+                        "style": {
+                          "base": {
+                            "size": 12,
+                            "weight": 600,
+                            "upper": true,
+                            "letterSpacing": 0.08,
+                            "color": "ink",
+                            "bg": "bg",
+                            "border": { "width": 1, "color": "line" },
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" }
+                          },
+                          "hover": { "borderColor": "brand", "color": "brand" }
+                        }
+                      },
+                      {
+                        "id": "turnnext",
+                        "kind": "button",
+                        "props": { "label": "Next", "icon": "lucide:arrow-right", "iconAfter": true },
+                        "on": [{ "on": "click", "do": { "turn": "issueslist", "by": 1 } }],
+                        "style": {
+                          "base": {
+                            "size": 12,
+                            "weight": 600,
+                            "upper": true,
+                            "letterSpacing": 0.08,
+                            "color": "ink",
+                            "bg": "bg",
+                            "border": { "width": 1, "color": "line" },
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" }
+                          },
+                          "hover": { "borderColor": "brand", "color": "brand" }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "issueslist",
+                "kind": "list",
+                "name": "Print Backlist List",
+                "repeat": { "source": "issues" },
+                "props": {
+                  "marker": "none",
+                  "chunk": 3,
+                  "showFirst": true
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "direction": "row",
+                    "wrap": true,
+                    "gap": 20,
+                    "padding": [0, 0, 0, 0]
+                  },
+                  "phone": {
+                    "direction": "column",
+                    "gap": 14
+                  }
+                },
+                "children": [
+                  {
+                    "id": "issuecard",
+                    "kind": "column",
+                    "slot": { "grow": 1, "basis": { "n": 280, "unit": "px" } },
+                    "style": {
+                      "base": {
+                        "gap": 8,
+                        "padding": 22,
+                        "border": { "width": 1, "color": "line" },
+                        "bg": { "style": "surface" }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "issuetop",
+                        "kind": "row",
+                        "style": { "base": { "width": "fill", "justify": "between", "gap": 8 } },
+                        "children": [
+                          {
+                            "id": "issuenum",
+                            "kind": "text",
+                            "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "number" } }] },
+                            "style": { "base": { "font": "sys:mono", "size": 11, "color": "brand", "weight": 600, "letterSpacing": 0.1 } }
+                          },
+                          {
+                            "id": "issuestatus",
+                            "kind": "text",
+                            "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "status" } }] },
+                            "style": { "base": { "font": "sys:mono", "size": 11, "color": "muted", "letterSpacing": 0.06 } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "issuetheme",
+                        "kind": "text",
+                        "props": { "level": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "theme" } }] },
+                        "style": { "base": { "size": 22, "weight": 600, "lineHeight": 1.25 } }
+                      },
+                      {
+                        "id": "issuemeta",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            { "text": "", "bind": { "from": "item", "field": "season" } },
+                            { "text": "  ·  " },
+                            { "text": "", "bind": { "from": "item", "field": "pages" } }
+                          ]
+                        },
+                        "style": { "base": { "font": "sys:mono", "size": 11, "color": "muted", "letterSpacing": 0.04 } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "archindexsec",
+        "kind": "column",
+        "name": "Essay Index Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1168, "unit": "px" },
+            "place": "center",
+            "padding": [52, 24, 72, 24],
+            "gap": 28
+          },
+          "phone": {
+            "padding": [32, 16, 48, 16],
+            "gap": 20
+          }
+        },
+        "children": [
+          {
+            "id": "archcontrols",
+            "kind": "row",
+            "name": "Filter Controls",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 14
+              }
+            },
+            "children": [
+              {
+                "id": "archfilters",
+                "kind": "row",
+                "style": { "base": { "wrap": true, "gap": 10 } },
+                "children": [
+                  {
+                    "id": "filall",
+                    "kind": "button",
+                    "props": { "label": "All Essays (14)" },
+                    "on": [{ "on": "click", "do": { "filter": "archlist" } }],
+                    "style": {
+                      "base": {
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.08,
+                        "color": "ink",
+                        "bg": "bg",
+                        "border": { "width": 1, "color": "line" },
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" }
+                      },
+                      "hover": { "borderColor": "brand", "color": "brand" },
+                      "current": { "bg": "ink", "color": "bg", "borderColor": "ink" }
+                    }
+                  },
+                  {
+                    "id": "filarch",
+                    "kind": "button",
+                    "props": { "label": "Architecture", "tag": "architecture" },
+                    "on": [{ "on": "click", "do": { "filter": "archlist" } }],
+                    "style": {
+                      "base": {
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.08,
+                        "color": "ink",
+                        "bg": "bg",
+                        "border": { "width": 1, "color": "line" },
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" }
+                      },
+                      "hover": { "borderColor": "brand", "color": "brand" },
+                      "current": { "bg": "ink", "color": "bg", "borderColor": "ink" }
+                    }
+                  },
+                  {
+                    "id": "filmat",
+                    "kind": "button",
+                    "props": { "label": "Materiality", "tag": "materiality" },
+                    "on": [{ "on": "click", "do": { "filter": "archlist" } }],
+                    "style": {
+                      "base": {
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.08,
+                        "color": "ink",
+                        "bg": "bg",
+                        "border": { "width": 1, "color": "line" },
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" }
+                      },
+                      "hover": { "borderColor": "brand", "color": "brand" },
+                      "current": { "bg": "ink", "color": "bg", "borderColor": "ink" }
+                    }
+                  },
+                  {
+                    "id": "filurb",
+                    "kind": "button",
+                    "props": { "label": "Urbanism", "tag": "urbanism" },
+                    "on": [{ "on": "click", "do": { "filter": "archlist" } }],
+                    "style": {
+                      "base": {
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.08,
+                        "color": "ink",
+                        "bg": "bg",
+                        "border": { "width": 1, "color": "line" },
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" }
+                      },
+                      "hover": { "borderColor": "brand", "color": "brand" },
+                      "current": { "bg": "ink", "color": "bg", "borderColor": "ink" }
+                    }
+                  },
+                  {
+                    "id": "filcrit",
+                    "kind": "button",
+                    "props": { "label": "Criticism", "tag": "criticism" },
+                    "on": [{ "on": "click", "do": { "filter": "archlist" } }],
+                    "style": {
+                      "base": {
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.08,
+                        "color": "ink",
+                        "bg": "bg",
+                        "border": { "width": 1, "color": "line" },
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" }
+                      },
+                      "hover": { "borderColor": "brand", "color": "brand" },
+                      "current": { "bg": "ink", "color": "bg", "borderColor": "ink" }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "archcopyurl",
+                "kind": "button",
+                "props": {
+                  "label": "Copy Filter Link",
+                  "done": "Archive URL copied",
+                  "icon": "lucide:link"
+                },
+                "on": [{ "on": "click", "do": { "copy": "address" } }],
+                "style": {
+                  "base": {
+                    "size": 12,
+                    "weight": 600,
+                    "upper": true,
+                    "letterSpacing": 0.08,
+                    "color": "muted",
+                    "padding": [10, 12, 10, 12],
+                    "minHeight": { "n": 44, "unit": "px" }
+                  },
+                  "hover": { "color": "brand" }
+                }
+              }
+            ]
+          },
+          {
+            "id": "archlist",
+            "kind": "list",
+            "name": "Archive Essay List",
+            "repeat": { "source": "articles" },
+            "props": {
+              "marker": "none",
+              "divide": true,
+              "chunk": 6,
+              "showFirst": true
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "gap": 0,
+                "padding": [0, 0, 0, 0],
+                "borderTop": { "width": 2, "color": "brand" }
+              }
+            },
+            "children": [
+              {
+                "id": "archrow",
+                "kind": "grid",
+                "name": "Article Row",
+                "bind": { "tag": { "from": "item", "field": "tags" } },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "columns": [{ "n": 120, "unit": "px" }, { "fr": 1 }, { "n": 170, "unit": "px" }],
+                    "gap": 24,
+                    "padding": [24, 0, 24, 0]
+                  },
+                  "tablet": {
+                    "columns": [{ "n": 100, "unit": "px" }, { "fr": 1 }],
+                    "gap": 16
+                  },
+                  "phone": {
+                    "columns": [{ "fr": 1 }],
+                    "gap": 8,
+                    "padding": [18, 0, 18, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "archmeta",
+                    "kind": "column",
+                    "style": { "base": { "gap": 4 } },
+                    "children": [
+                      {
+                        "id": "archissue",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            { "text": "", "bind": { "from": "item", "field": "issue" } },
+                            { "text": " · " },
+                            { "text": "", "bind": { "from": "item", "field": "year" } }
+                          ]
+                        },
+                        "style": { "base": { "font": "sys:mono", "size": 12, "color": "brand", "weight": 600, "letterSpacing": 0.06 } }
+                      },
+                      {
+                        "id": "archfol",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "folio" } }] },
+                        "style": { "base": { "font": "sys:mono", "size": 11, "color": "muted", "letterSpacing": 0.06 } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "archmain",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      {
+                        "id": "archcat",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "category" } }] },
+                        "style": { "base": { "font": "sys:mono", "size": 11, "upper": true, "letterSpacing": 0.1, "color": "muted" } }
+                      },
+                      {
+                        "id": "archtitle",
+                        "kind": "text",
+                        "props": {
+                          "level": "h3",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "title" },
+                              "link": { "page": "/essay" },
+                              "style": { "color": "ink", "underlineColor": "line", "underlineOffset": 4 }
+                            }
+                          ]
+                        },
+                        "style": { "base": { "size": 25, "weight": 600, "lineHeight": 1.22 } }
+                      },
+                      {
+                        "id": "archsum",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "summary" } }] },
+                        "style": { "base": { "size": 15, "lineHeight": 1.58, "color": "muted", "maxWidth": { "n": 62, "unit": "ch" } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "archauthcol",
+                    "kind": "column",
+                    "style": {
+                      "base": { "gap": 4, "align": "end" },
+                      "tablet": { "align": "start" },
+                      "phone": { "align": "start" }
+                    },
+                    "children": [
+                      {
+                        "id": "archauthor",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "author" } }] },
+                        "style": { "base": { "size": 14, "weight": 600 } }
+                      },
+                      {
+                        "id": "archtime",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "readTime" } }, { "text": " read" }] },
+                        "style": { "base": { "font": "sys:mono", "size": 11, "color": "muted", "letterSpacing": 0.04 } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "archmorewrap",
+            "kind": "row",
+            "style": { "base": { "width": "fill", "justify": "center", "padding": [16, 0, 0, 0] } },
+            "children": [
+              {
+                "id": "archmore",
+                "kind": "button",
+                "props": {
+                  "label": "Load More Essays",
+                  "busy": "Retrieving archive...",
+                  "done": "All 14 essays displayed"
+                },
+                "on": [{ "on": "click", "do": { "more": "archlist" } }],
+                "style": {
+                  "base": {
+                    "size": 13,
+                    "weight": 600,
+                    "upper": true,
+                    "letterSpacing": 0.1,
+                    "color": "ink",
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "ink" },
+                    "padding": [13, 28, 13, 28],
+                    "minHeight": { "n": 44, "unit": "px" }
+                  },
+                  "hover": { "borderColor": "brand", "color": "brand" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

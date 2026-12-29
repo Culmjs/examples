@@ -1,0 +1,503 @@
+// Counsel directory page: 12-barrister filterable directory + hairline rights of audience table
+{
+  "$schema": "../culm.schema.json",
+  "id": "counsel",
+  "title": "Counsel Directory — Łukasz Zieliński KC, Šárka Dvořáková & Members",
+  "navLabel": "Counsel",
+  "slug": "/counsel",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "counselroot",
+    "kind": "column",
+    "name": "Counsel Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "align": "center"
+      }
+    },
+    "children": [
+      {
+        "id": "cheaderband",
+        "kind": "column",
+        "name": "Counsel Header Band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "paper" },
+            "padding": [56, 56, 48, 56],
+            "align": "center",
+            "borderBottom": { "width": 1, "color": "line" }
+          },
+          "phone": {
+            "padding": [36, 20, 32, 20]
+          }
+        },
+        "children": [
+          {
+            "id": "cheaderwrap",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 14
+              }
+            },
+            "children": [
+              {
+                "id": "ceye",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CHAMBERS ROLL · LONDON & SINGAPORE" }] }
+              },
+              {
+                "id": "ctitle",
+                "kind": "text",
+                "required": true,
+                "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Counsel & Arbitrators" }] },
+                "style": {
+                  "base": { "balance": true },
+                  "phone": { "size": 36 }
+                }
+              },
+              {
+                "id": "clead",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    {
+                      "text": "Twelve specialist advocates and arbitrators practising across admiralty, charterparty, offshore energy, and treaty disputes. Filter the roll by practice discipline below."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "maxWidth": { "n": 64, "unit": "ch" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cdirband",
+        "kind": "column",
+        "name": "Directory Band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": "bg",
+            "padding": [48, 56, 64, 56],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [32, 20, 44, 20]
+          }
+        },
+        "children": [
+          {
+            "id": "cdirwrap",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "cfilterbar",
+                "kind": "row",
+                "name": "Practice Filter Toolbar",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "wrap": true,
+                    "gap": 10,
+                    "padding": [0, 0, 20, 0],
+                    "borderBottom": { "width": 1, "color": "line" }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "cfall",
+                    "kind": "button",
+                    "name": "Filter All",
+                    "props": { "label": "All Members (12)" },
+                    "on": [{ "on": "click", "do": { "filter": "counseldir" } }],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "label": true,
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.09,
+                        "bg": { "style": "paper" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": "line" },
+                        "padding": [12, 16, 12, 16],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 2
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "borderColor": "brand"
+                      }
+                    }
+                  },
+                  {
+                    "id": "cfadm",
+                    "kind": "button",
+                    "name": "Filter Admiralty",
+                    "props": { "label": "Admiralty & Salvage", "tag": "admiralty" },
+                    "on": [{ "on": "click", "do": { "filter": "counseldir" } }],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "label": true,
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.09,
+                        "bg": { "style": "paper" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": "line" },
+                        "padding": [12, 16, 12, 16],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 2
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "borderColor": "brand"
+                      }
+                    }
+                  },
+                  {
+                    "id": "cfcharter",
+                    "kind": "button",
+                    "name": "Filter Charterparty",
+                    "props": { "label": "Charterparty & Trade", "tag": "charterparty" },
+                    "on": [{ "on": "click", "do": { "filter": "counseldir" } }],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "label": true,
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.09,
+                        "bg": { "style": "paper" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": "line" },
+                        "padding": [12, 16, 12, 16],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 2
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "borderColor": "brand"
+                      }
+                    }
+                  },
+                  {
+                    "id": "cfenergy",
+                    "kind": "button",
+                    "name": "Filter Energy",
+                    "props": { "label": "Offshore & Energy", "tag": "energy" },
+                    "on": [{ "on": "click", "do": { "filter": "counseldir" } }],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "label": true,
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.09,
+                        "bg": { "style": "paper" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": "line" },
+                        "padding": [12, 16, 12, 16],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 2
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "borderColor": "brand"
+                      }
+                    }
+                  },
+                  {
+                    "id": "cftreaty",
+                    "kind": "button",
+                    "name": "Filter Treaty",
+                    "props": { "label": "Treaty Arbitration", "tag": "treaty" },
+                    "on": [{ "on": "click", "do": { "filter": "counseldir" } }],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "label": true,
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.09,
+                        "bg": { "style": "paper" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": "line" },
+                        "padding": [12, 16, 12, 16],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 2
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "borderColor": "brand"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "counseldir",
+                "kind": "list",
+                "name": "Counsel Roll List",
+                "repeat": {
+                  "source": "counsel"
+                },
+                "props": {
+                  "marker": "none",
+                  "chunk": 6,
+                  "showFirst": true
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "direction": "row",
+                    "wrap": true,
+                    "gap": 20,
+                    "align": "stretch",
+                    "padding": 0
+                  }
+                },
+                "children": [
+                  {
+                    "id": "crow",
+                    "kind": "column",
+                    "name": "Counsel Row Item",
+                    "bind": {
+                      "tag": { "from": "item", "field": "tags" }
+                    },
+                    "slot": {
+                      "grow": 1,
+                      "basis": { "n": 350, "unit": "px" }
+                    },
+                    "style": {
+                      "base": {
+                        "minWidth": { "n": 300, "unit": "px" },
+                        "maxWidth": { "n": 560, "unit": "px" }
+                      },
+                      "phone": {
+                        "width": "fill",
+                        "minWidth": { "n": 0, "unit": "px" }
+                      }
+                    },
+                    "children": [
+                      {
+                        "use": "../pieces/counsel-card.json",
+                        "id": "cdircard",
+                        "tier": "senior",
+                        "bind": {
+                          "barrister": { "from": "item", "field": "name" },
+                          "rank": { "from": "item", "field": "rank" },
+                          "seat": { "from": "item", "field": "seat" },
+                          "practice": { "from": "item", "field": "practice" },
+                          "note": { "from": "item", "field": "note" },
+                          "forums": { "from": "item", "field": "forums" }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "cmorerow",
+                "kind": "row",
+                "name": "Load More Row",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "center",
+                    "padding": [12, 0, 0, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "counselmore",
+                    "kind": "button",
+                    "name": "Load Remaining Counsel",
+                    "props": {
+                      "label": "Show Remaining Counsel",
+                      "busy": "Loading Chambers Roll...",
+                      "done": "All Counsel Shown"
+                    },
+                    "on": [{ "on": "click", "do": { "more": "counseldir" } }],
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "label": true,
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.1,
+                        "bg": "ink",
+                        "color": "bg",
+                        "padding": [13, 24, 13, 24],
+                        "radius": 2
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "caudband",
+        "kind": "column",
+        "name": "Rights of Audience Band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "paper" },
+            "padding": [56, 56, 68, 56],
+            "align": "center",
+            "borderTop": { "width": 1, "color": "line" }
+          },
+          "phone": {
+            "padding": [40, 20, 48, 20]
+          }
+        },
+        "children": [
+          {
+            "id": "caudwrap",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "caudeye",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "JURISDICTIONAL STANDING" }] }
+              },
+              {
+                "id": "caudtitle",
+                "kind": "text",
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Rights of Audience & Bar Languages" }] },
+                "style": { "base": { "balance": true }, "phone": { "size": 28 } }
+              },
+              {
+                "id": "caudtablewrap",
+                "kind": "box",
+                "name": "Audience Table Scroll Frame",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "overflow": "scroll-x",
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 2
+                  }
+                },
+                "children": [
+                  {
+                    "id": "caudtable",
+                    "kind": "table",
+                    "name": "Rights of Audience Table",
+                    "props": { "header": true },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "color": "ink"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "ctr0",
+                        "kind": "table-row",
+                        "style": { "base": { "bg": { "style": "vellum" } } },
+                        "children": [
+                          { "id": "cth1", "kind": "table-cell", "children": [{ "id": "cth1t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Jurisdiction & Court" }] }, "style": { "base": { "label": true, "size": 12, "weight": 600, "upper": true, "letterSpacing": 0.08 } } }] },
+                          { "id": "cth2", "kind": "table-cell", "children": [{ "id": "cth2t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Lead Members" }] }, "style": { "base": { "label": true, "size": 12, "weight": 600, "upper": true, "letterSpacing": 0.08 } } }] },
+                          { "id": "cth3", "kind": "table-cell", "children": [{ "id": "cth3t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Working Languages" }] }, "style": { "base": { "label": true, "size": 12, "weight": 600, "upper": true, "letterSpacing": 0.08 } } }] },
+                          { "id": "cth4", "kind": "table-cell", "children": [{ "id": "cth4t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Standing" }] }, "style": { "base": { "label": true, "size": 12, "weight": 600, "upper": true, "letterSpacing": 0.08 } } }] }
+                        ]
+                      },
+                      {
+                        "id": "ctr1",
+                        "kind": "table-row",
+                        "children": [
+                          { "id": "ct1a", "kind": "table-cell", "children": [{ "id": "ct1at", "kind": "text", "props": { "level": "p", "runs": [{ "text": "England & Wales (Commercial & Admiralty Court)" }] } }] },
+                          { "id": "ct1b", "kind": "table-cell", "children": [{ "id": "ct1bt", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Sir Alistair Vance KC, Łukasz Zieliński KC" }] } }] },
+                          { "id": "ct1c", "kind": "table-cell", "children": [{ "id": "ct1ct", "kind": "text", "props": { "level": "p", "runs": [{ "text": "English, Polish, French" }] } }] },
+                          { "id": "ct1d", "kind": "table-cell", "children": [{ "id": "ct1dt", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Full Rights of Audience" }] }, "style": { "base": { "color": "brand", "weight": 600 } } }] }
+                        ]
+                      },
+                      {
+                        "id": "ctr2",
+                        "kind": "table-row",
+                        "children": [
+                          { "id": "ct2a", "kind": "table-cell", "children": [{ "id": "ct2at", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Singapore (SICC, SIAC & SCMA)" }] } }] },
+                          { "id": "ct2b", "kind": "table-cell", "children": [{ "id": "ct2bt", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Mei-Ling Lin SC, Henrik Lindström, Rohan Deshmukh" }] } }] },
+                          { "id": "ct2c", "kind": "table-cell", "children": [{ "id": "ct2ct", "kind": "text", "props": { "level": "p", "runs": [{ "text": "English, Mandarin, Norwegian" }] } }] },
+                          { "id": "ct2d", "kind": "table-cell", "children": [{ "id": "ct2dt", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Registered SICC Counsel" }] }, "style": { "base": { "color": "brand", "weight": 600 } } }] }
+                        ]
+                      },
+                      {
+                        "id": "ctr3",
+                        "kind": "table-row",
+                        "children": [
+                          { "id": "ct3a", "kind": "table-cell", "children": [{ "id": "ct3at", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Baltic & Central Europe (Gdańsk, Prague, Budapest)" }] } }] },
+                          { "id": "ct3b", "kind": "table-cell", "children": [{ "id": "ct3bt", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Šárka Dvořáková, Čestmír Novák, Zoltán Szűcs, Żaneta Kowalczyk" }] } }] },
+                          { "id": "ct3c", "kind": "table-cell", "children": [{ "id": "ct3ct", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Czech, Polish, Hungarian, German" }] } }] },
+                          { "id": "ct3d", "kind": "table-cell", "children": [{ "id": "ct3dt", "kind": "text", "props": { "level": "p", "runs": [{ "text": "PCA · SCC · ICC · Ad Hoc" }] }, "style": { "base": { "color": { "style": "brass" }, "weight": 600 } } }] }
+                        ]
+                      },
+                      {
+                        "id": "ctr4",
+                        "kind": "table-row",
+                        "children": [
+                          { "id": "ct4a", "kind": "table-cell", "children": [{ "id": "ct4at", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Nordic & Continental (Copenhagen, Paris, DIFC)" }] } }] },
+                          { "id": "ct4b", "kind": "table-cell", "children": [{ "id": "ct4bt", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Søren Østergaard, Gérard Lefèvre, Amina Al-Mansoor" }] } }] },
+                          { "id": "ct4c", "kind": "table-cell", "children": [{ "id": "ct4ct", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Danish, French, Arabic" }] } }] },
+                          { "id": "ct4d", "kind": "table-cell", "children": [{ "id": "ct4dt", "kind": "text", "props": { "level": "p", "runs": [{ "text": "NOMA · CAMP · DIFC" }] }, "style": { "base": { "color": { "style": "brass" }, "weight": 600 } } }] }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

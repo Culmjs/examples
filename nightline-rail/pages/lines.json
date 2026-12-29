@@ -1,0 +1,704 @@
+// The six lines: a map (an island with two acts), a static timetable with filters, and a live board.
+{
+ "$schema": "../culm.schema.json",
+ "id": "lines",
+ "title": "Lines and timetable",
+ "slug": "/lines",
+ "on": true,
+ "inMenu": true,
+ "inFooter": true,
+ "icon": "",
+ "navLabel": "Lines",
+ "root": {
+  "id": "linesroot",
+  "kind": "column",
+  "style": {
+   "base": { "gap": 0 }
+  },
+  "children": [
+   {
+    "id": "map",
+    "kind": "column",
+    "style": {
+     "base": {
+      "padding": [56, 32, 40, 32],
+      "align": "center",
+      "width": "fill"
+     },
+     "phone": {
+      "padding": [36, 18, 52, 18]
+     }
+    },
+    "children": [
+     {
+      "id": "mapin",
+      "kind": "column",
+      "style": {
+       "base": {
+        "width": "fill",
+        "maxWidth": { "n": 1240, "unit": "px" },
+        "gap": 28
+       }
+      },
+      "children": [
+       {
+        "id": "x1",
+        "kind": "text",
+        "props": {
+         "level": "h1",
+         "textStyle": "h1",
+         "runs": [
+          { "text": "Six ways to skip a day of travel" }
+         ]
+        },
+        "style": {
+         "phone": { "size": 40 }
+        },
+        "required": true
+       },
+       {
+        "id": "mapi",
+        "kind": "island",
+        "props": {
+         "island": "routemap",
+         "settings": {}
+        },
+        "style": {
+         "base": {
+          "width": "fill",
+          "minHeight": { "n": 820, "unit": "px" }
+         },
+         "tablet": {
+          "minHeight": { "n": 530, "unit": "px" }
+         },
+         "phone": {
+          "minHeight": { "n": 420, "unit": "px" }
+         }
+        },
+        "acts": ["highlight_line", "read_line"],
+        "children": [
+         {
+          "id": "x2",
+          "kind": "text",
+          "props": {
+           "level": "p",
+           "textStyle": "body",
+           "runs": [
+            { "text": "The map needs JavaScript. Every line is listed in the timetable below." }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tt",
+    "kind": "column",
+    "style": {
+     "base": {
+      "padding": [64, 32, 80, 32],
+      "align": "center",
+      "width": "fill"
+     },
+     "phone": {
+      "padding": [36, 18, 52, 18]
+     }
+    },
+    "children": [
+     {
+      "id": "ttin",
+      "kind": "column",
+      "style": {
+       "base": {
+        "width": "fill",
+        "maxWidth": { "n": 1240, "unit": "px" },
+        "gap": 28
+       }
+      },
+      "children": [
+       {
+        "id": "tth",
+        "kind": "row",
+        "style": {
+         "base": { "justify": "between", "align": "end", "gap": 20, "wrap": true }
+        },
+        "children": [
+         {
+          "id": "x3",
+          "kind": "text",
+          "props": {
+           "level": "h2",
+           "textStyle": "h2",
+           "runs": [
+            { "text": "Timetable" }
+           ]
+          }
+         },
+         {
+          "id": "ttf",
+          "kind": "row",
+          "style": {
+           "base": { "gap": 8, "wrap": true }
+          },
+          "children": [
+           {
+            "id": "fall",
+            "kind": "button",
+            "props": { "label": "All lines" },
+            "style": {
+             "base": {
+              "bg": "#00000000",
+              "color": "ink",
+              "border": {
+               "width": 2,
+               "color": { "style": "rule" }
+              },
+              "size": 16,
+              "weight": 600,
+              "padding": [10, 16, 10, 16],
+              "height": { "n": 46, "unit": "px" }
+             },
+             "current": {
+              "bg": "ink",
+              "color": "bg",
+              "border": { "width": 2, "color": "ink" }
+             }
+            },
+            "on": [
+             {
+              "on": "click",
+              "do": { "filter": "table" }
+             }
+            ],
+            "tool": { "name": "show_all_lines", "description": "Show every line in the timetable." }
+           },
+           {
+            "id": "fn",
+            "kind": "button",
+            "props": { "label": "North", "tag": "north" },
+            "style": {
+             "base": {
+              "bg": "#00000000",
+              "color": "ink",
+              "border": {
+               "width": 2,
+               "color": { "style": "rule" }
+              },
+              "size": 16,
+              "weight": 600,
+              "padding": [10, 16, 10, 16],
+              "height": { "n": 46, "unit": "px" }
+             },
+             "current": {
+              "bg": "ink",
+              "color": "bg",
+              "border": { "width": 2, "color": "ink" }
+             }
+            },
+            "on": [
+             {
+              "on": "click",
+              "do": { "filter": "table" }
+             }
+            ],
+            "tool": {
+             "name": "show_northern_lines",
+             "description": "Show only the lines that go north, to Copenhagen and Vilnius."
+            }
+           },
+           {
+            "id": "fe",
+            "kind": "button",
+            "props": { "label": "East", "tag": "east" },
+            "style": {
+             "base": {
+              "bg": "#00000000",
+              "color": "ink",
+              "border": {
+               "width": 2,
+               "color": { "style": "rule" }
+              },
+              "size": 16,
+              "weight": 600,
+              "padding": [10, 16, 10, 16],
+              "height": { "n": 46, "unit": "px" }
+             },
+             "current": {
+              "bg": "ink",
+              "color": "bg",
+              "border": { "width": 2, "color": "ink" }
+             }
+            },
+            "on": [
+             {
+              "on": "click",
+              "do": { "filter": "table" }
+             }
+            ],
+            "tool": {
+             "name": "show_eastern_lines",
+             "description": "Show only the lines that go east, to Vienna, Vilnius and Budapest."
+            }
+           },
+           {
+            "id": "fs",
+            "kind": "button",
+            "props": { "label": "South", "tag": "south" },
+            "style": {
+             "base": {
+              "bg": "#00000000",
+              "color": "ink",
+              "border": {
+               "width": 2,
+               "color": { "style": "rule" }
+              },
+              "size": 16,
+              "weight": 600,
+              "padding": [10, 16, 10, 16],
+              "height": { "n": 46, "unit": "px" }
+             },
+             "current": {
+              "bg": "ink",
+              "color": "bg",
+              "border": { "width": 2, "color": "ink" }
+             }
+            },
+            "on": [
+             {
+              "on": "click",
+              "do": { "filter": "table" }
+             }
+            ],
+            "tool": {
+             "name": "show_southern_lines",
+             "description": "Show only the lines that go south, to Rome and Barcelona."
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "table",
+        "kind": "list",
+        "props": { "marker": "none", "chunk": 4, "showFirst": true },
+        "style": {
+         "base": { "gap": 0, "width": "fill" }
+        },
+        "repeat": { "source": "lines" },
+        "children": [
+         {
+          "id": "trow",
+          "kind": "row",
+          "style": {
+           "base": {
+            "gap": 24,
+            "padding": [20, 0, 20, 0],
+            "wrap": true,
+            "borderTop": { "width": 2, "color": "ink" }
+           },
+           "phone": { "gap": 10 }
+          },
+          "bind": {
+           "tag": { "from": "item", "field": "region" }
+          },
+          "children": [
+           {
+            "id": "x6",
+            "kind": "column",
+            "style": {
+             "base": { "gap": 2 }
+            },
+            "slot": {
+             "grow": 2,
+             "basis": { "n": 170, "unit": "px" }
+            },
+            "children": [
+             {
+              "id": "x4",
+              "kind": "text",
+              "props": {
+               "level": "h3",
+               "textStyle": "h3",
+               "runs": [
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "name" }
+                }
+               ]
+              }
+             },
+             {
+              "id": "x5",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "textStyle": "small",
+               "runs": [
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "code" }
+                },
+                { "text": ", every night" }
+               ]
+              }
+             }
+            ]
+           },
+           {
+            "id": "x9",
+            "kind": "column",
+            "style": {
+             "base": { "gap": 2 }
+            },
+            "slot": {
+             "grow": 3,
+             "basis": { "n": 220, "unit": "px" }
+            },
+            "children": [
+             {
+              "id": "x7",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "textStyle": "body",
+               "runs": [
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "route" }
+                }
+               ]
+              },
+              "style": {
+               "base": { "weight": 600 }
+              }
+             },
+             {
+              "id": "x8",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "textStyle": "small",
+               "runs": [
+                { "text": "via " },
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "via" }
+                }
+               ]
+              }
+             }
+            ]
+           },
+           {
+            "id": "x12",
+            "kind": "column",
+            "style": {
+             "base": { "gap": 2 }
+            },
+            "slot": {
+             "grow": 2,
+             "basis": { "n": 180, "unit": "px" }
+            },
+            "children": [
+             {
+              "id": "x10",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "textStyle": "h3",
+               "runs": [
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "dep" }
+                },
+                { "text": " to " },
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "arr" }
+                }
+               ]
+              }
+             },
+             {
+              "id": "x11",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "textStyle": "small",
+               "runs": [
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "span" }
+                }
+               ]
+              }
+             }
+            ]
+           },
+           {
+            "id": "x15",
+            "kind": "column",
+            "style": {
+             "base": { "gap": 2 }
+            },
+            "slot": {
+             "grow": 4,
+             "basis": { "n": 260, "unit": "px" }
+            },
+            "children": [
+             {
+              "id": "x13",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "textStyle": "small",
+               "runs": [
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "note" }
+                }
+               ]
+              }
+             },
+             {
+              "id": "x14",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "textStyle": "small",
+               "runs": [
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "back" }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "tmore",
+        "kind": "button",
+        "props": { "label": "Show the rest", "done": "That is all six", "busy": "Fetching" },
+        "style": {
+         "base": {
+          "size": 17,
+          "weight": 700,
+          "padding": [13, 22, 13, 22],
+          "height": { "n": 50, "unit": "px" },
+          "radius": 6,
+          "bg": "#00000000",
+          "color": "ink",
+          "border": { "width": 2, "color": "ink" },
+          "width": "fit"
+         }
+        },
+        "on": [
+         {
+          "on": "click",
+          "do": { "more": "table" }
+         }
+        ],
+        "tool": {
+         "name": "show_more_lines",
+         "description": "Show the rows of the timetable that are still hidden."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "board",
+    "kind": "column",
+    "style": {
+     "base": {
+      "padding": [64, 32, 80, 32],
+      "align": "center",
+      "width": "fill",
+      "bg": { "style": "panel" }
+     },
+     "phone": {
+      "padding": [36, 18, 52, 18]
+     }
+    },
+    "children": [
+     {
+      "id": "boardin",
+      "kind": "column",
+      "style": {
+       "base": {
+        "width": "fill",
+        "maxWidth": { "n": 1240, "unit": "px" },
+        "gap": 28
+       }
+      },
+      "children": [
+       {
+        "id": "bh",
+        "kind": "row",
+        "style": {
+         "base": { "justify": "between", "align": "end", "gap": 20, "wrap": true }
+        },
+        "children": [
+         {
+          "id": "x16",
+          "kind": "text",
+          "props": {
+           "level": "h2",
+           "textStyle": "h2",
+           "runs": [
+            { "text": "The first two weeks, night by night" }
+           ]
+          },
+          "style": {
+           "phone": { "size": 32 }
+          }
+         },
+         {
+          "id": "bload",
+          "kind": "button",
+          "props": { "label": "Open the full board" },
+          "style": {
+           "base": {
+            "size": 17,
+            "weight": 700,
+            "padding": [13, 22, 13, 22],
+            "height": { "n": 50, "unit": "px" },
+            "radius": 6,
+            "bg": "#00000000",
+            "color": "ink",
+            "border": { "width": 2, "color": "ink" }
+           }
+          },
+          "on": [
+           {
+            "on": "click",
+            "do": { "load": "boardlist" }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "boardlist",
+        "kind": "list",
+        "props": { "marker": "none" },
+        "style": {
+         "base": {
+          "direction": "column",
+          "gap": 0,
+          "width": "fill",
+          "maxHeight": { "n": 520, "unit": "px" },
+          "overflow": "scroll-y",
+          "hidden": true
+         },
+         "when": [
+          {
+           "state": "live",
+           "is": "ready",
+           "decl": { "hidden": false }
+          }
+         ]
+        },
+        "repeat": { "source": "timetable" },
+        "live": { "source": "timetable", "load": "trigger", "rows": "rows" },
+        "tool": {
+         "name": "read_timetable",
+         "description": "Load and read every outward train of the first two weeks of the season, with its code and times. The text may be cut; use search_trains on the home page for other nights.",
+         "returns": "text"
+        },
+        "children": [
+         {
+          "id": "brow",
+          "kind": "row",
+          "style": {
+           "base": {
+            "gap": 16,
+            "padding": [10, 0, 10, 0],
+            "borderTop": {
+             "width": 1,
+             "color": { "style": "rule" }
+            },
+            "align": "center"
+           }
+          },
+          "children": [
+           {
+            "id": "x17",
+            "kind": "text",
+            "props": {
+             "level": "p",
+             "textStyle": "h3",
+             "runs": [
+              {
+               "text": "",
+               "bind": { "from": "item", "field": "code" }
+              }
+             ]
+            },
+            "style": {
+             "base": {
+              "minWidth": { "n": 110, "unit": "px" }
+             }
+            }
+           },
+           {
+            "id": "x20",
+            "kind": "column",
+            "style": {
+             "base": { "gap": 0 }
+            },
+            "children": [
+             {
+              "id": "x18",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "textStyle": "body",
+               "runs": [
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "line" }
+                }
+               ]
+              },
+              "style": {
+               "base": { "weight": 600, "size": 16 }
+              }
+             },
+             {
+              "id": "x19",
+              "kind": "text",
+              "props": {
+               "level": "p",
+               "textStyle": "small",
+               "runs": [
+                {
+                 "text": "",
+                 "bind": { "from": "item", "field": "text" }
+                }
+               ]
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

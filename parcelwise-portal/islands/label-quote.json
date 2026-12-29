@@ -1,0 +1,21 @@
+{
+  "$schema": "../culm.schema.json",
+  "budget": 2600,
+  "size": { "h": 260 },
+  "load": "now",
+  "keep": true,
+  "fetch": "self",
+  "acts": [
+    {
+      "name": "quoteReturnLabel",
+      "description": "Work out what a return label costs, without booking anything.",
+      "class": "read",
+      "input": [
+        { "key": "method", "label": "How it travels: shop, locker or collect", "type": "select", "options": [{ "value": "shop", "label": "Drop at a ParcelShop" }, { "value": "locker", "label": "Leave in a locker" }, { "value": "collect", "label": "Collect from my door" }] },
+        { "key": "weight", "label": "Weight in kilograms, 0.5 to 20", "type": "number", "min": 0.5, "max": 20 },
+        { "key": "reason", "label": "Reason: late, damaged, wrong, size or mind", "type": "text" }
+      ]
+    }
+  ],
+  "guide": "The label price beside the return form. It follows the form's fields and answers one act."
+}

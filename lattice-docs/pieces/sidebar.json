@@ -1,0 +1,413 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "sidebar",
+  "name": "Sidebar",
+  "root": {
+    "id": "side",
+    "kind": "row",
+    "props": {
+      "as": "nav"
+    },
+    "style": {
+      "base": {
+        "width": {
+          "n": 232,
+          "unit": "px"
+        },
+        "position": "sticky",
+        "inset": {
+          "top": {
+            "n": 57,
+            "unit": "px"
+          }
+        },
+        "padding": [
+          40,
+          0,
+          40,
+          0
+        ],
+        "maxHeight": {
+          "n": 92,
+          "unit": "vh"
+        },
+        "overflow": "scroll-y",
+        "scrollbar": "thin"
+      },
+      "md": {
+        "width": {
+          "n": 200,
+          "unit": "px"
+        }
+      },
+      "phone": {
+        "width": "fill",
+        "position": "relative",
+        "inset": {
+          "top": {
+            "n": 0,
+            "unit": "px"
+          }
+        },
+        "padding": 0,
+        "maxHeight": "none",
+        "overflow": "visible",
+        "borderBottom": {
+          "width": 1,
+          "color": {
+            "style": "line"
+          }
+        }
+      }
+    },
+    "children": [
+      {
+        "id": "fold",
+        "kind": "details",
+        "props": {
+          "summary": "Documentation",
+          "foldOn": "phone",
+          "marker": "chevron-end"
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "size": 14,
+            "color": {
+              "style": "muted"
+            },
+            "summary": {
+              "padding": [
+                0,
+                12,
+                10,
+                12
+              ]
+            }
+          },
+          "phone": {
+            "summary": {
+              "padding": [
+                12,
+                0,
+                12,
+                0
+              ]
+            }
+          }
+        },
+        "children": [
+          {
+            "kind": "column",
+            "props": {
+              "keys": "arrows"
+            },
+            "style": {
+              "base": {
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "gstart",
+                "kind": "details",
+                "props": {
+                  "summary": "Getting started",
+                  "marker": "none",
+                  "summaryIcon": {
+                    "name": "chevron-down",
+                    "size": 16,
+                    "color": {
+                      "style": "muted"
+                    },
+                    "turn": true
+                  },
+                  "markerMs": 200
+                },
+                "style": {
+                  "base": {
+                    "transition": {
+                      "what": "all",
+                      "ms": 200,
+                      "ease": "smooth",
+                      "opening": true
+                    },
+                    "summary": {
+                      "padding": [
+                        6,
+                        12,
+                        6,
+                        12
+                      ],
+                      "radius": 6
+                    },
+                    "size": 15,
+                    "weight": 600,
+                    "color": "ink"
+                  },
+                  "hover": {
+                    "summary": {
+                      "bg": {
+                        "style": "soft"
+                      }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "gap": 2,
+                        "padding": [
+                          4,
+                          0,
+                          4,
+                          0
+                        ]
+                      }
+                    },
+                    "children": [
+                      {
+                        "use": "./nav-item.json",
+                        "id": "isinstallation",
+                        "label": "Installation",
+                        "to": {
+                          "page": "/start/installation"
+                        }
+                      },
+                      {
+                        "use": "./nav-item.json",
+                        "id": "isquickstart",
+                        "label": "Quickstart",
+                        "to": {
+                          "page": "/start/quickstart"
+                        }
+                      },
+                      {
+                        "use": "./nav-item.json",
+                        "id": "isconcepts",
+                        "label": "Core concepts",
+                        "to": {
+                          "page": "/start/concepts"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gguides",
+                "kind": "details",
+                "props": {
+                  "summary": "Guides",
+                  "marker": "none",
+                  "summaryIcon": {
+                    "name": "chevron-down",
+                    "size": 16,
+                    "color": {
+                      "style": "muted"
+                    },
+                    "turn": true
+                  },
+                  "markerMs": 200
+                },
+                "style": {
+                  "base": {
+                    "transition": {
+                      "what": "all",
+                      "ms": 200,
+                      "ease": "smooth",
+                      "opening": true
+                    },
+                    "summary": {
+                      "padding": [
+                        6,
+                        12,
+                        6,
+                        12
+                      ],
+                      "radius": 6
+                    },
+                    "size": 15,
+                    "weight": 600,
+                    "color": "ink"
+                  },
+                  "hover": {
+                    "summary": {
+                      "bg": {
+                        "style": "soft"
+                      }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "gap": 2,
+                        "padding": [
+                          4,
+                          0,
+                          4,
+                          0
+                        ]
+                      }
+                    },
+                    "children": [
+                      {
+                        "use": "./nav-item.json",
+                        "id": "igmodellingdata",
+                        "label": "Modelling data",
+                        "to": {
+                          "page": "/guides/modelling-data"
+                        }
+                      },
+                      {
+                        "use": "./nav-item.json",
+                        "id": "igofflinefirst",
+                        "label": "Offline first",
+                        "to": {
+                          "page": "/guides/offline-first"
+                        }
+                      },
+                      {
+                        "use": "./nav-item.json",
+                        "id": "igpresence",
+                        "label": "Presence and cursors",
+                        "to": {
+                          "page": "/guides/presence"
+                        }
+                      },
+                      {
+                        "use": "./nav-item.json",
+                        "id": "igconflicts",
+                        "label": "Working with conflicts",
+                        "to": {
+                          "page": "/guides/conflicts"
+                        }
+                      },
+                      {
+                        "use": "./nav-item.json",
+                        "id": "igaccesscontrol",
+                        "label": "Access control",
+                        "to": {
+                          "page": "/guides/access-control"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "gapi",
+                "kind": "details",
+                "props": {
+                  "summary": "API reference",
+                  "marker": "none",
+                  "summaryIcon": {
+                    "name": "chevron-down",
+                    "size": 16,
+                    "color": {
+                      "style": "muted"
+                    },
+                    "turn": true
+                  },
+                  "markerMs": 200
+                },
+                "style": {
+                  "base": {
+                    "transition": {
+                      "what": "all",
+                      "ms": 200,
+                      "ease": "smooth",
+                      "opening": true
+                    },
+                    "summary": {
+                      "padding": [
+                        6,
+                        12,
+                        6,
+                        12
+                      ],
+                      "radius": 6
+                    },
+                    "size": 15,
+                    "weight": 600,
+                    "color": "ink"
+                  },
+                  "hover": {
+                    "summary": {
+                      "bg": {
+                        "style": "soft"
+                      }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "gap": 2,
+                        "padding": [
+                          4,
+                          0,
+                          4,
+                          0
+                        ]
+                      }
+                    },
+                    "children": [
+                      {
+                        "use": "./nav-item.json",
+                        "id": "iadocument",
+                        "label": "Document",
+                        "to": {
+                          "page": "/api/document"
+                        }
+                      },
+                      {
+                        "use": "./nav-item.json",
+                        "id": "iatypes",
+                        "label": "Types",
+                        "to": {
+                          "page": "/api/types"
+                        }
+                      },
+                      {
+                        "use": "./nav-item.json",
+                        "id": "iasync",
+                        "label": "Sync session",
+                        "to": {
+                          "page": "/api/sync"
+                        }
+                      },
+                      {
+                        "use": "./nav-item.json",
+                        "id": "iastorage",
+                        "label": "Storage",
+                        "to": {
+                          "page": "/api/storage"
+                        }
+                      },
+                      {
+                        "use": "./nav-item.json",
+                        "id": "iaserver",
+                        "label": "Server and errors",
+                        "to": {
+                          "page": "/api/server"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

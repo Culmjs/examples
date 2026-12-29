@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ledgerlight: day book for Pell &amp; Daughter</title>
+    <meta name="description" content="Ask your shop’s books a question and get the answer written on the page.">
+    <link rel="icon" href="/mark.svg">
+    <link rel="preload" href="/fonts/besley/400-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/app.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#question">Skip to the question box</a>
+    <header class="cover">
+      <p class="brand"><img src="/mark.svg" alt="" width="28" height="28">Ledgerlight</p>
+      <p class="shop">Pell &amp; Daughter<span>Hardware and seeds</span></p>
+      <nav aria-label="Answers in this book"><ol id="folios"></ol></nav>
+      <fieldset class="scheme">
+        <legend>Paper</legend>
+        <label><input type="radio" name="scheme" value="auto" checked>Auto</label>
+        <label><input type="radio" name="scheme" value="light">Day</label>
+        <label><input type="radio" name="scheme" value="dark">Night</label>
+      </fieldset>
+    </header>
+    <main>
+      <h1>Day book <time datetime="2026-12-30">Wednesday 30 December</time></h1>
+      <section class="blank" id="blank">
+        <p class="lede">The books are up to date to last night. What do you want to know?</p>
+        <p>Answers are written from your own cash book. If a line comes out wrong, it is struck through in the margin and written again, so you can see what changed.</p>
+      </section>
+      <div id="book"></div>
+    </main>
+    <form class="ask" id="ask">
+      <div class="prompts" id="prompts" role="group" aria-label="Questions to try">
+        <button type="button">How is my cash?</button>
+        <button type="button">Who owes me money?</button>
+        <button type="button">What if I hire a part-timer?</button>
+        <button type="button">Close December</button>
+        <button type="button">What VAT will I pay?</button>
+        <button type="button">Follow today’s till</button>
+      </div>
+      <div class="line">
+        <label for="question">Ask the books</label>
+        <input id="question" name="question" maxlength="200" autocomplete="off" required>
+        <button>Ask</button>
+      </div>
+      <p class="said" id="said" role="status"></p>
+    </form>
+    <template id="entry">
+      <article class="entry">
+        <p class="folio"></p>
+        <div class="page">
+          <h2></h2>
+          <div class="sheet"></div>
+        </div>
+        <details class="proof" hidden>
+          <summary></summary>
+          <ol></ol>
+        </details>
+      </article>
+    </template>
+  </body>
+</html>

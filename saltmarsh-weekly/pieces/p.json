@@ -1,0 +1,10 @@
+// A paragraph. Plain words: "text". Links, emphasis, note marks: overrides.p.props.runs.
+{
+  "id": "p", "name": "Paragraph",
+  "settings": [
+    { "key": "text", "label": "Text", "type": "text", "part": "p", "field": "text" },
+    { "key": "on", "label": "Laid out on", "type": "choice", "options": ["column", "plates"], "default": "column" }
+  ],
+  "variants": [{ "when": { "on": "plates" }, "patch": { "p": { "style": { "base": { "margin": [0, { "n": 3, "unit": "%" }, 24, { "n": 63, "unit": "%" }] }, "phone": { "margin": [0, 0, 20, 0] } } } } }],
+  "root": { "id": "p", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "" }] }, "style": { "base": { "margin": [0, 0, 22, 0] }, "phone": { "size": 18 } } }
+}

@@ -1,0 +1,55 @@
+{
+  "budget": 7500,
+  "size": { "h": 420 },
+  "load": "now",
+  "keep": true,
+  "fetch": "self",
+  "guide": "Interactive Boston Harbor Symphony Hall auditorium seating-tier selector and hold estimator. Keeps fallback markup (#w-<id>) and fetches /assets/seating.json from self.",
+  "acts": [
+    {
+      "name": "selectSeatingTier",
+      "description": "Select an auditorium seating tier, set ticket count, and optionally filter for wheelchair-accessible rows.",
+      "class": "page",
+      "input": [
+        {
+          "key": "tier",
+          "label": "Auditorium seating tier",
+          "type": "select",
+          "options": [
+            { "value": "orchestra-front", "label": "Orchestra Front" },
+            { "value": "orchestra-rear", "label": "Orchestra Rear" },
+            { "value": "mezzanine-box", "label": "Mezzanine Box" },
+            { "value": "dress-circle", "label": "Dress Circle" },
+            { "value": "balcony", "label": "Grand Balcony" }
+          ]
+        },
+        {
+          "key": "seats",
+          "label": "Number of contiguous seats (1 to 8)",
+          "type": "number",
+          "min": 1,
+          "max": 8
+        },
+        {
+          "key": "accessible",
+          "label": "Highlight wheelchair-accessible seating rows",
+          "type": "switch"
+        }
+      ]
+    },
+    {
+      "name": "inspectHallAvailability",
+      "description": "Inspect live seat availability, prices, and acoustic profiles across auditorium tiers, optionally capped by maximum ticket price.",
+      "class": "read",
+      "input": [
+        {
+          "key": "maxPrice",
+          "label": "Optional maximum ticket price in USD (25 to 300)",
+          "type": "number",
+          "min": 25,
+          "max": 300
+        }
+      ]
+    }
+  ]
+}

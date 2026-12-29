@@ -1,0 +1,2160 @@
+{
+  "$schema": "../culm.schema.json",
+  "on": true,
+  "inFooter": false,
+  "icon": "",
+  "inMenu": false,
+  "id": "atypes",
+  "title": "Types",
+  "slug": "/api/types",
+  "root": {
+    "kind": "column",
+    "style": {
+      "base": {
+        "align": "center"
+      }
+    },
+    "children": [
+      {
+        "kind": "row",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1240,
+              "unit": "px"
+            },
+            "padding": [
+              0,
+              24,
+              0,
+              24
+            ],
+            "gap": 48,
+            "align": "start"
+          },
+          "tablet": {
+            "gap": 36
+          },
+          "md": {
+            "gap": 24,
+            "padding": [
+              0,
+              16,
+              0,
+              16
+            ]
+          },
+          "phone": {
+            "direction": "column",
+            "gap": 0
+          }
+        },
+        "children": [
+          {
+            "use": "../pieces/sidebar.json",
+            "slot": {},
+            "overrides": {
+              "iatypes.t": {
+                "props": {
+                  "current": true
+                }
+              },
+              "gapi": {
+                "props": {
+                  "open": true
+                }
+              }
+            }
+          },
+          {
+            "kind": "column",
+            "slot": {
+              "grow": 1,
+              "basis": {
+                "n": 0,
+                "unit": "px"
+              }
+            },
+            "style": {
+              "base": {
+                "gap": 40,
+                "padding": [
+                  40,
+                  0,
+                  72,
+                  0
+                ],
+                "maxWidth": {
+                  "n": 720,
+                  "unit": "px"
+                },
+                "minWidth": {
+                  "n": 0,
+                  "unit": "px"
+                }
+              },
+              "tablet": {
+                "maxWidth": "none"
+              },
+              "phone": {
+                "padding": [
+                  20,
+                  0,
+                  56,
+                  0
+                ],
+                "width": "fill"
+              }
+            },
+            "children": [
+              {
+                "use": "../pieces/page-head.json",
+                "kicker": "API reference",
+                "title": "Types",
+                "summary": "Every replicated type, its operations and the rule it uses to combine concurrent edits."
+              },
+              {
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 18
+                  }
+                },
+                "children": [
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "TypeScript",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "import",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " { shape, text, register, counter, set, list, map } "
+                            },
+                            {
+                              "text": "from",
+                              "style": {
+                                "color": "#1d4ed8"
+                              },
+                              "dark": "#86a8ff"
+                            },
+                            {
+                              "text": " "
+                            },
+                            {
+                              "text": "'@lattice/core'",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "register"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "atypesh1"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Holds one value of any JSON type. The last write wins. See "
+                        },
+                        {
+                          "text": "how the winner is chosen",
+                          "link": {
+                            "url": "/guides/conflicts#w-gconflictsh2"
+                          }
+                        },
+                        {
+                          "text": "."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "overflow": "scroll-x",
+                        "width": "fill"
+                      }
+                    },
+                    "children": [
+                      {
+                        "kind": "table",
+                        "props": {
+                          "header": true
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "minWidth": {
+                              "n": 480,
+                              "unit": "px"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Operation"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 13,
+                                        "weight": 600,
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "textAlign": "start"
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Result"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 13,
+                                        "weight": 600,
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "textAlign": "start"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "d.field = value",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Replaces the value"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "delete d.field",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Returns it to the default"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "text"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "atypesh2"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "A sequence of characters with optional marks."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "overflow": "scroll-x",
+                        "width": "fill"
+                      }
+                    },
+                    "children": [
+                      {
+                        "kind": "table",
+                        "props": {
+                          "header": true
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "minWidth": {
+                              "n": 480,
+                              "unit": "px"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Operation"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 13,
+                                        "weight": 600,
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "textAlign": "start"
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Result"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 13,
+                                        "weight": 600,
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "textAlign": "start"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "insert(index, string)",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Inserts at an index"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "delete(index, count)",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Deletes a range"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "mark(from, to, name, value)",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Adds bold, a link or your own mark"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "splice(index, count, string)",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Deletes and inserts in one step"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Two runs typed at one place are never interleaved. One comes whole before the other."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "counter"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "atypesh3"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "A number that only takes additions. Concurrent additions are summed."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "use": "../pieces/code-block.json",
+                    "file": "TypeScript",
+                    "children": [
+                      {
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [
+                            {
+                              "text": "doc.change(d => d.votes.add("
+                            },
+                            {
+                              "text": "1",
+                              "style": {
+                                "color": "#0b6352"
+                              },
+                              "dark": "#7fd0b8"
+                            },
+                            {
+                              "text": "))"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "lineHeight": 1.65,
+                            "padding": [
+                              14,
+                              16,
+                              14,
+                              16
+                            ],
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 0,
+                            "overflow": "scroll-x"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "set"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "atypesh4"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Holds unique values. An "
+                        },
+                        {
+                          "text": "add",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " wins over a concurrent "
+                        },
+                        {
+                          "text": "delete",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " of the same value, because losing an addition surprises people more than keeping one."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "list"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "atypesh5"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "An ordered sequence of values or nested types."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  },
+                  {
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "overflow": "scroll-x",
+                        "width": "fill"
+                      }
+                    },
+                    "children": [
+                      {
+                        "kind": "table",
+                        "props": {
+                          "header": true
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "minWidth": {
+                              "n": 480,
+                              "unit": "px"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Operation"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 13,
+                                        "weight": 600,
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "textAlign": "start"
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Result"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 13,
+                                        "weight": 600,
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "textAlign": "start"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "push(...items)",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Appends"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "insert(index, item)",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Inserts at an index"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "delete(index, count)",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Deletes a range"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "table-row",
+                            "style": {
+                              "base": {}
+                            },
+                            "children": [
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "move(from, to)",
+                                          "style": {
+                                            "font": "up:ibm-plex-mono",
+                                            "size": 14,
+                                            "bg": {
+                                              "style": "soft"
+                                            },
+                                            "radius": 4
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "kind": "table-cell",
+                                "style": {
+                                  "base": {
+                                    "padding": [
+                                      10,
+                                      16,
+                                      10,
+                                      0
+                                    ],
+                                    "borderBottom": {
+                                      "width": 1,
+                                      "color": {
+                                        "style": "line"
+                                      }
+                                    }
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Moves one item. A concurrent edit to the item is kept"
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 15,
+                                        "lineHeight": 1.5
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "map"
+                        }
+                      ],
+                      "textStyle": "h2"
+                    },
+                    "style": {
+                      "base": {
+                        "margin": [
+                          28,
+                          0,
+                          0,
+                          0
+                        ]
+                      }
+                    },
+                    "id": "atypesh6"
+                  },
+                  {
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "A record with fixed keys, or "
+                        },
+                        {
+                          "text": "map.of(type)",
+                          "style": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 14,
+                            "bg": {
+                              "style": "soft"
+                            },
+                            "radius": 4
+                          }
+                        },
+                        {
+                          "text": " for a record with any string key. Each key merges with the rule of its own type."
+                        }
+                      ],
+                      "textStyle": "body"
+                    },
+                    "style": {
+                      "base": {}
+                    }
+                  }
+                ]
+              },
+              {
+                "use": "../pieces/pager.json",
+                "ends": "both",
+                "prevlabel": "Document",
+                "prevto": {
+                  "page": "/api/document"
+                },
+                "nextlabel": "Sync session",
+                "nextto": {
+                  "page": "/api/sync"
+                }
+              }
+            ]
+          },
+          {
+            "use": "../pieces/toc.json",
+            "overrides": {
+              "t": {
+                "hide": {
+                  "tablet": true,
+                  "phone": true
+                }
+              }
+            },
+            "children": [
+              {
+                "kind": "button",
+                "props": {
+                  "label": "register",
+                  "link": {
+                    "url": "#atypesh1"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "text",
+                  "link": {
+                    "url": "#atypesh2"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "counter",
+                  "link": {
+                    "url": "#atypesh3"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "set",
+                  "link": {
+                    "url": "#atypesh4"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "list",
+                  "link": {
+                    "url": "#atypesh5"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "button",
+                "props": {
+                  "label": "map",
+                  "link": {
+                    "url": "#atypesh6"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "bg": {
+                      "style": "clear"
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "border": {
+                      "width": 0,
+                      "color": {
+                        "style": "line"
+                      }
+                    },
+                    "radius": 0,
+                    "font": "up:ibm-plex-sans",
+                    "weight": 500,
+                    "size": 14,
+                    "justify": "start",
+                    "textAlign": "start",
+                    "padding": [
+                      5,
+                      12,
+                      5,
+                      12
+                    ],
+                    "minHeight": {
+                      "n": 28,
+                      "unit": "px"
+                    },
+                    "borderLeft": {
+                      "width": 2,
+                      "color": {
+                        "style": "line"
+                      }
+                    }
+                  },
+                  "hover": {
+                    "color": "ink",
+                    "borderLeft": {
+                      "width": 2,
+                      "color": "brand"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

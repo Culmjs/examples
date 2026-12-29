@@ -1,0 +1,74 @@
+{
+  "budget": 4000,
+  "size": { "h": 340 },
+  "load": "now",
+  "keep": true,
+  "fetch": "self",
+  "settings": [
+    { "key": "mission", "label": "Initial mission profile", "type": "text" }
+  ],
+  "acts": [
+    {
+      "name": "compute_beaver_payload",
+      "description": "Calculate DHC-2 Beaver amphibious takeoff weight, center of gravity arm, and MTOW margin from mission profile, passengers, baggage, fuel, and float locker distribution.",
+      "class": "read",
+      "input": [
+        {
+          "key": "mission",
+          "label": "Mission profile (skargard, aland, baltic, freight)",
+          "type": "select",
+          "options": [
+            { "value": "skargard", "label": "Stockholm Skärgård Hop" },
+            { "value": "aland", "label": "Åland Archipelago Charter" },
+            { "value": "baltic", "label": "Baltic Sea Crossing (Rīga / Gdańsk)" },
+            { "value": "freight", "label": "Island Medical & Marine Freight" }
+          ]
+        },
+        {
+          "key": "passengers",
+          "label": "Passenger count including pilot (1 to 6)",
+          "type": "number",
+          "min": 1,
+          "max": 6
+        },
+        {
+          "key": "baggageKg",
+          "label": "Total baggage and cargo weight in kg (0 to 180)",
+          "type": "number",
+          "min": 0,
+          "max": 180
+        },
+        {
+          "key": "fuelLiters",
+          "label": "Avgas 100LL uplift in liters (80 to 360)",
+          "type": "number",
+          "min": 80,
+          "max": 360
+        },
+        {
+          "key": "floatLockers",
+          "label": "Stow baggage forward in Edo float lockers (shifts CG forward)",
+          "type": "switch"
+        }
+      ]
+    },
+    {
+      "name": "select_mission_profile",
+      "description": "Apply a NordAir seaplane mission loading preset (skargard, aland, baltic, or freight) in the DHC-2 Beaver payload calculator.",
+      "class": "page",
+      "input": [
+        {
+          "key": "mission",
+          "label": "Mission profile preset",
+          "type": "select",
+          "options": [
+            { "value": "skargard", "label": "Stockholm Skärgård Hop" },
+            { "value": "aland", "label": "Åland Archipelago Charter" },
+            { "value": "baltic", "label": "Baltic Sea Crossing (Rīga / Gdańsk)" },
+            { "value": "freight", "label": "Island Medical & Marine Freight" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,782 @@
+// Home page — Vespera Apothecary Hero, Clinical Philosophy & Live Interaction / CoA Assay Checker (returns: "text" WebMCP tools)
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "Parisian Clinical Skincare & Compounding",
+  "navLabel": "Apothecary",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "name": "Home Page",
+    "style": { "base": { "width": "fill", "align": "center", "gap": 0 } },
+    "children": [
+      {
+        "id": "heroband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [56, 24, 56, 24],
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+          },
+          "phone": { "padding": [32, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "herogrid",
+            "kind": "grid",
+            "name": "Hero Layout",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 40
+              }
+            },
+            "children": [
+              {
+                "id": "herocopy",
+                "kind": "column",
+                "name": "Hero Narrative",
+                "style": { "base": { "gap": 20 } },
+                "children": [
+                  {
+                    "id": "heroeye",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrow",
+                      "runs": [{ "text": "Laboratoire de Formulation · Rue Jacob, Paris 6e" }]
+                    }
+                  },
+                  {
+                    "id": "heroh1",
+                    "kind": "text",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [
+                        { "text": "Compounded clinical dermatology, " },
+                        { "text": "bottled to batch.", "style": { "italic": true, "color": { "style": "amber" } } }
+                      ]
+                    },
+                    "style": {
+                      "base": { "balance": true },
+                      "phone": { "size": 38 }
+                    }
+                  },
+                  {
+                    "id": "herolead",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [{ "text": "Twelve pH-verified dermatological actives cold-compounded in UV-shielded amber glass. Built for visitors and AI agents alike with live WebMCP assay verification." }]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 540, "unit": "px" } } }
+                  },
+                  {
+                    "id": "heroctas",
+                    "kind": "row",
+                    "name": "Hero Actions",
+                    "style": { "base": { "gap": 12, "wrap": true, "padding": [4, 0, 8, 0] } },
+                    "children": [
+                      {
+                        "id": "ctacatalog",
+                        "kind": "button",
+                        "props": {
+                          "label": "Explore 12 Formulations",
+                          "link": { "page": "/formulations" }
+                        },
+                        "style": {
+                          "base": {
+                            "padding": [12, 22, 12, 22],
+                            "minHeight": { "n": 46, "unit": "px" },
+                            "radius": 6,
+                            "bg": "brand",
+                            "color": { "style": "onbrand" },
+                            "font": "up:dm-sans",
+                            "size": 15,
+                            "weight": 600
+                          },
+                          "hover": { "opacity": 0.9 }
+                        }
+                      },
+                      {
+                        "id": "ctaadvisor",
+                        "kind": "button",
+                        "props": {
+                          "label": "Open Regimen Lab",
+                          "link": { "page": "/advisor" }
+                        },
+                        "style": {
+                          "base": {
+                            "padding": [12, 22, 12, 22],
+                            "minHeight": { "n": 46, "unit": "px" },
+                            "radius": 6,
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "color": { "style": "ink" },
+                            "font": "up:dm-sans",
+                            "size": 15,
+                            "weight": 600
+                          },
+                          "hover": { "border": { "width": 1, "color": { "style": "amber" } }, "color": { "style": "amber" } }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "herometrics",
+                    "kind": "grid",
+                    "name": "Clinical Metrics",
+                    "props": { "cols": 3, "tabletCols": 3, "phoneCols": 1 },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "gap": 16,
+                        "padding": [18, 0, 0, 0],
+                        "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hm1",
+                        "kind": "column",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "hm1v", "kind": "text", "props": { "level": "p", "runs": [{ "text": "±0.05 pH" }] }, "style": { "base": { "font": "up:ibm-plex-mono", "size": 17, "weight": 600, "color": { "style": "ink" } } } },
+                          { "id": "hm1l", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Titrated per batch" }] } }
+                        ]
+                      },
+                      {
+                        "id": "hm2",
+                        "kind": "column",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "hm2v", "kind": "text", "props": { "level": "p", "runs": [{ "text": "12 Actives" }] }, "style": { "base": { "font": "up:ibm-plex-mono", "size": 17, "weight": 600, "color": { "style": "amber" } } } },
+                          { "id": "hm2l", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Zero essential oils" }] } }
+                        ]
+                      },
+                      {
+                        "id": "hm3",
+                        "kind": "column",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "hm3v", "kind": "text", "props": { "level": "p", "runs": [{ "text": "14°C Cold" }] }, "style": { "base": { "font": "up:ibm-plex-mono", "size": 17, "weight": 600, "color": { "style": "olive" } } } },
+                          { "id": "hm3l", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Nitrogen-flushed glass" }] } }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "heroplate",
+                "kind": "column",
+                "name": "Hero Specimen Plate",
+                "style": {
+                  "base": {
+                    "padding": [16, 16, 16, 16],
+                    "radius": 12,
+                    "bg": { "style": "paper" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "heroart",
+                    "kind": "image",
+                    "name": "Amber Apothecary Bottles",
+                    "props": {
+                      "assetId": "hero-bottles.svg",
+                      "alt": "Three numbered Vespera Apothecary amber and olive glass formulation bottles N° 01, N° 04, and N° 09 on a clinical specimen plate",
+                      "width": 560,
+                      "height": 460
+                    },
+                    "style": { "base": { "width": "fill", "radius": 8 } }
+                  },
+                  {
+                    "id": "herocap",
+                    "kind": "row",
+                    "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 8 } },
+                    "children": [
+                      { "id": "hcap1", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SPECIMEN N° 01 · N° 04 · N° 09" }] } },
+                      { "id": "hcap2", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "HPLC PURITY ≥ 99.1%" }] }, "style": { "base": { "color": { "style": "olive" }, "weight": 500 } } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "philband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [52, 24, 52, 24],
+            "bg": { "style": "paper" },
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+          },
+          "phone": { "padding": [32, 16, 32, 16] }
+        },
+        "children": [
+          {
+            "id": "philinner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "align": "start", "gap": 28 } },
+            "children": [
+              {
+                "id": "philhead",
+                "kind": "column",
+                "style": { "base": { "gap": 8, "maxWidth": { "n": 680, "unit": "px" } } },
+                "children": [
+                  { "id": "phileye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Clinical Philosophy · Formulation Discipline" }] } },
+                  { "id": "philh2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Three apothecary standards behind every prescription-grade bottle." }] }, "style": { "phone": { "size": 30 } } }
+                ]
+              },
+              {
+                "id": "philgrid",
+                "kind": "grid",
+                "props": { "cols": 3, "tabletCols": 3, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 20 } },
+                "children": [
+                  {
+                    "id": "pc1",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": [24, 24, 24, 24],
+                        "radius": 10,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "gap": 10
+                      }
+                    },
+                    "children": [
+                      { "id": "pc1k", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "01 · COLD PROCESS" }] }, "style": { "base": { "color": { "style": "amber" }, "weight": 600 } } },
+                      { "id": "pc1t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Sub-15°C Compounding" }] } },
+                      { "id": "pc1b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "L-Ascorbic Acid, Retinaldehyde, and GHK-Cu degrade rapidly under thermal emulsification. Every Vespera batch is sheared chilled under dry nitrogen." }] } }
+                    ]
+                  },
+                  {
+                    "id": "pc2",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": [24, 24, 24, 24],
+                        "radius": 10,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "gap": 10
+                      }
+                    },
+                    "children": [
+                      { "id": "pc2k", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "02 · pH ARCHITECTURE" }] }, "style": { "base": { "color": { "style": "olive" }, "weight": 600 } } },
+                      { "id": "pc2t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Buffered Bioavailability" }] } },
+                      { "id": "pc2b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Exfoliants sit precisely at their pKa window (pH 3.2–3.6) with L-arginine buffering, while peptides and lipids remain strictly within pH 5.2–6.2." }] } }
+                    ]
+                  },
+                  {
+                    "id": "pc3",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": [24, 24, 24, 24],
+                        "radius": 10,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "gap": 10
+                      }
+                    },
+                    "children": [
+                      { "id": "pc3k", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "03 · ASSAY TRANSPARENCY" }] }, "style": { "base": { "color": { "style": "amber" }, "weight": 600 } } },
+                      { "id": "pc3t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Live Batch Certificates" }] } },
+                      { "id": "pc3b", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Each lot publishes its measured HPLC concentration, pH reading, and compounding pharmacist signature—readable live below or via WebMCP." }] } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assayband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [56, 24, 64, 24]
+          },
+          "phone": { "padding": [36, 16, 44, 16] }
+        },
+        "children": [
+          {
+            "id": "assayinner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "align": "start", "gap": 28 } },
+            "children": [
+              {
+                "id": "assayhead",
+                "kind": "column",
+                "style": { "base": { "gap": 8, "maxWidth": { "n": 760, "unit": "px" } } },
+                "children": [
+                  { "id": "assayeye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Live Pharmacopoeia Desk · WebMCP returns: \"text\" Read Tools" }] } },
+                  { "id": "assayh2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Ingredient Interactions & Batch Certificates" }] }, "style": { "base": { "balance": true }, "phone": { "size": 30 } } },
+                  { "id": "assaylead", "kind": "text", "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Query live clinical contraindications, verified compounding lots, or the full Rue Jacob pharmacopoeia dossier directly from our bench registry." }] } }
+                ]
+              },
+              {
+                "id": "assaygrid",
+                "kind": "grid",
+                "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 24 } },
+                "children": [
+                  {
+                    "id": "intercard",
+                    "kind": "column",
+                    "name": "Interaction Checker Card",
+                    "style": {
+                      "base": {
+                        "padding": [24, 24, 24, 24],
+                        "radius": 12,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "gap": 16
+                      }
+                    },
+                    "children": [
+                      { "id": "ic1eye", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "LIVE ASSAY · /API/INTERACTIONS" }] }, "style": { "base": { "color": { "style": "amber" }, "weight": 600 } } },
+                      { "id": "ic1h3", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Ingredient Compatibility Check" }] } },
+                      {
+                        "id": "pairbar",
+                        "kind": "row",
+                        "name": "Pair Presets",
+                        "style": { "base": { "gap": 8, "wrap": true } },
+                        "children": [
+                          {
+                            "id": "pairret",
+                            "kind": "button",
+                            "props": { "label": "Retinal + Glycolic" },
+                            "on": [{ "on": "click", "do": { "value": "interactionPair", "to": "retinol-glycolic" } }],
+                            "style": {
+                              "base": {
+                                "padding": [8, 12, 8, 12],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "bg": { "style": "paper" },
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "font": "up:ibm-plex-mono",
+                                "size": 11,
+                                "color": { "style": "ink" }
+                              },
+                              "when": [{ "state": "site.interactionPair", "is": "retinol-glycolic", "decl": { "bg": { "style": "ambersoft" }, "border": { "width": 1, "color": { "style": "amber" } } } }]
+                            }
+                          },
+                          {
+                            "id": "pairvitc",
+                            "kind": "button",
+                            "props": { "label": "Vit C + Copper" },
+                            "on": [{ "on": "click", "do": { "value": "interactionPair", "to": "vitc-copper" } }],
+                            "style": {
+                              "base": {
+                                "padding": [8, 12, 8, 12],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "bg": { "style": "paper" },
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "font": "up:ibm-plex-mono",
+                                "size": 11,
+                                "color": { "style": "ink" }
+                              },
+                              "when": [{ "state": "site.interactionPair", "is": "vitc-copper", "decl": { "bg": { "style": "ambersoft" }, "border": { "width": 1, "color": { "style": "amber" } } } }]
+                            }
+                          },
+                          {
+                            "id": "pairaza",
+                            "kind": "button",
+                            "props": { "label": "Azelaic + B3" },
+                            "on": [{ "on": "click", "do": { "value": "interactionPair", "to": "azelaic-niacinamide" } }],
+                            "style": {
+                              "base": {
+                                "padding": [8, 12, 8, 12],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "bg": { "style": "paper" },
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "font": "up:ibm-plex-mono",
+                                "size": 11,
+                                "color": { "style": "ink" }
+                              },
+                              "when": [{ "state": "site.interactionPair", "is": "azelaic-niacinamide", "decl": { "bg": { "style": "olivesoft" }, "border": { "width": 1, "color": { "style": "olive" } } } }]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "checkinterrow",
+                        "kind": "row",
+                        "children": [
+                          {
+                            "id": "checkinterbtn",
+                            "kind": "button",
+                            "name": "Run Interaction Assay",
+                            "props": { "label": "Run Clinical Interaction Check" },
+                            "on": [{ "on": "click", "do": { "load": "interlist" } }],
+                            "style": {
+                              "base": {
+                                "padding": [11, 18, 11, 18],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "bg": "brand",
+                                "color": { "style": "onbrand" },
+                                "font": "up:dm-sans",
+                                "size": 14,
+                                "weight": 600
+                              },
+                              "hover": { "opacity": 0.9 }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "interlist",
+                        "kind": "list",
+                        "name": "Interaction Results",
+                        "props": { "marker": "none" },
+                        "repeat": { "source": "interactions", "max": 6 },
+                        "live": {
+                          "source": "interactions",
+                          "load": "trigger",
+                          "send": { "pair": { "value": "interactionPair" } },
+                          "rows": "rows"
+                        },
+                        "tool": {
+                          "name": "check_ingredient_interactions",
+                          "description": "Query Vespera Apothecary's live ingredient compatibility registry and return the clinical interaction guidance text.",
+                          "returns": "text"
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "padding": [14, 14, 14, 14],
+                            "margin": [0, 0, 0, 0],
+                            "radius": 8,
+                            "bg": { "style": "paper" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "gap": 10
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "interrow",
+                            "kind": "column",
+                            "style": { "base": { "gap": 6 } },
+                            "children": [
+                              {
+                                "id": "interpair",
+                                "kind": "text",
+                                "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "pair" } }] },
+                                "style": { "base": { "font": "up:eb-garamond", "size": 20, "weight": 600, "color": { "style": "ink" } } }
+                              },
+                              {
+                                "id": "intersev",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "severity" } }] },
+                                "style": { "base": { "color": { "style": "amber" }, "weight": 600 } }
+                              },
+                              {
+                                "id": "interph",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "phDelta" } }] }
+                              },
+                              {
+                                "id": "interguide",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "", "bind": { "from": "item", "field": "guidance" } }] }
+                              },
+                              {
+                                "id": "intersched",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "schedule" } }] },
+                                "style": { "base": { "color": { "style": "olive" }, "weight": 500 } }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "batchcard",
+                    "kind": "column",
+                    "name": "Batch CoA Lookup Card",
+                    "style": {
+                      "base": {
+                        "padding": [24, 24, 24, 24],
+                        "radius": 12,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "gap": 16
+                      }
+                    },
+                    "children": [
+                      { "id": "bc1eye", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "CERTIFICATE OF ANALYSIS · /API/BATCH-LOOKUP" }] }, "style": { "base": { "color": { "style": "olive" }, "weight": 600 } } },
+                      { "id": "bc1h3", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Compounding Lot & HPLC Assay" }] } },
+                      {
+                        "id": "batchbar",
+                        "kind": "row",
+                        "style": { "base": { "gap": 8, "wrap": true } },
+                        "children": [
+                          {
+                            "id": "lot1btn",
+                            "kind": "button",
+                            "props": { "label": "Lot VP-1208-A" },
+                            "on": [{ "on": "click", "do": { "value": "batchCode", "to": "vp-2026-1208-a" } }],
+                            "style": {
+                              "base": {
+                                "padding": [8, 12, 8, 12],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "bg": { "style": "paper" },
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "font": "up:ibm-plex-mono",
+                                "size": 11,
+                                "color": { "style": "ink" }
+                              },
+                              "when": [{ "state": "site.batchCode", "is": "vp-2026-1208-a", "decl": { "bg": { "style": "olivesoft" }, "border": { "width": 1, "color": { "style": "olive" } } } }]
+                            }
+                          },
+                          {
+                            "id": "lot2btn",
+                            "kind": "button",
+                            "props": { "label": "Lot VP-1209-C" },
+                            "on": [{ "on": "click", "do": { "value": "batchCode", "to": "vp-2026-1209-c" } }],
+                            "style": {
+                              "base": {
+                                "padding": [8, 12, 8, 12],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "bg": { "style": "paper" },
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "font": "up:ibm-plex-mono",
+                                "size": 11,
+                                "color": { "style": "ink" }
+                              },
+                              "when": [{ "state": "site.batchCode", "is": "vp-2026-1209-c", "decl": { "bg": { "style": "olivesoft" }, "border": { "width": 1, "color": { "style": "olive" } } } }]
+                            }
+                          },
+                          {
+                            "id": "lotemptybtn",
+                            "kind": "button",
+                            "props": { "label": "Archived Lot" },
+                            "on": [{ "on": "click", "do": { "value": "batchCode", "to": "vp-archived-00" } }],
+                            "style": {
+                              "base": {
+                                "padding": [8, 12, 8, 12],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "bg": { "style": "paper" },
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "font": "up:ibm-plex-mono",
+                                "size": 11,
+                                "color": { "style": "ink" }
+                              },
+                              "when": [{ "state": "site.batchCode", "is": "vp-archived-00", "decl": { "bg": { "style": "ambersoft" }, "border": { "width": 1, "color": { "style": "amber" } } } }]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "lookupbatchrow",
+                        "kind": "row",
+                        "children": [
+                          {
+                            "id": "lookupbatchbtn",
+                            "kind": "button",
+                            "name": "Fetch Batch Certificate",
+                            "props": { "label": "Verify Batch Certificate" },
+                            "on": [{ "on": "click", "do": { "load": "batchlist" } }],
+                            "style": {
+                              "base": {
+                                "padding": [11, 18, 11, 18],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "bg": { "style": "olive" },
+                                "color": "#FFFFFF",
+                                "font": "up:dm-sans",
+                                "size": 14,
+                                "weight": 600
+                              },
+                              "dark": { "color": "#12100E" },
+                              "hover": { "opacity": 0.9 }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "batchlist",
+                        "kind": "list",
+                        "name": "Batch CoA Result",
+                        "props": { "marker": "none" },
+                        "repeat": { "source": "batches", "max": 4 },
+                        "live": {
+                          "source": "batchLookup",
+                          "load": "trigger",
+                          "send": { "lot": { "value": "batchCode" } },
+                          "rows": "rows"
+                        },
+                        "tool": {
+                          "name": "lookup_batch_coa",
+                          "description": "Fetch the live HPLC Certificate of Analysis for the active Vespera Apothecary batch lot and return its visible text.",
+                          "returns": "text"
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "padding": [14, 14, 14, 14],
+                            "margin": [0, 0, 0, 0],
+                            "radius": 8,
+                            "bg": { "style": "paper" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "gap": 10
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "batchrow",
+                            "kind": "column",
+                            "style": { "base": { "gap": 6 } },
+                            "children": [
+                              { "id": "brlot", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "lot" } }] }, "style": { "base": { "color": { "style": "olive" }, "weight": 600 } } },
+                              { "id": "brform", "kind": "text", "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "formula" } }] }, "style": { "base": { "font": "up:eb-garamond", "size": 20, "weight": 600, "color": { "style": "ink" } } } },
+                              { "id": "brassay", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "", "bind": { "from": "item", "field": "assay" } }] } },
+                              { "id": "brph", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "phMeasured" } }] } },
+                              { "id": "brcomp", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "compounded" } }] } },
+                              { "id": "brpharm", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "pharmacist" } }] } }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "monocard",
+                "kind": "column",
+                "name": "Extended Pharmacopoeia Dossier",
+                "style": {
+                  "base": {
+                    "padding": [24, 24, 24, 24],
+                    "radius": 12,
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "gap": 14
+                  }
+                },
+                "children": [
+                  {
+                    "id": "monohead",
+                    "kind": "row",
+                    "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 16 } },
+                    "children": [
+                      {
+                        "id": "monotitlebox",
+                        "kind": "column",
+                        "style": { "base": { "gap": 4 } },
+                        "children": [
+                          { "id": "monoeye", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "EXTENDED PHARMACOPOEIA MONOGRAPH" }] }, "style": { "base": { "color": { "style": "amber" }, "weight": 600 } } },
+                          { "id": "monoh3", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Full Stability & Contraindication Dossier" }] } }
+                        ]
+                      },
+                      {
+                        "id": "monobtn",
+                        "kind": "button",
+                        "name": "Load Extended Monograph",
+                        "props": { "label": "Load Full Monograph (5,200 chars)" },
+                        "on": [{ "on": "click", "do": { "load": "monolist" } }],
+                        "style": {
+                          "base": {
+                            "padding": [11, 18, 11, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "bg": { "style": "paper" },
+                            "border": { "width": 1, "color": { "style": "amber" } },
+                            "color": { "style": "amber" },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600
+                          },
+                          "hover": { "bg": { "style": "ambersoft" } }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "monolist",
+                    "kind": "list",
+                    "name": "Extended Monograph Output",
+                    "props": { "marker": "none" },
+                    "repeat": { "source": "monograph", "max": 8 },
+                    "live": {
+                      "source": "monograph",
+                      "load": "trigger",
+                      "send": { "mode": { "text": "monograph" } },
+                      "rows": "rows"
+                    },
+                    "tool": {
+                      "name": "read_extended_monograph",
+                      "description": "Load the full Vespera clinical stability monograph.",
+                      "returns": "text"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "padding": [14, 16, 14, 16],
+                        "margin": [0, 0, 0, 0],
+                        "radius": 8,
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "gap": 10
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "monorow",
+                        "kind": "column",
+                        "style": { "base": { "gap": 4 } },
+                        "children": [
+                          { "id": "mrsec", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "section" } }] }, "style": { "base": { "color": { "style": "amber" }, "weight": 600 } } },
+                          { "id": "mrbody", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "", "bind": { "from": "item", "field": "body" } }] } }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

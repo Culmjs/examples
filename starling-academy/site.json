@@ -1,0 +1,456 @@
+{
+ "$schema": "./culm.schema.json",
+ "schemaVersion": 2,
+ "name": "Starling",
+ "centreMaxWidth": true,
+ "look": {
+  "id": "default",
+  "name": "Observing notebook",
+  "family": "Minimal",
+  "brand": "#bd300d",
+  "ink": "#14274a",
+  "bg": "#e9eff8",
+  "headingFont": "up:averia-serif-libre",
+  "bodyFont": "up:atkinson-hyperlegible",
+  "corners": 3,
+  "dark": "auto",
+  "darkBg": "#0b1730",
+  "darkInk": "#dce6f6",
+  "darkBrand": "#ff8262"
+ },
+ "styles": {
+  "colors": [
+   {
+    "id": "ink",
+    "name": "Ink",
+    "value": "#14274a",
+    "darkValue": "#dce6f6"
+   },
+   {
+    "id": "canvas",
+    "name": "Notebook paper",
+    "value": "#e9eff8",
+    "darkValue": "#0b1730"
+   },
+   {
+    "id": "brand",
+    "name": "Torch",
+    "value": "#bd300d",
+    "darkValue": "#ff8262"
+   },
+   {
+    "id": "muted",
+    "name": "Pencil",
+    "value": "#45597e",
+    "darkValue": "#a5b6d3"
+   },
+   {
+    "id": "line",
+    "name": "Rule",
+    "value": "#b9c8e0",
+    "darkValue": "#2b426d"
+   },
+   {
+    "id": "sheet",
+    "name": "Loose sheet",
+    "value": "#f7fafe",
+    "darkValue": "#12234a"
+   }
+  ],
+  "text": [
+   {
+    "id": "body",
+    "name": "Body",
+    "decl": {
+     "font": "up:atkinson-hyperlegible",
+     "size": 18,
+     "color": "ink",
+     "weight": 400,
+     "lineHeight": 1.62
+    }
+   },
+   {
+    "id": "lead",
+    "name": "Lead",
+    "decl": {
+     "font": "up:atkinson-hyperlegible",
+     "size": 21,
+     "color": "ink",
+     "weight": 400,
+     "lineHeight": 1.5
+    }
+   },
+   {
+    "id": "small",
+    "name": "Small",
+    "decl": {
+     "font": "up:atkinson-hyperlegible",
+     "size": 15,
+     "color": "muted",
+     "weight": 400,
+     "lineHeight": 1.5
+    }
+   },
+   {
+    "id": "hand",
+    "name": "Hand",
+    "decl": {
+     "font": "up:reenie-beanie",
+     "size": 30,
+     "color": "brand",
+     "weight": 400,
+     "lineHeight": 1
+    }
+   },
+   {
+    "id": "h3",
+    "name": "H3",
+    "decl": {
+     "font": "up:averia-serif-libre",
+     "size": 25,
+     "color": "ink",
+     "weight": 700,
+     "lineHeight": 1.2
+    }
+   },
+   {
+    "id": "h2",
+    "name": "H2",
+    "decl": {
+     "font": "up:averia-serif-libre",
+     "size": 38,
+     "color": "ink",
+     "weight": 700,
+     "lineHeight": 1.1,
+     "letterSpacing": -0.01
+    }
+   },
+   {
+    "id": "h1",
+    "name": "H1",
+    "decl": {
+     "font": "up:averia-serif-libre",
+     "size": 68,
+     "color": "ink",
+     "weight": 700,
+     "lineHeight": 1,
+     "letterSpacing": -0.02
+    }
+   }
+  ],
+  "space": {
+   "xs": 4,
+   "s": 8,
+   "m": 16,
+   "l": 24,
+   "xl": 40,
+   "2xl": 64
+  },
+  "shadows": [
+   {
+    "id": "card",
+    "name": "Card",
+    "value": "soft"
+   }
+  ],
+  "textRange": {
+   "min": 11,
+   "max": 96,
+   "displayMax": 240
+  }
+ },
+ "fonts": [
+  "up:averia-serif-libre",
+  "up:atkinson-hyperlegible",
+  "up:reenie-beanie"
+ ],
+ "languages": [
+  {
+   "code": "en"
+  }
+ ],
+ "pages": [
+  "home.json",
+  "course.json",
+  "finding-north.json",
+  "how-far.json",
+  "star-colours.json",
+  "progress.json"
+ ],
+ "header": {
+  "id": "header",
+  "kind": "column",
+  "name": "Header",
+  "style": {
+   "base": {
+    "padding": [
+     14,
+     56,
+     14,
+     56
+    ],
+    "align": "center"
+   },
+   "phone": {
+    "padding": [
+     10,
+     20,
+     10,
+     20
+    ]
+   }
+  },
+  "children": [
+   {
+    "id": "hrow",
+    "kind": "row",
+    "name": "Bar",
+    "style": {
+     "base": {
+      "width": "fill",
+      "maxWidth": {
+       "n": 1240,
+       "unit": "px"
+      },
+      "align": "center",
+      "gap": 28,
+      "justify": "between"
+     },
+     "phone": {
+      "gap": 8
+     }
+    },
+    "children": [
+     {
+      "id": "brand",
+      "kind": "text",
+      "name": "Site name",
+      "props": {
+       "level": "p",
+       "runs": [
+        {
+         "text": "Starling",
+         "link": {
+          "page": "/"
+         },
+         "style": {
+          "color": "ink"
+         }
+        }
+       ]
+      },
+      "style": {
+       "base": {
+        "size": 27,
+        "weight": 700,
+        "font": "up:averia-serif-libre"
+       },
+       "phone": {
+        "size": 23
+       }
+      }
+     },
+     {
+      "id": "hright",
+      "kind": "row",
+      "name": "Links",
+      "style": {
+       "base": {
+        "gap": 28,
+        "align": "center"
+       },
+       "phone": {
+        "gap": 12
+       }
+      },
+      "children": [
+       {
+        "id": "hnav",
+        "kind": "menu",
+        "name": "Menu",
+        "props": {
+         "which": "menu",
+         "currentMark": "dot"
+        },
+        "style": {
+         "base": {
+          "gap": 26,
+          "size": 17,
+          "color": "ink",
+          "nowrap": true,
+          "wrap": false
+         },
+         "phone": {
+          "gap": 12,
+          "size": 15
+         }
+        }
+       },
+       {
+        "id": "torch",
+        "kind": "button",
+        "name": "Torch",
+        "props": {
+         "label": "Lights out",
+         "icon": "moon"
+        },
+        "on": [
+         {
+          "on": "click",
+          "do": {
+           "scheme": "toggle"
+          }
+         }
+        ],
+        "tool": {
+         "name": "toggle_lights",
+         "description": "Switch the whole site between daylight paper and the dark scheme that protects night vision."
+        },
+        "style": {
+         "base": {
+          "bg": "#00000000",
+          "color": "ink",
+          "border": {
+           "width": 1,
+           "color": "muted"
+          },
+          "radius": 3,
+          "padding": [
+           9,
+           14,
+           9,
+           14
+          ],
+          "size": 16,
+          "nowrap": true
+         },
+         "hover": {
+          "borderColor": "brand",
+          "color": "brand"
+         },
+         "phone": {
+          "padding": [
+           9,
+           9,
+           9,
+           9
+          ],
+          "size": 15,
+          "gap": 5
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "footer": {
+  "id": "footer",
+  "kind": "column",
+  "name": "Footer",
+  "style": {
+   "base": {
+    "padding": [
+     36,
+     56,
+     48,
+     56
+    ],
+    "align": "center",
+    "margin": [
+     72,
+     0,
+     0,
+     0
+    ],
+    "border": {
+     "width": 1,
+     "color": "line",
+     "sides": [
+      "top"
+     ]
+    }
+   },
+   "phone": {
+    "padding": [
+     28,
+     20,
+     40,
+     20
+    ],
+    "margin": [
+     40,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "children": [
+   {
+    "id": "frow",
+    "kind": "row",
+    "name": "Bar",
+    "style": {
+     "base": {
+      "width": "fill",
+      "maxWidth": {
+       "n": 1240,
+       "unit": "px"
+      },
+      "justify": "between",
+      "align": "start",
+      "gap": 32,
+      "wrap": true
+     }
+    },
+    "children": [
+     {
+      "id": "fnote",
+      "kind": "text",
+      "name": "Note",
+      "props": {
+       "level": "p",
+       "textStyle": "small",
+       "runs": [
+        {
+         "text": "Starling is a free astronomy course for ages 12 to 17. Never look at the Sun through a lens, a mirror or a camera."
+        }
+       ]
+      },
+      "style": {
+       "base": {
+        "maxWidth": {
+         "n": 520,
+         "unit": "px"
+        }
+       }
+      }
+     },
+     {
+      "id": "fnav",
+      "kind": "menu",
+      "name": "Footer menu",
+      "props": {
+       "which": "footer"
+      },
+      "style": {
+       "base": {
+        "gap": 20,
+        "size": 15,
+        "color": "muted"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "backends": [{ "name": "own", "url": "/api" }],
+ "liveSources": [{ "name": "practice", "backend": "own", "path": "/practice", "method": "POST" }],
+ "agents": {
+  "tools": true
+ }
+}

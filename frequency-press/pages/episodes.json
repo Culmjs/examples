@@ -1,0 +1,1082 @@
+// Frequency Press — Episodes Archive (18 episodes, filter + more + turn + #tag= deep links + second scrolling filtered strip)
+{
+  "$schema": "../culm.schema.json",
+  "id": "episodes",
+  "title": "Episode Archive — Frequency Press",
+  "navLabel": "Episodes",
+  "slug": "/episodes",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "eproot",
+    "kind": "column",
+    "name": "Episodes Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "ephero",
+        "kind": "column",
+        "name": "Episodes Hero Band",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "studio" },
+            "color": { "style": "studioink" },
+            "padding": [52, 24, 52, 24],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [32, 16, 36, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "epherogrid",
+            "kind": "grid",
+            "name": "Archive Hero Split",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 36
+              }
+            },
+            "children": [
+              {
+                "id": "epherocopy",
+                "kind": "column",
+                "name": "Archive Intro",
+                "style": { "base": { "gap": 14, "justify": "center" } },
+                "children": [
+                  {
+                    "id": "epeye",
+                    "kind": "text",
+                    "name": "Archive Eyebrow",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrowstudio",
+                      "runs": [{ "text": "COMPLETE BROADCAST LEDGER · 18 EPISODES · 4 BEATS" }]
+                    }
+                  },
+                  {
+                    "id": "eph1",
+                    "kind": "text",
+                    "name": "Archive Headline",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [{ "text": "BROADCAST EPISODE ARCHIVE" }]
+                    },
+                    "style": {
+                      "base": {
+                        "color": { "style": "studioink" },
+                        "balance": true
+                      },
+                      "phone": {
+                        "size": 42
+                      }
+                    }
+                  },
+                  {
+                    "id": "epdeck",
+                    "kind": "text",
+                    "name": "Archive Deck",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "Filter every investigative dispatch by reporting beat, share deep-linked #tag views, rotate the active 6-episode broadcast window, or load the complete archive." }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:ibm-plex-sans",
+                        "size": 17,
+                        "lineHeight": 1.6,
+                        "color": { "style": "studiomuted" },
+                        "maxWidth": { "n": 540, "unit": "px" }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "epchartbox",
+                "kind": "column",
+                "name": "Catalog Breakdown Plate",
+                "style": {
+                  "base": {
+                    "bg": { "style": "studiocard" },
+                    "border": { "width": 1, "color": { "style": "studioline" } },
+                    "radius": 6,
+                    "padding": [20, 20, 20, 20],
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "epchartlbl",
+                    "kind": "text",
+                    "name": "Catalog Tally Label",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrowstudio",
+                      "runs": [{ "text": "DISPATCHES BY REPORTING BEAT" }]
+                    }
+                  },
+                  {
+                    "id": "epchartsvg",
+                    "kind": "shape",
+                    "name": "Beat Breakdown Graphic",
+                    "props": {
+                      "label": "Episode archive distribution across Climate, Finance, Civic, and Tech beats",
+                      "geometry": { "type": "scene", "view": [460, 150] },
+                      "marks": [
+                        { "rect": [0, 0, 460, 150, 4], "fill": { "style": "studio" } },
+                        { "label": "CLIMATE", "at": [18, 34], "size": 12, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "studioink" } },
+                        { "rect": [104, 22, 290, 16, 2], "fill": { "style": "marigold" } },
+                        { "label": "08", "at": [410, 34], "size": 12, "weight": 700, "font": "up:ibm-plex-mono", "fill": { "style": "marigold" } },
+                        { "label": "FINANCE", "at": [18, 66], "size": 12, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "studioink" } },
+                        { "rect": [104, 54, 218, 16, 2], "fill": { "style": "studioink" } },
+                        { "label": "06", "at": [336, 66], "size": 12, "weight": 700, "font": "up:ibm-plex-mono", "fill": { "style": "studioink" } },
+                        { "label": "CIVIC", "at": [18, 98], "size": 12, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "studioink" } },
+                        { "rect": [104, 86, 218, 16, 2], "fill": { "style": "studiomuted" } },
+                        { "label": "06", "at": [336, 98], "size": 12, "weight": 700, "font": "up:ibm-plex-mono", "fill": { "style": "studiomuted" } },
+                        { "label": "TECH", "at": [18, 130], "size": 12, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "studioink" } },
+                        { "rect": [104, 118, 182, 16, 2], "fill": { "style": "marigold" }, "opacity": 0.72 },
+                        { "label": "05", "at": [300, 130], "size": 12, "weight": 700, "font": "up:ibm-plex-mono", "fill": { "style": "marigold" } }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "eparchivesec",
+        "kind": "column",
+        "name": "Primary Episode Archive Section",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [48, 24, 56, 24],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [32, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "eparchinner",
+            "kind": "column",
+            "name": "Archive Inner Column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "epctrlbar",
+                "kind": "row",
+                "name": "Archive Filter & Window Controls",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "center",
+                    "wrap": true,
+                    "gap": 16,
+                    "padding": [16, 20, 16, 20],
+                    "bg": { "style": "paper" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 6
+                  },
+                  "phone": {
+                    "direction": "column",
+                    "align": "start"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "epfiltergrp",
+                    "kind": "row",
+                    "name": "Beat Filter Buttons",
+                    "style": {
+                      "base": {
+                        "gap": 8,
+                        "wrap": true,
+                        "align": "center"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "fltall",
+                        "kind": "button",
+                        "name": "Filter All Episodes",
+                        "props": { "label": "All (18)" },
+                        "on": [
+                          { "on": "click", "do": { "filter": "eparchive" } }
+                        ],
+                        "style": {
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          },
+                          "hover": {
+                            "bg": { "style": "paperalt" }
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": { "style": "onbrand" },
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fltclim",
+                        "kind": "button",
+                        "name": "Filter Climate",
+                        "props": { "label": "Climate (8)", "tag": "climate" },
+                        "on": [
+                          { "on": "click", "do": { "filter": "eparchive" } }
+                        ],
+                        "style": {
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          },
+                          "hover": {
+                            "bg": { "style": "paperalt" }
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": { "style": "onbrand" },
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fltfin",
+                        "kind": "button",
+                        "name": "Filter Finance",
+                        "props": { "label": "Finance (6)", "tag": "finance" },
+                        "on": [
+                          { "on": "click", "do": { "filter": "eparchive" } }
+                        ],
+                        "style": {
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          },
+                          "hover": {
+                            "bg": { "style": "paperalt" }
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": { "style": "onbrand" },
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fltciv",
+                        "kind": "button",
+                        "name": "Filter Civic",
+                        "props": { "label": "Civic (6)", "tag": "civic" },
+                        "on": [
+                          { "on": "click", "do": { "filter": "eparchive" } }
+                        ],
+                        "style": {
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          },
+                          "hover": {
+                            "bg": { "style": "paperalt" }
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": { "style": "onbrand" },
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "flttech",
+                        "kind": "button",
+                        "name": "Filter Tech",
+                        "props": { "label": "Tech (5)", "tag": "tech" },
+                        "on": [
+                          { "on": "click", "do": { "filter": "eparchive" } }
+                        ],
+                        "style": {
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          },
+                          "hover": {
+                            "bg": { "style": "paperalt" }
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": { "style": "onbrand" },
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "epturngrp",
+                    "kind": "row",
+                    "name": "Chunked Window Turn & Share",
+                    "style": {
+                      "base": {
+                        "gap": 8,
+                        "wrap": true,
+                        "align": "center"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "epprev",
+                        "kind": "button",
+                        "name": "Rotate Archive Back",
+                        "props": {
+                          "label": "Shift -1",
+                          "icon": "chevron-left"
+                        },
+                        "on": [
+                          { "on": "click", "do": { "turn": "eparchive", "by": -1 } }
+                        ],
+                        "style": {
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 12, 10, 12],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          }
+                        }
+                      },
+                      {
+                        "id": "epnext",
+                        "kind": "button",
+                        "name": "Rotate Archive Forward",
+                        "props": {
+                          "label": "Shift +1",
+                          "icon": "chevron-right",
+                          "iconAfter": true
+                        },
+                        "on": [
+                          { "on": "click", "do": { "turn": "eparchive", "by": 1 } }
+                        ],
+                        "style": {
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 12, 10, 12],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          }
+                        }
+                      },
+                      {
+                        "id": "epcopyurl",
+                        "kind": "button",
+                        "name": "Copy Filtered URL",
+                        "props": {
+                          "label": "Copy View Link",
+                          "icon": "copy",
+                          "done": "Archive link copied"
+                        },
+                        "on": [
+                          { "on": "click", "do": { "copy": "address" } }
+                        ],
+                        "style": {
+                          "base": {
+                            "bg": "accent",
+                            "color": "on-accent",
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "epsectitle",
+                "kind": "text",
+                "name": "Ledger Section Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h2",
+                  "runs": [{ "text": "Dispatches Ledger" }]
+                }
+              },
+              {
+                "id": "eparchive",
+                "kind": "list",
+                "name": "18-Episode Investigative Archive",
+                "repeat": { "source": "episodes" },
+                "props": {
+                  "chunk": 6,
+                  "showFirst": true
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "direction": "column",
+                    "gap": 14
+                  }
+                },
+                "children": [
+                  {
+                    "id": "eprow",
+                    "kind": "row",
+                    "name": "Episode Entry Row",
+                    "bind": {
+                      "tag": { "from": "item", "field": "tag" }
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [20, 24, 20, 24],
+                        "gap": 24,
+                        "align": "center",
+                        "justify": "between"
+                      },
+                      "phone": {
+                        "direction": "column",
+                        "align": "start",
+                        "padding": [16, 16, 16, 16],
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "epmeta",
+                        "kind": "column",
+                        "name": "Episode Code Column",
+                        "style": {
+                          "base": {
+                            "width": { "n": 156, "unit": "px" },
+                            "gap": 4
+                          },
+                          "phone": {
+                            "width": "fill"
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "epcode",
+                            "kind": "text",
+                            "name": "Episode Code",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "eyebrow",
+                              "runs": [{ "text": "S04 · E01", "bind": { "from": "item", "field": "code" } }]
+                            }
+                          },
+                          {
+                            "id": "eptaglbl",
+                            "kind": "text",
+                            "name": "Episode Topic Label",
+                            "props": {
+                              "level": "p",
+                              "runs": [{ "text": "CLIMATE", "bind": { "from": "item", "field": "tagLabel" } }]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:ibm-plex-mono",
+                                "size": 11,
+                                "weight": 600,
+                                "color": { "style": "tealaccent" }
+                              }
+                            }
+                          },
+                          {
+                            "id": "epdate",
+                            "kind": "text",
+                            "name": "Episode Date",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "kicker",
+                              "runs": [
+                                { "text": "Date", "bind": { "from": "item", "field": "date" } },
+                                { "text": " · " },
+                                { "text": "45 MIN", "bind": { "from": "item", "field": "duration" } }
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "epmain",
+                        "kind": "column",
+                        "name": "Episode Editorial Column",
+                        "slot": { "grow": 1 },
+                        "style": { "base": { "gap": 6 } },
+                        "children": [
+                          {
+                            "id": "epseries",
+                            "kind": "text",
+                            "name": "Series Name",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "kicker",
+                              "runs": [
+                                { "text": "Series", "bind": { "from": "item", "field": "series" } },
+                                { "text": " — Reported by " },
+                                { "text": "Reporter", "bind": { "from": "item", "field": "reporter" } }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "eptitle",
+                            "kind": "text",
+                            "name": "Episode Title",
+                            "props": {
+                              "level": "h3",
+                              "textStyle": "h3",
+                              "runs": [{ "text": "Episode Title", "bind": { "from": "item", "field": "title" } }]
+                            }
+                          },
+                          {
+                            "id": "epsummary",
+                            "kind": "text",
+                            "name": "Episode Summary",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "body",
+                              "runs": [{ "text": "Summary.", "bind": { "from": "item", "field": "summary" } }]
+                            },
+                            "style": {
+                              "base": {
+                                "maxWidth": { "n": 640, "unit": "px" }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "eptxlink",
+                        "kind": "button",
+                        "name": "Transcript Button",
+                        "props": {
+                          "label": "Transcript",
+                          "icon": "file",
+                          "link": { "page": "/transcripts" }
+                        },
+                        "style": {
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          },
+                          "hover": {
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "epmorewrap",
+                "kind": "row",
+                "name": "Load More Row",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "center",
+                    "padding": [8, 0, 0, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "epmore",
+                    "kind": "button",
+                    "name": "Load More Episodes",
+                    "props": {
+                      "label": "Load more episodes",
+                      "busy": "Tuning archive...",
+                      "done": "All matching episodes loaded"
+                    },
+                    "on": [
+                      { "on": "click", "do": { "more": "eparchive" } }
+                    ],
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": { "style": "onbrand" },
+                        "font": "up:ibm-plex-mono",
+                        "size": 13,
+                        "weight": 600,
+                        "padding": [12, 24, 12, 24],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 4
+                      },
+                      "hover": {
+                        "opacity": 0.9
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tapereelsec",
+        "kind": "column",
+        "name": "Field Tape Reels Scrolling Strip",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "paper" },
+            "borderTop": { "width": 1, "color": { "style": "line" } },
+            "padding": [52, 24, 60, 24],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [32, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "reelinner",
+            "kind": "column",
+            "name": "Field Reels Inner",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "reelheadrow",
+                "kind": "row",
+                "name": "Reels Header & Turn Strip",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "end",
+                    "wrap": true,
+                    "gap": 16
+                  },
+                  "phone": {
+                    "direction": "column",
+                    "align": "start"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "reeltitlecol",
+                    "kind": "column",
+                    "name": "Reels Title Stack",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      {
+                        "id": "reeleye",
+                        "kind": "text",
+                        "name": "Reels Eyebrow",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "eyebrow",
+                          "runs": [{ "text": "RAW FIELD RECORDINGS · HORIZONTAL TURN STRIP" }]
+                        }
+                      },
+                      {
+                        "id": "reelh2",
+                        "kind": "text",
+                        "name": "Reels Heading",
+                        "props": {
+                          "level": "h2",
+                          "textStyle": "h2",
+                          "runs": [{ "text": "Field Tape Reels" }]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "reelturngrp",
+                    "kind": "row",
+                    "name": "Reel Strip Controls",
+                    "style": { "base": { "gap": 8, "align": "center" } },
+                    "children": [
+                      {
+                        "id": "reelprev",
+                        "kind": "button",
+                        "name": "Scroll Reels Left",
+                        "props": {
+                          "label": "Prev reel",
+                          "icon": "chevron-left"
+                        },
+                        "on": [
+                          { "on": "click", "do": { "turn": "tapereels", "by": -1 } }
+                        ],
+                        "style": {
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          }
+                        }
+                      },
+                      {
+                        "id": "reelnext",
+                        "kind": "button",
+                        "name": "Scroll Reels Right",
+                        "props": {
+                          "label": "Next reel",
+                          "icon": "chevron-right",
+                          "iconAfter": true
+                        },
+                        "on": [
+                          { "on": "click", "do": { "turn": "tapereels", "by": 1 } }
+                        ],
+                        "style": {
+                          "base": {
+                            "bg": "brand",
+                            "color": { "style": "onbrand" },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "reelfltgrp",
+                "kind": "row",
+                "name": "Second List Filter Buttons",
+                "style": {
+                  "base": {
+                    "gap": 8,
+                    "wrap": true,
+                    "align": "center"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "rfltall",
+                    "kind": "button",
+                    "name": "All Reels",
+                    "props": { "label": "All Reels (8)" },
+                    "on": [
+                      { "on": "click", "do": { "filter": "tapereels" } }
+                    ],
+                    "style": {
+                      "base": {
+                        "bg": "bg",
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "padding": [10, 14, 10, 14],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 4
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "onbrand" },
+                        "border": { "width": 1, "color": "brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "rfltclim",
+                    "kind": "button",
+                    "name": "Climate Reels",
+                    "props": { "label": "Climate (4)", "tag": "climate" },
+                    "on": [
+                      { "on": "click", "do": { "filter": "tapereels" } }
+                    ],
+                    "style": {
+                      "base": {
+                        "bg": "bg",
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "padding": [10, 14, 10, 14],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 4
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "onbrand" },
+                        "border": { "width": 1, "color": "brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "rfltfield",
+                    "kind": "button",
+                    "name": "Field Mic Reels",
+                    "props": { "label": "Field Mic (3)", "tag": "field" },
+                    "on": [
+                      { "on": "click", "do": { "filter": "tapereels" } }
+                    ],
+                    "style": {
+                      "base": {
+                        "bg": "bg",
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "padding": [10, 14, 10, 14],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 4
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "onbrand" },
+                        "border": { "width": 1, "color": "brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "rfltcourt",
+                    "kind": "button",
+                    "name": "Courtroom Reels",
+                    "props": { "label": "Courtroom (3)", "tag": "courtroom" },
+                    "on": [
+                      { "on": "click", "do": { "filter": "tapereels" } }
+                    ],
+                    "style": {
+                      "base": {
+                        "bg": "bg",
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "padding": [10, 14, 10, 14],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 4
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "onbrand" },
+                        "border": { "width": 1, "color": "brand" }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "tapereels",
+                "kind": "list",
+                "name": "Horizontal Field Tape Reels",
+                "repeat": { "source": "reels" },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "direction": "row",
+                    "gap": 20,
+                    "overflow": "scroll-x",
+                    "padding": [4, 0, 12, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "reelitem",
+                    "kind": "column",
+                    "name": "Field Reel Card",
+                    "bind": {
+                      "tag": { "from": "item", "field": "tag" }
+                    },
+                    "style": {
+                      "base": {
+                        "width": { "n": 310, "unit": "px" },
+                        "minWidth": { "n": 270, "unit": "px" },
+                        "bg": "bg",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [20, 20, 20, 20],
+                        "gap": 10,
+                        "justify": "between"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "reelcardtop",
+                        "kind": "row",
+                        "name": "Reel Header Meta",
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "justify": "between",
+                            "align": "center"
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "reelcode",
+                            "kind": "text",
+                            "name": "Reel Code",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "eyebrow",
+                              "runs": [{ "text": "TAPE", "bind": { "from": "item", "field": "reelId" } }]
+                            }
+                          },
+                          {
+                            "id": "reeldur",
+                            "kind": "text",
+                            "name": "Reel Duration",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "kicker",
+                              "runs": [{ "text": "04:00", "bind": { "from": "item", "field": "duration" } }]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "reeltitle",
+                        "kind": "text",
+                        "name": "Reel Title",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [{ "text": "Reel", "bind": { "from": "item", "field": "title" } }]
+                        }
+                      },
+                      {
+                        "id": "reelnote",
+                        "kind": "text",
+                        "name": "Reel Notes",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "Notes.", "bind": { "from": "item", "field": "tapeNote" } }]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-sans",
+                            "size": 14,
+                            "lineHeight": 1.55,
+                            "color": { "style": "muted" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "reelfoot",
+                        "kind": "text",
+                        "name": "Reel Tag & Location",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "kicker",
+                          "runs": [
+                            { "text": "Tag", "bind": { "from": "item", "field": "tagLabel" } },
+                            { "text": " · " },
+                            { "text": "Location", "bind": { "from": "item", "field": "location" } }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

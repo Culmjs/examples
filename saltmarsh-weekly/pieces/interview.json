@@ -1,0 +1,110 @@
+// An interview: the title and byline stay in the left column while the conversation runs on the right.
+{
+  "id": "interview",
+  "name": "Interview",
+  "settings": [
+    { "key": "section", "label": "Section", "type": "text", "part": "kick", "field": "text", "run": 0 },
+    { "key": "sectionlink", "label": "Section page", "type": "link", "part": "kick", "field": "link", "run": 0 },
+    { "key": "title", "label": "Title", "type": "text", "part": "title", "field": "text" },
+    { "key": "dek", "label": "Standfirst", "type": "text", "part": "dek", "field": "text" },
+    { "key": "author", "label": "Author", "type": "text", "part": "by", "field": "text", "run": 1 },
+    { "key": "authorlink", "label": "Author page", "type": "link", "part": "by", "field": "link", "run": 1 },
+    { "key": "day", "label": "Date", "type": "text", "part": "when", "field": "text", "run": 0 },
+    { "key": "minutes", "label": "Reading time", "type": "text", "part": "when", "field": "text", "run": 2 },
+    { "key": "hero", "label": "Lead picture, a file in assets/", "type": "image", "part": "hero", "field": "asset" },
+    { "key": "heroalt", "label": "What it shows", "type": "text", "part": "hero", "field": "alt" },
+    { "key": "herocap", "label": "Its caption", "type": "text", "part": "hcap", "field": "text", "run": 0 },
+    { "key": "herocredit", "label": "Its credit", "type": "text", "part": "hcap", "field": "text", "run": 1 },
+    { "key": "body", "label": "Article", "type": "slot", "part": "body" }
+  ],
+  "root": {
+    "id": "interview",
+    "kind": "column",
+    "children": [
+      {
+        "id": "art",
+        "kind": "row",
+        "props": {},
+        "style": {
+          "base": { "gap": 72, "align": "start", "padding": [56, 150, 72, 40] },
+          "tablet": { "direction": "column", "align": "stretch", "gap": 36, "padding": [40, 40, 56, 40] },
+          "phone": { "padding": [28, 20, 40, 20] }
+        },
+        "children": [
+          {
+            "id": "ihead",
+            "kind": "column",
+            "style": {
+              "base": { "width": {"n": 41, "unit": "%"}, "position": "sticky", "inset": {"top": {"n": 100, "unit": "px"}}, "gap": 20 },
+              "tablet": { "width": "fill", "position": "relative", "inset": {"top": {"n": 0, "unit": "px"}} }
+            },
+            "children": [
+              {
+                "id": "kick",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "label", "runs": [{"text": "Section", "link": {"page": "/"}, "style": {"underline": false}}] },
+                "style": { "hover": {"underline": true} }
+              },
+              {
+                "id": "title",
+                "kind": "text",
+                "props": { "level": "h1", "textStyle": "h1", "runs": [{"text": ""}] },
+                "style": { "base": {"fluidSize": {"min": 40, "max": 60, "vw": 4.1}, "lineHeight": 1.02, "balance": true} }
+              },
+              {
+                "id": "dek",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "dek", "runs": [{"text": ""}] },
+                "style": { "base": {"size": 21}, "phone": {"size": 19} }
+              },
+              {
+                "id": "byl",
+                "kind": "column",
+                "style": { "base": {"gap": 2} },
+                "children": [
+                  {
+                    "id": "by",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "meta",
+                      "runs": [{"text": "By "}, {"text": "Author", "link": {"page": "/"}, "style": {"weight": 600, "color": "ink"}}]
+                    }
+                  },
+                  { "id": "when", "kind": "text", "props": {"level": "p", "textStyle": "meta", "runs": [{"text": ""}, {"text": ", "}, {"text": ""}]} }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "imain",
+            "kind": "column",
+            "slot": { "grow": 1, "basis": {"n": 0, "unit": "px"} },
+            "style": { "base": {"gap": 10} },
+            "children": [
+              {
+                "id": "hero",
+                "kind": "image",
+                "props": { "alt": "" },
+                "style": { "base": {"width": "fill", "fit": "cover", "bg": {"style": "flat"}, "aspect": 1.35} }
+              },
+              {
+                "id": "hcap",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "meta", "runs": [{"text": ""}, {"text": ""}] },
+                "style": { "base": {"margin": [0, 0, 30, 0]} }
+              },
+              {
+                "id": "body",
+                "kind": "box",
+                "style": { "base": {"width": "fill", "maxWidth": {"n": 640, "unit": "px"}, "place": "start"}, "tablet": {"maxWidth": {"n": 620, "unit": "px"}} },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      { "use": "latest.json", "id": "end" }
+    ]
+  }
+}

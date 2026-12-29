@@ -1,0 +1,1202 @@
+// Overview page: Neo-classical hero, sovereign yield charts, framed treasury simulator, and depth-14 mandate governance card
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "Vaultline — Programmable Corporate Treasury",
+  "navLabel": "Overview",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "name": "Overview Page",
+    "style": {
+      "base": {
+        "align": "stretch",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "heroband",
+        "kind": "column",
+        "name": "Executive Hero Band",
+        "style": {
+          "base": {
+            "bg": { "style": "forest" },
+            "padding": [64, 24, 68, 24],
+            "align": "center",
+            "border": {
+              "width": 2,
+              "color": { "style": "brass" },
+              "sides": ["bottom"]
+            }
+          },
+          "tablet": {
+            "padding": [48, 24, 52, 24]
+          },
+          "phone": {
+            "padding": [36, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "herogrid",
+            "kind": "grid",
+            "name": "Hero Layout",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "columns": [{ "fr": 1.35 }, { "fr": 0.95 }],
+                "gap": 40
+              },
+              "tablet": {
+                "columns": [{ "fr": 1 }],
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "herocopy",
+                "kind": "column",
+                "name": "Hero Headline Group",
+                "style": {
+                  "base": {
+                    "gap": 20,
+                    "align": "start"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "heroeye",
+                    "kind": "text",
+                    "name": "Hero Eyebrow",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        { "text": "PROGRAMMABLE CORPORATE TREASURY · MULTI-CURRENCY CUSTODY" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.14,
+                        "color": { "style": "forest-brass" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "heroh1",
+                    "kind": "text",
+                    "name": "Hero Display Heading",
+                    "required": true,
+                    "motion": {
+                      "trigger": "load",
+                      "effect": "rise"
+                    },
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [
+                        { "text": "Institutional liquidity, engineered to the " },
+                        { "text": "basis point.", "style": { "italic": true } }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": { "style": "on-forest" },
+                        "balance": true
+                      },
+                      "phone": {
+                        "size": 34
+                      }
+                    }
+                  },
+                  {
+                    "id": "herolead",
+                    "kind": "text",
+                    "name": "Hero Lead Copy",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        {
+                          "text": "Automate overnight sovereign T-bill sweeps, execute institutional FX at sub-3 bps spreads, and maintain bankruptcy-remote segregated custody across USD, EUR, GBP, CHF, and SGD."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": { "style": "forest-muted" },
+                        "maxWidth": { "n": 58, "unit": "ch" }
+                      },
+                      "phone": {
+                        "size": 16
+                      }
+                    }
+                  },
+                  {
+                    "id": "heroctas",
+                    "kind": "row",
+                    "name": "Hero Actions",
+                    "style": {
+                      "base": {
+                        "gap": 14,
+                        "wrap": true,
+                        "margin": [8, 0, 0, 0]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "ctaprimary",
+                        "kind": "button",
+                        "name": "Open Account CTA",
+                        "props": {
+                          "label": "Open Institutional Account",
+                          "icon": "arrow-right",
+                          "iconAfter": true,
+                          "link": { "page": "/onboarding" }
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "forest-brass" },
+                            "color": { "style": "forest-deep" },
+                            "font": "up:ibm-plex-sans",
+                            "size": 15,
+                            "weight": 600,
+                            "padding": [12, 22, 12, 22],
+                            "radius": 4
+                          },
+                          "hover": {
+                            "bg": { "style": "on-forest" },
+                            "color": { "style": "forest-deep" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "ctasecondary",
+                        "kind": "button",
+                        "name": "Inspect Rates CTA",
+                        "props": {
+                          "label": "Inspect Live Yields & FX",
+                          "link": { "page": "/rates" }
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "forest-deep" },
+                            "color": { "style": "on-forest" },
+                            "border": { "width": 1, "color": { "style": "forest-brass" } },
+                            "font": "up:ibm-plex-sans",
+                            "size": 15,
+                            "weight": 500,
+                            "padding": [12, 20, 12, 20],
+                            "radius": 4
+                          },
+                          "hover": {
+                            "bg": { "style": "forest" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "herokpicard",
+                "kind": "column",
+                "name": "Reserve Snapshot Card",
+                "style": {
+                  "base": {
+                    "bg": { "style": "forest-deep" },
+                    "border": { "width": 1, "color": { "style": "brass" } },
+                    "radius": 4,
+                    "padding": [24, 24, 24, 24],
+                    "gap": 20
+                  },
+                  "phone": {
+                    "padding": [18, 16, 18, 16]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "kpicardtop",
+                    "kind": "row",
+                    "name": "Snapshot Header",
+                    "style": {
+                      "base": {
+                        "justify": "between",
+                        "align": "center",
+                        "gap": 12,
+                        "padding": [0, 0, 12, 0],
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "brass" },
+                          "sides": ["bottom"]
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "kpicardtitle",
+                        "kind": "text",
+                        "name": "Snapshot Label",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "DAILY RESERVE SNAPSHOT" }]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "letterSpacing": 0.1,
+                            "color": { "style": "forest-brass" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "kpicardts",
+                        "kind": "text",
+                        "name": "Snapshot Timestamp",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "16:00 UTC · VERIFIED" }]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "color": { "style": "forest-muted" }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "kpigrid",
+                    "kind": "grid",
+                    "name": "Hero KPI Grid",
+                    "style": {
+                      "base": {
+                        "columns": [{ "fr": 1 }, { "fr": 1 }],
+                        "gap": 18
+                      },
+                      "phone": {
+                        "columns": [{ "fr": 1 }],
+                        "gap": 14
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "kpi1",
+                        "kind": "column",
+                        "name": "KPI AUC",
+                        "style": { "base": { "gap": 4 } },
+                        "children": [
+                          {
+                            "id": "kpi1val",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "kpi", "runs": [{ "text": "$48.4B" }] },
+                            "style": { "base": { "color": { "style": "on-forest" } } }
+                          },
+                          {
+                            "id": "kpi1lbl",
+                            "kind": "text",
+                            "props": { "level": "p", "runs": [{ "text": "Assets Under Custody" }] },
+                            "style": { "base": { "size": 13, "color": { "style": "forest-muted" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "kpi2",
+                        "kind": "column",
+                        "name": "KPI USD Yield",
+                        "style": { "base": { "gap": 4 } },
+                        "children": [
+                          {
+                            "id": "kpi2val",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "kpi", "runs": [{ "text": "5.18%" }] },
+                            "style": { "base": { "color": { "style": "forest-brass" } } }
+                          },
+                          {
+                            "id": "kpi2lbl",
+                            "kind": "text",
+                            "props": { "level": "p", "runs": [{ "text": "USD Overnight Sovereign APY" }] },
+                            "style": { "base": { "size": 13, "color": { "style": "forest-muted" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "kpi3",
+                        "kind": "column",
+                        "name": "KPI Settlement",
+                        "style": { "base": { "gap": 4 } },
+                        "children": [
+                          {
+                            "id": "kpi3val",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "kpi", "runs": [{ "text": "T+0" }] },
+                            "style": { "base": { "color": { "style": "on-forest" } } }
+                          },
+                          {
+                            "id": "kpi3lbl",
+                            "kind": "text",
+                            "props": { "level": "p", "runs": [{ "text": "Central-Bank Clearing Rails" }] },
+                            "style": { "base": { "size": 13, "color": { "style": "forest-muted" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "kpi4",
+                        "kind": "column",
+                        "name": "KPI Custody",
+                        "style": { "base": { "gap": 4 } },
+                        "children": [
+                          {
+                            "id": "kpi4val",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "kpi", "runs": [{ "text": "100%" }] },
+                            "style": { "base": { "color": { "style": "on-forest" } } }
+                          },
+                          {
+                            "id": "kpi4lbl",
+                            "kind": "text",
+                            "props": { "level": "p", "runs": [{ "text": "Ring-Fenced Sovereign Custody" }] },
+                            "style": { "base": { "size": 13, "color": { "style": "forest-muted" } } }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "kpinote",
+                    "kind": "text",
+                    "name": "Clearing Network Note",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "Direct settlement via Fedwire, TARGET2, CHAPS, SIC, and MEPS+." }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "color": { "style": "forest-muted" },
+                        "padding": [12, 0, 0, 0],
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "brass" },
+                          "sides": ["top"]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "yieldband",
+        "kind": "column",
+        "name": "Yield Curves Section",
+        "style": {
+          "base": {
+            "padding": [64, 24, 64, 24],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [40, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "yieldwrap",
+            "kind": "column",
+            "name": "Yield Curves Container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "yieldhead",
+                "kind": "column",
+                "name": "Yield Section Header",
+                "style": { "base": { "gap": 10 } },
+                "children": [
+                  {
+                    "id": "yieldeye",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SOVEREIGN TERM STRUCTURE" }] }
+                  },
+                  {
+                    "id": "yieldh2",
+                    "kind": "text",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Multi-currency yield curves without duration drag." }] },
+                    "style": { "base": { "balance": true }, "phone": { "size": 28 } }
+                  },
+                  {
+                    "id": "yieldsub",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        { "text": "Laddered government treasury obligations across major reserve currencies, rebalanced programmatically at each maturity roll." }
+                      ]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 68, "unit": "ch" } }, "phone": { "size": 16 } }
+                  }
+                ]
+              },
+              {
+                "id": "chartgrid",
+                "kind": "grid",
+                "name": "Charts Grid",
+                "style": {
+                  "base": {
+                    "columns": [{ "fr": 1.45 }, { "fr": 1 }],
+                    "gap": 24
+                  },
+                  "tablet": {
+                    "columns": [{ "fr": 1 }]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "curvecard",
+                    "kind": "column",
+                    "name": "Yield Curve Chart Card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [24, 24, 24, 24],
+                        "gap": 14,
+                        "shadow": { "style": "card" }
+                      },
+                      "phone": { "padding": [16, 16, 16, 16] }
+                    },
+                    "children": [
+                      {
+                        "id": "curvetitle",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Annualized Sovereign Yield Curve (%)" }] }
+                      },
+                      {
+                        "id": "curvesub",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "small", "runs": [{ "text": "Indicative gross annualized yields across Overnight through 2-Year sovereign maturities." }] }
+                      },
+                      {
+                        "id": "yieldchart",
+                        "kind": "shape",
+                        "name": "Multi-Currency Yield Curve Chart",
+                        "props": {
+                          "geometry": {
+                            "type": "chart",
+                            "chart": "area",
+                            "view": [600, 290],
+                            "legend": true,
+                            "grid": true,
+                            "labels": ["O/N", "1M", "3M", "6M", "1Y", "2Y"],
+                            "series": [
+                              { "name": "USD T-Bill", "color": "brand", "values": [5.18, 5.21, 5.14, 4.96, 4.78, 4.52] },
+                              { "name": "GBP Gilt", "color": "accent", "values": [4.74, 4.76, 4.68, 4.52, 4.35, 4.18] },
+                              { "name": "EUR AAA", "color": "muted", "values": [3.42, 3.45, 3.38, 3.24, 3.09, 2.94] }
+                            ]
+                          },
+                          "label": "Area chart comparing USD T-Bill, GBP Gilt, and EUR AAA sovereign yields from overnight to 2 years."
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "alloccard",
+                    "kind": "column",
+                    "name": "Reserve Allocation Chart Card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [24, 24, 24, 24],
+                        "gap": 14,
+                        "shadow": { "style": "card" }
+                      },
+                      "phone": { "padding": [16, 16, 16, 16] }
+                    },
+                    "children": [
+                      {
+                        "id": "alloctitle",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Custodial Instrument Mix" }] }
+                      },
+                      {
+                        "id": "allocsub",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "small", "runs": [{ "text": "Weighted sovereign holdings across $48.4B institutional treasury portfolios." }] }
+                      },
+                      {
+                        "id": "allocchart",
+                        "kind": "shape",
+                        "name": "Reserve Allocation Donut Chart",
+                        "props": {
+                          "geometry": {
+                            "type": "chart",
+                            "chart": "donut",
+                            "view": [420, 260],
+                            "labels": ["US T-Bills", "UK Gilts", "EUR AAA", "O/N Cash"],
+                            "series": [
+                              { "name": "Allocation", "values": [52, 22, 16, 10] }
+                            ]
+                          },
+                          "label": "Donut chart showing custodial allocation: 52% US T-Bills, 22% UK Gilts, 16% EUR AAA, and 10% overnight cash."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "simband",
+        "kind": "column",
+        "name": "Treasury Simulator Section",
+        "style": {
+          "base": {
+            "bg": { "style": "surface-alt" },
+            "padding": [64, 24, 64, 24],
+            "align": "center",
+            "border": {
+              "width": 1,
+              "color": { "style": "line" },
+              "sides": ["top", "bottom"]
+            }
+          },
+          "phone": {
+            "padding": [40, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "simwrap",
+            "kind": "column",
+            "name": "Simulator Container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "simhead",
+                "kind": "column",
+                "name": "Simulator Header",
+                "style": { "base": { "gap": 10 } },
+                "children": [
+                  {
+                    "id": "simeye",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "INTERACTIVE TREASURY SIMULATOR · SANDBOXED FRAME" }] }
+                  },
+                  {
+                    "id": "simh2",
+                    "kind": "text",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Model net sovereign carry across reserve currencies." }] },
+                    "style": { "base": { "balance": true }, "phone": { "size": 28 } }
+                  },
+                  {
+                    "id": "simsub",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "small",
+                      "runs": [
+                        { "text": "Runs inside an isolated opaque-origin sandbox iframe with strict CSP and zero access to host cookies, storage, or form data." }
+                      ]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 68, "unit": "ch" } } }
+                  }
+                ]
+              },
+              {
+                "id": "simisland",
+                "kind": "island",
+                "name": "Framed Treasury Simulator Island",
+                "props": {
+                  "island": "treasury-sim",
+                  "run": "framed",
+                  "settings": {
+                    "defaultPrincipal": 25,
+                    "defaultCurrency": "USD"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "width": "fill"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "simfallback",
+                    "kind": "column",
+                    "name": "Simulator Static Fallback",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [24, 24, 24, 24],
+                        "gap": 8
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "simfbtitle",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "$25M USD 90-Day T-Bill Ladder Projection" }] }
+                      },
+                      {
+                        "id": "simfbbody",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "Projected Net Annual Yield: $1,255,000 (5.02% net APY after 12 bps custody fee) · +$1,142,500 annual uplift over 0.45% commercial checking." }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pillarsband",
+        "kind": "column",
+        "name": "Security Pillars and Deep Mandate Section",
+        "style": {
+          "base": {
+            "padding": [64, 24, 72, 24],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [40, 16, 48, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "pillarswrap",
+            "kind": "column",
+            "name": "Pillars Container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 32
+              }
+            },
+            "children": [
+              {
+                "id": "pillarshead",
+                "kind": "column",
+                "name": "Pillars Header",
+                "style": { "base": { "gap": 10 } },
+                "children": [
+                  {
+                    "id": "pillarseye",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CUSTODY & GOVERNANCE ARCHITECTURE" }] }
+                  },
+                  {
+                    "id": "pillarsh2",
+                    "kind": "text",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Built for CFO committees, internal audit, and board scrutiny." }] },
+                    "style": { "base": { "balance": true }, "phone": { "size": 28 } }
+                  }
+                ]
+              },
+              {
+                "id": "pillarsgrid",
+                "kind": "grid",
+                "name": "Three Security Pillars",
+                "style": {
+                  "base": {
+                    "columns": [{ "fr": 1 }, { "fr": 1 }, { "fr": 1 }],
+                    "gap": 20
+                  },
+                  "tablet": {
+                    "columns": [{ "fr": 1 }]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "pillar1",
+                    "kind": "column",
+                    "name": "Pillar Segregation",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [24, 24, 24, 24],
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "p1icon",
+                        "kind": "icon",
+                        "props": { "name": "lock" },
+                        "style": { "base": { "color": "brand", "width": { "n": 22, "unit": "px" }, "height": { "n": 22, "unit": "px" } } }
+                      },
+                      {
+                        "id": "p1h3",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Bankruptcy-Remote Custody" }] }
+                      },
+                      {
+                        "id": "p1p",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "small",
+                          "runs": [
+                            { "text": "Every treasury CUSIP and sovereign bill is held in segregated legal title at tier-one central clearing custodians, ring-fenced from operating balance sheets." }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "pillar2",
+                    "kind": "column",
+                    "name": "Pillar Quorums",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [24, 24, 24, 24],
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "p2icon",
+                        "kind": "icon",
+                        "props": { "name": "users" },
+                        "style": { "base": { "color": "brand", "width": { "n": 22, "unit": "px" }, "height": { "n": 22, "unit": "px" } } }
+                      },
+                      {
+                        "id": "p2h3",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "M-of-N Dual Control" }] }
+                      },
+                      {
+                        "id": "p2p",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "small",
+                          "runs": [
+                            { "text": "Hardware-enforced FIDO2 and FIPS 140-3 HSM quorums require independent CFO and Controller authorization above configurable disbursement thresholds." }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "pillar3",
+                    "kind": "column",
+                    "name": "Pillar Attestation",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [24, 24, 24, 24],
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "p3icon",
+                        "kind": "icon",
+                        "props": { "name": "check" },
+                        "style": { "base": { "color": "brand", "width": { "n": 22, "unit": "px" }, "height": { "n": 22, "unit": "px" } } }
+                      },
+                      {
+                        "id": "p3h3",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Cryptographic Reserve Proofs" }] }
+                      },
+                      {
+                        "id": "p3p",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "small",
+                          "runs": [
+                            { "text": "Daily SHA-256 Merkle attestations reconcile custodian statements against sub-ledger positions, ready for real-time Big Four audit export." }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "mandatecard",
+                "kind": "column",
+                "name": "Nested Mandate Architecture Card",
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 4,
+                    "padding": [28, 28, 28, 28],
+                    "gap": 20,
+                    "shadow": { "style": "card" }
+                  },
+                  "phone": { "padding": [18, 16, 18, 16] }
+                },
+                "children": [
+                  {
+                    "id": "mandatetop",
+                    "kind": "row",
+                    "name": "Mandate Header Bar",
+                    "style": {
+                      "base": {
+                        "justify": "between",
+                        "align": "center",
+                        "wrap": true,
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "mandatetitle",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Programmable Sweep Mandate Hierarchy" }] }
+                      },
+                      {
+                        "id": "mandatelink",
+                        "kind": "button",
+                        "props": {
+                          "label": "Review Security Controls",
+                          "icon": "arrow-right",
+                          "iconAfter": true,
+                          "link": { "page": "/security" }
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "pill-bg" },
+                            "color": "brand",
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mandategrid",
+                    "kind": "grid",
+                    "name": "Mandate Tier Grid",
+                    "style": {
+                      "base": {
+                        "columns": [{ "fr": 1 }, { "fr": 1 }],
+                        "gap": 16
+                      },
+                      "tablet": {
+                        "columns": [{ "fr": 1 }]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "tierpanel1",
+                        "kind": "column",
+                        "name": "Tier 1 Operating Reserve Panel",
+                        "style": {
+                          "base": {
+                            "bg": { "style": "surface-alt" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "radius": 4,
+                            "padding": [18, 18, 18, 18],
+                            "gap": 12
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "policyframe1",
+                            "kind": "column",
+                            "name": "Policy Frame",
+                            "style": { "base": { "gap": 10 } },
+                            "children": [
+                              {
+                                "id": "custodyring1",
+                                "kind": "column",
+                                "name": "Custody Ring",
+                                "style": {
+                                  "base": {
+                                    "border": { "width": 2, "color": "brand", "sides": ["left"] },
+                                    "padding": [2, 0, 2, 12],
+                                    "gap": 8
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "id": "railgroup1",
+                                    "kind": "column",
+                                    "name": "Rail Group",
+                                    "style": { "base": { "gap": 8 } },
+                                    "children": [
+                                      {
+                                        "id": "trancherow1",
+                                        "kind": "column",
+                                        "name": "Tranche Row",
+                                        "style": { "base": { "gap": 6 } },
+                                        "children": [
+                                          {
+                                            "id": "settlebox1",
+                                            "kind": "column",
+                                            "name": "Settlement Detail Box",
+                                            "style": {
+                                              "base": {
+                                                "bg": { "style": "surface" },
+                                                "border": { "width": 1, "color": { "style": "line" } },
+                                                "radius": 4,
+                                                "padding": [12, 14, 12, 14],
+                                                "gap": 8
+                                              }
+                                            },
+                                            "children": [
+                                              {
+                                                "id": "rulewrap1",
+                                                "kind": "column",
+                                                "name": "Rule Box",
+                                                "style": { "base": { "gap": 6 } },
+                                                "children": [
+                                                  {
+                                                    "id": "badgerow1",
+                                                    "kind": "row",
+                                                    "name": "Mandate Badge Row",
+                                                    "style": {
+                                                      "base": {
+                                                        "justify": "between",
+                                                        "align": "center",
+                                                        "wrap": true,
+                                                        "gap": 8
+                                                      }
+                                                    },
+                                                    "children": [
+                                                      {
+                                                        "id": "tier1name",
+                                                        "kind": "text",
+                                                        "props": {
+                                                          "level": "p",
+                                                          "textStyle": "mono",
+                                                          "runs": [{ "text": "TIER 01 · OPERATING LIQUIDITY BUFFER" }]
+                                                        },
+                                                        "style": { "base": { "weight": 600, "color": "brand" } }
+                                                      },
+                                                      {
+                                                        "id": "tier1apy",
+                                                        "kind": "text",
+                                                        "props": {
+                                                          "level": "p",
+                                                          "textStyle": "mono",
+                                                          "runs": [{ "text": "5.18% O/N · T+0" }]
+                                                        },
+                                                        "style": { "base": { "color": { "style": "brass-ink" }, "weight": 600 } }
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "id": "tier1desc",
+                                                    "kind": "text",
+                                                    "props": {
+                                                      "level": "p",
+                                                      "textStyle": "small",
+                                                      "runs": [
+                                                        { "text": "Auto-sweeps intraday operating surpluses above target threshold into central-bank-cleared overnight government repo at 17:00 local cutoff." }
+                                                      ]
+                                                    }
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "tierpanel2",
+                        "kind": "column",
+                        "name": "Tier 2 Strategic Ladder Panel",
+                        "style": {
+                          "base": {
+                            "bg": { "style": "surface-alt" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "radius": 4,
+                            "padding": [18, 18, 18, 18],
+                            "gap": 12
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "policyframe2",
+                            "kind": "column",
+                            "name": "Policy Frame 2",
+                            "style": { "base": { "gap": 10 } },
+                            "children": [
+                              {
+                                "id": "custodyring2",
+                                "kind": "column",
+                                "name": "Custody Ring 2",
+                                "style": {
+                                  "base": {
+                                    "border": { "width": 2, "color": { "style": "brass" }, "sides": ["left"] },
+                                    "padding": [2, 0, 2, 12],
+                                    "gap": 8
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "id": "railgroup2",
+                                    "kind": "column",
+                                    "name": "Rail Group 2",
+                                    "style": { "base": { "gap": 8 } },
+                                    "children": [
+                                      {
+                                        "id": "trancherow2",
+                                        "kind": "column",
+                                        "name": "Tranche Row 2",
+                                        "style": { "base": { "gap": 6 } },
+                                        "children": [
+                                          {
+                                            "id": "settlebox2",
+                                            "kind": "column",
+                                            "name": "Settlement Detail Box 2",
+                                            "style": {
+                                              "base": {
+                                                "bg": { "style": "surface" },
+                                                "border": { "width": 1, "color": { "style": "line" } },
+                                                "radius": 4,
+                                                "padding": [12, 14, 12, 14],
+                                                "gap": 8
+                                              }
+                                            },
+                                            "children": [
+                                              {
+                                                "id": "rulewrap2",
+                                                "kind": "column",
+                                                "name": "Rule Box 2",
+                                                "style": { "base": { "gap": 6 } },
+                                                "children": [
+                                                  {
+                                                    "id": "badgerow2",
+                                                    "kind": "row",
+                                                    "name": "Mandate Badge Row 2",
+                                                    "style": {
+                                                      "base": {
+                                                        "justify": "between",
+                                                        "align": "center",
+                                                        "wrap": true,
+                                                        "gap": 8
+                                                      }
+                                                    },
+                                                    "children": [
+                                                      {
+                                                        "id": "tier2name",
+                                                        "kind": "text",
+                                                        "props": {
+                                                          "level": "p",
+                                                          "textStyle": "mono",
+                                                          "runs": [{ "text": "TIER 02 · SOVEREIGN T-BILL LADDER" }]
+                                                        },
+                                                        "style": { "base": { "weight": 600, "color": "brand" } }
+                                                      },
+                                                      {
+                                                        "id": "tier2apy",
+                                                        "kind": "text",
+                                                        "props": {
+                                                          "level": "p",
+                                                          "textStyle": "mono",
+                                                          "runs": [{ "text": "5.14% 90D · DIRECT CUSIP" }]
+                                                        },
+                                                        "style": { "base": { "color": { "style": "brass-ink" }, "weight": 600 } }
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "id": "tier2desc",
+                                                    "kind": "text",
+                                                    "props": {
+                                                      "level": "p",
+                                                      "textStyle": "small",
+                                                      "runs": [
+                                                        { "text": "Staggered 30, 90, and 180-day sovereign bills held directly in entity legal name with automatic coupon reinvestment and tax-lot reporting." }
+                                                      ]
+                                                    }
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

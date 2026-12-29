@@ -1,0 +1,622 @@
+// Formulations Catalog — 12-SKU Apothecary Index with filter, more, turn & scheme declared as WebMCP page tools
+{
+  "$schema": "../culm.schema.json",
+  "id": "formulations",
+  "title": "Formulations Catalog",
+  "navLabel": "Catalog",
+  "slug": "/formulations",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "catroot",
+    "kind": "column",
+    "name": "Formulations Catalog Page",
+    "style": { "base": { "width": "fill", "align": "center", "gap": 0 } },
+    "children": [
+      {
+        "id": "cathero",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 24, 36, 24],
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+          },
+          "phone": { "padding": [28, 16, 24, 16] }
+        },
+        "children": [
+          {
+            "id": "catheadrow",
+            "kind": "row",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "justify": "between",
+                "align": "end",
+                "wrap": true,
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "catheadcopy",
+                "kind": "column",
+                "style": { "base": { "gap": 10, "maxWidth": { "n": 680, "unit": "px" } } },
+                "children": [
+                  { "id": "cateye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Compounding Index · N° 01 — N° 12" }] } },
+                  { "id": "cath1", "kind": "text", "required": true, "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Clinical Formulations" }] }, "style": { "base": { "balance": true }, "phone": { "size": 36 } } },
+                  { "id": "catlead", "kind": "text", "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Twelve cold-compounded dermatological preparations. Filter by active class, load additional formulations, or inspect bench notes—every control is WebMCP-callable." }] } }
+                ]
+              },
+              {
+                "id": "schemecontrols",
+                "kind": "row",
+                "name": "Explicit Lighting Controls",
+                "style": { "base": { "gap": 8, "wrap": true, "align": "center" } },
+                "children": [
+                  {
+                    "id": "lightschemebtn",
+                    "kind": "button",
+                    "props": { "label": "Alabaster Light" },
+                    "tool": {
+                      "name": "set_light_scheme",
+                      "description": "Switch the apothecary catalog display to the Bone Alabaster light color scheme."
+                    },
+                    "on": [{ "on": "click", "do": { "scheme": "light" } }],
+                    "style": {
+                      "base": {
+                        "padding": [10, 14, 10, 14],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 6,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "font": "up:ibm-plex-mono",
+                        "size": 11,
+                        "weight": 500,
+                        "color": { "style": "ink" }
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "onbrand" },
+                        "border": { "width": 1, "color": "brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "darkschemebtn",
+                    "kind": "button",
+                    "props": { "label": "Nocturnal Dark" },
+                    "tool": {
+                      "name": "set_dark_scheme",
+                      "description": "Switch the apothecary catalog display to the Nocturnal Obsidian dark color scheme."
+                    },
+                    "on": [{ "on": "click", "do": { "scheme": "dark" } }],
+                    "style": {
+                      "base": {
+                        "padding": [10, 14, 10, 14],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 6,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "font": "up:ibm-plex-mono",
+                        "size": 11,
+                        "weight": 500,
+                        "color": { "style": "ink" }
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "onbrand" },
+                        "border": { "width": 1, "color": "brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "copyurlbtn",
+                    "kind": "button",
+                    "name": "Copy Catalog Link (Non-Tool)",
+                    "props": { "label": "Copy Index URL", "done": "URL Copied" },
+                    "on": [{ "on": "click", "do": { "copy": "address" } }],
+                    "style": {
+                      "base": {
+                        "padding": [10, 14, 10, 14],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 6,
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "font": "up:ibm-plex-mono",
+                        "size": 11,
+                        "weight": 500,
+                        "color": { "style": "muted" }
+                      },
+                      "hover": { "color": { "style": "ink" }, "border": { "width": 1, "color": { "style": "amber" } } }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "skuband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [36, 24, 56, 24],
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+          },
+          "phone": { "padding": [24, 16, 40, 16] }
+        },
+        "children": [
+          {
+            "id": "skuinner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 24 } },
+            "children": [
+              {
+                "id": "filterrow",
+                "kind": "row",
+                "name": "Category Filter Tools",
+                "style": { "base": { "gap": 8, "wrap": true, "align": "center" } },
+                "children": [
+                  {
+                    "id": "fbtnall",
+                    "kind": "button",
+                    "props": { "label": "All Formulations (12)" },
+                    "tool": {
+                      "name": "filter_all_formulations",
+                      "description": "Clear active filters and show all 12 clinical formulations in the Vespera catalog."
+                    },
+                    "on": [{ "on": "click", "do": { "filter": "skulist" } }],
+                    "style": {
+                      "base": {
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 999,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "font": "up:dm-sans",
+                        "size": 14,
+                        "weight": 600,
+                        "color": { "style": "ink" }
+                      },
+                      "current": {
+                        "bg": "ink",
+                        "color": "bg",
+                        "border": { "width": 1, "color": "ink" }
+                      },
+                      "hover": { "border": { "width": 1, "color": { "style": "amber" } } }
+                    }
+                  },
+                  {
+                    "id": "fbtnexf",
+                    "kind": "button",
+                    "props": { "label": "Exfoliants", "tag": "exfoliant" },
+                    "tool": {
+                      "name": "filter_exfoliants",
+                      "description": "Filter the Vespera catalog to AHA, BHA, and Azelaic acid exfoliant formulations."
+                    },
+                    "on": [{ "on": "click", "do": { "filter": "skulist" } }],
+                    "style": {
+                      "base": {
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 999,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "font": "up:dm-sans",
+                        "size": 14,
+                        "weight": 600,
+                        "color": { "style": "ink" }
+                      },
+                      "current": {
+                        "bg": "ink",
+                        "color": "bg",
+                        "border": { "width": 1, "color": "ink" }
+                      },
+                      "hover": { "border": { "width": 1, "color": { "style": "amber" } } }
+                    }
+                  },
+                  {
+                    "id": "fbtnret",
+                    "kind": "button",
+                    "props": { "label": "Retinoids", "tag": "retinoid" },
+                    "tool": {
+                      "name": "filter_retinoids",
+                      "description": "Filter the Vespera catalog to Retinaldehyde and Bakuchiol retinoid formulations."
+                    },
+                    "on": [{ "on": "click", "do": { "filter": "skulist" } }],
+                    "style": {
+                      "base": {
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 999,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "font": "up:dm-sans",
+                        "size": 14,
+                        "weight": 600,
+                        "color": { "style": "ink" }
+                      },
+                      "current": {
+                        "bg": "ink",
+                        "color": "bg",
+                        "border": { "width": 1, "color": "ink" }
+                      },
+                      "hover": { "border": { "width": 1, "color": { "style": "amber" } } }
+                    }
+                  },
+                  {
+                    "id": "fbtnbar",
+                    "kind": "button",
+                    "props": { "label": "Barrier & Peptides", "tag": "barrier" },
+                    "tool": {
+                      "name": "filter_barrier",
+                      "description": "Filter the Vespera catalog to Niacinamide, Ceramide, and Copper Peptide barrier formulations."
+                    },
+                    "on": [{ "on": "click", "do": { "filter": "skulist" } }],
+                    "style": {
+                      "base": {
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 999,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "font": "up:dm-sans",
+                        "size": 14,
+                        "weight": 600,
+                        "color": { "style": "ink" }
+                      },
+                      "current": {
+                        "bg": "ink",
+                        "color": "bg",
+                        "border": { "width": 1, "color": "ink" }
+                      },
+                      "hover": { "border": { "width": 1, "color": { "style": "amber" } } }
+                    }
+                  },
+                  {
+                    "id": "fbtnant",
+                    "kind": "button",
+                    "props": { "label": "Antioxidants", "tag": "antioxidant" },
+                    "tool": {
+                      "name": "filter_antioxidants",
+                      "description": "Filter the Vespera catalog to Vitamin C and Tranexamic acid antioxidant formulations."
+                    },
+                    "on": [{ "on": "click", "do": { "filter": "skulist" } }],
+                    "style": {
+                      "base": {
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 999,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "font": "up:dm-sans",
+                        "size": 14,
+                        "weight": 600,
+                        "color": { "style": "ink" }
+                      },
+                      "current": {
+                        "bg": "ink",
+                        "color": "bg",
+                        "border": { "width": 1, "color": "ink" }
+                      },
+                      "hover": { "border": { "width": 1, "color": { "style": "amber" } } }
+                    }
+                  },
+                  {
+                    "id": "fbtnhyd",
+                    "kind": "button",
+                    "props": { "label": "Hydration", "tag": "hydration" },
+                    "tool": {
+                      "name": "filter_hydration",
+                      "description": "Filter the Vespera catalog to Hyaluronic Acid and Panthenol B5 hydration formulations."
+                    },
+                    "on": [{ "on": "click", "do": { "filter": "skulist" } }],
+                    "style": {
+                      "base": {
+                        "padding": [10, 16, 10, 16],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 999,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "font": "up:dm-sans",
+                        "size": 14,
+                        "weight": 600,
+                        "color": { "style": "ink" }
+                      },
+                      "current": {
+                        "bg": "ink",
+                        "color": "bg",
+                        "border": { "width": 1, "color": "ink" }
+                      },
+                      "hover": { "border": { "width": 1, "color": { "style": "amber" } } }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "skulist",
+                "kind": "list",
+                "name": "12-SKU Formulation Catalog",
+                "props": { "marker": "none", "chunk": 6, "showFirst": true },
+                "repeat": { "source": "formulations", "max": 12 },
+                "style": {
+                  "base": {
+                    "direction": "row",
+                    "wrap": true,
+                    "gap": 24,
+                    "padding": [0, 0, 0, 0],
+                    "margin": [0, 0, 0, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "skucard",
+                    "kind": "column",
+                    "name": "Formulation Card",
+                    "bind": { "tag": { "from": "item", "field": "tags" } },
+                    "style": {
+                      "base": {
+                        "width": { "n": 368, "unit": "px" },
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 10,
+                        "padding": [16, 16, 20, 16],
+                        "gap": 10
+                      },
+                      "tablet": { "width": { "n": 360, "unit": "px" } },
+                      "phone": { "width": "fill" }
+                    },
+                    "children": [
+                      {
+                        "id": "skuimg",
+                        "kind": "image",
+                        "props": { "alt": "Formulation amber glass bottle", "width": 360, "height": 272 },
+                        "bind": {
+                          "src": { "from": "item", "field": "image" },
+                          "alt": { "from": "item", "field": "alt" }
+                        },
+                        "style": { "base": { "width": "fill", "radius": 8 } }
+                      },
+                      {
+                        "id": "skutop",
+                        "kind": "row",
+                        "style": { "base": { "justify": "between", "align": "center", "gap": 8 } },
+                        "children": [
+                          {
+                            "id": "skucat",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "category" } }] },
+                            "style": { "base": { "color": "brand", "weight": 600 } }
+                          },
+                          {
+                            "id": "skuprice",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "price" } }] },
+                            "style": { "base": { "color": { "style": "ink" }, "weight": 600 } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "skuname",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "name" } }] }
+                      },
+                      {
+                        "id": "skuact",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "actives" } }] },
+                        "style": { "base": { "color": { "style": "olive" }, "weight": 500 } }
+                      },
+                      {
+                        "id": "skusum",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "", "bind": { "from": "item", "field": "summary" } }] },
+                        "style": { "base": { "size": 14, "color": { "style": "muted" } } }
+                      },
+                      {
+                        "id": "skumeta",
+                        "kind": "row",
+                        "style": {
+                          "base": {
+                            "justify": "between",
+                            "padding": [10, 0, 0, 0],
+                            "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }
+                          }
+                        },
+                        "children": [
+                          { "id": "skuph", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "ph" } }] } },
+                          { "id": "skuvol", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "volume" } }] } }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "morewrap",
+                "kind": "row",
+                "style": { "base": { "justify": "center", "padding": [8, 0, 0, 0] } },
+                "children": [
+                  {
+                    "id": "morebtn",
+                    "kind": "button",
+                    "name": "Load More Formulations",
+                    "props": {
+                      "label": "Load Remaining Formulations",
+                      "busy": "Dispensing…",
+                      "done": "All 12 Formulations Displayed"
+                    },
+                    "tool": {
+                      "name": "show_more_formulations",
+                      "description": "Reveal the next 6 clinical formulations in the Vespera catalog list."
+                    },
+                    "on": [{ "on": "click", "do": { "more": "skulist" } }],
+                    "style": {
+                      "base": {
+                        "padding": [12, 24, 12, 24],
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "radius": 6,
+                        "bg": "brand",
+                        "border": { "width": 1, "color": "brand" },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "color": { "style": "onbrand" }
+                      },
+                      "hover": { "opacity": 0.9 }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "benchband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 24, 64, 24],
+            "bg": { "style": "paper" }
+          },
+          "phone": { "padding": [32, 16, 44, 16] }
+        },
+        "children": [
+          {
+            "id": "benchinner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 24 } },
+            "children": [
+              {
+                "id": "benchhead",
+                "kind": "row",
+                "style": { "base": { "justify": "between", "align": "end", "wrap": true, "gap": 16 } },
+                "children": [
+                  {
+                    "id": "benchcopy",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      { "id": "bencheye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Compounding Bench Notes · Turnable Strip" }] } },
+                      { "id": "benchh2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Compounding Bench Guidelines" }] }, "style": { "base": { "balance": true }, "phone": { "size": 30 } } }
+                    ]
+                  },
+                  {
+                    "id": "turncontrols",
+                    "kind": "row",
+                    "name": "Spotlight Turn Tools",
+                    "style": { "base": { "gap": 10 } },
+                    "children": [
+                      {
+                        "id": "turnprevbtn",
+                        "kind": "button",
+                        "props": { "label": "← Previous Note" },
+                        "tool": {
+                          "name": "turn_spotlight_prev",
+                          "description": "Rotate the Compounding Bench Notes window backward by one clinical guideline card."
+                        },
+                        "on": [{ "on": "click", "do": { "turn": "spotlightlist", "by": -1 } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 500,
+                            "color": { "style": "ink" }
+                          },
+                          "hover": { "border": { "width": 1, "color": { "style": "amber" } }, "color": { "style": "amber" } }
+                        }
+                      },
+                      {
+                        "id": "turnnextbtn",
+                        "kind": "button",
+                        "props": { "label": "Next Note →" },
+                        "tool": {
+                          "name": "turn_spotlight_next",
+                          "description": "Rotate the Compounding Bench Notes window forward by one clinical guideline card."
+                        },
+                        "on": [{ "on": "click", "do": { "turn": "spotlightlist", "by": 1 } }],
+                        "style": {
+                          "base": {
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 6,
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 500,
+                            "color": { "style": "ink" }
+                          },
+                          "hover": { "border": { "width": 1, "color": { "style": "amber" } }, "color": { "style": "amber" } }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "spotlightlist",
+                "kind": "list",
+                "name": "Compounding Bench Notes",
+                "props": { "marker": "none", "chunk": 3, "showFirst": true },
+                "repeat": { "source": "spotlights", "max": 6 },
+                "style": {
+                  "base": {
+                    "direction": "row",
+                    "wrap": true,
+                    "gap": 20,
+                    "padding": [0, 0, 0, 0],
+                    "margin": [0, 0, 0, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "spotcard",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "width": { "n": 370, "unit": "px" },
+                        "padding": [22, 22, 22, 22],
+                        "radius": 10,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "gap": 10
+                      },
+                      "tablet": { "width": { "n": 360, "unit": "px" } },
+                      "phone": { "width": "fill" }
+                    },
+                    "children": [
+                      { "id": "spbatch", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "batch" } }] }, "style": { "base": { "color": { "style": "amber" }, "weight": 600 } } },
+                      { "id": "sptitle", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "title" } }] } },
+                      { "id": "spmet", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "metric" } }] }, "style": { "base": { "color": { "style": "olive" }, "weight": 600 } } },
+                      { "id": "spnote", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "", "bind": { "from": "item", "field": "note" } }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

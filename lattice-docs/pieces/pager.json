@@ -1,0 +1,286 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "pager",
+  "name": "Previous and next",
+  "settings": [
+    {
+      "key": "ends",
+      "label": "Which links",
+      "type": "choice",
+      "options": [
+        "both",
+        "first",
+        "last"
+      ],
+      "default": "both"
+    },
+    {
+      "key": "prevlabel",
+      "label": "Previous title",
+      "type": "text",
+      "part": "pt",
+      "field": "text",
+      "default": "Previous"
+    },
+    {
+      "key": "prevto",
+      "label": "Previous page",
+      "type": "link",
+      "part": "prev",
+      "field": "link",
+      "default": {
+        "page": "/"
+      }
+    },
+    {
+      "key": "nextlabel",
+      "label": "Next title",
+      "type": "text",
+      "part": "nt",
+      "field": "text",
+      "default": "Next"
+    },
+    {
+      "key": "nextto",
+      "label": "Next page",
+      "type": "link",
+      "part": "next",
+      "field": "link",
+      "default": {
+        "page": "/"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "ends": "first"
+      },
+      "patch": {
+        "prev": {
+          "hide": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+          }
+        }
+      }
+    },
+    {
+      "when": {
+        "ends": "last"
+      },
+      "patch": {
+        "next": {
+          "hide": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+          }
+        }
+      }
+    }
+  ],
+  "root": {
+    "id": "box",
+    "kind": "column",
+    "style": {
+      "base": {
+        "queryWidth": true,
+        "borderTop": {
+          "width": 1,
+          "color": {
+            "style": "line"
+          }
+        },
+        "padding": [
+          24,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "children": [
+      {
+        "id": "pair",
+        "kind": "column",
+        "style": {
+          "base": {
+            "gap": 12
+          },
+          "atWidth": [
+            {
+              "min": 480,
+              "decl": {
+                "direction": "row"
+              }
+            }
+          ]
+        },
+        "children": [
+          {
+            "id": "prev",
+            "kind": "column",
+            "props": {
+              "link": {
+                "page": "/"
+              }
+            },
+            "slot": {
+              "grow": 1,
+              "basis": {
+                "n": 0,
+                "unit": "px"
+              }
+            },
+            "style": {
+              "base": {
+                "gap": 2,
+                "align": "start",
+                "padding": [
+                  14,
+                  16,
+                  14,
+                  16
+                ],
+                "border": {
+                  "width": 1,
+                  "color": {
+                    "style": "line"
+                  }
+                },
+                "radius": 8
+              },
+              "hover": {
+                "bg": {
+                  "style": "soft"
+                }
+              }
+            },
+            "children": [
+              {
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Previous"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "size": 13,
+                    "color": {
+                      "style": "muted"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "pt",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Previous"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "size": 16,
+                    "weight": 600,
+                    "color": "brand"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "next",
+            "kind": "column",
+            "props": {
+              "link": {
+                "page": "/"
+              }
+            },
+            "slot": {
+              "grow": 1,
+              "basis": {
+                "n": 0,
+                "unit": "px"
+              }
+            },
+            "style": {
+              "base": {
+                "gap": 2,
+                "align": "end",
+                "padding": [
+                  14,
+                  16,
+                  14,
+                  16
+                ],
+                "border": {
+                  "width": 1,
+                  "color": {
+                    "style": "line"
+                  }
+                },
+                "radius": 8
+              },
+              "hover": {
+                "bg": {
+                  "style": "soft"
+                }
+              }
+            },
+            "children": [
+              {
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Next"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "size": 13,
+                    "color": {
+                      "style": "muted"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "nt",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Next"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "size": 16,
+                    "weight": 600,
+                    "color": "brand"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

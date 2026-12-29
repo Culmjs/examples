@@ -1,0 +1,956 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "Pacific Northwest Architectural Homes",
+  "navLabel": "Homes",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "name": "Home Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "lightingband",
+        "kind": "column",
+        "name": "Architectural Viewing Strip",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "bg": { "style": "surface" },
+            "borderBottom": { "width": 1, "color": { "style": "line" } },
+            "padding": [10, 24, 10, 24]
+          },
+          "phone": {
+            "padding": [10, 16, 10, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "lightingrow",
+            "kind": "row",
+            "name": "Coordinates and Scheme Bar",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "align": "center",
+                "justify": "between",
+                "wrap": true,
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "coordtxt",
+                "kind": "text",
+                "name": "Puget Sound Coordinates",
+                "props": {
+                  "level": "p",
+                  "textStyle": "mono",
+                  "runs": [{ "text": "47.6062 N · 122.3321 W · PUGET SOUND & LAKE WASHINGTON ARCHIVE" }]
+                }
+              },
+              {
+                "id": "schemegroup",
+                "kind": "row",
+                "name": "Viewing Lighting Controls",
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "gap": 8
+                  }
+                },
+                "children": [
+                  {
+                    "id": "schemelbl",
+                    "kind": "text",
+                    "name": "Scheme Label",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "mono",
+                      "runs": [{ "text": "VIEWING LIGHT:" }]
+                    }
+                  },
+                  {
+                    "id": "lightbtn",
+                    "kind": "button",
+                    "name": "Daylight Limestone Scheme",
+                    "props": { "label": "Daylight" },
+                    "on": [{ "on": "click", "do": { "scheme": "light" } }],
+                    "tool": {
+                      "name": "set_daylight_scheme",
+                      "description": "Switch Harborline Realty to the Daylight Limestone light color scheme."
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "bg",
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [10, 14, 10, 14],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "cursor": "pointer"
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "border": { "width": 1, "color": "brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "darkbtn",
+                    "kind": "button",
+                    "name": "Twilight Cedar Scheme",
+                    "props": { "label": "Twilight" },
+                    "on": [{ "on": "click", "do": { "scheme": "dark" } }],
+                    "tool": {
+                      "name": "set_twilight_scheme",
+                      "description": "Switch Harborline Realty to the Twilight Cedar dark color scheme."
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "bg",
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [10, 14, 10, 14],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "cursor": "pointer"
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "border": { "width": 1, "color": "brand" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "heroband",
+        "kind": "column",
+        "name": "Waterfront Hero Band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [56, 24, 56, 24],
+            "borderBottom": { "width": 1, "color": { "style": "line" } }
+          },
+          "phone": {
+            "padding": [36, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "herogrid",
+            "kind": "grid",
+            "name": "Hero Split Grid",
+            "props": {
+              "cols": 2,
+              "tabletCols": 1,
+              "phoneCols": 1
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 40
+              }
+            },
+            "children": [
+              {
+                "id": "herocopy",
+                "kind": "column",
+                "name": "Hero Narrative",
+                "style": { "base": { "gap": 20 } },
+                "children": [
+                  {
+                    "id": "heroeye",
+                    "kind": "text",
+                    "name": "Hero Eyebrow",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrow",
+                      "runs": [{ "text": "Seattle · Bainbridge · San Juan Archipelago" }]
+                    }
+                  },
+                  {
+                    "id": "heroh1",
+                    "kind": "text",
+                    "name": "Hero Headline",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [{ "text": "Timber, Glass & Puget Sound Horizon." }]
+                    },
+                    "style": {
+                      "base": { "balance": true },
+                      "phone": { "size": 40 }
+                    }
+                  },
+                  {
+                    "id": "herolead",
+                    "kind": "text",
+                    "name": "Hero Lead",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        {
+                          "text": "Harborline represents architect-designed waterfront estates, mid-century Northwest regionalist restorations, and old-growth forest pavilions across Puget Sound."
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "heroctas",
+                    "kind": "row",
+                    "name": "Hero Actions",
+                    "style": { "base": { "gap": 12, "wrap": true, "padding": [4, 0, 4, 0] } },
+                    "children": [
+                      {
+                        "id": "herobrowse",
+                        "kind": "button",
+                        "name": "Browse Listings CTA",
+                        "props": {
+                          "label": "Explore 12 Residences",
+                          "link": { "page": "/listings" }
+                        },
+                        "style": {
+                          "base": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "radius": 4,
+                            "padding": [13, 24, 13, 24],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "size": 14,
+                            "weight": 600
+                          },
+                          "hover": {
+                            "bg": { "style": "copper" },
+                            "color": { "style": "limestone" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "herotour",
+                        "kind": "button",
+                        "name": "Schedule Tour CTA",
+                        "props": {
+                          "label": "Schedule Private Tour",
+                          "link": { "page": "/tour" }
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "surface" },
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "radius": 4,
+                            "padding": [13, 22, 13, 22],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "size": 14,
+                            "weight": 600
+                          },
+                          "hover": {
+                            "border": { "width": 1, "color": "brand" },
+                            "color": "brand"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "herometrics",
+                    "kind": "grid",
+                    "name": "Portfolio Metrics",
+                    "props": { "cols": 3, "tabletCols": 3, "phoneCols": 3 },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "gap": 16,
+                        "padding": [18, 0, 0, 0],
+                        "borderTop": { "width": 1, "color": { "style": "line" } }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hm1",
+                        "kind": "column",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "hm1v", "kind": "text", "props": { "level": "p", "runs": [{ "text": "12" }] }, "style": { "base": { "font": "up:newsreader", "size": 24, "weight": 600, "color": "ink" } } },
+                          { "id": "hm1l", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "CURATED HOMES" }] } }
+                        ]
+                      },
+                      {
+                        "id": "hm2",
+                        "kind": "column",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "hm2v", "kind": "text", "props": { "level": "p", "runs": [{ "text": "$1.9–8.9M" }] }, "style": { "base": { "font": "up:newsreader", "size": 24, "weight": 600, "color": "ink" } } },
+                          { "id": "hm2l", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "PORTFOLIO RANGE" }] } }
+                        ]
+                      },
+                      {
+                        "id": "hm3",
+                        "kind": "column",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "hm3v", "kind": "text", "props": { "level": "p", "runs": [{ "text": "6" }] }, "style": { "base": { "font": "up:newsreader", "size": 24, "weight": 600, "color": "ink" } } },
+                          { "id": "hm3l", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SHORELINE CORRIDORS" }] } }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "heroartwrap",
+                "kind": "column",
+                "name": "Architectural Elevation Frame",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "blueprint" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 6,
+                    "padding": [16, 16, 14, 16],
+                    "gap": 10
+                  }
+                },
+                "children": [
+                  {
+                    "id": "heroelev",
+                    "kind": "shape",
+                    "name": "Waterfront Pavilion Architectural Elevation",
+                    "props": {
+                      "geometry": { "type": "scene", "view": [560, 360] },
+                      "label": "Cantilevered Pacific Northwest waterfront pavilion elevation",
+                      "marks": [
+                        { "rect": [0, 0, 560, 360, 4], "fill": { "from": { "style": "skytop" }, "to": { "style": "skybot" }, "angle": 180 } },
+                        { "grid": { "cols": 14, "rows": 9 }, "stroke": { "color": { "style": "gridline" }, "width": 0.6 }, "opacity": 0.18 },
+                        { "path": "M 0 218 L 62 172 L 128 192 L 194 148 L 266 184 L 340 162 L 424 196 L 492 174 L 560 202 L 560 250 L 0 250 Z", "fill": { "style": "mountain" }, "opacity": 0.85 },
+                        { "path": "M 0 232 L 90 198 L 178 214 L 258 186 L 352 212 L 456 192 L 560 220 L 560 258 L 0 258 Z", "fill": { "style": "mtndeep" } },
+                        { "rect": [0, 250, 560, 110], "fill": { "from": { "style": "waterdeep" }, "to": { "style": "waterdark" }, "angle": 180 } },
+                        { "line": [24, 272, 180, 272], "stroke": { "color": { "style": "waterline" }, "width": 1 }, "opacity": 0.35 },
+                        { "line": [240, 286, 460, 286], "stroke": { "color": { "style": "waterline" }, "width": 1.2 }, "opacity": 0.3 },
+                        { "line": [70, 306, 290, 306], "stroke": { "color": { "style": "glow" }, "width": 1.3 }, "opacity": 0.32 },
+                        { "line": [340, 322, 515, 322], "stroke": { "color": { "style": "waterline" }, "width": 0.9 }, "opacity": 0.25 },
+                        { "path": "M 380 250 L 420 206 L 560 198 L 560 250 Z", "fill": { "style": "canopy" } },
+                        { "path": "M 476 202 L 486 132 L 496 202 Z", "fill": { "style": "pine" } },
+                        { "path": "M 504 200 L 516 116 L 528 200 Z", "fill": { "style": "pinedeep" } },
+                        { "path": "M 454 206 L 462 152 L 470 206 Z", "fill": { "style": "pine" }, "opacity": 0.85 },
+                        { "path": "M 64 250 L 116 210 L 448 210 L 448 250 Z", "fill": { "style": "plinth" }, "stroke": { "color": { "style": "mist" }, "width": 1 } },
+                        { "rect": [146, 174, 286, 36], "fill": { "style": "roomdark" }, "stroke": { "color": { "style": "mist" }, "width": 1.2 } },
+                        { "rect": [158, 180, 62, 28], "fill": { "style": "copper" }, "opacity": 0.72 },
+                        { "rect": [226, 180, 74, 28], "fill": { "style": "glow" }, "opacity": 0.65 },
+                        { "rect": [306, 180, 64, 28], "fill": { "style": "copper" }, "opacity": 0.55 },
+                        { "rect": [376, 180, 44, 28], "fill": { "style": "plinth" }, "opacity": 0.85 },
+                        { "rect": [110, 122, 344, 52], "fill": { "style": "roomdark" }, "stroke": { "color": { "style": "limestone" }, "width": 1.4 } },
+                        { "rect": [122, 130, 86, 40], "fill": { "style": "glow" }, "opacity": 0.85 },
+                        { "rect": [214, 130, 96, 40], "fill": { "style": "glowbright" }, "opacity": 0.9 },
+                        { "rect": [316, 130, 66, 40], "fill": { "style": "copper" }, "opacity": 0.72 },
+                        { "rect": [388, 130, 54, 40], "fill": { "style": "pine" }, "opacity": 0.65 },
+                        { "rect": [86, 112, 392, 11, 1], "fill": { "style": "cedareave" }, "stroke": { "color": { "style": "glow" }, "width": 1 } },
+                        { "line": [110, 174, 454, 174], "stroke": { "color": { "style": "glow" }, "width": 2.2 } },
+                        { "line": [146, 122, 146, 210], "stroke": { "color": { "style": "limestone" }, "width": 1.5 } },
+                        { "line": [211, 122, 211, 210], "stroke": { "color": { "style": "limestone" }, "width": 1.2 } },
+                        { "line": [313, 122, 313, 210], "stroke": { "color": { "style": "limestone" }, "width": 1.2 } },
+                        { "line": [385, 122, 385, 210], "stroke": { "color": { "style": "limestone" }, "width": 1.5 } },
+                        { "line": [124, 250, 124, 272], "stroke": { "color": { "style": "glow" }, "width": 1 }, "opacity": 0.5 },
+                        { "line": [254, 250, 254, 286], "stroke": { "color": { "style": "glowbright" }, "width": 1 }, "opacity": 0.45 },
+                        { "line": [24, 112, 74, 112], "stroke": { "color": { "style": "mist" }, "width": 1, "dash": [3, 3] } },
+                        { "line": [24, 210, 108, 210], "stroke": { "color": { "style": "mist" }, "width": 1, "dash": [3, 3] } },
+                        { "line": [24, 250, 58, 250], "stroke": { "color": { "style": "mintlight" }, "width": 1, "dash": [3, 3] } },
+                        { "label": "+142 FT EAVE", "at": [24, 98], "size": 9, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } },
+                        { "label": "+98 FT PLINTH", "at": [24, 198], "size": 9, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } },
+                        { "label": "0 FT MLLW", "at": [24, 268], "size": 9, "font": "up:ibm-plex-mono", "fill": { "style": "mintlight" } },
+                        { "label": "CANTILEVERED WESTERN RED CEDAR · 18 FT PROJECTION", "at": [280, 40], "anchor": "middle", "size": 10, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } },
+                        { "label": "OLYMPIC RANGE · WEST AXIS", "at": [536, 342], "anchor": "end", "size": 9, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } }
+                      ]
+                    },
+                    "style": { "base": { "width": "fill" } }
+                  },
+                  {
+                    "id": "herocap",
+                    "kind": "row",
+                    "name": "Elevation Caption",
+                    "style": { "base": { "width": "fill", "justify": "between", "wrap": true, "gap": 8 } },
+                    "children": [
+                      {
+                        "id": "herocap1",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "FIG 01 · WING POINT OVERLOOK — SOUTH ELEVATION" }] },
+                        "style": { "base": { "font": "up:ibm-plex-mono", "size": 11, "color": { "style": "limestone" } } }
+                      },
+                      {
+                        "id": "herocap2",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "SCALE 1/8 IN = 1 FT" }] },
+                        "style": { "base": { "font": "up:ibm-plex-mono", "size": 11, "color": { "style": "mist" } } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "zoningband",
+        "kind": "column",
+        "name": "Live Neighborhood Zoning Report Band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [52, 24, 52, 24],
+            "bg": { "style": "surface" },
+            "borderBottom": { "width": 1, "color": { "style": "line" } }
+          },
+          "phone": {
+            "padding": [36, 16, 36, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "zoningcard",
+            "kind": "column",
+            "name": "Neighborhood Report Container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "bg": "bg",
+                "border": { "width": 1, "color": { "style": "line" } },
+                "borderLeft": { "width": 4, "color": "brand" },
+                "radius": 6,
+                "padding": [28, 28, 28, 28],
+                "gap": 20
+              },
+              "phone": {
+                "padding": [20, 18, 20, 18]
+              }
+            },
+            "children": [
+              {
+                "id": "zoninghead",
+                "kind": "row",
+                "name": "Neighborhood Report Header",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "align": "center",
+                    "justify": "between",
+                    "wrap": true,
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "zoningtitles",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      {
+                        "id": "zoningeye",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "eyebrow",
+                          "runs": [{ "text": "Live MLS & Shoreline Advisory Feed" }]
+                        }
+                      },
+                      {
+                        "id": "zoningh2",
+                        "kind": "text",
+                        "props": {
+                          "level": "h2",
+                          "textStyle": "h2",
+                          "runs": [{ "text": "Neighborhood Walkability & Zoning Report" }]
+                        },
+                        "style": { "base": { "balance": true } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "checkreportbtn",
+                    "kind": "button",
+                    "name": "Fetch Neighborhood Report Button",
+                    "props": { "label": "Check Neighborhood Report" },
+                    "on": [{ "on": "click", "do": { "load": "zoningreport" } }],
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "radius": 4,
+                        "padding": [12, 20, 12, 20],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "size": 14,
+                        "weight": 600,
+                        "cursor": "pointer"
+                      },
+                      "hover": {
+                        "bg": { "style": "copper" },
+                        "color": { "style": "limestone" }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "zoningdesc",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Query live Seattle and Kitsap shoreline zoning overlays, walkability scores, ferry crossing windows, and architectural price-per-square-foot benchmarks directly from our brokerage desk."
+                    }
+                  ]
+                },
+                "style": { "base": { "size": 15, "color": { "style": "muted" }, "maxWidth": { "n": 820, "unit": "px" } } }
+              },
+              {
+                "id": "zoningreport",
+                "kind": "list",
+                "name": "Live Neighborhood Zoning List",
+                "props": { "marker": "none" },
+                "repeat": { "source": "neighborhood-status", "max": 6 },
+                "live": {
+                  "source": "neighborhoodReport",
+                  "load": "trigger",
+                  "rows": "items"
+                },
+                "tool": {
+                  "name": "check_neighborhood_report",
+                  "description": "Fetch live Seattle waterfront neighborhood walkability scores, shoreline zoning overlays, ferry access, and architectural price-per-square-foot comps from Harborline Realty.",
+                  "returns": "text"
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "direction": "column",
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "zrow",
+                    "kind": "column",
+                    "name": "Corridor Report Card",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [16, 20, 16, 20],
+                        "gap": 8
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "zrowtop",
+                        "kind": "row",
+                        "style": { "base": { "width": "fill", "justify": "between", "align": "center", "wrap": true, "gap": 10 } },
+                        "children": [
+                          {
+                            "id": "zcorridor",
+                            "kind": "text",
+                            "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "corridor" } }] },
+                            "style": { "base": { "size": 20 } }
+                          },
+                          {
+                            "id": "zbadge",
+                            "kind": "text",
+                            "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "badge" } }] },
+                            "style": {
+                              "base": {
+                                "font": "up:ibm-plex-mono",
+                                "size": 11,
+                                "weight": 600,
+                                "bg": { "style": "pinemuted" },
+                                "color": { "style": "pine" },
+                                "padding": [4, 10, 4, 10],
+                                "radius": 4
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "zmeta",
+                        "kind": "row",
+                        "style": { "base": { "width": "fill", "gap": 16, "wrap": true } },
+                        "children": [
+                          {
+                            "id": "zzone",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "zoning" } }] },
+                            "style": { "base": { "color": { "style": "coppertext" }, "weight": 600 } }
+                          },
+                          {
+                            "id": "zwalk",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "walkScore" } }] }
+                          },
+                          {
+                            "id": "zferry",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "ferryTime" } }] }
+                          },
+                          {
+                            "id": "zpsf",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "medianPsf" } }] },
+                            "style": { "base": { "color": "ink", "weight": 600 } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "zsum",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "summary" } }] },
+                        "style": { "base": { "size": 14, "color": { "style": "muted" } } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plansband",
+        "kind": "column",
+        "name": "Architectural Floorplan Typologies",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [56, 24, 56, 24],
+            "borderBottom": { "width": 1, "color": { "style": "line" } }
+          },
+          "phone": { "padding": [36, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "planswrap",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 28 } },
+            "children": [
+              {
+                "id": "planshdr",
+                "kind": "column",
+                "style": { "base": { "gap": 8 } },
+                "children": [
+                  { "id": "planseye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Spatial Typologies · Measured Floorplans" }] } },
+                  { "id": "plansh2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Northwest Plan Studies" }] }, "style": { "base": { "balance": true }, "phone": { "size": 28 } } }
+                ]
+              },
+              {
+                "id": "plansgrid",
+                "kind": "grid",
+                "props": { "cols": 3, "tabletCols": 1, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 24 } },
+                "children": [
+                  {
+                    "id": "plan1",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 6,
+                        "padding": [18, 18, 20, 18],
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "plan1svg",
+                        "kind": "shape",
+                        "name": "Courtyard L-Plan Floorplan",
+                        "props": {
+                          "geometry": { "type": "scene", "view": [340, 210] },
+                          "label": "Denny-Blaine Courtyard L-Plan architectural floorplan",
+                          "marks": [
+                            { "rect": [0, 0, 340, 210, 4], "fill": { "style": "blueprint" } },
+                            { "grid": { "cols": 12, "rows": 8 }, "stroke": { "color": { "style": "gridline" }, "width": 0.5 }, "opacity": 0.2 },
+                            { "rect": [26, 26, 176, 84], "fill": { "style": "roomfill" }, "stroke": { "color": { "style": "limestone" }, "width": 2 } },
+                            { "rect": [26, 110, 88, 74], "fill": { "style": "roomfill" }, "stroke": { "color": { "style": "limestone" }, "width": 2 } },
+                            { "rect": [114, 110, 88, 74], "fill": { "style": "pinedeep" }, "stroke": { "color": { "style": "mintlight" }, "width": 1, "dash": [4, 3] } },
+                            { "rect": [202, 26, 112, 158], "fill": { "style": "waterdeep" }, "stroke": { "color": { "style": "waterline" }, "width": 1.2 } },
+                            { "line": [202, 36, 202, 102], "stroke": { "color": { "style": "glow" }, "width": 3 } },
+                            { "line": [114, 122, 114, 174], "stroke": { "color": { "style": "glow" }, "width": 2.4 } },
+                            { "path": "M 64 110 A 18 18 0 0 1 82 92", "fill": "none", "stroke": { "color": { "style": "mist" }, "width": 1 } },
+                            { "rect": [224, 82, 78, 26], "fill": { "style": "roomdark" }, "stroke": { "color": { "style": "glow" }, "width": 1.2 } },
+                            { "label": "GREAT ROOM", "at": [114, 72], "anchor": "middle", "size": 9, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } },
+                            { "label": "COURTYARD", "at": [158, 150], "anchor": "middle", "size": 8, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } },
+                            { "label": "PRIMARY", "at": [70, 150], "anchor": "middle", "size": 8, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } },
+                            { "label": "CEDAR DOCK", "at": [263, 98], "anchor": "middle", "size": 8, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } },
+                            { "line": [26, 198, 90, 198], "stroke": { "color": { "style": "mist" }, "width": 1.2 } },
+                            { "label": "0   20 FT", "at": [96, 201], "size": 8, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } }
+                          ]
+                        },
+                        "style": { "base": { "width": "fill" } }
+                      },
+                      { "id": "plan1t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Lake Courtyard L-Plan" }] } },
+                      { "id": "plan1d", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Shelters an interior moss garden from south winds while opening 40 feet of glazing directly to Lake Washington." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } }
+                    ]
+                  },
+                  {
+                    "id": "plan2",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 6,
+                        "padding": [18, 18, 20, 18],
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "plan2svg",
+                        "kind": "shape",
+                        "name": "Cantilevered Bluff Floorplan",
+                        "props": {
+                          "geometry": { "type": "scene", "view": [340, 210] },
+                          "label": "Bainbridge Cantilevered Bluff architectural floorplan",
+                          "marks": [
+                            { "rect": [0, 0, 340, 210, 4], "fill": { "style": "blueprint" } },
+                            { "grid": { "cols": 12, "rows": 8 }, "stroke": { "color": { "style": "gridline" }, "width": 0.5 }, "opacity": 0.2 },
+                            { "path": "M 22 36 Q 150 22 318 42", "fill": "none", "stroke": { "color": { "style": "mintlight" }, "width": 1, "dash": [4, 4] }, "opacity": 0.6 },
+                            { "path": "M 22 172 Q 160 160 318 176", "fill": "none", "stroke": { "color": { "style": "mintlight" }, "width": 1, "dash": [4, 4] }, "opacity": 0.6 },
+                            { "rect": [28, 80, 58, 46], "fill": { "style": "roomdark" }, "stroke": { "color": { "style": "mist" }, "width": 1.2, "dash": [3, 2] } },
+                            { "rect": [86, 56, 170, 96], "fill": { "style": "roomfill" }, "stroke": { "color": { "style": "limestone" }, "width": 2.2 } },
+                            { "rect": [144, 84, 52, 38], "fill": { "style": "roomdark" }, "stroke": { "color": { "style": "glow" }, "width": 1.6 } },
+                            { "rect": [256, 56, 62, 96], "fill": { "style": "roomdark" }, "stroke": { "color": { "style": "glow" }, "width": 2 } },
+                            { "line": [256, 62, 256, 146], "stroke": { "color": { "style": "glow" }, "width": 3 } },
+                            { "label": "BRIDGE", "at": [57, 106], "anchor": "middle", "size": 8, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } },
+                            { "label": "CORE", "at": [170, 106], "anchor": "middle", "size": 8, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } },
+                            { "label": "DECK", "at": [287, 106], "anchor": "middle", "size": 8, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } },
+                            { "label": "BLUFF CONTOUR -40 FT", "at": [314, 198], "anchor": "end", "size": 8, "font": "up:ibm-plex-mono", "fill": { "style": "mintlight" } }
+                          ]
+                        },
+                        "style": { "base": { "width": "fill" } }
+                      },
+                      { "id": "plan2t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Cantilevered Bluff Linear" }] } },
+                      { "id": "plan2d", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Anchored to a central concrete shear core, projecting the living room out into Douglas fir canopy above Puget Sound." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } }
+                    ]
+                  },
+                  {
+                    "id": "plan3",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 6,
+                        "padding": [18, 18, 20, 18],
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "plan3svg",
+                        "kind": "shape",
+                        "name": "Twin Pavilion Boathouse Floorplan",
+                        "props": {
+                          "geometry": { "type": "scene", "view": [340, 210] },
+                          "label": "San Juan Twin-Pavilion Boathouse architectural floorplan",
+                          "marks": [
+                            { "rect": [0, 0, 340, 210, 4], "fill": { "style": "blueprint" } },
+                            { "grid": { "cols": 12, "rows": 8 }, "stroke": { "color": { "style": "gridline" }, "width": 0.5 }, "opacity": 0.2 },
+                            { "rect": [28, 34, 126, 114], "fill": { "style": "roomfill" }, "stroke": { "color": { "style": "limestone" }, "width": 2 } },
+                            { "rect": [154, 72, 44, 38], "fill": { "style": "roomdark" }, "stroke": { "color": { "style": "glow" }, "width": 1.6 } },
+                            { "rect": [198, 48, 112, 86], "fill": { "style": "roomfill" }, "stroke": { "color": { "style": "limestone" }, "width": 2 } },
+                            { "circle": [176, 152, 16], "fill": { "style": "waterdeep" }, "stroke": { "color": { "style": "waterline" }, "width": 1.5 } },
+                            { "line": [34, 148, 148, 148], "stroke": { "color": { "style": "glow" }, "width": 3 } },
+                            { "line": [204, 134, 304, 134], "stroke": { "color": { "style": "glow" }, "width": 2.4 } },
+                            { "label": "MAIN PAVILION", "at": [91, 94], "anchor": "middle", "size": 8, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } },
+                            { "label": "LINK", "at": [176, 94], "anchor": "middle", "size": 8, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } },
+                            { "label": "STUDIO", "at": [254, 94], "anchor": "middle", "size": 8, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } },
+                            { "label": "CISTERN", "at": [176, 186], "anchor": "middle", "size": 8, "font": "up:ibm-plex-mono", "fill": { "style": "limestone" } }
+                          ]
+                        },
+                        "style": { "base": { "width": "fill" } }
+                      },
+                      { "id": "plan3t", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Twin-Pavilion Boathouse" }] } },
+                      { "id": "plan3d", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Separates guest quarters from main living spaces via a sheltered cedar breezeway feeding a 12,000-gallon rainwater cistern." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "featuredband",
+        "kind": "column",
+        "name": "Featured Residences Band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [56, 24, 68, 24]
+          },
+          "phone": { "padding": [36, 16, 48, 16] }
+        },
+        "children": [
+          {
+            "id": "featwrap",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 28 } },
+            "children": [
+              {
+                "id": "feathdr",
+                "kind": "row",
+                "style": { "base": { "width": "fill", "justify": "between", "align": "end", "wrap": true, "gap": 16 } },
+                "children": [
+                  {
+                    "id": "feattitles",
+                    "kind": "column",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      { "id": "feateye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Featured Exclusives" }] } },
+                      { "id": "feath2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Waterfront Commissions" }] }, "style": { "base": { "balance": true }, "phone": { "size": 28 } } }
+                    ]
+                  },
+                  {
+                    "id": "featallbtn",
+                    "kind": "button",
+                    "props": { "label": "View All 12 Listings →", "link": { "page": "/listings" } },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [11, 18, 11, 18],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "size": 14,
+                        "weight": 600
+                      },
+                      "hover": { "border": { "width": 1, "color": "brand" }, "color": "brand" }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "featlist",
+                "kind": "list",
+                "props": { "marker": "none" },
+                "repeat": { "source": "featured" },
+                "style": { "base": { "width": "fill", "direction": "row", "wrap": true, "gap": 24 } },
+                "children": [
+                  {
+                    "id": "featcard",
+                    "kind": "column",
+                    "slot": { "grow": 1, "basis": { "n": 310, "unit": "px" } },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "borderTop": { "width": 3, "color": "brand" },
+                        "radius": 6,
+                        "padding": [22, 22, 22, 22],
+                        "gap": 10
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "fcardmeta",
+                        "kind": "row",
+                        "style": { "base": { "width": "fill", "justify": "between", "align": "center", "gap": 8 } },
+                        "children": [
+                          { "id": "fcat", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "", "bind": { "from": "item", "field": "category" } }] } },
+                          { "id": "fprice", "kind": "text", "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "price" } }] }, "style": { "base": { "font": "up:ibm-plex-mono", "size": 14, "weight": 600, "color": "brand" } } }
+                        ]
+                      },
+                      { "id": "ftitle", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "title" } }] } },
+                      { "id": "fhood", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "neighborhood" } }] } },
+                      { "id": "farch", "kind": "text", "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "architect" } }] }, "style": { "base": { "size": 13, "weight": 600, "color": "ink" } } },
+                      { "id": "fspecs", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "specs" } }] }, "style": { "base": { "color": { "style": "coppertext" } } } },
+                      { "id": "fsum", "kind": "text", "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "summary" } }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } },
+                      {
+                        "id": "factions",
+                        "kind": "row",
+                        "style": { "base": { "gap": 10, "padding": [8, 0, 0, 0] } },
+                        "children": [
+                          {
+                            "id": "ftourbtn",
+                            "kind": "button",
+                            "props": { "label": "Request Tour", "link": { "page": "/tour" } },
+                            "style": {
+                              "base": {
+                                "bg": "brand",
+                                "color": "bg",
+                                "radius": 4,
+                                "padding": [10, 14, 10, 14],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "size": 13,
+                                "weight": 600
+                              }
+                            }
+                          },
+                          {
+                            "id": "fcalcbtn",
+                            "kind": "button",
+                            "props": { "label": "Estimate Payment", "link": { "page": "/calculator" } },
+                            "style": {
+                              "base": {
+                                "bg": "bg",
+                                "color": "ink",
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "radius": 4,
+                                "padding": [10, 14, 10, 14],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "size": 13,
+                                "weight": 600
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

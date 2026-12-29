@@ -1,0 +1,785 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "Edge Telemetry & Trace Observatory",
+  "navLabel": "Overview",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "name": "Home page",
+    "style": {
+      "base": {
+        "padding": [48, 24, 64, 24],
+        "align": "center",
+        "gap": 56,
+        "bg": { "style": "canvas" }
+      },
+      "phone": {
+        "padding": [28, 16, 48, 16],
+        "gap": 40
+      }
+    },
+    "children": [
+      {
+        "id": "herosec",
+        "kind": "grid",
+        "name": "Hero section",
+        "props": {
+          "cols": 2,
+          "tabletCols": 1,
+          "phoneCols": 1,
+          "track": true
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "gap": 36,
+            "padding": 32,
+            "radius": 16,
+            "bg": { "style": "surface-hero" },
+            "border": { "width": 1, "color": { "style": "line" } },
+            "shadow": { "style": "card" },
+            "spotlight": { "size": 420, "color": "brand", "strength": 0.1 }
+          },
+          "dark": {
+            "spotlight": { "size": 420, "color": "brand", "strength": 0.15 }
+          },
+          "phone": {
+            "padding": [22, 18, 22, 18],
+            "gap": 24
+          }
+        },
+        "children": [
+          {
+            "id": "herocopy",
+            "kind": "column",
+            "name": "Hero copy",
+            "style": { "base": { "gap": 18, "justify": "center" } },
+            "children": [
+              {
+                "id": "heroey",
+                "kind": "text",
+                "name": "Hero eyebrow",
+                "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "EDGE TELEMETRY · v2.8 · ZERO-SAMPLING" }] }
+              },
+              {
+                "id": "heroh1",
+                "kind": "text",
+                "name": "Hero headline",
+                "required": true,
+                "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Sub-millisecond trace visibility across every edge node" }] },
+                "style": { "base": { "balance": true }, "phone": { "size": 34 } }
+              },
+              {
+                "id": "herolead",
+                "kind": "text",
+                "name": "Hero lead",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [{ "text": "Prism ingests 100% of OpenTelemetry spans across 42 sovereign edge PoPs with 0.74 ms global p99 latency, instant TraceQL queries, and a 4.2 MB Rust eBPF collector." }]
+                }
+              },
+              {
+                "id": "heroctas",
+                "kind": "row",
+                "name": "Hero CTAs",
+                "style": { "base": { "gap": 12, "wrap": true, "align": "center" } },
+                "children": [
+                  {
+                    "id": "hbtnpri",
+                    "kind": "button",
+                    "name": "Start free workspace",
+                    "props": { "label": "Start free workspace", "link": { "page": "/pricing" }, "icon": "arrow-right", "iconAfter": true },
+                    "style": {
+                      "base": {
+                        "padding": [12, 20, 12, 20],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 8,
+                        "size": 15,
+                        "weight": 600,
+                        "bg": { "style": "brand-btn" },
+                        "color": "#ffffff"
+                      },
+                      "hover": { "bg": { "style": "brand-hover" } }
+                    }
+                  },
+                  {
+                    "id": "hbtnsec",
+                    "kind": "button",
+                    "name": "Inspect live PoPs",
+                    "props": { "label": "Inspect live PoPs", "link": { "page": "/status" }, "icon": "globe" },
+                    "style": {
+                      "base": {
+                        "padding": [12, 18, 12, 18],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 8,
+                        "size": 15,
+                        "weight": 600,
+                        "bg": { "style": "subtle" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line-strong" } }
+                      },
+                      "hover": { "border": { "width": 1, "color": "brand" } }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "herocli",
+                "kind": "row",
+                "name": "Quick install bar",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "padding": [8, 10, 8, 14],
+                    "radius": 10,
+                    "bg": { "style": "terminal" },
+                    "border": { "width": 1, "color": "#1e293b" },
+                    "align": "center",
+                    "justify": "between",
+                    "gap": 10
+                  }
+                },
+                "children": [
+                  {
+                    "id": "herocmd",
+                    "kind": "text",
+                    "name": "CLI install command",
+                    "slot": { "grow": 1 },
+                    "props": { "level": "code", "runs": [{ "text": "npx @prism-metrics/agent init --edge" }] },
+                    "style": { "base": { "font": "sys:mono", "size": 13, "color": "#e2e8f0", "margin": 0, "padding": [6, 0, 6, 0], "width": { "n": 0, "unit": "px" }, "minWidth": { "n": 0, "unit": "px" }, "overflow": "scroll-x" } }
+                  },
+                  {
+                    "id": "herocopybtn",
+                    "kind": "button",
+                    "name": "Copy CLI command",
+                    "props": { "label": "Copy", "done": "Copied!", "icon": "copy" },
+                    "on": [{ "on": "click", "do": { "copy": "herocmd" } }],
+                    "style": {
+                      "base": {
+                        "padding": [8, 12, 8, 12],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 6,
+                        "font": "sys:mono",
+                        "size": 12,
+                        "weight": 600,
+                        "bg": "#1e293b",
+                        "color": "#f8fafc",
+                        "border": { "width": 1, "color": "#334155" },
+                        "cursor": "pointer"
+                      },
+                      "hover": { "bg": { "style": "brand-btn" }, "border": { "width": 1, "color": { "style": "brand-btn" } } }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "heroterm",
+            "kind": "column",
+            "name": "Trace waterfall console",
+            "style": {
+              "base": {
+                "padding": 20,
+                "gap": 14,
+                "radius": 12,
+                "bg": { "style": "surface-console" },
+                "border": { "width": 1, "color": { "style": "line" } },
+                "follow": { "x": 6, "y": 4, "lag": 0.35 }
+              }
+            },
+            "children": [
+              {
+                "id": "termhdr",
+                "kind": "row",
+                "name": "Trace header",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "center",
+                    "padding": [0, 0, 10, 0],
+                    "borderBottom": { "width": 1, "color": { "style": "line" } }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "termid",
+                    "kind": "text",
+                    "name": "Trace ID",
+                    "props": { "level": "p", "runs": [{ "text": "TRACE 7f9c·a204 · FRA-02 → IAD-01" }] },
+                    "style": { "base": { "font": "sys:mono", "size": 12, "weight": 600, "color": "muted" } }
+                  },
+                  {
+                    "id": "termok",
+                    "kind": "text",
+                    "name": "Total duration",
+                    "props": { "level": "p", "runs": [{ "text": "200 OK · 0.74 ms" }] },
+                    "style": { "base": { "font": "sys:mono", "size": 12, "weight": 700, "color": { "style": "emerald" } } }
+                  }
+                ]
+              },
+              {
+                "id": "herospark",
+                "kind": "shape",
+                "name": "Ingest latency sparkline",
+                "props": {
+                  "label": "Live edge p99 and p50 latency curve",
+                  "geometry": {
+                    "type": "chart",
+                    "chart": "area",
+                    "view": [480, 150],
+                    "grid": true,
+                    "labels": ["00m", "15m", "30m", "45m", "Now"],
+                    "series": [
+                      { "name": "p99", "values": [76, 72, 81, 74, 71], "color": "brand" },
+                      { "name": "p50", "values": [34, 32, 37, 35, 33], "color": "accent" }
+                    ]
+                  }
+                },
+                "style": { "base": { "width": "fill", "height": { "n": 150, "unit": "px" } } }
+              },
+              {
+                "id": "spanscol",
+                "kind": "column",
+                "name": "Waterfall spans",
+                "style": { "base": { "gap": 8 } },
+                "children": [
+                  {
+                    "id": "sp1",
+                    "kind": "row",
+                    "name": "Span 1",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "padding": [8, 12, 8, 12],
+                        "radius": 6,
+                        "bg": { "style": "surface-span" },
+                        "border": { "width": 1, "color": { "style": "line" } }
+                      }
+                    },
+                    "children": [
+                      { "id": "sp1n", "kind": "text", "name": "Span 1 name", "props": { "level": "p", "runs": [{ "text": "edge.tls.handshake" }] }, "style": { "base": { "font": "sys:mono", "size": 12, "color": "ink" } } },
+                      { "id": "sp1t", "kind": "text", "name": "Span 1 time", "props": { "level": "p", "runs": [{ "text": "0.14 ms" }] }, "style": { "base": { "font": "sys:mono", "size": 12, "weight": 600, "color": "brand" } } }
+                    ]
+                  },
+                  {
+                    "id": "sp2",
+                    "kind": "row",
+                    "name": "Span 2",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "padding": [8, 12, 8, 12],
+                        "radius": 6,
+                        "bg": { "style": "surface-span" },
+                        "border": { "width": 1, "color": { "style": "line" } }
+                      }
+                    },
+                    "children": [
+                      { "id": "sp2n", "kind": "text", "name": "Span 2 name", "props": { "level": "p", "runs": [{ "text": "ebpf.uprobe.grpc_dispatch" }] }, "style": { "base": { "font": "sys:mono", "size": 12, "color": "ink" } } },
+                      { "id": "sp2t", "kind": "text", "name": "Span 2 time", "props": { "level": "p", "runs": [{ "text": "0.21 ms" }] }, "style": { "base": { "font": "sys:mono", "size": 12, "weight": 600, "color": { "style": "emerald" } } } }
+                    ]
+                  },
+                  {
+                    "id": "sp3",
+                    "kind": "row",
+                    "name": "Span 3",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "padding": [8, 12, 8, 12],
+                        "radius": 6,
+                        "bg": { "style": "surface-span" },
+                        "border": { "width": 1, "color": { "style": "line" } }
+                      }
+                    },
+                    "children": [
+                      { "id": "sp3n", "kind": "text", "name": "Span 3 name", "props": { "level": "p", "runs": [{ "text": "otlp.io_uring.ring_flush" }] }, "style": { "base": { "font": "sys:mono", "size": 12, "color": "ink" } } },
+                      { "id": "sp3t", "kind": "text", "name": "Span 3 time", "props": { "level": "p", "runs": [{ "text": "0.39 ms" }] }, "style": { "base": { "font": "sys:mono", "size": 12, "weight": 600, "color": "brand" } } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kpisec",
+        "kind": "column",
+        "name": "Live KPI strip section",
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1120, "unit": "px" }, "gap": 12 } },
+        "children": [
+          {
+            "id": "kpiisland",
+            "kind": "island",
+            "name": "Live KPI Ticker",
+            "props": { "island": "kpi-ticker", "settings": { "intervalMs": 1400 } },
+            "style": {
+              "base": {
+                "width": "fill",
+                "padding": 20,
+                "radius": 14,
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": { "style": "line" } },
+                "shadow": { "style": "card" }
+              }
+            },
+            "children": [
+              {
+                "id": "kpigrid",
+                "kind": "grid",
+                "name": "SSR KPI fallback grid",
+                "props": { "cols": 4, "tabletCols": 2, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 16 } },
+                "children": [
+                  {
+                    "id": "kpic1",
+                    "kind": "column",
+                    "name": "KPI Ingest",
+                    "style": { "base": { "gap": 4 } },
+                    "children": [
+                      { "id": "kpil1", "kind": "text", "name": "Ingest label", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "GLOBAL INGEST RATE" }] } },
+                      { "id": "kpival1", "kind": "text", "name": "Ingest value", "props": { "level": "p", "textStyle": "metric", "runs": [{ "text": "4.82M/s" }] } },
+                      { "id": "kpicap1", "kind": "text", "name": "Ingest sub", "props": { "level": "p", "textStyle": "caption", "runs": [{ "text": "Unfiltered OTLP spans" }] } }
+                    ]
+                  },
+                  {
+                    "id": "kpic2",
+                    "kind": "column",
+                    "name": "KPI Latency",
+                    "style": { "base": { "gap": 4 } },
+                    "children": [
+                      { "id": "kpil2", "kind": "text", "name": "Latency label", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "GLOBAL EDGE P99" }] } },
+                      { "id": "kpival2", "kind": "text", "name": "Latency value", "props": { "level": "p", "textStyle": "metric", "runs": [{ "text": "0.74 ms" }] } },
+                      { "id": "kpicap2", "kind": "text", "name": "Latency sub", "props": { "level": "p", "textStyle": "caption", "runs": [{ "text": "Wire to queryable index" }] } }
+                    ]
+                  },
+                  {
+                    "id": "kpic3",
+                    "kind": "column",
+                    "name": "KPI Active Spans",
+                    "style": { "base": { "gap": 4 } },
+                    "children": [
+                      { "id": "kpil3", "kind": "text", "name": "Spans label", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CONCURRENT STREAMS" }] } },
+                      { "id": "kpival3", "kind": "text", "name": "Spans value", "props": { "level": "p", "textStyle": "metric", "runs": [{ "text": "184.2k" }] } },
+                      { "id": "kpicap3", "kind": "text", "name": "Spans sub", "props": { "level": "p", "textStyle": "caption", "runs": [{ "text": "Active gRPC & eBPF sessions" }] } }
+                    ]
+                  },
+                  {
+                    "id": "kpic4",
+                    "kind": "column",
+                    "name": "KPI Uptime",
+                    "style": { "base": { "gap": 4 } },
+                    "children": [
+                      { "id": "kpil4", "kind": "text", "name": "Uptime label", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "90-DAY SLA UPTIME" }] } },
+                      { "id": "kpival4", "kind": "text", "name": "Uptime value", "props": { "level": "p", "textStyle": "metric", "runs": [{ "text": "99.998%" }] }, "style": { "base": { "color": { "style": "emerald" } } } },
+                      { "id": "kpicap4", "kind": "text", "name": "Uptime sub", "props": { "level": "p", "textStyle": "caption", "runs": [{ "text": "Zero multi-region outages" }] } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "chartsec",
+        "kind": "column",
+        "name": "Interactive telemetry explorer section",
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1120, "unit": "px" }, "gap": 18 } },
+        "children": [
+          {
+            "id": "charthdr",
+            "kind": "column",
+            "name": "Explorer heading",
+            "style": { "base": { "gap": 6 } },
+            "children": [
+              { "id": "chartey", "kind": "text", "name": "Explorer eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "LIVE EDGE LATENCY EXPLORER" }] } },
+              { "id": "charth2", "kind": "text", "name": "Explorer H2", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Inspect real-time regional latency curves" }] }, "style": { "base": { "balance": true } } },
+              { "id": "chartsub", "kind": "text", "name": "Explorer subtitle", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Switch edge PoPs and percentile bands below. Powered by a self-hosted JSON telemetry snapshot under strict connect-src self CSP." }] }, "style": { "base": { "color": "muted", "maxWidth": { "n": 68, "unit": "ch" } } } }
+            ]
+          },
+          {
+            "id": "chartcard",
+            "kind": "box",
+            "name": "Explorer card",
+            "style": {
+              "base": {
+                "width": "fill",
+                "padding": 24,
+                "radius": 14,
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": { "style": "line" } },
+                "shadow": { "style": "card" }
+              }
+            },
+            "children": [
+              {
+                "id": "chartisland",
+                "kind": "island",
+                "name": "Edge Latency Chart",
+                "props": { "island": "latency-chart", "settings": { "url": "/assets/telemetry.json", "defaultRegion": "global" } },
+                "children": [
+                  {
+                    "id": "chartfb",
+                    "kind": "column",
+                    "name": "Static chart fallback",
+                    "style": { "base": { "gap": 12 } },
+                    "children": [
+                      {
+                        "id": "chartfbshp",
+                        "kind": "shape",
+                        "name": "Fallback latency curve",
+                        "props": {
+                          "label": "24-hour global edge latency chart fallback",
+                          "geometry": {
+                            "type": "chart",
+                            "chart": "area",
+                            "view": [720, 220],
+                            "grid": true,
+                            "legend": true,
+                            "labels": ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00", "23:00"],
+                            "series": [
+                              { "name": "p99 (ms)", "values": [74, 70, 89, 85, 91, 77, 74], "color": "brand" },
+                              { "name": "p50 (ms)", "values": [34, 32, 41, 39, 42, 36, 35], "color": "accent" }
+                            ]
+                          }
+                        },
+                        "style": { "base": { "width": "fill", "height": { "n": 220, "unit": "px" } } }
+                      },
+                      { "id": "chartfbt", "kind": "text", "name": "Fallback note", "props": { "level": "p", "textStyle": "caption", "runs": [{ "text": "Static SVG telemetry snapshot shown without JavaScript. Enable scripts to switch regions and scrub hourly buckets." }] } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "archsec",
+        "kind": "column",
+        "name": "Architecture tabs section",
+        "state": [{ "name": "arch", "values": ["ingest", "traces", "alerts"], "initial": "ingest" }],
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1120, "unit": "px" }, "gap": 20 } },
+        "children": [
+          {
+            "id": "archhdr",
+            "kind": "row",
+            "name": "Architecture header",
+            "style": { "base": { "width": "fill", "justify": "between", "align": "end", "wrap": true, "gap": 16 } },
+            "children": [
+              {
+                "id": "archtitle",
+                "kind": "column",
+                "name": "Architecture title",
+                "style": { "base": { "gap": 6 } },
+                "children": [
+                  { "id": "archey", "kind": "text", "name": "Architecture eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "OBSERVATORY ARCHITECTURE" }] } },
+                  { "id": "archh2", "kind": "text", "name": "Architecture H2", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Three stages from wire to root cause" }] }, "style": { "base": { "balance": true } } }
+                ]
+              },
+              {
+                "id": "archtabs",
+                "kind": "row",
+                "name": "Architecture tab bar",
+                "props": { "tabs": "list" },
+                "style": { "base": { "padding": 4, "gap": 4, "radius": 10, "bg": { "style": "track" }, "wrap": true } },
+                "children": [
+                  {
+                    "id": "tabing",
+                    "kind": "button",
+                    "name": "Edge Ingest tab",
+                    "props": { "label": "Edge Ingest", "tabs": "tab" },
+                    "on": [{ "on": "click", "do": { "set": "arch", "to": "ingest" } }],
+                    "style": {
+                      "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "size": 14, "weight": 600, "color": "ink", "bg": { "style": "track" }, "cursor": "pointer" },
+                      "when": [{ "state": "arch", "is": "ingest", "decl": { "bg": { "style": "brand-btn" }, "color": "#ffffff" } }]
+                    }
+                  },
+                  {
+                    "id": "tabtrc",
+                    "kind": "button",
+                    "name": "Distributed Traces tab",
+                    "props": { "label": "Distributed Traces", "tabs": "tab" },
+                    "on": [{ "on": "click", "do": { "set": "arch", "to": "traces" } }],
+                    "style": {
+                      "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "size": 14, "weight": 600, "color": "ink", "bg": { "style": "track" }, "cursor": "pointer" },
+                      "when": [{ "state": "arch", "is": "traces", "decl": { "bg": { "style": "brand-btn" }, "color": "#ffffff" } }]
+                    }
+                  },
+                  {
+                    "id": "tabalt",
+                    "kind": "button",
+                    "name": "Anomaly Alerts tab",
+                    "props": { "label": "Anomaly Alerts", "tabs": "tab" },
+                    "on": [{ "on": "click", "do": { "set": "arch", "to": "alerts" } }],
+                    "style": {
+                      "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "size": 14, "weight": 600, "color": "ink", "bg": { "style": "track" }, "cursor": "pointer" },
+                      "when": [{ "state": "arch", "is": "alerts", "decl": { "bg": { "style": "brand-btn" }, "color": "#ffffff" } }]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "paning",
+            "kind": "box",
+            "name": "Edge Ingest panel",
+            "props": { "tabs": "panel" },
+            "style": {
+              "base": { "hidden": true, "width": "fill", "padding": 28, "radius": 14, "bg": { "style": "surface" }, "border": { "width": 1, "color": { "style": "line" } } },
+              "when": [{ "state": "arch", "is": "ingest", "decl": { "hidden": false } }]
+            },
+            "children": [
+              {
+                "id": "paningg",
+                "kind": "grid",
+                "name": "Ingest layout",
+                "props": { "cols": 2, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 28 } },
+                "children": [
+                  {
+                    "id": "paningc",
+                    "kind": "column",
+                    "name": "Ingest copy",
+                    "style": { "base": { "gap": 12 } },
+                    "children": [
+                      { "id": "paningh", "kind": "text", "name": "Ingest heading", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Zero-copy io_uring OTLP ingestion at the nearest PoP" }] } },
+                      { "id": "paningp", "kind": "text", "name": "Ingest detail", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Spans terminate over HTTP/3 or gRPC within 12 ms of your workloads, land in kernel ring buffers with zero heap allocation, and become queryable before the downstream response finishes." }] } }
+                    ]
+                  },
+                  {
+                    "id": "paningdiag",
+                    "kind": "shape",
+                    "name": "Ingest pipeline diagram",
+                    "props": {
+                      "label": "Edge OTLP ingestion pipeline from SDK to Bloom Index",
+                      "geometry": {
+                        "type": "diagram",
+                        "dir": "LR",
+                        "view": [480, 140],
+                        "nodes": [
+                          { "id": "a", "label": "eBPF / OTLP", "sub": "4.2 MB agent", "fill": "deep" },
+                          { "id": "b", "label": "io_uring", "sub": "0.21 ms ring", "fill": "accent" },
+                          { "id": "c", "label": "Bloom Index", "sub": "Columnar", "fill": "brand" }
+                        ],
+                        "edges": [
+                          ["a", "b", "gRPC"],
+                          ["b", "c", "IPC"]
+                        ]
+                      }
+                    },
+                    "style": { "base": { "width": "fill", "height": { "n": 140, "unit": "px" } } }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "pantrc",
+            "kind": "box",
+            "name": "Distributed Traces panel",
+            "props": { "tabs": "panel" },
+            "style": {
+              "base": { "hidden": true, "width": "fill", "padding": 28, "radius": 14, "bg": { "style": "surface" }, "border": { "width": 1, "color": { "style": "line" } } },
+              "when": [{ "state": "arch", "is": "traces", "decl": { "hidden": false } }]
+            },
+            "children": [
+              {
+                "id": "pantrcg",
+                "kind": "grid",
+                "name": "Traces layout",
+                "props": { "cols": 2, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 28 } },
+                "children": [
+                  {
+                    "id": "pantrcc",
+                    "kind": "column",
+                    "name": "Traces copy",
+                    "style": { "base": { "gap": 12 } },
+                    "children": [
+                      { "id": "pantrch", "kind": "text", "name": "Traces heading", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "High-cardinality TraceQL without head-based sampling" }] } },
+                      { "id": "pantrcp", "kind": "text", "name": "Traces detail", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Query every tenant_id, request_id, and build_sha across 30 days of uncompressed traces in under 400 ms using block-level bloom filters." }] } }
+                    ]
+                  },
+                  {
+                    "id": "pantrccode",
+                    "kind": "text",
+                    "name": "TraceQL example",
+                    "props": { "level": "code", "runs": [{ "text": "{ service.name=\"checkout-edge\" && status=error && duration > 4ms }\n| by(pop.code, build.sha) | quantile(0.99)" }] },
+                    "style": { "base": { "padding": 16, "radius": 10, "bg": { "style": "terminal" }, "color": "#e2e8f0", "font": "sys:mono", "size": 13, "overflow": "scroll-x" } }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "panalt",
+            "kind": "box",
+            "name": "Anomaly Alerts panel",
+            "props": { "tabs": "panel" },
+            "style": {
+              "base": { "hidden": true, "width": "fill", "padding": 28, "radius": 14, "bg": { "style": "surface" }, "border": { "width": 1, "color": { "style": "line" } } },
+              "when": [{ "state": "arch", "is": "alerts", "decl": { "hidden": false } }]
+            },
+            "children": [
+              {
+                "id": "panaltg",
+                "kind": "grid",
+                "name": "Alerts layout",
+                "props": { "cols": 2, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 28 } },
+                "children": [
+                  {
+                    "id": "panaltc",
+                    "kind": "column",
+                    "name": "Alerts copy",
+                    "style": { "base": { "gap": 12 } },
+                    "children": [
+                      { "id": "panalth", "kind": "text", "name": "Alerts heading", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Adaptive seasonal quantile baselines in 15 seconds" }] } },
+                      { "id": "panaltp", "kind": "text", "name": "Alerts detail", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Automatically separates real regional p99 regressions from predictable deploy ramps and weekday traffic peaks, cutting alert fatigue by 71%." }] } }
+                    ]
+                  },
+                  {
+                    "id": "panaltcode",
+                    "kind": "text",
+                    "name": "Alert policy snippet",
+                    "props": { "level": "code", "runs": [{ "text": "policy \"edge-p99-regression\" {\n  baseline = rolling_quantile(14d, p99)\n  trigger  = delta > 1.8x for 15s\n  route    = [\"pagerduty:sre\", \"slack:#edge-ops\"]\n}" }] },
+                    "style": { "base": { "padding": 16, "radius": 10, "bg": { "style": "terminal" }, "color": "#e2e8f0", "font": "sys:mono", "size": 13, "overflow": "scroll-x" } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bentosec",
+        "kind": "column",
+        "name": "Capabilities bento section",
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1120, "unit": "px" }, "gap": 20 } },
+        "children": [
+          { "id": "bentoey", "kind": "text", "name": "Bento eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "ENGINEERED FOR INFRASTRUCTURE TEAMS" }] } },
+          { "id": "bentoh2", "kind": "text", "name": "Bento H2", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Built to survive burst telemetry without blind spots" }] }, "style": { "base": { "balance": true } } },
+          {
+            "id": "bentogrid",
+            "kind": "grid",
+            "name": "Capabilities grid",
+            "props": { "cols": 3, "tabletCols": 2, "phoneCols": 1 },
+            "style": { "base": { "width": "fill", "gap": 20 } },
+            "children": [
+              {
+                "use": "../pieces/metric-card.json",
+                "id": "mc1",
+                "eyebrow": "EBPF AGENT",
+                "value": "4.2 MB",
+                "title": "Static Rust daemon footprint",
+                "detail": "Zero GC pauses and sub-1% CPU overhead on busy Kubernetes nodes, with automatic HTTP/2 and TLS 1.3 uprobes."
+              },
+              {
+                "use": "../pieces/metric-card.json",
+                "id": "mc2",
+                "eyebrow": "TAIL CAPTURE",
+                "value": "100%",
+                "title": "Zero head-based sampling",
+                "detail": "Every slow checkout, failed auth handshake, and LLM timeout stays intact—never dropped before an incident starts."
+              },
+              {
+                "use": "../pieces/metric-card.json",
+                "id": "mc3",
+                "eyebrow": "SOVEREIGNTY",
+                "value": "42 PoPs",
+                "title": "EU and US trace residency",
+                "detail": "Pin spans strictly to Frankfurt, Amsterdam, or Ashburn clusters with SOC 2 Type II and ISO 27001 controls."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "proofsec",
+        "kind": "column",
+        "name": "Customer proof section",
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1120, "unit": "px" }, "gap": 20 } },
+        "children": [
+          { "id": "proofey", "kind": "text", "name": "Proof eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "PRODUCTION BENCHMARKS" }] } },
+          { "id": "proofh2", "kind": "text", "name": "Proof H2", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Trusted by latency-obsessed platform teams" }] }, "style": { "base": { "balance": true } } },
+          {
+            "id": "proofgrid",
+            "kind": "grid",
+            "name": "Customer testimonials",
+            "props": { "cols": 3, "tabletCols": 1, "phoneCols": 1 },
+            "style": { "base": { "width": "fill", "gap": 20 } },
+            "children": [
+              {
+                "id": "prf1",
+                "kind": "column",
+                "name": "Kestrel Pay proof",
+                "style": { "base": { "padding": 24, "gap": 12, "radius": 12, "bg": { "style": "surface" }, "border": { "width": 1, "color": { "style": "line" } } } },
+                "children": [
+                  { "id": "prf1m", "kind": "text", "name": "Kestrel metric", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "KESTREL PAY · -62% MTTR" }] } },
+                  { "id": "prf1q", "kind": "text", "name": "Kestrel quote", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "\"We cut payment gateway incident triage from 18 minutes to under 6 minutes after moving off 5% sampled APM traces.\"" }] } },
+                  { "id": "prf1a", "kind": "text", "name": "Kestrel author", "props": { "level": "p", "textStyle": "caption", "runs": [{ "text": "Hannah Lindqvist · VP Infrastructure" }] } }
+                ]
+              },
+              {
+                "id": "prf2",
+                "kind": "column",
+                "name": "Helios Inference proof",
+                "style": { "base": { "padding": 24, "gap": 12, "radius": 12, "bg": { "style": "surface" }, "border": { "width": 1, "color": { "style": "line" } } } },
+                "children": [
+                  { "id": "prf2m", "kind": "text", "name": "Helios metric", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "HELIOS INFERENCE · 1.8B SPANS/DAY" }] } },
+                  { "id": "prf2q", "kind": "text", "name": "Helios quote", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "\"Native TTFT and token-stream spans let us isolate a regional GPU router stall in Tokyo before customers filed a single ticket.\"" }] } },
+                  { "id": "prf2a", "kind": "text", "name": "Helios author", "props": { "level": "p", "textStyle": "caption", "runs": [{ "text": "Kenji Takahashi · Principal SRE" }] } }
+                ]
+              },
+              {
+                "id": "prf3",
+                "kind": "column",
+                "name": "Nordic Freight proof",
+                "style": { "base": { "padding": 24, "gap": 12, "radius": 12, "bg": { "style": "surface" }, "border": { "width": 1, "color": { "style": "line" } } } },
+                "children": [
+                  { "id": "prf3m", "kind": "text", "name": "Nordic metric", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "NORDIC FREIGHT · 41% LOWER BILL" }] } },
+                  { "id": "prf3q", "kind": "text", "name": "Nordic quote", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "\"Predictable per-span pricing with zero cardinality surcharges saved us 41% while retaining 100% of our EU customs telemetry.\"" }] } },
+                  { "id": "prf3a", "kind": "text", "name": "Nordic author", "props": { "level": "p", "textStyle": "caption", "runs": [{ "text": "Tomasz Kowalski · Head of Platform" }] } }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "homeprsec",
+        "kind": "column",
+        "name": "Pricing preview section",
+        "style": { "base": { "width": "fill", "maxWidth": { "n": 1120, "unit": "px" }, "gap": 18 } },
+        "children": [
+          {
+            "use": "../pieces/cta-banner.json",
+            "id": "homecta",
+            "eyebrow": "PREDICTABLE PER-SPAN PRICING · STARTS AT $0",
+            "heading": "Start free with 25M spans/month or scale to dedicated PoP clusters",
+            "body": "No per-seat fees, no high-cardinality tag taxes, and instant OpenTelemetry drop-in compatibility.",
+            "ctalabel": "Explore pricing & SLA",
+            "ctalink": { "page": "/pricing" }
+          }
+        ]
+      }
+    ]
+  }
+}

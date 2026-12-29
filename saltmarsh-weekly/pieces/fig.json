@@ -1,0 +1,26 @@
+// A picture with its caption. "size": inset is wrapped by the text; wide fills the column, broad breaks out of a feature on both sides; left, right and full are for plates.
+{
+  "id": "fig", "name": "Figure",
+  "settings": [
+    { "key": "src", "label": "File in assets/", "type": "image", "part": "img", "field": "asset" },
+    { "key": "alt", "label": "What it shows", "type": "text", "part": "img", "field": "alt" },
+    { "key": "caption", "label": "Caption", "type": "text", "part": "cap", "field": "text", "run": 0 },
+    { "key": "credit", "label": "Credit", "type": "text", "part": "cap", "field": "text", "run": 1 },
+    { "key": "size", "label": "Size", "type": "choice", "options": ["wide", "broad", "inset", "left", "right", "full"], "default": "wide" }
+  ],
+  "variants": [
+    { "when": { "size": "broad" }, "patch": { "fig": { "style": { "base": { "margin": [52, -50, 56, -300] } } } } },
+    { "when": { "size": "inset" }, "patch": { "fig": { "style": { "base": { "float": "end", "width": { "n": 300, "unit": "px" }, "margin": [8, -50, 24, 36] }, "tablet": { "margin": [8, 0, 24, 32], "width": { "n": 280, "unit": "px" } } } }, "img": { "style": { "base": { "aspect": 0.8 } } } } },
+    { "when": { "size": "left" }, "patch": { "fig": { "style": { "base": { "float": "start", "width": { "n": 58, "unit": "%" }, "margin": [8, 0, 56, 0] } } }, "img": { "style": { "base": { "aspect": 1.25 } } } } },
+    { "when": { "size": "right" }, "patch": { "fig": { "style": { "base": { "float": "start", "width": { "n": 42, "unit": "%" }, "margin": [8, 0, 56, { "n": 16, "unit": "%" }] } } }, "img": { "style": { "base": { "aspect": 0.8 } } } } },
+    { "when": { "size": "full" }, "patch": { "fig": { "style": { "base": { "width": { "n": 100, "unit": "%" }, "margin": [48, 0, 64, 0] } } }, "img": { "style": { "base": { "aspect": 2 } } } } }
+  ],
+  "root": {
+    "id": "fig", "kind": "column", "name": "Figure",
+    "style": { "base": { "gap": 10, "margin": [36, 0, 40, 0] }, "tablet": { "margin": [32, 0, 36, 0] }, "phone": { "float": "start", "width": { "n": 100, "unit": "%" }, "margin": [20, 0, 32, 0] } },
+    "children": [
+      { "id": "img", "kind": "image", "props": { "alt": "" }, "style": { "base": { "width": "fill", "aspect": 1.6, "fit": "cover", "bg": { "style": "flat" } } } },
+      { "id": "cap", "kind": "text", "props": { "level": "p", "textStyle": "meta", "runs": [{ "text": "" }, { "text": "", "style": { "italic": false } }] } }
+    ]
+  }
+}

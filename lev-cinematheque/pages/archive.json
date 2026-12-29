@@ -1,0 +1,733 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "archive",
+  "title": "ארכיון 35 מ״מ והערות הקרנה — סינמטק לב",
+  "navLabel": "ארכיון",
+  "slug": "/archive",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "archroot",
+    "kind": "column",
+    "name": "Archive page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "progtrack",
+        "kind": "box",
+        "name": "Reading progress track",
+        "style": {
+          "base": {
+            "width": "fill",
+            "height": { "n": 4, "unit": "px" },
+            "bg": { "style": "hairline" },
+            "sticky": "top",
+            "z": 25
+          }
+        },
+        "children": [
+          {
+            "id": "progbar",
+            "kind": "box",
+            "name": "Reading progress bar",
+            "on": [{ "on": "scroll", "do": { "progress": "page" } }],
+            "style": {
+              "base": {
+                "width": { "n": 0, "unit": "%" },
+                "height": { "n": 4, "unit": "px" },
+                "bg": "brand"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "archhero",
+        "kind": "column",
+        "name": "Archive monograph hero",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [60, 24, 60, 24],
+            "align": "center",
+            "bg": "bg",
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" },
+              "sides": ["bottom"]
+            }
+          },
+          "phone": {
+            "padding": [36, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "archherogrid",
+            "kind": "grid",
+            "name": "Archive hero split",
+            "props": { "cols": 2, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 48
+              }
+            },
+            "children": [
+              {
+                "id": "archherocopy",
+                "kind": "column",
+                "name": "Archive intro copy",
+                "style": { "base": { "gap": 18, "align": "start" } },
+                "children": [
+                  {
+                    "id": "archeye",
+                    "kind": "text",
+                    "name": "Archive eyebrow",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrow",
+                      "runs": [{ "text": "מַעְבֶּדֶת שִׁמּוּר וּמַדְרִיךְ מַקְרִין · KINOTON FP30D" }]
+                    }
+                  },
+                  {
+                    "id": "archh1",
+                    "kind": "text",
+                    "name": "Archive H1 with niqqud",
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [{ "text": "הָאַרְכִיּוֹן וְהֶעָרוֹת הַהַקְרָנָה בְּ-35 מ״מ" }]
+                    },
+                    "style": {
+                      "base": { "size": 48, "balance": true },
+                      "phone": { "size": 34 }
+                    }
+                  },
+                  {
+                    "id": "archlead",
+                    "kind": "text",
+                    "name": "Archive lead paragraph",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        {
+                          "text": "המסמכים הטכניים של תא ההקרנה: מדדי התכווצות של סרטי אצטט, זמני סימני ההחלפה בין שתי המקרנות ורשומות הקטלוג הפתוחות לחוקרים ולארכיבאים."
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "archcopyurl",
+                    "kind": "button",
+                    "name": "Copy archive reference URL",
+                    "props": {
+                      "label": "העתקת קישור לדף הארכיון",
+                      "done": "כתובת הארכיון הועתקה"
+                    },
+                    "on": [{ "on": "click", "do": { "copy": "address" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "booth" },
+                        "color": "ink",
+                        "padding": [10, 18, 10, 18],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 6,
+                        "size": 14,
+                        "weight": 600,
+                        "border": { "width": 1, "color": { "style": "sprocket" } }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "projartcard",
+                "kind": "column",
+                "name": "Projector optical diagram frame",
+                "style": {
+                  "base": {
+                    "bg": { "style": "booth" },
+                    "padding": [22, 22, 18, 22],
+                    "radius": 10,
+                    "gap": 12,
+                    "border": { "width": 1, "color": { "style": "sprocket" } }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "projart",
+                    "kind": "shape",
+                    "name": "35mm dual-reel projector and xenon light path SVG diagram",
+                    "props": {
+                      "label": "תרשים גיאומטרי של מקרנת 35 מ״מ, סלילי הזנה ואיסוף וקרן אור קסנון",
+                      "geometry": { "type": "scene", "view": [480, 300] },
+                      "fill": "none",
+                      "marks": [
+                        { "rect": [10, 10, 460, 280, 8], "fill": { "style": "screen" }, "stroke": { "color": { "style": "hairline" }, "width": 1.5 } },
+                        { "path": "M282 132 L452 48 L452 232 L282 168 Z", "fill": { "from": "brand", "to": "bg", "angle": 90 }, "opacity": 0.22 },
+                        { "circle": [112, 92, 54], "fill": "bg", "stroke": { "color": "brand", "width": 2.5 } },
+                        { "circle": [112, 92, 34], "fill": "none", "stroke": { "color": { "style": "sprocket" }, "width": 1.5 } },
+                        { "circle": [112, 92, 10], "fill": { "style": "velvet" } },
+                        { "line": [112, 38, 112, 146], "stroke": { "color": { "style": "hairline" }, "width": 1.5 } },
+                        { "line": [58, 92, 166, 92], "stroke": { "color": { "style": "hairline" }, "width": 1.5 } },
+                        { "circle": [112, 214, 48], "fill": "bg", "stroke": { "color": "ink", "width": 2 } },
+                        { "circle": [112, 214, 28], "fill": "none", "stroke": { "color": { "style": "sprocket" }, "width": 1.5 } },
+                        { "circle": [112, 214, 9], "fill": "brand" },
+                        { "rect": [194, 96, 68, 108, 6], "fill": { "style": "booth" }, "stroke": { "color": "brand", "width": 2 } },
+                        { "rect": [262, 128, 28, 44, 3], "fill": { "style": "velvet" }, "stroke": { "color": "brand", "width": 1.5 } },
+                        { "path": "M162 110 C182 110 184 116 194 120 L194 180 C184 184 182 194 156 202", "fill": "none", "stroke": { "color": "brand", "width": 2.5 } },
+                        { "circle": [228, 150, 14], "fill": "bg", "stroke": { "color": "ink", "width": 1.5 } },
+                        { "circle": [228, 150, 5], "fill": "brand" },
+                        { "line": [452, 42, 452, 240], "stroke": { "color": "ink", "width": 3 } }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "aspect": 1.6
+                      }
+                    }
+                  },
+                  {
+                    "id": "projcap",
+                    "kind": "text",
+                    "name": "Projector diagram caption",
+                    "props": { "level": "p", "textStyle": "meta", "runs": [{ "text": "מסלול סרט 35 מ״מ: סליל הזנה עליון ← שער הקרנה וגלגל מלטזי ← עדשת Schneider ← מסך כסוף" }] },
+                    "style": { "base": { "size": 13 } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "specsband",
+        "kind": "column",
+        "name": "Technical projection standards",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [60, 24, 60, 24],
+            "align": "center",
+            "bg": { "style": "booth" },
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" },
+              "sides": ["bottom"]
+            }
+          },
+          "phone": {
+            "padding": [40, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "specswrap",
+            "kind": "column",
+            "name": "Specs container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "specsh2",
+                "kind": "text",
+                "name": "Specs H2",
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "תִּקְנֵי הַקְרָנָה וְשִׁמּוּר בַּכַּסֶּפֶת" }] },
+                "style": { "base": { "size": 34, "balance": true } }
+              },
+              {
+                "id": "specsgrid",
+                "kind": "grid",
+                "name": "Three standards cards",
+                "props": { "cols": 3, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 20 } },
+                "children": [
+                  {
+                    "id": "sp1",
+                    "kind": "column",
+                    "name": "Shrinkage tolerance card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "screen" },
+                        "padding": [22, 22, 22, 22],
+                        "radius": 8,
+                        "gap": 8,
+                        "border": { "width": 1, "color": { "style": "hairline" } }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "sp1e",
+                        "kind": "text",
+                        "name": "Shrinkage spec",
+                        "props": { "level": "p", "runs": [{ "text": "≤ 0.45% SHRINKAGE" }] },
+                        "style": { "base": { "font": "sys:mono", "size": 12, "color": "brand", "weight": 700 } }
+                      },
+                      {
+                        "id": "sp1h",
+                        "kind": "text",
+                        "name": "Shrinkage title",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "מְדִידַת הִתְכַּוְּצוּת אָצֵטָט" }] },
+                        "style": { "base": { "size": 21 } }
+                      },
+                      {
+                        "id": "sp1p",
+                        "kind": "text",
+                        "name": "Shrinkage copy",
+                        "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "כל סליל אצטט עובר מד התכווצות וגלאי חומציות לפני ההעלאה למקרנה כדי למנוע עומס על שיני הגלגל המלטזי." }] },
+                        "style": { "base": { "size": 15 } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sp2",
+                    "kind": "column",
+                    "name": "Changeover cue card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "screen" },
+                        "padding": [22, 22, 22, 22],
+                        "radius": 8,
+                        "gap": 8,
+                        "border": { "width": 1, "color": { "style": "hairline" } }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "sp2e",
+                        "kind": "text",
+                        "name": "Changeover spec",
+                        "props": { "level": "p", "runs": [{ "text": "20-SEC MOTOR · 1-SEC DOUSER" }] },
+                        "style": { "base": { "font": "sys:mono", "size": 12, "color": "brand", "weight": 700 } }
+                      },
+                      {
+                        "id": "sp2h",
+                        "kind": "text",
+                        "name": "Changeover title",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "הַחְלָפַת סְלִילִים כְּפוּלָה" }] },
+                        "style": { "base": { "size": 21 } }
+                      },
+                      {
+                        "id": "sp2p",
+                        "kind": "text",
+                        "name": "Changeover copy",
+                        "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "סרטי ארכיון אינם מחוברים לצלחת פלטר; המקרין עובד בסימני הפינה המקוריים בין מקרנה א׳ למקרנה ב׳." }] },
+                        "style": { "base": { "size": 15 } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sp3",
+                    "kind": "column",
+                    "name": "Climate vault card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "screen" },
+                        "padding": [22, 22, 22, 22],
+                        "radius": 8,
+                        "gap": 8,
+                        "border": { "width": 1, "color": { "style": "hairline" } }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "sp3e",
+                        "kind": "text",
+                        "name": "Climate spec",
+                        "props": { "level": "p", "runs": [{ "text": "4°C · 35% RH · ISO 18911" }] },
+                        "style": { "base": { "font": "sys:mono", "size": 12, "color": "brand", "weight": 700 } }
+                      },
+                      {
+                        "id": "sp3h",
+                        "kind": "text",
+                        "name": "Climate title",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "כַּסֶּפֶת קְרִירָה וְהַקְלָמָה" }] },
+                        "style": { "base": { "size": 21 } }
+                      },
+                      {
+                        "id": "sp3p",
+                        "kind": "text",
+                        "name": "Climate copy",
+                        "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "הקופסאות מוצאות מהכספת 12 שעות לפני ההקרנה לצורך השוואת טמפרטורה הדרגתית ומניעת עיבוי על האמולסיה." }] },
+                        "style": { "base": { "size": 15 } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "codeband",
+        "kind": "column",
+        "name": "LTR projection cue sheet and JSON archive records",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [60, 24, 60, 24],
+            "align": "center",
+            "bg": "bg",
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" },
+              "sides": ["bottom"]
+            }
+          },
+          "phone": {
+            "padding": [40, 16, 44, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "codewrap",
+            "kind": "column",
+            "name": "Technical logs wrapper",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "codehead",
+                "kind": "column",
+                "name": "Technical logs heading",
+                "style": { "base": { "gap": 8 } },
+                "children": [
+                  {
+                    "id": "codeeye",
+                    "kind": "text",
+                    "name": "Code eyebrow",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "גִּלְיוֹנוֹת תָּא הַהַקְרָנָה וְקָטָלוֹג מַחְשֵׁב · LTR TIMECODES & JSON" }] }
+                  },
+                  {
+                    "id": "codeh2",
+                    "kind": "text",
+                    "name": "Code section H2",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "גִּלָּיוֹן הַחְלָפוֹת SMPTE וְרְשׁוּמַת הַדְפָּסָה" }] },
+                    "style": { "base": { "size": 34, "balance": true } }
+                  }
+                ]
+              },
+              {
+                "id": "codegrid",
+                "kind": "grid",
+                "name": "Cue sheet and JSON grid",
+                "props": { "cols": 2, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 24 } },
+                "children": [
+                  {
+                    "id": "cuecard",
+                    "kind": "column",
+                    "name": "SMPTE reel cue sheet card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "booth" },
+                        "padding": [24, 24, 24, 24],
+                        "radius": 10,
+                        "gap": 18,
+                        "justify": "between",
+                        "border": { "width": 1, "color": { "style": "hairline" } }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "cuetop",
+                        "kind": "column",
+                        "name": "Cue sheet top stack",
+                        "style": { "base": { "width": "fill", "gap": 14 } },
+                        "children": [
+                          {
+                            "id": "cueh3",
+                            "kind": "text",
+                            "name": "Cue sheet heading",
+                            "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "גיליון החלפות — חור בלבנה (1964)" }] },
+                            "style": { "base": { "size": 22 } }
+                          },
+                          {
+                            "id": "cuedesc",
+                            "kind": "text",
+                            "name": "Cue sheet explanation",
+                            "props": { "level": "p", "textStyle": "meta", "runs": [{ "text": "זמני סלילים בפורמט SMPTE 24fps, נקודות הצתת מנוע ותזמון החלפת תריס באולם א׳:" }] }
+                          },
+                          {
+                            "id": "cuecode",
+                            "kind": "text",
+                            "name": "LTR SMPTE projection cue sheet code block",
+                            "props": {
+                              "level": "code",
+                              "runs": [
+                                {
+                                  "text": "PRINT: LEV-35-01 | HALL: A (KINOTON FP30D-1/2) | GATE: 1.37:1 ACADEMY | SOUND: OPTICAL MONO | LAMP: 2000W XENON\nREEL 01 [PROJ-A]  00:00:00:00 -> 00:18:42:14  | MOTOR_CUE: 00:18:34:00  | CHANGEOVER: 00:18:41:10\nREEL 02 [PROJ-B]  00:18:42:14 -> 00:37:15:08  | MOTOR_CUE: 00:37:07:00  | CHANGEOVER: 00:37:14:04\nREEL 03 [PROJ-A]  00:37:15:08 -> 00:55:50:22  | MOTOR_CUE: 00:55:42:12  | CHANGEOVER: 00:55:49:18\nREEL 04 [PROJ-B]  00:55:50:22 -> 01:14:06:05  | MOTOR_CUE: 01:13:58:00  | CHANGEOVER: 01:14:05:01\nREEL 05 [PROJ-A]  01:14:06:05 -> 01:30:12:00  | END_TAIL: 6m CLEAR LEADER | DOUSER_CLOSE: 01:30:12:00"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "bg": { "style": "code-bg" },
+                                "color": "ink",
+                                "size": 13,
+                                "lineHeight": 1.6,
+                                "border": { "width": 1, "color": { "style": "sprocket" } }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "copycuerow",
+                        "kind": "row",
+                        "name": "Copy cue sheet button row",
+                        "style": { "base": { "width": "fill", "justify": "start" } },
+                        "children": [
+                          {
+                            "id": "copycuebtn",
+                            "kind": "button",
+                            "name": "Copy projection cue sheet",
+                            "props": {
+                              "label": "העתק גיליון הקרנה",
+                              "done": "גיליון ההקרנה הועתק"
+                            },
+                            "on": [{ "on": "click", "do": { "copy": "cuecode" } }],
+                            "style": {
+                              "base": {
+                                "bg": "brand",
+                                "color": "bg",
+                                "padding": [10, 20, 10, 20],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "size": 14,
+                                "weight": 700
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "manifestcard",
+                    "kind": "column",
+                    "name": "JSON archive manifest card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "booth" },
+                        "padding": [24, 24, 24, 24],
+                        "radius": 10,
+                        "gap": 18,
+                        "justify": "between",
+                        "border": { "width": 1, "color": { "style": "hairline" } }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "mantop",
+                        "kind": "column",
+                        "name": "Manifest top stack",
+                        "style": { "base": { "width": "fill", "gap": 14 } },
+                        "children": [
+                          {
+                            "id": "manifesth3",
+                            "kind": "text",
+                            "name": "Manifest heading",
+                            "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "רשומת ארכיון במבנה JSON (FIAF)" }] },
+                            "style": { "base": { "size": 22 } }
+                          },
+                          {
+                            "id": "manifestdesc",
+                            "kind": "text",
+                            "name": "Manifest description",
+                            "props": { "level": "p", "textStyle": "meta", "runs": [{ "text": "מפרט שמור לפי תקן FIAF לשיתוף עותקים בין ארכיוני פילם וסינמטקים:" }] }
+                          },
+                          {
+                            "id": "manifestcode",
+                            "kind": "text",
+                            "name": "LTR JSON archival record block",
+                            "props": {
+                              "level": "code",
+                              "runs": [
+                                {
+                                  "text": "{\n  \"print_id\": \"LEV-1964-35-001\",\n  \"title_he\": \"חור בלבנה\",\n  \"title_en\": \"Hole in the Moon\",\n  \"gauge_mm\": 35,\n  \"base\": \"triacetate\",\n  \"stock\": \"Eastman Double-X 5222\",\n  \"aspect_ratio\": \"1.37:1\",\n  \"reels\": 5,\n  \"shrinkage_pct\": 0.28,\n  \"sound\": \"optical_mono_silver\",\n  \"vault_shelf\": \"TLV-V2-R14-B03\"\n}"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "bg": { "style": "code-bg" },
+                                "color": "ink",
+                                "size": 13,
+                                "lineHeight": 1.6,
+                                "border": { "width": 1, "color": { "style": "sprocket" } }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "copymanrow",
+                        "kind": "row",
+                        "name": "Copy manifest button row",
+                        "style": { "base": { "width": "fill", "justify": "start" } },
+                        "children": [
+                          {
+                            "id": "copymanbtn",
+                            "kind": "button",
+                            "name": "Copy JSON manifest",
+                            "props": {
+                              "label": "העתק רשומת JSON",
+                              "done": "רשומת JSON הועתקה"
+                            },
+                            "on": [{ "on": "click", "do": { "copy": "manifestcode" } }],
+                            "style": {
+                              "base": {
+                                "bg": { "style": "velvet" },
+                                "color": { "style": "on-velvet" },
+                                "padding": [10, 20, 10, 20],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "size": 14,
+                                "weight": 700
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "vaultfaq",
+        "kind": "column",
+        "name": "Vault inspection procedures",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [56, 24, 68, 24],
+            "align": "center",
+            "bg": { "style": "booth" }
+          },
+          "phone": {
+            "padding": [36, 16, 44, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "vaultwrap",
+            "kind": "column",
+            "name": "Procedures container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 820, "unit": "px" },
+                "gap": 18
+              }
+            },
+            "children": [
+              {
+                "id": "vaulth2",
+                "kind": "text",
+                "name": "Procedures H2",
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "נֹהֲלֵי עֲבוֹדָה בְּשֻׁלְחַן הַלִּפּוּף" }] },
+                "style": { "base": { "size": 30, "balance": true } }
+              },
+              {
+                "id": "vdet1",
+                "kind": "details",
+                "name": "Splicing and repair procedure",
+                "props": {
+                  "summary": "בדיקת הדבקות צמנט וסרט מגן לפני הקרנה",
+                  "marker": "plus",
+                  "open": true
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "screen" },
+                    "padding": [18, 20, 18, 20],
+                    "radius": 8,
+                    "border": { "width": 1, "color": { "style": "hairline" } }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "vdet1p",
+                    "kind": "text",
+                    "name": "Splicing text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "כל סליל מועבר באיטיות ידנית על שולחן ליפוף אנכי עם כפפות כותנה. הדבקות צמנט מתרופפות מוחלפות בהדבקת סרט Mylar ארכיוני דו-צדדי ללא איבוד פריימים."
+                        }
+                      ]
+                    },
+                    "style": { "base": { "size": 15, "padding": [10, 0, 0, 0] } }
+                  }
+                ]
+              },
+              {
+                "id": "vdet2",
+                "kind": "details",
+                "name": "Research loans procedure",
+                "props": {
+                  "summary": "השאלת עותקים למוסדות וחוקרים מחוץ לסינמטק",
+                  "marker": "plus"
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "screen" },
+                    "padding": [18, 20, 18, 20],
+                    "radius": 8,
+                    "border": { "width": 1, "color": { "style": "hairline" } }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "vdet2p",
+                    "kind": "text",
+                    "name": "Loans text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "ארכיון סינמטק לב חבר ברשת FIAF ומשאיל עותקי 35 מ״מ לסינמטקים ופסטיבלים מאושרים בכפוף לדוח מקרנה חתום וביטוח שינוע."
+                        }
+                      ]
+                    },
+                    "style": { "base": { "size": 15, "padding": [10, 0, 0, 0] } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

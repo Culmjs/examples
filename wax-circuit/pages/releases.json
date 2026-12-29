@@ -1,0 +1,717 @@
+// Releases Page — Catalog: 10-release filterable discography (filter/more/turn/copy), kept WebAudio island (#w-* + fetch:self), scheme toggle
+{
+  "$schema": "../culm.schema.json",
+  "id": "releases",
+  "title": "Catalog — 180g Vinyl & Tape Editions",
+  "navLabel": "Catalog",
+  "slug": "/releases",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "relroot",
+    "kind": "column",
+    "name": "Releases Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "padding": [36, 20, 56, 20],
+        "gap": 40
+      },
+      "phone": {
+        "padding": [24, 16, 40, 16],
+        "gap": 28
+      }
+    },
+    "children": [
+      {
+        "id": "relhead",
+        "kind": "row",
+        "name": "Catalog Page Header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "justify": "between",
+            "align": "end",
+            "wrap": true,
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "reltitles",
+            "kind": "column",
+            "name": "Catalog Title Stack",
+            "style": { "base": { "gap": 8 } },
+            "children": [
+              {
+                "id": "releye",
+                "kind": "text",
+                "name": "Catalog Eyebrow",
+                "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "WAX CIRCUIT ARCHIVE · WC-033 TO WC-042" }] }
+              },
+              {
+                "id": "relh1",
+                "kind": "text",
+                "name": "Catalog Headline",
+                "required": true,
+                "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Catalog & Audio Deck" }] },
+                "style": { "base": { "fluidSize": { "min": 32, "max": 52 }, "balance": true } }
+              },
+              {
+                "id": "rellead",
+                "kind": "text",
+                "name": "Catalog Subtitle",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [{ "text": "Audition live Detroit synth cuts on our WebAudio preview deck, then filter all ten numbered editions below." }]
+                },
+                "style": { "base": { "size": 17, "maxWidth": { "n": 640, "unit": "px" } } }
+              }
+            ]
+          },
+          {
+            "id": "relcontrols",
+            "kind": "row",
+            "name": "Catalog Header Controls",
+            "style": { "base": { "gap": 10, "wrap": true } },
+            "children": [
+              {
+                "id": "relcopy",
+                "kind": "button",
+                "name": "Copy Catalog Link",
+                "props": {
+                  "label": "COPY ARCHIVE URL",
+                  "done": "LINK COPIED"
+                },
+                "on": [{ "on": "click", "do": { "copy": "address" } }],
+                "style": {
+                  "base": {
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "padding": [12, 14, 12, 14],
+                    "bg": { "style": "panel" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": { "style": "line" } }
+                  },
+                  "hover": { "border": { "width": 1, "color": "brand" } }
+                }
+              },
+              {
+                "id": "relscheme",
+                "kind": "button",
+                "name": "Catalog Scheme Toggle",
+                "props": { "label": "DAYLIGHT / CLUB MODE" },
+                "on": [{ "on": "click", "do": { "scheme": "toggle" } }],
+                "style": {
+                  "base": {
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "padding": [12, 14, 12, 14],
+                    "bg": { "style": "panel" },
+                    "color": "brand",
+                    "border": { "width": 1, "color": "brand" }
+                  },
+                  "hover": { "border": { "width": 1, "color": { "style": "violet" } } }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "deckwrap",
+        "kind": "column",
+        "name": "Listening Deck Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "bg": { "style": "panel" },
+            "border": { "width": 1, "color": { "style": "line" } },
+            "padding": [24, 24, 24, 24],
+            "gap": 14,
+            "radius": 2
+          },
+          "phone": { "padding": [16, 16, 16, 16] }
+        },
+        "children": [
+          {
+            "id": "deckh2",
+            "kind": "text",
+            "name": "Listening Deck Heading",
+            "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Turntable Preview Deck" }] },
+            "style": { "base": { "size": 24 } }
+          },
+          {
+            "id": "deckisland",
+            "kind": "island",
+            "name": "WebAudio Listening Deck Island",
+            "props": {
+              "island": "listening-deck",
+              "settings": {
+                "endpoint": "/assets/tracks.json",
+                "initialCat": "WC-042"
+              }
+            },
+            "style": {
+              "base": {
+                "width": "fill"
+              }
+            },
+            "children": [
+              {
+                "id": "deckfallback",
+                "kind": "column",
+                "name": "Listening Deck Kept Fallback",
+                "style": { "base": { "gap": 10 } },
+                "children": [
+                  {
+                    "id": "deckstatus",
+                    "kind": "text",
+                    "name": "Deck Status Line",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "STANDBY · WEBAUDIO PREVIEW DECK (ENABLE SCRIPTS TO AUDITION)" }] }
+                  },
+                  {
+                    "id": "decktitle",
+                    "kind": "text",
+                    "name": "Deck Active Cut Title",
+                    "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "WC-042 — Kestrel 909: Substation Nocturne" }] }
+                  },
+                  {
+                    "id": "deckmeta",
+                    "kind": "text",
+                    "name": "Deck Active Cut Meta",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Electro · 132 BPM · 45 RPM · Loads /assets/tracks.json via fetch:self" }] }
+                  },
+                  {
+                    "id": "deckstage",
+                    "kind": "box",
+                    "name": "Deck Interactive Mount Bay",
+                    "style": {
+                      "base": {
+                        "padding": [16, 16, 16, 16],
+                        "bg": { "style": "bay" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 2
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "decknoscr",
+                        "kind": "text",
+                        "name": "Deck Fallback Note",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "Preview cuts available: WC-042 Substation Nocturne, WC-041 Belle Isle Fog, WC-040 Gratiot Drift, WC-039 303 Foundry." }]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catsec",
+        "kind": "column",
+        "name": "Discography Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 20
+          }
+        },
+        "children": [
+          {
+            "id": "cathd",
+            "kind": "row",
+            "name": "Discography Filter Header",
+            "style": {
+              "base": {
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "cath2",
+                "kind": "text",
+                "name": "Discography Heading",
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Discography (10 Editions)" }] },
+                "style": { "base": { "size": 28 } }
+              },
+              {
+                "id": "catfilters",
+                "kind": "row",
+                "name": "Genre Filter Buttons",
+                "style": { "base": { "gap": 8, "wrap": true, "font": "up:ibm-plex-mono", "size": 12, "weight": 600 } },
+                "children": [
+                  {
+                    "id": "fall",
+                    "kind": "button",
+                    "name": "Filter All",
+                    "props": { "label": "ALL (10)" },
+                    "on": [{ "on": "click", "do": { "filter": "catlist" } }],
+                    "style": {
+                      "base": {
+                        "padding": [12, 14, 12, 14],
+                        "bg": { "style": "panel" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } }
+                      },
+                      "current": {
+                        "bg": { "style": "acid" },
+                        "color": { "style": "acid-ink" },
+                        "border": { "width": 1, "color": { "style": "acid" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "felec",
+                    "kind": "button",
+                    "name": "Filter Electro",
+                    "props": { "label": "ELECTRO", "tag": "electro" },
+                    "on": [{ "on": "click", "do": { "filter": "catlist" } }],
+                    "style": {
+                      "base": {
+                        "padding": [12, 14, 12, 14],
+                        "bg": { "style": "panel" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } }
+                      },
+                      "current": {
+                        "bg": { "style": "acid" },
+                        "color": { "style": "acid-ink" },
+                        "border": { "width": 1, "color": { "style": "acid" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fdub",
+                    "kind": "button",
+                    "name": "Filter Dub Techno",
+                    "props": { "label": "DUB TECHNO", "tag": "dub-techno" },
+                    "on": [{ "on": "click", "do": { "filter": "catlist" } }],
+                    "style": {
+                      "base": {
+                        "padding": [12, 14, 12, 14],
+                        "bg": { "style": "panel" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } }
+                      },
+                      "current": {
+                        "bg": { "style": "acid" },
+                        "color": { "style": "acid-ink" },
+                        "border": { "width": 1, "color": { "style": "acid" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "famb",
+                    "kind": "button",
+                    "name": "Filter Ambient",
+                    "props": { "label": "AMBIENT", "tag": "ambient" },
+                    "on": [{ "on": "click", "do": { "filter": "catlist" } }],
+                    "style": {
+                      "base": {
+                        "padding": [12, 14, 12, 14],
+                        "bg": { "style": "panel" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } }
+                      },
+                      "current": {
+                        "bg": { "style": "acid" },
+                        "color": { "style": "acid-ink" },
+                        "border": { "width": 1, "color": { "style": "acid" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "facid",
+                    "kind": "button",
+                    "name": "Filter Acid",
+                    "props": { "label": "ACID", "tag": "acid" },
+                    "on": [{ "on": "click", "do": { "filter": "catlist" } }],
+                    "style": {
+                      "base": {
+                        "padding": [12, 14, 12, 14],
+                        "bg": { "style": "panel" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } }
+                      },
+                      "current": {
+                        "bg": { "style": "acid" },
+                        "color": { "style": "acid-ink" },
+                        "border": { "width": 1, "color": { "style": "acid" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "ftape",
+                    "kind": "button",
+                    "name": "Filter Tape",
+                    "props": { "label": "TAPE", "tag": "tape" },
+                    "on": [{ "on": "click", "do": { "filter": "catlist" } }],
+                    "style": {
+                      "base": {
+                        "padding": [12, 14, 12, 14],
+                        "bg": { "style": "panel" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } }
+                      },
+                      "current": {
+                        "bg": { "style": "acid" },
+                        "color": { "style": "acid-ink" },
+                        "border": { "width": 1, "color": { "style": "acid" } }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "catlist",
+            "kind": "list",
+            "name": "10-Release Discography List",
+            "props": {
+              "chunk": 4,
+              "showFirst": true
+            },
+            "repeat": { "source": "releases" },
+            "style": {
+              "base": {
+                "direction": "row",
+                "wrap": true,
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "catitem",
+                "kind": "column",
+                "name": "Release Row Card",
+                "bind": {
+                  "tag": { "from": "item", "field": "tag" }
+                },
+                "slot": {
+                  "grow": 1,
+                  "basis": { "n": 460, "unit": "px" }
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "panel" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "borderTop": { "width": 2, "color": "brand" },
+                    "padding": [20, 20, 20, 20],
+                    "gap": 10
+                  }
+                },
+                "children": [
+                  {
+                    "id": "cattop",
+                    "kind": "row",
+                    "name": "Release Meta Header",
+                    "style": { "base": { "justify": "between", "align": "center", "gap": 8, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "catcode",
+                        "kind": "text",
+                        "name": "Catalog Code",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "eyebrow",
+                          "runs": [
+                            { "text": "", "bind": { "from": "item", "field": "cat" } },
+                            { "text": " · " },
+                            { "text": "", "bind": { "from": "item", "field": "genre" } },
+                            { "text": " · " },
+                            { "text": "", "bind": { "from": "item", "field": "year" } }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "catstat",
+                        "kind": "text",
+                        "name": "Stock Status",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "status" } }]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 11,
+                            "weight": 700,
+                            "color": { "style": "violet" },
+                            "letterSpacing": 0.08
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cattitle",
+                    "kind": "text",
+                    "name": "Release Artist & Title",
+                    "props": {
+                      "level": "h3",
+                      "textStyle": "h3",
+                      "runs": [
+                        { "text": "", "bind": { "from": "item", "field": "artist" } },
+                        { "text": " — " },
+                        { "text": "", "bind": { "from": "item", "field": "title" } }
+                      ]
+                    },
+                    "style": { "base": { "size": 20 } }
+                  },
+                  {
+                    "id": "catnotes",
+                    "kind": "text",
+                    "name": "Release Liner Note",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body-muted",
+                      "runs": [{ "text": "", "bind": { "from": "item", "field": "notes" } }]
+                    }
+                  },
+                  {
+                    "id": "catspecs",
+                    "kind": "text",
+                    "name": "Release Format Specs",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "mono",
+                      "runs": [
+                        { "text": "", "bind": { "from": "item", "field": "format" } },
+                        { "text": " · " },
+                        { "text": "", "bind": { "from": "item", "field": "bpm" } },
+                        { "text": " · " },
+                        { "text": "", "bind": { "from": "item", "field": "pressing" } }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 12,
+                        "padding": [6, 0, 0, 0],
+                        "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "catmorewrap",
+            "kind": "row",
+            "name": "Load More Row",
+            "style": { "base": { "justify": "center", "padding": [8, 0, 0, 0] } },
+            "children": [
+              {
+                "id": "catmore",
+                "kind": "button",
+                "name": "Load More Pressings Button",
+                "props": {
+                  "label": "LOAD NEXT 4 PRESSINGS",
+                  "busy": "PULLING SLEEVES...",
+                  "done": "ALL 10 EDITIONS SHOWN"
+                },
+                "on": [{ "on": "click", "do": { "more": "catlist" } }],
+                "style": {
+                  "base": {
+                    "font": "up:ibm-plex-mono",
+                    "size": 13,
+                    "weight": 700,
+                    "letterSpacing": 0.08,
+                    "padding": [12, 22, 12, 22],
+                    "bg": { "style": "acid" },
+                    "color": { "style": "acid-ink" },
+                    "radius": 2
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tpsec",
+        "kind": "column",
+        "name": "Test Pressings Carousel Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 16,
+            "padding": [28, 0, 0, 0],
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }
+          }
+        },
+        "children": [
+          {
+            "id": "tphd",
+            "kind": "row",
+            "name": "Test Pressings Header",
+            "style": {
+              "base": {
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "tptitles",
+                "kind": "column",
+                "name": "Test Pressings Title Stack",
+                "style": { "base": { "gap": 4 } },
+                "children": [
+                  {
+                    "id": "tpeye",
+                    "kind": "text",
+                    "name": "Test Pressings Eyebrow",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "WHITE-LABEL VAULT · CHUNKED TURN STRIP" }] }
+                  },
+                  {
+                    "id": "tph2",
+                    "kind": "text",
+                    "name": "Test Pressings Heading",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Test Pressing Shelf" }] },
+                    "style": { "base": { "size": 24 } }
+                  }
+                ]
+              },
+              {
+                "id": "tpbtns",
+                "kind": "row",
+                "name": "Turn Controls",
+                "style": { "base": { "gap": 8 } },
+                "children": [
+                  {
+                    "id": "tpprev",
+                    "kind": "button",
+                    "name": "Previous Test Pressing",
+                    "props": { "label": "← PREV CUT" },
+                    "on": [{ "on": "click", "do": { "turn": "tplist", "by": -1 } }],
+                    "style": {
+                      "base": {
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "padding": [12, 16, 12, 16],
+                        "bg": { "style": "panel" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } }
+                      },
+                      "hover": { "border": { "width": 1, "color": "brand" } }
+                    }
+                  },
+                  {
+                    "id": "tpnext",
+                    "kind": "button",
+                    "name": "Next Test Pressing",
+                    "props": { "label": "NEXT CUT →" },
+                    "on": [{ "on": "click", "do": { "turn": "tplist", "by": 1 } }],
+                    "style": {
+                      "base": {
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "padding": [12, 16, 12, 16],
+                        "bg": { "style": "panel" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } }
+                      },
+                      "hover": { "border": { "width": 1, "color": "brand" } }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "tplist",
+            "kind": "list",
+            "name": "Test Pressings Turn List",
+            "props": {
+              "chunk": 3,
+              "showFirst": true
+            },
+            "repeat": { "source": "testpressings" },
+            "style": {
+              "base": {
+                "direction": "row",
+                "wrap": true,
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "tpcard",
+                "kind": "column",
+                "name": "Test Pressing Card",
+                "slot": {
+                  "grow": 1,
+                  "basis": { "n": 280, "unit": "px" }
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "bay" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "padding": [18, 18, 18, 18],
+                    "gap": 6,
+                    "radius": 2
+                  }
+                },
+                "children": [
+                  {
+                    "id": "tpcode",
+                    "kind": "text",
+                    "name": "TP Code",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "", "bind": { "from": "item", "field": "code" } }] }
+                  },
+                  {
+                    "id": "tptitle",
+                    "kind": "text",
+                    "name": "TP Title",
+                    "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "title" } }] },
+                    "style": { "base": { "size": 17 } }
+                  },
+                  {
+                    "id": "tpcut",
+                    "kind": "text",
+                    "name": "TP Cut Spec",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "mono",
+                      "runs": [
+                        { "text": "", "bind": { "from": "item", "field": "cut" } },
+                        { "text": " · " },
+                        { "text": "", "bind": { "from": "item", "field": "qty" } }
+                      ]
+                    },
+                    "style": { "base": { "size": 12 } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

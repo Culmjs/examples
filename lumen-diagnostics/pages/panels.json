@@ -1,0 +1,728 @@
+// Panels page — 12-panel biomarker catalog with filter + more + aria-pressed
+{
+  "$schema": "../culm.schema.json",
+  "id": "panels",
+  "title": "Diagnostic Biomarker Panels — Lumen Health",
+  "navLabel": "Panels",
+  "slug": "/panels",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "panelsroot",
+    "kind": "column",
+    "name": "Panels page",
+    "style": {
+      "base": {
+        "align": "stretch",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "pintroband",
+        "kind": "column",
+        "name": "Catalog intro",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [56, 24, 40, 24],
+            "bg": { "style": "surface" },
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+          },
+          "phone": { "padding": [32, 16, 28, 16] }
+        },
+        "children": [
+          {
+            "id": "pintrocol",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 24,
+                "align": "start"
+              }
+            },
+            "children": [
+              {
+                "id": "pintrotop",
+                "kind": "row",
+                "name": "Catalog intro split",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "end",
+                    "gap": 32
+                  },
+                  "tablet": { "direction": "column", "align": "start", "gap": 20 },
+                  "phone": { "direction": "column", "align": "start", "gap": 20 }
+                },
+                "children": [
+                  {
+                    "id": "pintroleft",
+                    "kind": "column",
+                    "slot": { "grow": 1 },
+                    "style": { "base": { "gap": 14, "align": "start" } },
+                    "children": [
+                      {
+                        "id": "peye",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "ISO 15189 DIAGNOSTIC CATALOG · 12 PANELS" }] }
+                      },
+                      {
+                        "id": "ph1",
+                        "kind": "text",
+                        "required": true,
+                        "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Biomarker panels calibrated for prevention" }] },
+                        "style": { "base": { "balance": true, "maxWidth": { "n": 680, "unit": "px" } }, "phone": { "size": 34 } }
+                      },
+                      {
+                        "id": "plead",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "lead",
+                          "runs": [
+                            { "text": "Filter by clinical domain below. Every panel includes morning venous phlebotomy in Copenhagen, laboratory processing, and a written physician interpretation." }
+                          ]
+                        },
+                        "style": { "base": { "maxWidth": { "n": 640, "unit": "px" } }, "phone": { "size": 16 } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "pintrostat",
+                    "kind": "column",
+                    "name": "Lab turnaround summary",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "card" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 14,
+                        "padding": [20, 22, 20, 22],
+                        "gap": 8,
+                        "minWidth": { "n": 270, "unit": "px" }
+                      },
+                      "phone": { "width": "fill" }
+                    },
+                    "children": [
+                      {
+                        "id": "pscap",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "ALL PANELS INCLUDE" }] },
+                        "style": { "base": { "size": 11, "color": "brand", "weight": 500 } }
+                      },
+                      {
+                        "id": "psv1",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "Morning venous blood draw · 15 min" }] },
+                        "style": { "base": { "size": 14, "weight": 500 } }
+                      },
+                      {
+                        "id": "psv2",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "ISO 15189 quantitative assays" }] },
+                        "style": { "base": { "size": 14, "weight": 500 } }
+                      },
+                      {
+                        "id": "psv3",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "Signed physician interpretation" }] },
+                        "style": { "base": { "size": 14, "weight": 500 } }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "filterbar",
+                "kind": "row",
+                "name": "Panel filter buttons",
+                "style": {
+                  "base": {
+                    "gap": 10,
+                    "wrap": true,
+                    "padding": [12, 0, 0, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "fltall",
+                    "kind": "button",
+                    "name": "Filter all panels",
+                    "props": { "label": "All 12 Panels" },
+                    "on": [{ "on": "click", "do": { "filter": "panellist" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "card" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "padding": [10, 18, 10, 18],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 999,
+                        "size": 14,
+                        "weight": 500
+                      },
+                      "hover": { "borderColor": "brand", "color": "brand" },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "borderColor": "brand"
+                      }
+                    }
+                  },
+                  {
+                    "id": "fltcardio",
+                    "kind": "button",
+                    "name": "Filter cardiometabolic",
+                    "props": { "label": "Cardiometabolic", "tag": "cardiometabolic" },
+                    "on": [{ "on": "click", "do": { "filter": "panellist" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "card" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "padding": [10, 18, 10, 18],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 999,
+                        "size": 14,
+                        "weight": 500
+                      },
+                      "hover": { "borderColor": "brand", "color": "brand" },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "borderColor": "brand"
+                      }
+                    }
+                  },
+                  {
+                    "id": "flthorm",
+                    "kind": "button",
+                    "name": "Filter hormonal",
+                    "props": { "label": "Hormonal", "tag": "hormonal" },
+                    "on": [{ "on": "click", "do": { "filter": "panellist" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "card" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "padding": [10, 18, 10, 18],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 999,
+                        "size": 14,
+                        "weight": 500
+                      },
+                      "hover": { "borderColor": "brand", "color": "brand" },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "borderColor": "brand"
+                      }
+                    }
+                  },
+                  {
+                    "id": "fltlong",
+                    "kind": "button",
+                    "name": "Filter longevity",
+                    "props": { "label": "Longevity", "tag": "longevity" },
+                    "on": [{ "on": "click", "do": { "filter": "panellist" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "card" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "padding": [10, 18, 10, 18],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 999,
+                        "size": 14,
+                        "weight": 500
+                      },
+                      "hover": { "borderColor": "brand", "color": "brand" },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "borderColor": "brand"
+                      }
+                    }
+                  },
+                  {
+                    "id": "fltcell",
+                    "kind": "button",
+                    "name": "Filter cellular",
+                    "props": { "label": "Cellular", "tag": "cellular" },
+                    "on": [{ "on": "click", "do": { "filter": "panellist" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "card" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "padding": [10, 18, 10, 18],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 999,
+                        "size": 14,
+                        "weight": 500
+                      },
+                      "hover": { "borderColor": "brand", "color": "brand" },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "borderColor": "brand"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plistband",
+        "kind": "column",
+        "name": "Panel catalog list section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 24, 56, 24],
+            "bg": "bg"
+          },
+          "phone": { "padding": [32, 16, 40, 16] }
+        },
+        "children": [
+          {
+            "id": "plistwrap",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 28,
+                "align": "start"
+              }
+            },
+            "children": [
+              {
+                "id": "panellist",
+                "kind": "list",
+                "name": "Biomarker panels list",
+                "repeat": { "source": "panels" },
+                "props": {
+                  "chunk": 6,
+                  "showFirst": true
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "pcard",
+                    "kind": "row",
+                    "name": "Panel card",
+                    "bind": {
+                      "tag": { "from": "item", "field": "tag" }
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "bg": { "style": "card" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 14,
+                        "padding": [24, 26, 24, 26],
+                        "justify": "between",
+                        "align": "center",
+                        "gap": 24
+                      },
+                      "phone": {
+                        "direction": "column",
+                        "align": "start",
+                        "padding": [20, 18, 20, 18],
+                        "gap": 16
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "pcleft",
+                        "kind": "column",
+                        "slot": { "grow": 1 },
+                        "style": { "base": { "gap": 8, "align": "start" } },
+                        "children": [
+                          {
+                            "id": "pcmeta",
+                            "kind": "row",
+                            "style": { "base": { "gap": 10, "align": "center", "wrap": true } },
+                            "children": [
+                              {
+                                "id": "pccode",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "mono",
+                                  "runs": [{ "text": "LH-00", "bind": { "from": "item", "field": "code" } }]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 12,
+                                    "weight": 500,
+                                    "color": "brand",
+                                    "bg": { "style": "sage-tint" },
+                                    "padding": [3, 9, 3, 9],
+                                    "radius": 6
+                                  }
+                                }
+                              },
+                              {
+                                "id": "pccat",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "mono",
+                                  "runs": [{ "text": "Domain", "bind": { "from": "item", "field": "category" } }]
+                                },
+                                "style": { "base": { "size": 12 } }
+                              },
+                              {
+                                "id": "pcmark",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "mono",
+                                  "runs": [{ "text": "20 markers", "bind": { "from": "item", "field": "markers" } }]
+                                },
+                                "style": { "base": { "size": 12 } }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "pctitle",
+                            "kind": "text",
+                            "props": {
+                              "level": "h2",
+                              "textStyle": "h3",
+                              "runs": [{ "text": "Panel title", "bind": { "from": "item", "field": "title" } }]
+                            }
+                          },
+                          {
+                            "id": "pcsum",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "body",
+                              "runs": [{ "text": "Panel summary", "bind": { "from": "item", "field": "summary" } }]
+                            },
+                            "style": { "base": { "size": 15, "color": { "style": "muted" }, "maxWidth": { "n": 660, "unit": "px" } } }
+                          },
+                          {
+                            "id": "pchl",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "mono",
+                              "runs": [{ "text": "Biomarkers", "bind": { "from": "item", "field": "highlights" } }]
+                            },
+                            "style": { "base": { "size": 12, "color": "brand" } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "pcright",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "gap": 10,
+                            "align": "end",
+                            "minWidth": { "n": 180, "unit": "px" }
+                          },
+                          "phone": {
+                            "align": "start",
+                            "width": "fill"
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "pcprice",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [{ "text": "0 DKK", "bind": { "from": "item", "field": "price" } }]
+                            },
+                            "style": { "base": { "font": "up:newsreader", "size": 24, "weight": 600, "color": "ink" } }
+                          },
+                          {
+                            "id": "pcturn",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "mono",
+                              "runs": [
+                                { "text": "48h", "bind": { "from": "item", "field": "turnaround" } },
+                                { "text": " · " },
+                                { "text": "Fasting", "bind": { "from": "item", "field": "fasting" } }
+                              ]
+                            },
+                            "style": { "base": { "size": 12, "textAlign": "end" }, "phone": { "textAlign": "start" } }
+                          },
+                          {
+                            "id": "pcbtn",
+                            "kind": "button",
+                            "name": "Book panel",
+                            "props": {
+                              "label": "Book panel",
+                              "link": { "page": "/book" }
+                            },
+                            "style": {
+                              "base": {
+                                "bg": { "style": "mist" },
+                                "color": "ink",
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "padding": [10, 18, 10, 18],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 999,
+                                "size": 14,
+                                "weight": 600
+                              },
+                              "hover": {
+                                "bg": "brand",
+                                "color": { "style": "on-brand" },
+                                "borderColor": "brand"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "morewrap",
+                "kind": "row",
+                "name": "Load more controls",
+                "style": { "base": { "width": "fill", "justify": "center", "padding": [8, 0, 0, 0] } },
+                "children": [
+                  {
+                    "id": "morebtn",
+                    "kind": "button",
+                    "name": "Show more panels",
+                    "props": {
+                      "label": "Show remaining panels",
+                      "busy": "Loading panels...",
+                      "done": "All matching panels shown"
+                    },
+                    "on": [{ "on": "click", "do": { "more": "panellist" } }],
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "padding": [12, 24, 12, 24],
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "radius": 999,
+                        "size": 15,
+                        "weight": 600
+                      },
+                      "hover": { "opacity": 0.9 }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reftblband",
+        "kind": "column",
+        "name": "Optimal reference table band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [56, 24, 68, 24],
+            "bg": { "style": "surface" },
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }
+          },
+          "phone": { "padding": [36, 16, 48, 16] }
+        },
+        "children": [
+          {
+            "id": "reftblwrap",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "refeye",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CLINICAL TARGETS VS HOSPITAL PATHOLOGY" }] }
+              },
+              {
+                "id": "refh2",
+                "kind": "text",
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Optimal biomarker ranges" }] },
+                "style": { "base": { "balance": true }, "phone": { "size": 28 } }
+              },
+              {
+                "id": "tblscroll",
+                "kind": "box",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "card" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 14,
+                    "overflow": "scroll-x"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "reftbl",
+                    "kind": "table",
+                    "name": "Biomarker targets table",
+                    "props": { "header": true },
+                    "style": { "base": { "width": "fill", "size": 15 } },
+                    "children": [
+                      {
+                        "id": "tr0",
+                        "kind": "table-row",
+                        "style": { "base": { "bg": { "style": "mist" } } },
+                        "children": [
+                          {
+                            "id": "rth1",
+                            "kind": "table-cell",
+                            "style": { "base": { "padding": [14, 18, 14, 18], "weight": 600, "textAlign": "start" } },
+                            "children": [{ "id": "th1t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Biomarker" }] } }]
+                          },
+                          {
+                            "id": "rth2",
+                            "kind": "table-cell",
+                            "style": { "base": { "padding": [14, 18, 14, 18], "weight": 600, "textAlign": "start" } },
+                            "children": [{ "id": "th2t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Standard Range" }] } }]
+                          },
+                          {
+                            "id": "rth3",
+                            "kind": "table-cell",
+                            "style": { "base": { "padding": [14, 18, 14, 18], "weight": 600, "textAlign": "start", "color": "brand" } },
+                            "children": [{ "id": "th3t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Lumen Optimal Target" }] } }]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "tr1",
+                        "kind": "table-row",
+                        "children": [
+                          {
+                            "id": "td1a",
+                            "kind": "table-cell",
+                            "style": { "base": { "padding": [14, 18, 14, 18], "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }, "weight": 500 } },
+                            "children": [{ "id": "td1at", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Apolipoprotein B (ApoB)" }] } }]
+                          },
+                          {
+                            "id": "td1b",
+                            "kind": "table-cell",
+                            "style": { "base": { "padding": [14, 18, 14, 18], "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }, "color": { "style": "muted" } } },
+                            "children": [{ "id": "td1bt", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "< 1.30 g/L" }] } }]
+                          },
+                          {
+                            "id": "td1c",
+                            "kind": "table-cell",
+                            "style": { "base": { "padding": [14, 18, 14, 18], "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] } } },
+                            "children": [{ "id": "td1ct", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "< 0.70 g/L" }] }, "style": { "base": { "color": "brand", "weight": 500 } } }]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "tr2",
+                        "kind": "table-row",
+                        "children": [
+                          {
+                            "id": "td2a",
+                            "kind": "table-cell",
+                            "style": { "base": { "padding": [14, 18, 14, 18], "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }, "weight": 500 } },
+                            "children": [{ "id": "td2at", "kind": "text", "props": { "level": "p", "runs": [{ "text": "High-Sensitivity CRP" }] } }]
+                          },
+                          {
+                            "id": "td2b",
+                            "kind": "table-cell",
+                            "style": { "base": { "padding": [14, 18, 14, 18], "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }, "color": { "style": "muted" } } },
+                            "children": [{ "id": "td2bt", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "< 5.0 mg/L" }] } }]
+                          },
+                          {
+                            "id": "td2c",
+                            "kind": "table-cell",
+                            "style": { "base": { "padding": [14, 18, 14, 18], "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] } } },
+                            "children": [{ "id": "td2ct", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "< 0.8 mg/L" }] }, "style": { "base": { "color": "brand", "weight": 500 } } }]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "tr3",
+                        "kind": "table-row",
+                        "children": [
+                          {
+                            "id": "td3a",
+                            "kind": "table-cell",
+                            "style": { "base": { "padding": [14, 18, 14, 18], "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }, "weight": 500 } },
+                            "children": [{ "id": "td3at", "kind": "text", "props": { "level": "p", "runs": [{ "text": "HbA1c (IFCC)" }] } }]
+                          },
+                          {
+                            "id": "td3b",
+                            "kind": "table-cell",
+                            "style": { "base": { "padding": [14, 18, 14, 18], "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }, "color": { "style": "muted" } } },
+                            "children": [{ "id": "td3bt", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "< 48 mmol/mol" }] } }]
+                          },
+                          {
+                            "id": "td3c",
+                            "kind": "table-cell",
+                            "style": { "base": { "padding": [14, 18, 14, 18], "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] } } },
+                            "children": [{ "id": "td3ct", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "28–34 mmol/mol" }] }, "style": { "base": { "color": "brand", "weight": 500 } } }]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "tr4",
+                        "kind": "table-row",
+                        "children": [
+                          {
+                            "id": "td4a",
+                            "kind": "table-cell",
+                            "style": { "base": { "padding": [14, 18, 14, 18], "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }, "weight": 500 } },
+                            "children": [{ "id": "td4at", "kind": "text", "props": { "level": "p", "runs": [{ "text": "25-OH Vitamin D" }] } }]
+                          },
+                          {
+                            "id": "td4b",
+                            "kind": "table-cell",
+                            "style": { "base": { "padding": [14, 18, 14, 18], "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }, "color": { "style": "muted" } } },
+                            "children": [{ "id": "td4bt", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "> 50 nmol/L" }] } }]
+                          },
+                          {
+                            "id": "td4c",
+                            "kind": "table-cell",
+                            "style": { "base": { "padding": [14, 18, 14, 18], "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] } } },
+                            "children": [{ "id": "td4ct", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "95–135 nmol/L" }] }, "style": { "base": { "color": "brand", "weight": 500 } } }]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

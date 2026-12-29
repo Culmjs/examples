@@ -1,0 +1,293 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "payload",
+  "title": "DHC-2 Beaver Weight & Balance Calculator",
+  "navLabel": "Payload",
+  "slug": "/payload",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "briefcase",
+  "root": {
+    "id": "payloadroot",
+    "kind": "column",
+    "name": "Payload Page",
+    "state": [
+      { "name": "datumnote", "values": ["metric", "imperial"], "initial": "metric" }
+    ],
+    "style": { "base": { "width": "fill", "align": "center" } },
+    "children": [
+      {
+        "id": "plhero",
+        "kind": "column",
+        "name": "Payload Header Band",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [44, 24, 38, 24],
+            "bg": { "style": "deck" },
+            "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+          },
+          "phone": { "padding": [28, 16, 28, 16] }
+        },
+        "children": [
+          {
+            "id": "plheroin",
+            "kind": "column",
+            "name": "Payload Header Inner",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1140, "unit": "px" }, "gap": 14 } },
+            "children": [
+              { "id": "pleye", "kind": "text", "name": "Payload Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "WEIGHT & BALANCE · DHC-2 BEAVER AMPHIBIAN SE-KNA" }] } },
+              {
+                "id": "plh1",
+                "kind": "text",
+                "name": "Payload Headline",
+                "required": true,
+                "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Compute takeoff weight and center of gravity before slipway release." }] },
+                "style": { "base": { "maxWidth": { "n": 820, "unit": "px" }, "balance": true }, "phone": { "size": 32 } }
+              },
+              {
+                "id": "pllead",
+                "kind": "text",
+                "name": "Payload Lead",
+                "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Verify passengers, baggage stowage, Avgas 100LL uplift, and Edo 4580 float locker balance for Stockholm Skärgård, Åland, Rīga, and Gdańsk charter profiles." }] },
+                "style": { "base": { "maxWidth": { "n": 720, "unit": "px" } } }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plmain",
+        "kind": "column",
+        "name": "Payload Workspace Section",
+        "props": { "as": "section" },
+        "style": { "base": { "width": "fill", "align": "center", "padding": [44, 24, 64, 24] }, "phone": { "padding": [28, 16, 40, 16] } },
+        "children": [
+          {
+            "id": "plwrap",
+            "kind": "column",
+            "name": "Payload Container",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1140, "unit": "px" }, "gap": 28 } },
+            "children": [
+              {
+                "id": "beaverisland",
+                "kind": "island",
+                "name": "DHC-2 Beaver Payload Calculator Island",
+                "props": {
+                  "island": "beaver-payload",
+                  "settings": { "mission": "aland" }
+                },
+                "acts": ["compute_beaver_payload", "select_mission_profile"],
+                "style": {
+                  "base": {
+                    "surface": "card",
+                    "width": "fill",
+                    "padding": [28, 28, 28, 28],
+                    "bg": "bg",
+                    "shadow": { "style": "card" }
+                  },
+                  "phone": { "padding": [18, 16, 18, 16] }
+                },
+                "children": [
+                  {
+                    "id": "plbox",
+                    "kind": "column",
+                    "name": "Calculator Inner Layout",
+                    "style": { "base": { "width": "fill", "gap": 20 } },
+                    "children": [
+                      {
+                        "id": "pltop",
+                        "kind": "row",
+                        "name": "Calculator Header Row",
+                        "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 12 } },
+                        "children": [
+                          { "id": "plstat", "kind": "text", "name": "Envelope Sync Status", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CERTIFIED ENVELOPE · SE-KNA · FALLBACK READY" }] } },
+                          { "id": "plcfg", "kind": "text", "name": "Active Configuration Summary", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Åland Archipelago Charter · 5 pax · 65 kg cargo · 210 L · Lockers ON" }] } }
+                        ]
+                      },
+                      {
+                        "id": "plreadouts",
+                        "kind": "grid",
+                        "name": "Weight and CG Readout Grid",
+                        "props": { "cols": 3, "tabletCols": 1, "phoneCols": 1 },
+                        "style": { "base": { "width": "fill", "gap": 16 } },
+                        "children": [
+                          {
+                            "id": "ro1",
+                            "kind": "column",
+                            "name": "TOW Readout Card",
+                            "style": { "base": { "padding": [16, 18, 16, 18], "radius": 6, "bg": { "style": "board" }, "gap": 4 } },
+                            "children": [
+                              { "id": "ro1l", "kind": "text", "name": "TOW Label", "props": { "level": "p", "runs": [{ "text": "TAKEOFF WEIGHT (MTOW 2,313 KG)" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 11, "color": { "style": "board-cyan" } } } },
+                              { "id": "pltow", "kind": "text", "name": "TOW Value", "props": { "level": "p", "runs": [{ "text": "2,111.2 kg / 2,313 kg" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 18, "weight": 700, "color": { "style": "board-ink" } } } }
+                            ]
+                          },
+                          {
+                            "id": "ro2",
+                            "kind": "column",
+                            "name": "CG Readout Card",
+                            "style": { "base": { "padding": [16, 18, 16, 18], "radius": 6, "bg": { "style": "board" }, "gap": 4 } },
+                            "children": [
+                              { "id": "ro2l", "kind": "text", "name": "CG Label", "props": { "level": "p", "runs": [{ "text": "CENTER OF GRAVITY ARM" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 11, "color": { "style": "board-cyan" } } } },
+                              { "id": "plcg", "kind": "text", "name": "CG Value", "props": { "level": "p", "runs": [{ "text": "97.02 in (Certified 95.5–104.2 in)" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 18, "weight": 700, "color": { "style": "board-ink" } } } }
+                            ]
+                          },
+                          {
+                            "id": "ro3",
+                            "kind": "column",
+                            "name": "Margin Readout Card",
+                            "style": { "base": { "padding": [16, 18, 16, 18], "radius": 6, "bg": { "style": "board" }, "gap": 4 } },
+                            "children": [
+                              { "id": "ro3l", "kind": "text", "name": "Margin Label", "props": { "level": "p", "runs": [{ "text": "ENVELOPE CLEARANCE" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 11, "color": { "style": "board-amber" } } } },
+                              { "id": "plmgn", "kind": "text", "name": "Margin Value", "props": { "level": "p", "runs": [{ "text": "WITHIN ENVELOPE · +201.8 kg" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 14, "weight": 700, "color": { "style": "board-amber" } } } }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "plpresets",
+                        "kind": "row",
+                        "name": "Mission Profile Presets",
+                        "style": { "base": { "gap": 10, "wrap": true, "align": "center" } },
+                        "children": [
+                          { "id": "psskargard", "kind": "button", "name": "Skärgård Preset", "props": { "label": "Skärgård Hop" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 6, "bg": { "style": "deck" }, "color": "ink", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" } } },
+                          { "id": "psaland", "kind": "button", "name": "Åland Preset", "props": { "label": "Åland Charter" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 6, "bg": "brand", "color": "bg", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" } } },
+                          { "id": "psbaltic", "kind": "button", "name": "Baltic Crossing Preset", "props": { "label": "Baltic (Rīga/Gdańsk)" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 6, "bg": { "style": "deck" }, "color": "ink", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" } } },
+                          { "id": "psfreight", "kind": "button", "name": "Freight Preset", "props": { "label": "Island Freight" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 6, "bg": { "style": "deck" }, "color": "ink", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" } } }
+                        ]
+                      },
+                      {
+                        "id": "plcontrols",
+                        "kind": "row",
+                        "name": "Load Adjustment Controls",
+                        "style": { "base": { "gap": 16, "wrap": true, "align": "center" } },
+                        "children": [
+                          {
+                            "id": "paxgrp",
+                            "kind": "row",
+                            "name": "Passenger Stepper",
+                            "style": { "base": { "align": "center", "gap": 8, "padding": [8, 12, 8, 12], "radius": 6, "bg": { "style": "deck" } } },
+                            "children": [
+                              { "id": "paxminus", "kind": "button", "name": "Decrease Passengers", "props": { "label": "-1 pax" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [8, 12, 8, 12], "bg": "bg", "color": "ink", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" } } },
+                              { "id": "plpax", "kind": "text", "name": "Passenger Count", "props": { "level": "p", "runs": [{ "text": "5 pax" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 13, "weight": 700, "color": "ink" } } },
+                              { "id": "paxplus", "kind": "button", "name": "Increase Passengers", "props": { "label": "+1 pax" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [8, 12, 8, 12], "bg": "bg", "color": "ink", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" } } }
+                            ]
+                          },
+                          {
+                            "id": "baggrp",
+                            "kind": "row",
+                            "name": "Baggage Stepper",
+                            "style": { "base": { "align": "center", "gap": 8, "padding": [8, 12, 8, 12], "radius": 6, "bg": { "style": "deck" } } },
+                            "children": [
+                              { "id": "bagminus", "kind": "button", "name": "Decrease Baggage", "props": { "label": "-10 kg" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [8, 12, 8, 12], "bg": "bg", "color": "ink", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" } } },
+                              { "id": "plbag", "kind": "text", "name": "Baggage Weight", "props": { "level": "p", "runs": [{ "text": "65 kg" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 13, "weight": 700, "color": "ink" } } },
+                              { "id": "bagplus", "kind": "button", "name": "Increase Baggage", "props": { "label": "+10 kg" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [8, 12, 8, 12], "bg": "bg", "color": "ink", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" } } }
+                            ]
+                          },
+                          {
+                            "id": "fuelgrp",
+                            "kind": "row",
+                            "name": "Fuel Stepper",
+                            "style": { "base": { "align": "center", "gap": 8, "padding": [8, 12, 8, 12], "radius": 6, "bg": { "style": "deck" } } },
+                            "children": [
+                              { "id": "fuelminus", "kind": "button", "name": "Decrease Fuel", "props": { "label": "-20 L" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [8, 12, 8, 12], "bg": "bg", "color": "ink", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" } } },
+                              { "id": "plfuel", "kind": "text", "name": "Fuel Uplift", "props": { "level": "p", "runs": [{ "text": "210 L" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 13, "weight": 700, "color": "ink" } } },
+                              { "id": "fuelplus", "kind": "button", "name": "Increase Fuel", "props": { "label": "+20 L" }, "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [8, 12, 8, 12], "bg": "bg", "color": "ink", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" } } }
+                            ]
+                          },
+                          {
+                            "id": "pllock",
+                            "kind": "button",
+                            "name": "Float Lockers Toggle",
+                            "props": { "label": "Float Lockers: On" },
+                            "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 6, "bg": { "style": "deck" }, "color": "brand", "font": "up:jetbrains-mono", "size": 12, "weight": 600, "cursor": "pointer" } }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "envsec",
+                "kind": "grid",
+                "name": "Envelope Diagram and Conversion Row",
+                "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 24 } },
+                "children": [
+                  {
+                    "id": "envimg",
+                    "kind": "image",
+                    "name": "DHC-2 CG Envelope Diagram",
+                    "props": {
+                      "src": "/assets/dhc2-envelope.svg",
+                      "alt": "DHC-2 Beaver amphibious weight and balance CG envelope chart and arm stations from datum",
+                      "width": 760,
+                      "height": 280,
+                      "fit": "contain"
+                    },
+                    "style": { "base": { "width": "fill", "radius": 8, "shadow": { "style": "card" } } }
+                  },
+                  {
+                    "id": "unitcard",
+                    "kind": "column",
+                    "name": "Reference Datum Card",
+                    "style": { "base": { "surface": "card", "padding": [22, 22, 22, 22], "bg": { "style": "deck" }, "gap": 12 } },
+                    "children": [
+                      {
+                        "id": "unithead",
+                        "kind": "row",
+                        "name": "Unit Header",
+                        "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 10 } },
+                        "children": [
+                          { "id": "uniteye", "kind": "text", "name": "Datum Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CERTIFIED FLIGHT MANUAL REF" }] } },
+                          {
+                            "id": "unitbtn",
+                            "kind": "button",
+                            "name": "Toggle Weight Units",
+                            "props": { "label": "Switch kg / lb" },
+                            "tool": {
+                              "name": "toggle_cg_units",
+                              "description": "Toggle the DHC-2 Beaver flight manual reference card between metric (kg / L) and imperial (lb / US gal) units."
+                            },
+                            "on": [{ "on": "click", "do": { "step": "datumnote", "by": 1, "over": ["metric", "imperial"] } }],
+                            "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [8, 14, 8, 14], "bg": "bg", "color": "brand", "font": "up:jetbrains-mono", "size": 12, "cursor": "pointer" } }
+                          }
+                        ]
+                      },
+                      { "id": "unith2", "kind": "text", "name": "Manual Heading", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Edo 4580 Float Operating Limits" }] }, "style": { "base": { "balance": true } } },
+                      {
+                        "id": "unitmet",
+                        "kind": "text",
+                        "name": "Metric Reference",
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "METRIC · Empty 1,475 kg · MTOW 2,313 kg · Max Fuel 360 L (259.2 kg) · Cargo Lockers 90 kg per float · CG 95.5–104.2 in" }] },
+                        "style": {
+                          "base": { "hidden": false },
+                          "when": [{ "state": "datumnote", "is": "imperial", "decl": { "hidden": true } }]
+                        }
+                      },
+                      {
+                        "id": "unitimp",
+                        "kind": "text",
+                        "name": "Imperial Reference",
+                        "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "IMPERIAL · Empty 3,252 lb · MTOW 5,100 lb · Max Fuel 95 US gal (571 lb) · Cargo Lockers 198 lb per float · CG 95.5–104.2 in" }] },
+                        "style": {
+                          "base": { "hidden": true },
+                          "when": [{ "state": "datumnote", "is": "imperial", "decl": { "hidden": false } }]
+                        }
+                      },
+                      { "id": "unitp", "kind": "text", "name": "Trim Guidance", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Stowing dense bags in the forward Edo float lockers shifts cargo arm from Station 128 in to Station 98 in, protecting aft CG margins during full-cabin Mariehamn or Kökar departures." }] } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

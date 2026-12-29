@@ -1,0 +1,442 @@
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "Systems Summit '27",
+  "centreMaxWidth": true,
+  "look": {
+    "id": "summit27",
+    "name": "Systems Summit '27",
+    "family": "Swiss",
+    "brand": "#4338ca",
+    "ink": "#09090b",
+    "bg": "#ffffff",
+    "accent": "#059669",
+    "darkBg": "#09090b",
+    "darkInk": "#f4f4f5",
+    "darkBrand": "#818cf8",
+    "headingFont": "up:space-grotesk",
+    "bodyFont": "up:ibm-plex-sans",
+    "labelFont": "up:jetbrains-mono",
+    "corners": 4,
+    "dark": "light",
+    "headingWeight": 700,
+    "headingTracking": -0.025,
+    "custom": true
+  },
+  "styles": {
+    "colors": [
+      { "id": "surface", "name": "Card Surface", "value": "#f8fafc", "darkValue": "#111116" },
+      { "id": "surfacealt", "name": "Muted Panel", "value": "#f1f5f9", "darkValue": "#18181f" },
+      { "id": "emerald", "name": "Emerald Signal", "value": "#059669", "darkValue": "#10b981" },
+      { "id": "emeraldtext", "name": "Readable Emerald", "value": "#047857", "darkValue": "#34d399" },
+      { "id": "indigosoft", "name": "Indigo Wash", "value": "#eef2ff", "darkValue": "#1e1b4b" },
+      { "id": "emeraldsoft", "name": "Emerald Wash", "value": "#ecfdf5", "darkValue": "#064e3b" },
+      { "id": "indigoborder", "name": "Indigo Border", "value": "#c7d2fe", "darkValue": "#3730a3" },
+      { "id": "emeraldline", "name": "Emerald Border", "value": "#a7f3d0", "darkValue": "#065f46" },
+      { "id": "stage", "name": "Terminal Stage", "value": "#09090b", "darkValue": "#111116" },
+      { "id": "stageink", "name": "Stage Ink", "value": "#f4f4f5", "darkValue": "#f4f4f5" },
+      { "id": "stagemuted", "name": "Stage Muted", "value": "#a1a1aa", "darkValue": "#a1a1aa" },
+      { "id": "stageaccent", "name": "Stage Emerald", "value": "#34d399", "darkValue": "#34d399" },
+      { "id": "stageindigo", "name": "Stage Indigo", "value": "#a5b4fc", "darkValue": "#a5b4fc" },
+      { "id": "leaderbg", "name": "Leader Indigo", "value": "#312e81", "darkValue": "#312e81" },
+      { "id": "danger", "name": "Validation Error", "value": "#b91c1c", "darkValue": "#f87171" }
+    ],
+    "text": [
+      {
+        "id": "eyebrow",
+        "name": "Eyebrow",
+        "decl": {
+          "font": "up:jetbrains-mono",
+          "size": 12,
+          "color": "brand",
+          "weight": 600,
+          "upper": true,
+          "letterSpacing": 0.12
+        }
+      },
+      {
+        "id": "mono",
+        "name": "Mono",
+        "decl": {
+          "font": "up:jetbrains-mono",
+          "size": 13,
+          "color": "muted",
+          "weight": 500,
+          "lineHeight": 1.5
+        }
+      },
+      {
+        "id": "body",
+        "name": "Body",
+        "decl": {
+          "font": "up:ibm-plex-sans",
+          "size": 16,
+          "color": "ink",
+          "weight": 400,
+          "lineHeight": 1.6
+        }
+      },
+      {
+        "id": "lead",
+        "name": "Lead",
+        "decl": {
+          "font": "up:ibm-plex-sans",
+          "size": 19,
+          "color": "muted",
+          "weight": 400,
+          "lineHeight": 1.55
+        }
+      },
+      {
+        "id": "h3",
+        "name": "H3",
+        "decl": {
+          "font": "up:space-grotesk",
+          "size": 22,
+          "color": "ink",
+          "weight": 700,
+          "lineHeight": 1.25
+        }
+      },
+      {
+        "id": "h2",
+        "name": "H2",
+        "decl": {
+          "font": "up:space-grotesk",
+          "size": 32,
+          "color": "ink",
+          "weight": 700,
+          "lineHeight": 1.18
+        }
+      },
+      {
+        "id": "h1",
+        "name": "H1",
+        "decl": {
+          "font": "up:space-grotesk",
+          "size": 52,
+          "color": "ink",
+          "weight": 700,
+          "lineHeight": 1.06
+        }
+      }
+    ],
+    "space": {
+      "xs": 4,
+      "s": 8,
+      "m": 16,
+      "l": 24,
+      "xl": 40,
+      "2xl": 64
+    },
+    "shadows": [
+      { "id": "card", "name": "Card", "value": "soft" }
+    ],
+    "textRange": {
+      "min": 11,
+      "max": 96,
+      "displayMax": 240
+    }
+  },
+  "fonts": [
+    "up:space-grotesk",
+    "up:ibm-plex-sans",
+    "up:jetbrains-mono",
+    "sys:mono"
+  ],
+  "languages": [
+    { "code": "en" }
+  ],
+  "backends": [
+    { "name": "summit", "url": "http://localhost:4177" }
+  ],
+  "liveSources": [
+    { "name": "workshopseats", "backend": "summit", "path": "/api/workshop-seats", "method": "GET" },
+    { "name": "registerpass", "backend": "summit", "path": "/api/register", "method": "POST" }
+  ],
+  "pages": [
+    "home.json",
+    "schedule.json",
+    "workshops.json",
+    "register.json"
+  ],
+  "header": {
+    "id": "header",
+    "kind": "column",
+    "name": "Site Header",
+    "style": {
+      "base": {
+        "bg": "bg",
+        "padding": [14, 24, 14, 24],
+        "align": "center",
+        "border": {
+          "width": 1,
+          "color": "line",
+          "sides": ["bottom"]
+        }
+      },
+      "phone": {
+        "padding": [12, 16, 12, 16]
+      }
+    },
+    "children": [
+      {
+        "id": "hrow",
+        "kind": "row",
+        "name": "Header Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "align": "center",
+            "justify": "between",
+            "wrap": false,
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "brandgrp",
+            "kind": "row",
+            "name": "Summit Wordmark",
+            "style": {
+              "base": {
+                "align": "center",
+                "gap": 10
+              }
+            },
+            "children": [
+              {
+                "id": "brandmark",
+                "kind": "shape",
+                "name": "Consensus Lattice Mark",
+                "props": {
+                  "geometry": { "type": "scene", "view": [28, 28] },
+                  "label": "Systems Summit 27 emblem",
+                  "marks": [
+                    { "rect": [1, 1, 26, 26, 5], "fill": "brand" },
+                    { "line": [8, 9, 20, 9], "stroke": { "color": "bg", "width": 1.8 } },
+                    { "line": [8, 9, 14, 19], "stroke": { "color": "bg", "width": 1.8 } },
+                    { "line": [20, 9, 14, 19], "stroke": { "color": "bg", "width": 1.8 } },
+                    { "circle": [8, 9, 2.8], "fill": "bg" },
+                    { "circle": [20, 9, 2.8], "fill": { "style": "stageaccent" } },
+                    { "circle": [14, 19, 2.8], "fill": "bg" }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "width": { "n": 28, "unit": "px" },
+                    "height": { "n": 28, "unit": "px" }
+                  }
+                }
+              },
+              {
+                "id": "brandname",
+                "kind": "text",
+                "name": "Brand Title",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    { "text": "Systems Summit '27", "link": { "page": "/" } }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:space-grotesk",
+                    "size": 17,
+                    "weight": 700,
+                    "color": "ink",
+                    "letterSpacing": -0.02,
+                    "nowrap": true
+                  },
+                  "phone": {
+                    "size": 15
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "hright",
+            "kind": "row",
+            "name": "Navigation and Scheme Controls",
+            "style": {
+              "base": {
+                "align": "center",
+                "gap": 18
+              },
+              "phone": {
+                "gap": 10
+              }
+            },
+            "children": [
+              {
+                "id": "hnav",
+                "kind": "menu",
+                "name": "Main Navigation",
+                "props": {
+                  "which": "menu",
+                  "foldOn": "phone",
+                  "currentMark": "dot",
+                  "links": "inherit",
+                  "toggle": "outline"
+                },
+                "style": {
+                  "base": {
+                    "gap": 20,
+                    "font": "up:ibm-plex-sans",
+                    "size": 15,
+                    "weight": 500,
+                    "color": "ink"
+                  },
+                  "current": {
+                    "color": "brand",
+                    "weight": 700
+                  }
+                }
+              },
+              {
+                "id": "schemebtn",
+                "kind": "button",
+                "name": "Stage Scheme Toggle",
+                "props": {
+                  "label": "Dark Stage"
+                },
+                "on": [
+                  { "on": "click", "do": { "scheme": "toggle" } }
+                ],
+                "tool": {
+                  "name": "toggleStageScheme",
+                  "description": "Toggle Systems Summit '27 between Light Paper and Dark Terminal Stage colour schemes."
+                },
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "color": "ink",
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [10, 12, 10, 12],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "cursor": "pointer",
+                    "nowrap": true
+                  },
+                  "current": {
+                    "bg": "brand",
+                    "color": "bg",
+                    "border": { "width": 1, "color": "brand" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer",
+    "kind": "column",
+    "name": "Site Footer",
+    "style": {
+      "base": {
+        "bg": { "style": "surface" },
+        "padding": [32, 24, 32, 24],
+        "align": "center",
+        "border": {
+          "width": 1,
+          "color": "line",
+          "sides": ["top"]
+        }
+      },
+      "phone": {
+        "padding": [24, 16, 24, 16]
+      }
+    },
+    "children": [
+      {
+        "id": "frow",
+        "kind": "row",
+        "name": "Footer Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "align": "center",
+            "justify": "between",
+            "wrap": true,
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "fmeta",
+            "kind": "column",
+            "name": "Venue Metadata",
+            "style": {
+              "base": { "gap": 4 }
+            },
+            "children": [
+              {
+                "id": "fbrand",
+                "kind": "text",
+                "name": "Footer Brand",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "Systems Summit '27 · Distributed Systems & Compilers" }]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:space-grotesk",
+                    "size": 15,
+                    "weight": 700,
+                    "color": "ink"
+                  }
+                }
+              },
+              {
+                "id": "fvenue",
+                "kind": "text",
+                "name": "Footer Venue",
+                "props": {
+                  "level": "p",
+                  "textStyle": "mono",
+                  "runs": [{ "text": "May 19–21, 2027 · Beurs van Berlage, Damrak 243, Amsterdam" }]
+                },
+                "style": {
+                  "base": { "size": 12, "color": "muted" }
+                }
+              }
+            ]
+          },
+          {
+            "id": "fnav",
+            "kind": "menu",
+            "name": "Footer Links",
+            "props": {
+              "which": "footer",
+              "links": "inherit"
+            },
+            "style": {
+              "base": {
+                "gap": 20,
+                "size": 14,
+                "color": "muted",
+                "weight": 500
+              },
+              "current": {
+                "color": "brand",
+                "weight": 700
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "agents": {
+    "tools": true
+  }
+}

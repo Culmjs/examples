@@ -1,0 +1,917 @@
+// Home Page — Pressings: free sleeve hero, looping spinning vinyl, track/follow/spotlight, drifting grid, scheme toggle
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "Wax Circuit — Limited Pressings & Tape Editions, Detroit",
+  "navLabel": "Pressings",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "name": "Home Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "htopbar",
+        "kind": "column",
+        "name": "Studio Status & Scheme Strip",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [12, 20, 12, 20],
+            "bg": { "style": "bay" },
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+          }
+        },
+        "children": [
+          {
+            "id": "htoprow",
+            "kind": "row",
+            "name": "Status Row",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "align": "center",
+                "justify": "between",
+                "wrap": true,
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "hstatusgrp",
+                "kind": "row",
+                "name": "Pressing Live Signal",
+                "style": { "base": { "align": "center", "gap": 10 } },
+                "children": [
+                  {
+                    "id": "hpulse",
+                    "kind": "box",
+                    "name": "Violet Pulse Dot",
+                    "style": {
+                      "base": {
+                        "width": { "n": 10, "unit": "px" },
+                        "height": { "n": 10, "unit": "px" },
+                        "radius": 999,
+                        "bg": { "style": "violet" },
+                        "color": { "style": "violet" },
+                        "pulse": { "kind": "ping", "ms": 2000 }
+                      }
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "hstatustxt",
+                    "kind": "text",
+                    "name": "Pressing Run Status",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "LATHE ACTIVE · WC-042 SUBSTATION NOCTURNE · 300 NUMBERED 180G COPIES" }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "color": { "style": "muted" },
+                        "letterSpacing": 0.08
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "hscheme",
+                "kind": "button",
+                "name": "Daylight Archive Scheme Toggle",
+                "props": {
+                  "label": "DAYLIGHT / CLUB MODE"
+                },
+                "on": [
+                  { "on": "click", "do": { "scheme": "toggle" } }
+                ],
+                "style": {
+                  "base": {
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "padding": [12, 14, 12, 14],
+                    "bg": { "style": "panel" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": { "style": "line" } }
+                  },
+                  "hover": {
+                    "border": { "width": 1, "color": "brand" },
+                    "color": "brand"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hherowrap",
+        "kind": "column",
+        "name": "Hero Backdrop",
+        "props": {
+          "pattern": {
+            "tile": "grid",
+            "color": "ink",
+            "strength": 10,
+            "size": 32,
+            "drift": "xy",
+            "driftMs": 42000
+          }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 20, 56, 20],
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+          },
+          "phone": {
+            "padding": [28, 16, 36, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "hfree",
+            "kind": "free",
+            "name": "Layered Vinyl Sleeve Hero",
+            "props": {
+              "cols": 24,
+              "track": true
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "padding": [28, 28, 28, 28],
+                "bg": { "style": "panel" },
+                "border": { "width": 1, "color": { "style": "line" } },
+                "radius": 2,
+                "spotlight": { "size": 520, "color": { "style": "violet" }, "strength": 0.25 }
+              },
+              "phone": {
+                "padding": [20, 16, 20, 16]
+              }
+            },
+            "children": [
+              {
+                "id": "hcopy",
+                "kind": "column",
+                "name": "Hero Poster Copy",
+                "slot": {
+                  "x": 0, "y": 0, "w": 12, "h": 11, "z": 3,
+                  "tablet": { "x": 0, "y": 0, "w": 24, "h": 6, "z": 3 },
+                  "phone": { "x": 0, "y": 0, "w": 24, "h": 6, "z": 3 }
+                },
+                "style": {
+                  "base": {
+                    "gap": 18,
+                    "justify": "center",
+                    "padding": [8, 20, 8, 4]
+                  },
+                  "tablet": {
+                    "padding": [4, 4, 20, 4]
+                  },
+                  "phone": {
+                    "padding": [0, 0, 20, 0]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "heyebrow",
+                    "kind": "text",
+                    "name": "Label Eyebrow",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrow",
+                      "runs": [{ "text": "EASTERN MARKET · DETROIT · EST. 2019" }]
+                    }
+                  },
+                  {
+                    "id": "hh1",
+                    "kind": "text",
+                    "name": "Hero Display Headline",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [{ "text": "RAW ANALOG VOLTAGE PRESSED TO 180G WAX." }]
+                    },
+                    "style": {
+                      "base": {
+                        "fluidSize": { "min": 34, "max": 58 },
+                        "lineHeight": 0.96,
+                        "letterSpacing": -0.03,
+                        "balance": true
+                      }
+                    }
+                  },
+                  {
+                    "id": "hlead",
+                    "kind": "text",
+                    "name": "Hero Description",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        {
+                          "text": "Half-speed Neumann lacquer cuts and real-time chrome tape editions built for late-night Detroit club systems and quiet listening rooms."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 17,
+                        "maxWidth": { "n": 480, "unit": "px" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "hctas",
+                    "kind": "row",
+                    "name": "Hero Actions",
+                    "style": {
+                      "base": {
+                        "gap": 12,
+                        "wrap": true,
+                        "padding": [6, 0, 0, 0]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hctacat",
+                        "kind": "button",
+                        "name": "Explore Catalog CTA",
+                        "props": {
+                          "label": "BROWSE 10 PRESSINGS →",
+                          "link": { "page": "/releases" }
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 13,
+                            "weight": 700,
+                            "letterSpacing": 0.08,
+                            "padding": [12, 20, 12, 20],
+                            "bg": { "style": "acid" },
+                            "color": { "style": "acid-ink" },
+                            "radius": 2
+                          },
+                          "hover": {
+                            "opacity": 0.9
+                          }
+                        }
+                      },
+                      {
+                        "id": "hctalab",
+                        "kind": "button",
+                        "name": "Mastering Lab CTA",
+                        "props": {
+                          "label": "OPEN PRESSING LAB",
+                          "link": { "page": "/mastering" }
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 13,
+                            "weight": 600,
+                            "letterSpacing": 0.08,
+                            "padding": [12, 18, 12, 18],
+                            "bg": "bg",
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "radius": 2
+                          },
+                          "hover": {
+                            "border": { "width": 1, "color": "brand" },
+                            "color": "brand"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hspecbar",
+                    "kind": "text",
+                    "name": "Hero Pressing Metadata",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "mono",
+                      "runs": [{ "text": "CAT WC-042 · 45 RPM · 180G VIRGIN BLACK & ACID EDITION · NO DIGITAL REISSUES" }]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 12,
+                        "padding": [8, 0, 0, 0]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "hvinyl",
+                "kind": "shape",
+                "name": "Spinning 180g Vinyl Disc",
+                "placement": { "mode": "behind" },
+                "slot": {
+                  "x": 16, "y": 1, "w": 8, "h": 9, "z": 1,
+                  "tablet": { "x": 11, "y": 6, "w": 11, "h": 8, "z": 1 },
+                  "phone": { "x": 10, "y": 6, "w": 13, "h": 7, "z": 1 }
+                },
+                "motion": {
+                  "trigger": "load",
+                  "repeat": "loop",
+                  "steps": [
+                    {
+                      "target": "self",
+                      "from": { "rotateDeg": 0 },
+                      "to": { "rotateDeg": 360 },
+                      "durationMs": 10000,
+                      "ease": "linear"
+                    }
+                  ]
+                },
+                "props": {
+                  "geometry": { "type": "scene", "view": [320, 320] },
+                  "marks": [
+                    { "circle": [160, 160, 154], "fill": { "style": "vinyl" }, "stroke": { "color": { "style": "line" }, "width": 2 } },
+                    { "circle": [160, 160, 142], "fill": "none", "stroke": { "color": { "style": "groove" }, "width": 1.2 } },
+                    { "circle": [160, 160, 130], "fill": "none", "stroke": { "color": { "style": "groove" }, "width": 1 } },
+                    { "circle": [160, 160, 118], "fill": "none", "stroke": { "color": { "style": "groove" }, "width": 1.2 } },
+                    { "circle": [160, 160, 106], "fill": "none", "stroke": { "color": { "style": "groove" }, "width": 1 } },
+                    { "circle": [160, 160, 94], "fill": "none", "stroke": { "color": { "style": "groove" }, "width": 1.2 } },
+                    { "circle": [160, 160, 82], "fill": "none", "stroke": { "color": { "style": "groove" }, "width": 1 } },
+                    { "circle": [160, 160, 72], "fill": "none", "stroke": { "color": { "style": "violet" }, "width": 1.6 } },
+                    { "arc": { "cx": 160, "cy": 160, "r": 128, "start": -45, "end": 25 }, "fill": "none", "stroke": { "color": { "style": "sleeve-muted" }, "width": 2 }, "opacity": 0.35 },
+                    { "arc": { "cx": 160, "cy": 160, "r": 110, "start": 135, "end": 205 }, "fill": "none", "stroke": { "color": { "style": "violet" }, "width": 2.4 }, "opacity": 0.55 },
+                    { "circle": [160, 160, 56], "fill": { "style": "acid" } },
+                    { "circle": [160, 160, 48], "fill": "none", "stroke": { "color": { "style": "acid-ink" }, "width": 1.5 } },
+                    { "arc": { "cx": 160, "cy": 160, "r": 36, "start": -30, "end": 120 }, "fill": "none", "stroke": { "color": { "style": "acid-ink" }, "width": 3 } },
+                    { "line": [160, 116, 160, 134], "stroke": { "color": { "style": "acid-ink" }, "width": 2.5 } },
+                    { "circle": [160, 160, 11], "fill": { "style": "vinyl" }, "stroke": { "color": { "style": "acid-ink" }, "width": 2 } }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "aspect": 1
+                  }
+                }
+              },
+              {
+                "id": "hsleeve",
+                "kind": "column",
+                "name": "WC-042 Vinyl Sleeve Jacket",
+                "slot": {
+                  "x": 12, "y": 1, "w": 8, "h": 9, "z": 2,
+                  "tablet": { "x": 1, "y": 6, "w": 13, "h": 8, "z": 2 },
+                  "phone": { "x": 0, "y": 6, "w": 15, "h": 7, "z": 2 }
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "sleeve-bg" },
+                    "border": { "width": 2, "color": { "style": "line" } },
+                    "padding": [20, 20, 20, 20],
+                    "justify": "between",
+                    "gap": 14,
+                    "radius": 2,
+                    "shadow": { "style": "card" },
+                    "follow": { "x": 14, "y": 10, "rotate": -2, "lag": 0.3 }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "hsleeverow",
+                    "kind": "row",
+                    "name": "Sleeve Top Line",
+                    "style": { "base": { "justify": "between", "align": "center", "gap": 8 } },
+                    "children": [
+                      {
+                        "id": "hcatnum",
+                        "kind": "text",
+                        "name": "Sleeve Cat Number",
+                        "props": { "level": "p", "runs": [{ "text": "WC-042" }] },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 13,
+                            "weight": 700,
+                            "color": { "style": "acid" },
+                            "letterSpacing": 0.12
+                          }
+                        }
+                      },
+                      {
+                        "id": "hcatrpm",
+                        "kind": "text",
+                        "name": "Sleeve Speed Spec",
+                        "props": { "level": "p", "runs": [{ "text": "45 RPM · SIDE A" }] },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 11,
+                            "color": { "style": "sleeve-muted" },
+                            "letterSpacing": 0.1
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hsleeveart",
+                    "kind": "shape",
+                    "name": "Substation Nocturne Geometric Sleeve Art",
+                    "props": {
+                      "geometry": { "type": "scene", "view": [240, 150] },
+                      "marks": [
+                        { "rect": [0, 0, 240, 150, 2], "fill": { "style": "vinyl" } },
+                        { "grid": { "cols": 8, "rows": 5 }, "stroke": { "color": { "style": "groove" }, "width": 0.8 } },
+                        { "wave": { "y": 54, "amp": 18, "freq": 3, "phase": 0 }, "fill": "none", "stroke": { "color": { "style": "violet" }, "width": 2.4 } },
+                        { "wave": { "y": 92, "amp": 22, "freq": 5, "phase": 1.2 }, "fill": "none", "stroke": { "color": { "style": "acid" }, "width": 2.6 } },
+                        { "circle": [188, 38, 16], "fill": "none", "stroke": { "color": { "style": "acid" }, "width": 2 } },
+                        { "circle": [188, 38, 5], "fill": { "style": "violet" } }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "aspect": 1.6
+                      }
+                    }
+                  },
+                  {
+                    "id": "hsleevetitle",
+                    "kind": "column",
+                    "name": "Sleeve Title Stack",
+                    "style": { "base": { "gap": 4 } },
+                    "children": [
+                      {
+                        "id": "hartist",
+                        "kind": "text",
+                        "name": "Featured Artist",
+                        "props": { "level": "p", "runs": [{ "text": "KESTREL 909" }] },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "color": { "style": "sleeve-muted" },
+                            "letterSpacing": 0.12
+                          }
+                        }
+                      },
+                      {
+                        "id": "halbum",
+                        "kind": "text",
+                        "name": "Featured Album Title",
+                        "props": { "level": "p", "runs": [{ "text": "SUBSTATION NOCTURNE" }] },
+                        "style": {
+                          "base": {
+                            "font": "up:space-grotesk",
+                            "size": 22,
+                            "weight": 700,
+                            "color": { "style": "sleeve-ink" },
+                            "lineHeight": 1.1
+                          }
+                        }
+                      },
+                      {
+                        "id": "hmatrix",
+                        "kind": "text",
+                        "name": "Sleeve Edition Spec",
+                        "props": { "level": "p", "runs": [{ "text": "2x12\" 180G · HALF-SPEED MASTER · DETROIT" }] },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 11,
+                            "color": { "style": "sleeve-muted" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "hsticker",
+                "kind": "box",
+                "name": "Acid Hype Sticker",
+                "slot": {
+                  "x": 13, "y": 10, "w": 9, "h": 2, "z": 4,
+                  "tablet": { "x": 2, "y": 14, "w": 12, "h": 2, "z": 4 },
+                  "phone": { "x": 0, "y": 13, "w": 20, "h": 2, "z": 4 }
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "acid" },
+                    "padding": [10, 14, 10, 14],
+                    "margin": [10, 0, 0, 0],
+                    "follow": { "x": -12, "y": -8, "rotate": 3, "lag": 0.2 }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "hstickertxt",
+                    "kind": "text",
+                    "name": "Hype Sticker Text",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "★ 180G LIMITED · 300 COPIES" }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 700,
+                        "color": { "style": "acid-ink" },
+                        "letterSpacing": 0.06,
+                        "textAlign": "center"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hfeatsec",
+        "kind": "column",
+        "name": "Latest Pressings Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [56, 20, 56, 20]
+          },
+          "phone": {
+            "padding": [36, 16, 36, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "hfeatinner",
+            "kind": "column",
+            "name": "Latest Pressings Container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "hfeathd",
+                "kind": "row",
+                "name": "Featured Header Row",
+                "style": {
+                  "base": {
+                    "justify": "between",
+                    "align": "end",
+                    "wrap": true,
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "hfeattitles",
+                    "kind": "column",
+                    "name": "Featured Headings",
+                    "style": { "base": { "gap": 6 } },
+                    "children": [
+                      {
+                        "id": "hfeateye",
+                        "kind": "text",
+                        "name": "Featured Eyebrow",
+                        "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SPRING 2026 PRESSING SCHEDULE" }] }
+                      },
+                      {
+                        "id": "hfeath2",
+                        "kind": "text",
+                        "name": "Featured Section Title",
+                        "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Fresh Off The Eastern Market Press" }] }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hfeatall",
+                    "kind": "button",
+                    "name": "Full Catalog Link",
+                    "props": {
+                      "label": "LISTEN IN CATALOG →",
+                      "link": { "page": "/releases" }
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:ibm-plex-mono",
+                        "size": 13,
+                        "weight": 600,
+                        "color": "brand",
+                        "padding": [12, 16, 12, 16],
+                        "bg": { "style": "panel" },
+                        "border": { "width": 1, "color": "brand" }
+                      },
+                      "hover": {
+                        "border": { "width": 1, "color": { "style": "violet" } }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "hfeatgrid",
+                "kind": "grid",
+                "name": "Flagship Releases Grid",
+                "props": { "cols": 3, "tabletCols": 2, "phoneCols": 1 },
+                "style": { "base": { "gap": 20 } },
+                "children": [
+                  {
+                    "id": "hcard1",
+                    "kind": "column",
+                    "name": "Release Card WC-042",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "panel" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "padding": [20, 20, 20, 20],
+                        "gap": 14,
+                        "radius": 2
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hcard1art",
+                        "kind": "shape",
+                        "name": "WC-042 Artwork",
+                        "props": {
+                          "geometry": { "type": "scene", "view": [260, 140] },
+                          "marks": [
+                            { "rect": [0, 0, 260, 140, 2], "fill": { "style": "vinyl" } },
+                            { "circle": [130, 70, 52], "fill": "none", "stroke": { "color": { "style": "acid" }, "width": 2 } },
+                            { "circle": [130, 70, 34], "fill": "none", "stroke": { "color": { "style": "violet" }, "width": 2 } },
+                            { "line": [24, 70, 236, 70], "stroke": { "color": { "style": "groove" }, "width": 1.2 } },
+                            { "circle": [130, 70, 8], "fill": { "style": "acid" } }
+                          ]
+                        },
+                        "style": { "base": { "width": "fill", "aspect": 1.78 } }
+                      },
+                      {
+                        "id": "hcard1cat",
+                        "kind": "text",
+                        "name": "WC-042 Tag",
+                        "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "WC-042 · ELECTRO · 45 RPM" }] }
+                      },
+                      {
+                        "id": "hcard1h3",
+                        "kind": "text",
+                        "name": "WC-042 Title",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Kestrel 909 — Substation Nocturne" }] }
+                      },
+                      {
+                        "id": "hcard1p",
+                        "kind": "text",
+                        "name": "WC-042 Notes",
+                        "props": { "level": "p", "textStyle": "body-muted", "runs": [{ "text": "Double 180g 12-inch cut at half speed. Acid yellow inner sleeves, 300 numbered copies." }] }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hcard2",
+                    "kind": "column",
+                    "name": "Release Card WC-041",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "panel" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "padding": [20, 20, 20, 20],
+                        "gap": 14,
+                        "radius": 2
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hcard2art",
+                        "kind": "shape",
+                        "name": "WC-041 Artwork",
+                        "props": {
+                          "geometry": { "type": "scene", "view": [260, 140] },
+                          "marks": [
+                            { "rect": [0, 0, 260, 140, 2], "fill": { "style": "vinyl" } },
+                            { "wave": { "y": 46, "amp": 12, "freq": 2, "phase": 0 }, "fill": "none", "stroke": { "color": { "style": "violet" }, "width": 2.2 } },
+                            { "wave": { "y": 72, "amp": 14, "freq": 3, "phase": 1 }, "fill": "none", "stroke": { "color": { "style": "sleeve-muted" }, "width": 1.6 } },
+                            { "wave": { "y": 98, "amp": 10, "freq": 4, "phase": 2.2 }, "fill": "none", "stroke": { "color": { "style": "acid" }, "width": 2 } }
+                          ]
+                        },
+                        "style": { "base": { "width": "fill", "aspect": 1.78 } }
+                      },
+                      {
+                        "id": "hcard2cat",
+                        "kind": "text",
+                        "name": "WC-041 Tag",
+                        "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "WC-041 · DUB TECHNO · 33⅓ RPM" }] }
+                      },
+                      {
+                        "id": "hcard2h3",
+                        "kind": "text",
+                        "name": "WC-041 Title",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Mireille & Vex — Belle Isle Fog" }] }
+                      },
+                      {
+                        "id": "hcard2p",
+                        "kind": "text",
+                        "name": "WC-041 Notes",
+                        "props": { "level": "p", "textStyle": "body-muted", "runs": [{ "text": "Sub-aquatic space-echo chords mastered straight from quarter-inch tape onto virgin black wax." }] }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hcard3",
+                    "kind": "column",
+                    "name": "Release Card WC-040",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "panel" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "padding": [20, 20, 20, 20],
+                        "gap": 14,
+                        "radius": 2
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hcard3art",
+                        "kind": "shape",
+                        "name": "WC-040 Cassette Artwork",
+                        "props": {
+                          "geometry": { "type": "scene", "view": [260, 140] },
+                          "marks": [
+                            { "rect": [0, 0, 260, 140, 2], "fill": { "style": "vinyl" } },
+                            { "rect": [36, 22, 188, 96, 6], "fill": "none", "stroke": { "color": { "style": "line" }, "width": 2 } },
+                            { "circle": [92, 70, 22], "fill": "none", "stroke": { "color": { "style": "acid" }, "width": 2 } },
+                            { "circle": [168, 70, 22], "fill": "none", "stroke": { "color": { "style": "violet" }, "width": 2 } },
+                            { "rect": [108, 58, 44, 24, 2], "fill": { "style": "groove" } }
+                          ]
+                        },
+                        "style": { "base": { "width": "fill", "aspect": 1.78 } }
+                      },
+                      {
+                        "id": "hcard3cat",
+                        "kind": "text",
+                        "name": "WC-040 Tag",
+                        "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "WC-040 · C60 CHROME TAPE" }] }
+                      },
+                      {
+                        "id": "hcard3h3",
+                        "kind": "text",
+                        "name": "WC-040 Title",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Circuitry of Rust — Gratiot Drift" }] }
+                      },
+                      {
+                        "id": "hcard3p",
+                        "kind": "text",
+                        "name": "WC-040 Notes",
+                        "props": { "level": "p", "textStyle": "body-muted", "runs": [{ "text": "Real-time duplicated Type II CrO2 shells with risograph J-cards. Strictly 150 hand-stamped tapes." }] }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hspecsec",
+        "kind": "column",
+        "name": "Plant Specs Band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 20, 56, 20],
+            "bg": { "style": "bay" },
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }
+          }
+        },
+        "children": [
+          {
+            "id": "hspecgrid",
+            "kind": "grid",
+            "name": "Pressing Specs Grid",
+            "props": { "cols": 3, "tabletCols": 3, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "hs1",
+                "kind": "column",
+                "name": "Spec 180g",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "panel" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "gap": 6
+                  }
+                },
+                "children": [
+                  {
+                    "id": "hs1num",
+                    "kind": "text",
+                    "name": "180g Metric",
+                    "props": { "level": "p", "runs": [{ "text": "180G VIRGIN PVC" }] },
+                    "style": { "base": { "font": "up:space-grotesk", "size": 24, "weight": 700, "color": "brand" } }
+                  },
+                  {
+                    "id": "hs1desc",
+                    "kind": "text",
+                    "name": "180g Description",
+                    "props": { "level": "p", "textStyle": "body-muted", "runs": [{ "text": "Pressed exclusively on low-noise virgin compound for zero surface crackle on high-SPL club rigs." }] }
+                  }
+                ]
+              },
+              {
+                "id": "hs2",
+                "kind": "column",
+                "name": "Spec Lathe",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "panel" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "gap": 6
+                  }
+                },
+                "children": [
+                  {
+                    "id": "hs2num",
+                    "kind": "text",
+                    "name": "Lathe Metric",
+                    "props": { "level": "p", "runs": [{ "text": "NEUMANN VMS-70" }] },
+                    "style": { "base": { "font": "up:space-grotesk", "size": 24, "weight": 700, "color": { "style": "violet" } } }
+                  },
+                  {
+                    "id": "hs2desc",
+                    "kind": "text",
+                    "name": "Lathe Description",
+                    "props": { "level": "p", "textStyle": "body-muted", "runs": [{ "text": "Every master lacquer cut in-house at half speed to preserve transient bite and sub-40Hz headroom." }] }
+                  }
+                ]
+              },
+              {
+                "id": "hs3",
+                "kind": "column",
+                "name": "Spec Stockists",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "panel" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "gap": 6
+                  }
+                },
+                "children": [
+                  {
+                    "id": "hs3num",
+                    "kind": "text",
+                    "name": "Stockists Metric",
+                    "props": { "level": "p", "runs": [{ "text": "24 RECORD SHOPS" }] },
+                    "style": { "base": { "font": "up:space-grotesk", "size": 24, "weight": 700, "color": "ink" } }
+                  },
+                  {
+                    "id": "hs3desc",
+                    "kind": "text",
+                    "name": "Stockists Description",
+                    "props": { "level": "p", "textStyle": "body-muted", "runs": [{ "text": "Direct carton allocations to Detroit, Berlin, London, Tokyo, and Montreal independent vinyl shops." }] }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

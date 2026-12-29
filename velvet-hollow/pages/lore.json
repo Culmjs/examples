@@ -1,0 +1,1113 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "lore",
+  "title": "World & Lore",
+  "navLabel": "Lore",
+  "slug": "/lore",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "loreroot",
+    "kind": "column",
+    "name": "World & Lore Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "align": "center"
+      }
+    },
+    "children": [
+      {
+        "id": "cisternhero",
+        "kind": "column",
+        "name": "Lanternmere WASM Ripple Cistern",
+        "motion": {
+          "trigger": "enter-view",
+          "gpu": "ripple_field",
+          "settings": { "speed": 1.1 }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "minHeight": { "n": 400, "unit": "px" },
+            "bg": { "style": "canvas" },
+            "padding": [64, 32, 64, 32],
+            "align": "center",
+            "justify": "center"
+          },
+          "phone": {
+            "padding": [40, 20, 40, 20],
+            "minHeight": { "n": 340, "unit": "px" }
+          }
+        },
+        "children": [
+          {
+            "id": "cisterncard",
+            "kind": "grid",
+            "name": "Cistern Editorial Frame",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "columns": [
+                  { "fr": 1.35 },
+                  { "fr": 0.65 }
+                ],
+                "bg": { "style": "surface-deep" },
+                "border": { "width": 1, "color": { "style": "line-teal" } },
+                "radius": 16,
+                "padding": [40, 40, 40, 40],
+                "gap": 32
+              },
+              "tablet": {
+                "columns": [{ "fr": 1 }],
+                "gap": 24
+              },
+              "phone": {
+                "columns": [{ "fr": 1 }],
+                "padding": [28, 22, 28, 22],
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "cisterncopy",
+                "kind": "column",
+                "name": "Cistern Title & Intro",
+                "style": { "base": { "gap": 18, "align": "start" } },
+                "children": [
+                  {
+                    "id": "loretitle",
+                    "kind": "text",
+                    "name": "Lore Page Title",
+                    "props": {
+                      "level": "h1",
+                      "runs": [
+                        { "text": "Cartography & Bestiary of " },
+                        { "text": "the Hollow", "style": { "italic": true, "color": { "style": "teal" } } }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:cormorant-garamond",
+                        "size": 56,
+                        "weight": 600,
+                        "lineHeight": 1.06,
+                        "color": "ink",
+                        "balance": true
+                      },
+                      "phone": { "size": 38 }
+                    }
+                  },
+                  {
+                    "id": "lorelead",
+                    "kind": "text",
+                    "name": "Lore Summary",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Four vertical strata wind beneath the Bellkeeper's Abbey. Every cistern ripple, hanging censer, and silk bridge connects into one seamless subterranean map without loading screens."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 18,
+                        "lineHeight": 1.62,
+                        "color": { "style": "ink-soft" },
+                        "maxWidth": { "n": 64, "unit": "ch" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "wasmtag",
+                    "kind": "text",
+                    "name": "WASM Ripple Caption",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        { "text": "REALTIME FIELD-V1 WAVEFRONT  •  LANTERNMERE CISTERN DEPTHS" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "letterSpacing": 0.06,
+                        "color": { "style": "teal" }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "cisternreadout",
+                "kind": "column",
+                "name": "Cistern Depth Readout",
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line-plum" } },
+                    "radius": 12,
+                    "padding": [24, 24, 24, 24],
+                    "gap": 12,
+                    "justify": "center"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "depthhead",
+                    "kind": "text",
+                    "name": "Depth Survey Label",
+                    "props": { "level": "p", "runs": [{ "text": "ABBEY STRATA SURVEY" }] },
+                    "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "color": { "style": "amber" } } }
+                  },
+                  {
+                    "id": "depthrows",
+                    "kind": "text",
+                    "name": "Strata Elevations",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        { "text": "+210m  The Moth Spire" },
+                        { "br": true },
+                        { "text": "-120m  The Bramble Nave" },
+                        { "br": true },
+                        { "text": "-260m  The Glass Ossuary" },
+                        { "br": true },
+                        { "text": "-380m  Lanternmere Cistern" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 13,
+                        "lineHeight": 1.9,
+                        "color": "ink"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "worldmapband",
+        "kind": "column",
+        "name": "Interactive Region Atlas & Tabs",
+        "props": {
+          "pattern": {
+            "tile": "topography",
+            "color": "brand",
+            "strength": 14,
+            "size": 96,
+            "drift": "x",
+            "driftMs": 44000
+          }
+        },
+        "state": [
+          { "name": "region", "values": ["nave", "lanternmere", "ossuary", "spire"], "initial": "nave" }
+        ],
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "canvas" },
+            "padding": [84, 24, 84, 24],
+            "align": "center",
+            "border": {
+              "width": 1,
+              "color": { "style": "line-plum" },
+              "sides": ["top", "bottom"]
+            }
+          },
+          "phone": { "padding": [56, 20, 56, 20] }
+        },
+        "children": [
+          {
+            "id": "atlaswrap",
+            "kind": "column",
+            "name": "Atlas Inner",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 32
+              }
+            },
+            "children": [
+              {
+                "id": "atlastitle",
+                "kind": "text",
+                "name": "Atlas Heading",
+                "props": {
+                  "level": "h2",
+                  "runs": [{ "text": "Four Interconnected Realms" }]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:cormorant-garamond",
+                    "size": 42,
+                    "weight": 600,
+                    "color": "ink"
+                  },
+                  "phone": { "size": 32 }
+                }
+              },
+              {
+                "id": "regiontabs",
+                "kind": "row",
+                "name": "Realm Tabs",
+                "props": { "tabs": "list" },
+                "style": { "base": { "gap": 12, "wrap": true } },
+                "children": [
+                  {
+                    "id": "tabnave",
+                    "kind": "button",
+                    "name": "The Bramble Nave Tab",
+                    "props": { "label": "The Bramble Nave", "tabs": "tab" },
+                    "on": [{ "on": "click", "do": { "set": "region", "to": "nave" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "color": { "style": "ink-soft" },
+                        "border": { "width": 1, "color": { "style": "line-plum" } },
+                        "size": 14,
+                        "weight": 600,
+                        "padding": [11, 20, 11, 20],
+                        "radius": 999
+                      },
+                      "when": [
+                        {
+                          "state": "region",
+                          "is": "nave",
+                          "decl": {
+                            "bg": { "style": "amber" },
+                            "color": { "style": "ink-dark" },
+                            "border": { "width": 1, "color": { "style": "amber" } }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "tabmere",
+                    "kind": "button",
+                    "name": "Lanternmere Tab",
+                    "props": { "label": "Lanternmere", "tabs": "tab" },
+                    "on": [{ "on": "click", "do": { "set": "region", "to": "lanternmere" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "color": { "style": "ink-soft" },
+                        "border": { "width": 1, "color": { "style": "line-plum" } },
+                        "size": 14,
+                        "weight": 600,
+                        "padding": [11, 20, 11, 20],
+                        "radius": 999
+                      },
+                      "when": [
+                        {
+                          "state": "region",
+                          "is": "lanternmere",
+                          "decl": {
+                            "bg": { "style": "teal" },
+                            "color": { "style": "ink-dark" },
+                            "border": { "width": 1, "color": { "style": "teal" } }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "tabossuary",
+                    "kind": "button",
+                    "name": "The Glass Ossuary Tab",
+                    "props": { "label": "The Glass Ossuary", "tabs": "tab" },
+                    "on": [{ "on": "click", "do": { "set": "region", "to": "ossuary" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "color": { "style": "ink-soft" },
+                        "border": { "width": 1, "color": { "style": "line-plum" } },
+                        "size": 14,
+                        "weight": 600,
+                        "padding": [11, 20, 11, 20],
+                        "radius": 999
+                      },
+                      "when": [
+                        {
+                          "state": "region",
+                          "is": "ossuary",
+                          "decl": {
+                            "bg": { "style": "amber" },
+                            "color": { "style": "ink-dark" },
+                            "border": { "width": 1, "color": { "style": "amber" } }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "tabspire",
+                    "kind": "button",
+                    "name": "The Moth Spire Tab",
+                    "props": { "label": "The Moth Spire", "tabs": "tab" },
+                    "on": [{ "on": "click", "do": { "set": "region", "to": "spire" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "color": { "style": "ink-soft" },
+                        "border": { "width": 1, "color": { "style": "line-plum" } },
+                        "size": 14,
+                        "weight": 600,
+                        "padding": [11, 20, 11, 20],
+                        "radius": 999
+                      },
+                      "when": [
+                        {
+                          "state": "region",
+                          "is": "spire",
+                          "decl": {
+                            "bg": { "style": "teal" },
+                            "color": { "style": "ink-dark" },
+                            "border": { "width": 1, "color": { "style": "teal" } }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "atlasgrid",
+                "kind": "grid",
+                "name": "Map and Dossier Layout",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "columns": [
+                      { "fr": 1.15 },
+                      { "fr": 0.85 }
+                    ],
+                    "gap": 32
+                  },
+                  "tablet": { "columns": [{ "fr": 1 }] },
+                  "phone": { "columns": [{ "fr": 1 }] }
+                },
+                "children": [
+                  {
+                    "id": "mapcard",
+                    "kind": "column",
+                    "name": "Subterranean World Map Frame",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface-deep" },
+                        "border": { "width": 1, "color": { "style": "line-gold" } },
+                        "radius": 16,
+                        "padding": [24, 24, 20, 24],
+                        "gap": 14
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "worldmapsvg",
+                        "kind": "shape",
+                        "name": "Hand-Crafted SVG World Map",
+                        "props": {
+                          "label": "Cartographic map of Velvet Hollow showing all four interconnected realms",
+                          "geometry": { "type": "scene", "view": [640, 380] },
+                          "marks": [
+                            { "rect": [10, 10, 620, 360, 8], "fill": { "style": "surface-deep" }, "stroke": { "color": { "style": "line-plum" }, "width": 1.2 } },
+                            { "grid": { "cols": 8, "rows": 5 }, "stroke": { "color": { "style": "line-plum" }, "width": 0.7 }, "opacity": 0.45 },
+                            { "curve": { "points": [[40, 260], [180, 232], [320, 250], [470, 214], [600, 236]], "tension": 0.5 }, "stroke": { "color": { "style": "teal" }, "width": 1.2 }, "opacity": 0.42 },
+                            { "curve": { "points": [[40, 310], [210, 290], [370, 318], [520, 286], [600, 304]], "tension": 0.5 }, "stroke": { "color": { "style": "teal" }, "width": 1 }, "opacity": 0.32 },
+                            { "curve": { "points": [[320, 74], [250, 134], [176, 174]], "tension": 0.4 }, "stroke": { "color": { "style": "amber" }, "width": 2.2 } },
+                            { "curve": { "points": [[176, 174], [244, 244], [202, 302]], "tension": 0.4 }, "stroke": { "color": { "style": "teal" }, "width": 2.2 } },
+                            { "curve": { "points": [[176, 174], [336, 178], [468, 224]], "tension": 0.4 }, "stroke": { "color": { "style": "amber" }, "width": 2, "dash": [5, 5] } },
+                            { "curve": { "points": [[320, 74], [412, 136], [468, 224]], "tension": 0.4 }, "stroke": { "color": { "style": "teal" }, "width": 1.8, "dash": [4, 4] } },
+                            { "curve": { "points": [[202, 302], [344, 292], [468, 224]], "tension": 0.4 }, "stroke": { "color": { "style": "teal" }, "width": 1.8 } },
+                            { "circle": [320, 82, 16], "fill": { "style": "surface-raised" }, "stroke": { "color": { "style": "teal" }, "width": 2 } },
+                            { "circle": [320, 82, 5], "fill": { "style": "teal" } },
+                            { "rect": [232, 26, 176, 26, 5], "fill": { "style": "surface-deep" }, "stroke": { "color": { "style": "line-teal" }, "width": 1 } },
+                            { "label": "IV. THE MOTH SPIRE", "at": [320, 44], "anchor": "middle", "size": 12, "weight": 700, "font": "up:jetbrains-mono", "fill": { "style": "teal" } },
+                            { "circle": [176, 174, 20], "fill": { "style": "amber-tint" }, "stroke": { "color": { "style": "amber" }, "width": 2.4 } },
+                            { "circle": [176, 174, 6], "fill": { "style": "amber" } },
+                            { "rect": [78, 122, 196, 26, 5], "fill": { "style": "surface-deep" }, "stroke": { "color": { "style": "line-gold" }, "width": 1 } },
+                            { "label": "I. THE BRAMBLE NAVE", "at": [176, 140], "anchor": "middle", "size": 12, "weight": 700, "font": "up:jetbrains-mono", "fill": { "style": "amber" } },
+                            { "circle": [202, 302, 16], "fill": { "style": "teal-tint" }, "stroke": { "color": { "style": "teal" }, "width": 2 } },
+                            { "circle": [202, 302, 5], "fill": { "style": "teal" } },
+                            { "rect": [122, 326, 160, 26, 5], "fill": { "style": "surface-deep" }, "stroke": { "color": { "style": "line-teal" }, "width": 1 } },
+                            { "label": "II. LANTERNMERE", "at": [202, 344], "anchor": "middle", "size": 12, "weight": 700, "font": "up:jetbrains-mono", "fill": { "style": "ink" } },
+                            { "circle": [468, 224, 16], "fill": { "style": "surface-raised" }, "stroke": { "color": { "style": "amber" }, "width": 2 } },
+                            { "circle": [468, 224, 5], "fill": { "style": "amber" } },
+                            { "rect": [362, 248, 212, 26, 5], "fill": { "style": "surface-deep" }, "stroke": { "color": { "style": "line-gold" }, "width": 1 } },
+                            { "label": "III. THE GLASS OSSUARY", "at": [468, 266], "anchor": "middle", "size": 12, "weight": 700, "font": "up:jetbrains-mono", "fill": { "style": "ink" } },
+                            { "circle": [572, 74, 20], "fill": "none", "stroke": { "color": { "style": "line-gold" }, "width": 1.2 } },
+                            { "line": [572, 50, 572, 98], "stroke": { "color": { "style": "amber" }, "width": 1.4 } },
+                            { "line": [548, 74, 596, 74], "stroke": { "color": { "style": "amber" }, "width": 1.4 } },
+                            { "rect": [558, 18, 28, 22, 4], "fill": { "style": "surface-deep" } },
+                            { "label": "N", "at": [572, 34], "anchor": "middle", "size": 12, "weight": 700, "font": "up:jetbrains-mono", "fill": { "style": "amber" } }
+                          ]
+                        },
+                        "style": { "base": { "width": "fill" } }
+                      },
+                      {
+                        "id": "maplegend",
+                        "kind": "text",
+                        "name": "Map Legend",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            { "text": "Solid routes open on foot; dashed corridors unlock after acquiring the Moth Cloak or Undertow Dive." }
+                          ]
+                        },
+                        "style": { "base": { "size": 13, "color": { "style": "ink-soft" } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "dossiercol",
+                    "kind": "column",
+                    "name": "Active Realm Dossier",
+                    "style": { "base": { "width": "fill", "gap": 18 } },
+                    "children": [
+                      {
+                        "id": "panelnave",
+                        "kind": "column",
+                        "name": "Bramble Nave Panel",
+                        "props": { "tabs": "panel" },
+                        "style": {
+                          "base": {
+                            "hidden": true,
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "line-gold" } },
+                            "radius": 16,
+                            "padding": [28, 26, 28, 26],
+                            "gap": 14
+                          },
+                          "when": [{ "state": "region", "is": "nave", "decl": { "hidden": false } }]
+                        },
+                        "children": [
+                          {
+                            "id": "navetitle",
+                            "kind": "text",
+                            "name": "Nave Heading",
+                            "props": { "level": "h3", "runs": [{ "text": "The Bramble Nave" }] },
+                            "style": { "base": { "font": "up:cormorant-garamond", "size": 32, "weight": 600, "color": "ink" } }
+                          },
+                          {
+                            "id": "navemeta",
+                            "kind": "text",
+                            "name": "Nave Specs",
+                            "props": { "level": "p", "runs": [{ "text": "ELEVATION: -120M  •  KEY RELIC: WICK-BLADE" }] },
+                            "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "color": { "style": "amber" } } }
+                          },
+                          {
+                            "id": "navedesc",
+                            "kind": "text",
+                            "name": "Nave Lore",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Once the grand pilgrimage hall of the Bellkeepers, now threaded with flowering midnight briars and swaying brass censers. Your journey begins beneath its shattered rose window, where parrying sparks relights centuries-cold braziers."
+                                }
+                              ]
+                            },
+                            "style": { "base": { "size": 16, "lineHeight": 1.66, "color": { "style": "ink-soft" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "panelmere",
+                        "kind": "column",
+                        "name": "Lanternmere Panel",
+                        "props": { "tabs": "panel" },
+                        "style": {
+                          "base": {
+                            "hidden": true,
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "line-teal" } },
+                            "radius": 16,
+                            "padding": [28, 26, 28, 26],
+                            "gap": 14
+                          },
+                          "when": [{ "state": "region", "is": "lanternmere", "decl": { "hidden": false } }]
+                        },
+                        "children": [
+                          {
+                            "id": "meretitle",
+                            "kind": "text",
+                            "name": "Lanternmere Heading",
+                            "props": { "level": "h3", "runs": [{ "text": "Lanternmere" }] },
+                            "style": { "base": { "font": "up:cormorant-garamond", "size": 32, "weight": 600, "color": "ink" } }
+                          },
+                          {
+                            "id": "meremeta",
+                            "kind": "text",
+                            "name": "Lanternmere Specs",
+                            "props": { "level": "p", "runs": [{ "text": "ELEVATION: -380M  •  KEY RELIC: UNDERTOW DIVE" }] },
+                            "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "color": { "style": "teal" } } }
+                          },
+                          {
+                            "id": "meredesc",
+                            "kind": "text",
+                            "name": "Lanternmere Lore",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "A vast sunken reservoir crossed by stone monolith piers and floating paper lanterns. The water mirrors hidden alcoves above you—forcing keen-eyed travelers to read reflections for safe ledges and ambush silhouettes."
+                                }
+                              ]
+                            },
+                            "style": { "base": { "size": 16, "lineHeight": 1.66, "color": { "style": "ink-soft" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "panelossuary",
+                        "kind": "column",
+                        "name": "Glass Ossuary Panel",
+                        "props": { "tabs": "panel" },
+                        "style": {
+                          "base": {
+                            "hidden": true,
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "line-gold" } },
+                            "radius": 16,
+                            "padding": [28, 26, 28, 26],
+                            "gap": 14
+                          },
+                          "when": [{ "state": "region", "is": "ossuary", "decl": { "hidden": false } }]
+                        },
+                        "children": [
+                          {
+                            "id": "osstitle",
+                            "kind": "text",
+                            "name": "Ossuary Heading",
+                            "props": { "level": "h3", "runs": [{ "text": "The Glass Ossuary" }] },
+                            "style": { "base": { "font": "up:cormorant-garamond", "size": 32, "weight": 600, "color": "ink" } }
+                          },
+                          {
+                            "id": "ossmeta",
+                            "kind": "text",
+                            "name": "Ossuary Specs",
+                            "props": { "level": "p", "runs": [{ "text": "ELEVATION: -260M  •  KEY RELIC: MOTH CLOAK" }] },
+                            "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "color": { "style": "amber" } } }
+                          },
+                          {
+                            "id": "ossdesc",
+                            "kind": "text",
+                            "name": "Ossuary Lore",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Faceted quartz spires house amber-preserved moth specimens and humming prism locks. Redirect your lantern's beam through crystal mirrors to weave temporary bridges across bottomless vertical shafts."
+                                }
+                              ]
+                            },
+                            "style": { "base": { "size": 16, "lineHeight": 1.66, "color": { "style": "ink-soft" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "panelspire",
+                        "kind": "column",
+                        "name": "Moth Spire Panel",
+                        "props": { "tabs": "panel" },
+                        "style": {
+                          "base": {
+                            "hidden": true,
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "line-teal" } },
+                            "radius": 16,
+                            "padding": [28, 26, 28, 26],
+                            "gap": 14
+                          },
+                          "when": [{ "state": "region", "is": "spire", "decl": { "hidden": false } }]
+                        },
+                        "children": [
+                          {
+                            "id": "spiretitle",
+                            "kind": "text",
+                            "name": "Spire Heading",
+                            "props": { "level": "h3", "runs": [{ "text": "The Moth Spire" }] },
+                            "style": { "base": { "font": "up:cormorant-garamond", "size": 32, "weight": 600, "color": "ink" } }
+                          },
+                          {
+                            "id": "spiremeta",
+                            "kind": "text",
+                            "name": "Spire Specs",
+                            "props": { "level": "p", "runs": [{ "text": "ELEVATION: +210M  •  KEY RELIC: CROWN OF THE LAST WICK" }] },
+                            "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "color": { "style": "teal" } } }
+                          },
+                          {
+                            "id": "spiredesc",
+                            "kind": "text",
+                            "name": "Spire Lore",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "A wind-carved clockwork belfry piercing the valley fog above the abbey. Every ascent demands chained silk-dashes, aerial lantern parries, and precise bell-chime timing against the Gilded Nightjar."
+                                }
+                              ]
+                            },
+                            "style": { "base": { "size": 16, "lineHeight": 1.66, "color": { "style": "ink-soft" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "progbox",
+                        "kind": "column",
+                        "name": "Relic Progression Diagram Frame",
+                        "style": {
+                          "base": {
+                            "bg": { "style": "surface-deep" },
+                            "border": { "width": 1, "color": { "style": "line-plum" } },
+                            "radius": 14,
+                            "padding": [18, 18, 18, 18],
+                            "gap": 8
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "progcap",
+                            "kind": "text",
+                            "name": "Progression Graph Title",
+                            "props": { "level": "p", "runs": [{ "text": "NON-LINEAR RELIC PROGRESSION" }] },
+                            "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "color": { "style": "amber" } } }
+                          },
+                          {
+                            "id": "progdiagram",
+                            "kind": "shape",
+                            "name": "Metroidvania Relic Progression Diagram",
+                            "props": {
+                              "label": "Non-linear progression from Bramble Nave to Lanternmere and Glass Ossuary converging at The Moth Spire",
+                              "geometry": {
+                                "type": "diagram",
+                                "dir": "LR",
+                                "nodes": [
+                                  { "id": "n1", "label": "Bramble Nave", "sub": "Wick-Blade", "fill": "brand" },
+                                  { "id": "n2", "label": "Lanternmere", "sub": "Undertow", "fill": "accent" },
+                                  { "id": "n3", "label": "Glass Ossuary", "sub": "Moth Cloak", "fill": "deep" },
+                                  { "id": "n4", "label": "Moth Spire", "sub": "Final Bell", "fill": "brand" }
+                                ],
+                                "edges": [
+                                  ["n1", "n2"],
+                                  ["n1", "n3"],
+                                  ["n2", "n4"],
+                                  ["n3", "n4"]
+                                ]
+                              }
+                            },
+                            "style": { "base": { "width": "fill" } }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bestiaryband",
+        "kind": "column",
+        "name": "Filterable Bestiary Codex",
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "surface-deep" },
+            "padding": [88, 24, 96, 24],
+            "align": "center"
+          },
+          "phone": { "padding": [56, 20, 64, 20] }
+        },
+        "children": [
+          {
+            "id": "bestiarywrap",
+            "kind": "column",
+            "name": "Bestiary Inner",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "bestiaryhead",
+                "kind": "row",
+                "name": "Bestiary Header",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "end",
+                    "wrap": true,
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "bestiarytitle",
+                    "kind": "text",
+                    "name": "Bestiary Heading",
+                    "props": {
+                      "level": "h2",
+                      "runs": [{ "text": "Bestiary & Sentinel Codex" }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:cormorant-garamond",
+                        "size": 42,
+                        "weight": 600,
+                        "color": "ink"
+                      },
+                      "phone": { "size": 32 }
+                    }
+                  },
+                  {
+                    "id": "turncontrols",
+                    "kind": "row",
+                    "name": "Folio Pager Controls",
+                    "style": { "base": { "gap": 10 } },
+                    "children": [
+                      {
+                        "id": "turnprev",
+                        "kind": "button",
+                        "name": "Previous Folio",
+                        "props": { "label": "Previous" },
+                        "on": [{ "on": "click", "do": { "turn": "bestiarylist", "by": -1 } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "surface" },
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line-plum" } },
+                            "size": 14,
+                            "weight": 500,
+                            "padding": [12, 18, 12, 18],
+                            "radius": 999
+                          },
+                          "hover": { "border": { "width": 1, "color": { "style": "amber" } } }
+                        }
+                      },
+                      {
+                        "id": "turnnext",
+                        "kind": "button",
+                        "name": "Next Folio",
+                        "props": { "label": "Next" },
+                        "on": [{ "on": "click", "do": { "turn": "bestiarylist", "by": 1 } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "surface" },
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line-plum" } },
+                            "size": 14,
+                            "weight": 500,
+                            "padding": [12, 18, 12, 18],
+                            "radius": 999
+                          },
+                          "hover": { "border": { "width": 1, "color": { "style": "amber" } } }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "filterbar",
+                "kind": "row",
+                "name": "Realm Filter Buttons",
+                "style": { "base": { "gap": 10, "wrap": true } },
+                "children": [
+                  {
+                    "id": "fltall",
+                    "kind": "button",
+                    "name": "Filter All Realms",
+                    "props": { "label": "All Realms" },
+                    "on": [{ "on": "click", "do": { "filter": "bestiarylist" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "color": { "style": "ink-soft" },
+                        "border": { "width": 1, "color": { "style": "line-plum" } },
+                        "size": 14,
+                        "weight": 500,
+                        "padding": [12, 18, 12, 18],
+                        "radius": 999
+                      },
+                      "current": {
+                        "bg": { "style": "amber" },
+                        "color": { "style": "ink-dark" },
+                        "border": { "width": 1, "color": { "style": "amber" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fltnave",
+                    "kind": "button",
+                    "name": "Filter Bramble Nave",
+                    "props": { "label": "Bramble Nave", "tag": "nave" },
+                    "on": [{ "on": "click", "do": { "filter": "bestiarylist" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "color": { "style": "ink-soft" },
+                        "border": { "width": 1, "color": { "style": "line-plum" } },
+                        "size": 14,
+                        "weight": 500,
+                        "padding": [12, 18, 12, 18],
+                        "radius": 999
+                      },
+                      "current": {
+                        "bg": { "style": "amber" },
+                        "color": { "style": "ink-dark" },
+                        "border": { "width": 1, "color": { "style": "amber" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fltmere",
+                    "kind": "button",
+                    "name": "Filter Lanternmere",
+                    "props": { "label": "Lanternmere", "tag": "lanternmere" },
+                    "on": [{ "on": "click", "do": { "filter": "bestiarylist" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "color": { "style": "ink-soft" },
+                        "border": { "width": 1, "color": { "style": "line-plum" } },
+                        "size": 14,
+                        "weight": 500,
+                        "padding": [12, 18, 12, 18],
+                        "radius": 999
+                      },
+                      "current": {
+                        "bg": { "style": "teal" },
+                        "color": { "style": "ink-dark" },
+                        "border": { "width": 1, "color": { "style": "teal" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fltoss",
+                    "kind": "button",
+                    "name": "Filter Glass Ossuary",
+                    "props": { "label": "Glass Ossuary", "tag": "ossuary" },
+                    "on": [{ "on": "click", "do": { "filter": "bestiarylist" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "color": { "style": "ink-soft" },
+                        "border": { "width": 1, "color": { "style": "line-plum" } },
+                        "size": 14,
+                        "weight": 500,
+                        "padding": [12, 18, 12, 18],
+                        "radius": 999
+                      },
+                      "current": {
+                        "bg": { "style": "amber" },
+                        "color": { "style": "ink-dark" },
+                        "border": { "width": 1, "color": { "style": "amber" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fltspire",
+                    "kind": "button",
+                    "name": "Filter Moth Spire",
+                    "props": { "label": "Moth Spire", "tag": "spire" },
+                    "on": [{ "on": "click", "do": { "filter": "bestiarylist" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "color": { "style": "ink-soft" },
+                        "border": { "width": 1, "color": { "style": "line-plum" } },
+                        "size": 14,
+                        "weight": 500,
+                        "padding": [12, 18, 12, 18],
+                        "radius": 999
+                      },
+                      "current": {
+                        "bg": { "style": "teal" },
+                        "color": { "style": "ink-dark" },
+                        "border": { "width": 1, "color": { "style": "teal" } }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "bestiarylist",
+                "kind": "list",
+                "name": "Bestiary Entries List",
+                "props": {
+                  "marker": "none",
+                  "chunk": 3,
+                  "showFirst": true
+                },
+                "repeat": { "source": "bestiary" },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 18
+                  }
+                },
+                "children": [
+                  {
+                    "id": "bestiarycard",
+                    "kind": "column",
+                    "name": "Bestiary Entry",
+                    "bind": { "tag": { "from": "item", "field": "tag" } },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-plum" } },
+                        "radius": 14,
+                        "padding": [22, 24, 22, 24],
+                        "gap": 10
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "btop",
+                        "kind": "row",
+                        "name": "Creature Header",
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "justify": "between",
+                            "align": "center",
+                            "wrap": true,
+                            "gap": 12
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "bname",
+                            "kind": "text",
+                            "name": "Creature Name",
+                            "props": { "level": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "name" } }] },
+                            "style": {
+                              "base": {
+                                "font": "up:cormorant-garamond",
+                                "size": 28,
+                                "weight": 600,
+                                "color": "ink"
+                              }
+                            }
+                          },
+                          {
+                            "id": "bmeta",
+                            "kind": "text",
+                            "name": "Region & Classification",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                { "text": "", "bind": { "from": "item", "field": "region" } },
+                                { "text": "  •  " },
+                                { "text": "", "bind": { "from": "item", "field": "classification" } }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:jetbrains-mono",
+                                "size": 12,
+                                "color": { "style": "teal" }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "blore",
+                        "kind": "text",
+                        "name": "Creature Lore",
+                        "props": { "level": "p", "runs": [{ "text": "", "bind": { "from": "item", "field": "lore" } }] },
+                        "style": {
+                          "base": {
+                            "size": 15,
+                            "lineHeight": 1.64,
+                            "color": { "style": "ink-soft" },
+                            "maxWidth": { "n": 74, "unit": "ch" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "bdrop",
+                        "kind": "text",
+                        "name": "Relic Drop",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            { "text": "Drops: ", "style": { "color": { "style": "ink-soft" } } },
+                            { "text": "", "bind": { "from": "item", "field": "drop" }, "style": { "color": { "style": "amber" } } }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "size": 13,
+                            "color": { "style": "amber" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "morewrap",
+                "kind": "row",
+                "name": "Load More Controls",
+                "style": { "base": { "justify": "center", "margin": [8, 0, 0, 0] } },
+                "children": [
+                  {
+                    "id": "bestiarymore",
+                    "kind": "button",
+                    "name": "Reveal More Bestiary Entries",
+                    "props": {
+                      "label": "Unseal More Entries",
+                      "busy": "Turning vellum pages…",
+                      "done": "All 9 entries unsealed",
+                      "icon": "lucide:book-open"
+                    },
+                    "on": [{ "on": "click", "do": { "more": "bestiarylist" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface-raised" },
+                        "color": { "style": "amber" },
+                        "border": { "width": 1, "color": { "style": "line-gold" } },
+                        "size": 15,
+                        "weight": 600,
+                        "padding": [12, 24, 12, 24],
+                        "radius": 999
+                      },
+                      "hover": {
+                        "bg": { "style": "amber" },
+                        "color": { "style": "ink-dark" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

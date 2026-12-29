@@ -1,0 +1,66 @@
+// The front page's lead: the title sits on a corner cut from the picture.
+{
+  "id": "lead",
+  "name": "Lead story",
+  "settings": [
+    { "key": "src", "label": "Picture address", "type": "image", "part": "ci", "field": "asset" },
+    { "key": "alt", "label": "What it shows", "type": "text", "part": "ci", "field": "alt" },
+    { "key": "section", "label": "Section", "type": "text", "part": "cs", "field": "text" },
+    { "key": "title", "label": "Title", "type": "text", "part": "ct", "field": "text", "run": 0 },
+    { "key": "link", "label": "Story", "type": "link", "part": "ct", "field": "link", "run": 0 },
+    { "key": "dek", "label": "Standfirst", "type": "text", "part": "cd", "field": "text" },
+    { "key": "author", "label": "Author", "type": "text", "part": "ca", "field": "text", "run": 0 },
+    { "key": "day", "label": "Date", "type": "text", "part": "ca", "field": "text", "run": 2 },
+    { "key": "on", "label": "Laid out on", "type": "choice", "options": ["paper", "deep"], "default": "paper" }
+  ],
+  "root": {
+    "id": "card",
+    "kind": "row",
+    "style": { "base": {"gap": 0, "align": "end"}, "tablet": {"direction": "column", "align": "stretch"} },
+    "children": [
+      {
+        "id": "ci",
+        "kind": "image",
+        "props": { "alt": "" },
+        "style": {
+          "base": { "width": {"n": 72, "unit": "%"}, "aspect": 1.55, "fit": "cover", "bg": {"style": "flat"} },
+          "tablet": { "width": {"n": 100, "unit": "%"} },
+          "phone": { "aspect": 1.1 }
+        }
+      },
+      {
+        "id": "cw",
+        "kind": "column",
+        "style": {
+          "base": {
+            "gap": 14,
+            "width": { "n": 44, "unit": "%" },
+            "margin": [0, 0, 0, {"n": -16, "unit": "%"}],
+            "bg": "bg",
+            "padding": [28, 0, 0, 32],
+            "position": "relative",
+            "z": 2
+          },
+          "tablet": { "width": {"n": 92, "unit": "%"}, "margin": [-72, 0, 0, 0], "padding": [20, 24, 0, 0] },
+          "phone": { "width": {"n": 94, "unit": "%"}, "margin": [-44, 0, 0, 0], "padding": [14, 14, 0, 0] }
+        },
+        "children": [
+          { "id": "cs", "kind": "text", "props": {"level": "p", "textStyle": "label", "runs": [{"text": ""}]} },
+          {
+            "id": "ct",
+            "kind": "text",
+            "props": { "level": "h2", "textStyle": "h1", "runs": [{"text": "Title", "link": {"page": "/"}, "style": {"color": "ink", "underline": false}}] },
+            "style": { "base": {"fluidSize": {"min": 38, "max": 78}, "lineHeight": 1, "balance": true, "margin": [0, 0, 8, 0]}, "hover": {"underline": true} }
+          },
+          {
+            "id": "cd",
+            "kind": "text",
+            "props": { "level": "p", "textStyle": "dek", "runs": [{"text": ""}] },
+            "style": { "base": {"size": 21}, "phone": {"size": 19} }
+          },
+          { "id": "ca", "kind": "text", "props": {"level": "p", "textStyle": "meta", "runs": [{"text": ""}, {"text": ", "}, {"text": ""}]} }
+        ]
+      }
+    ]
+  }
+}

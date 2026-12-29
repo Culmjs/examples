@@ -1,0 +1,468 @@
+// The Alerts page.
+{
+ "$schema": "../culm.schema.json",
+ "id": "alerts",
+ "title": "Alerts",
+ "slug": "/alerts",
+ "on": true,
+ "inMenu": true,
+ "inFooter": false,
+ "icon": "",
+ "root": {
+  "id": "alertsroot",
+  "kind": "row",
+  "style": {"base": {"align": "stretch", "gap": 0, "minHeight": {"n": 100, "unit": "vh"}}, "phone": {"direction": "row"}},
+  "children": [
+   {
+    "id": "alertsgap",
+    "kind": "box",
+    "style": {
+     "base": {"width": {"n": 216, "unit": "px"}},
+     "tablet": {"width": {"n": 64, "unit": "px"}},
+     "phone": {"hidden": true},
+     "when": [{"state": "site.nav", "is": "rail", "decl": {"width": {"n": 64, "unit": "px"}}}]
+    }
+   },
+   {
+    "id": "alertsmain",
+    "kind": "column",
+    "style": {"base": {"padding": [22, 28, 48, 28]}, "tablet": {"padding": [20, 20, 40, 20]}, "phone": {"padding": [68, 16, 88, 16]}},
+    "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}},
+    "children": [
+     {
+      "id": "alertsq",
+      "kind": "column",
+      "style": {"base": {"queryWidth": true, "width": "fill", "gap": 20, "maxWidth": {"n": 1480, "unit": "px"}}},
+      "children": [
+       {
+        "id": "alhead",
+        "kind": "row",
+        "style": {"base": {"align": "end", "gap": 16, "wrap": true}, "phone": {"direction": "row"}},
+        "children": [
+         {
+          "id": "alht",
+          "kind": "column",
+          "style": {"base": {"gap": 4}},
+          "slot": {"grow": 1, "basis": {"n": 280, "unit": "px"}},
+          "children": [
+           {"id": "alh1", "kind": "text", "props": {"level": "h1", "runs": [{"text": "Alerts"}], "textStyle": "h1"}},
+           {
+            "id": "alsub",
+            "kind": "text",
+            "props": {"level": "p", "runs": [{"text": "Eight today. Two are critical and both are at chargers."}], "textStyle": "body"},
+            "style": {"base": {"color": {"style": "muted"}, "maxWidth": {"n": 72, "unit": "ch"}}}
+           }
+          ]
+         },
+         {
+          "id": "alacts",
+          "kind": "row",
+          "style": {"base": {"align": "center", "gap": 8}, "phone": {"direction": "row"}},
+          "children": [
+           {
+            "id": "alsil",
+            "kind": "button",
+            "props": {"label": "Silence siren", "icon": "bell", "opens": "ackdlg", "command": "show-modal"},
+            "style": {
+             "base": {
+              "height": {"n": 32, "unit": "px"},
+              "padding": [0, 12, 0, 12],
+              "radius": 6,
+              "size": 13.5,
+              "weight": 600,
+              "gap": 7,
+              "iconSize": 15,
+              "nowrap": true,
+              "justify": "center",
+              "transition": {"what": "colour", "ms": 120, "ease": "out"},
+              "bg": {"style": "panel"},
+              "color": {"style": "ink"},
+              "border": {"width": 1, "color": {"style": "line"}}
+             },
+             "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+             "hover": {"bg": {"style": "sunk"}},
+             "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+            }
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "aflt",
+        "kind": "row",
+        "props": {"keys": "arrows"},
+        "style": {"base": {"align": "center", "gap": 2, "padding": 2, "bg": {"style": "sunk"}, "radius": 7, "width": "fit"}, "phone": {"direction": "row"}},
+        "children": [
+         {
+          "id": "fa",
+          "kind": "button",
+          "props": {"label": "All 8"},
+          "style": {
+           "base": {
+            "height": {"n": 28, "unit": "px"},
+            "padding": [0, 10, 0, 10],
+            "radius": 5,
+            "size": 13,
+            "weight": 500,
+            "gap": 7,
+            "nowrap": true,
+            "justify": "center",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "color": {"style": "muted"}
+           },
+           "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+           "hover": {"bg": {"style": "sunk"}},
+           "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+           "current": {"bg": {"style": "panel"}, "color": {"style": "ink"}, "weight": 600}
+          },
+          "on": [{"on": "click", "do": {"filter": "alist"}}]
+         },
+         {
+          "id": "fc",
+          "kind": "button",
+          "props": {"label": "Critical 2", "tag": "crit"},
+          "style": {
+           "base": {
+            "height": {"n": 28, "unit": "px"},
+            "padding": [0, 10, 0, 10],
+            "radius": 5,
+            "size": 13,
+            "weight": 500,
+            "gap": 7,
+            "nowrap": true,
+            "justify": "center",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "color": {"style": "muted"}
+           },
+           "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+           "hover": {"bg": {"style": "sunk"}},
+           "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+           "current": {"bg": {"style": "panel"}, "color": {"style": "ink"}, "weight": 600}
+          },
+          "on": [{"on": "click", "do": {"filter": "alist"}}]
+         },
+         {
+          "id": "fw",
+          "kind": "button",
+          "props": {"label": "Warnings 3", "tag": "warn"},
+          "style": {
+           "base": {
+            "height": {"n": 28, "unit": "px"},
+            "padding": [0, 10, 0, 10],
+            "radius": 5,
+            "size": 13,
+            "weight": 500,
+            "gap": 7,
+            "nowrap": true,
+            "justify": "center",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "color": {"style": "muted"}
+           },
+           "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+           "hover": {"bg": {"style": "sunk"}},
+           "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+           "current": {"bg": {"style": "panel"}, "color": {"style": "ink"}, "weight": 600}
+          },
+          "on": [{"on": "click", "do": {"filter": "alist"}}]
+         },
+         {
+          "id": "fi",
+          "kind": "button",
+          "props": {"label": "Notices 3", "tag": "info"},
+          "style": {
+           "base": {
+            "height": {"n": 28, "unit": "px"},
+            "padding": [0, 10, 0, 10],
+            "radius": 5,
+            "size": 13,
+            "weight": 500,
+            "gap": 7,
+            "nowrap": true,
+            "justify": "center",
+            "transition": {"what": "colour", "ms": 120, "ease": "out"},
+            "color": {"style": "muted"}
+           },
+           "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+           "hover": {"bg": {"style": "sunk"}},
+           "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+           "current": {"bg": {"style": "panel"}, "color": {"style": "ink"}, "weight": 600}
+          },
+          "on": [{"on": "click", "do": {"filter": "alist"}}]
+         }
+        ]
+       },
+       {
+        "id": "apan",
+        "kind": "column",
+        "style": {"base": {"bg": {"style": "panel"}, "radius": 8, "border": {"width": 1, "color": {"style": "line"}}, "gap": 0}},
+        "children": [
+         {
+          "id": "alist",
+          "kind": "list",
+          "repeat": {"source": "alerts"},
+          "props": {"marker": "none", "chunk": 6, "showFirst": true},
+          "style": {"base": {"gap": 0}},
+          "children": [
+           {
+            "id": "arow",
+            "kind": "row",
+            "style": {
+             "base": {"align": "start", "gap": 12, "padding": [0, 16, 0, 16], "borderBottom": {"width": 1, "color": {"style": "line"}}},
+             "phone": {"direction": "row"}
+            },
+            "bind": {"tag": {"from": "item", "field": "tag"}},
+            "state": [{"name": "ack", "values": ["no", "yes"], "initial": "no"}],
+            "children": [
+             {
+              "id": "asev",
+              "kind": "row",
+              "style": {"base": {"align": "center", "gap": 8, "padding": [14, 0, 0, 0], "width": {"n": 18, "unit": "px"}}, "phone": {"direction": "row"}},
+              "children": [
+               {
+                "id": "scrit",
+                "kind": "icon",
+                "props": {"name": "alert-circle", "label": "Critical"},
+                "style": {"base": {"color": {"style": "crit"}, "size": 18}},
+                "showIf": {"from": "item", "field": "crit"}
+               },
+               {
+                "id": "swarn",
+                "kind": "icon",
+                "props": {"name": "lucide:triangle-exclamation-point", "label": "Warning"},
+                "style": {"base": {"color": {"style": "warn"}, "size": 18}},
+                "showIf": {"from": "item", "field": "warn"}
+               },
+               {
+                "id": "sinfo",
+                "kind": "icon",
+                "props": {"name": "info", "label": "Notice"},
+                "style": {"base": {"color": {"style": "muted"}, "size": 18}},
+                "showIf": {"from": "item", "field": "info"}
+               }
+              ]
+             },
+             {
+              "id": "adet",
+              "kind": "details",
+              "props": {
+               "summary": "Alert",
+               "marker": "none",
+               "summaryIcon": {"name": "chevron-down", "size": 16, "turn": true, "color": {"style": "muted"}},
+               "markerMs": 160
+              },
+              "style": {
+               "base": {
+                "transition": {"what": "all", "ms": 180, "ease": "out", "opening": true},
+                "size": 14,
+                "summary": {"padding": [12, 0, 12, 0], "gap": 8}
+               },
+               "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+               "when": [{"state": "ack", "is": "yes", "decl": {"color": {"style": "muted"}}}]
+              },
+              "bind": {"summary": {"from": "item", "field": "title"}},
+              "slot": {"grow": 1, "basis": {"n": 0, "unit": "px"}},
+              "children": [
+               {
+                "id": "atext",
+                "kind": "text",
+                "props": {"level": "p", "runs": [{"text": "", "bind": {"from": "item", "field": "text"}}], "textStyle": "body"},
+                "style": {"base": {"color": {"style": "muted"}, "maxWidth": {"n": 68, "unit": "ch"}, "padding": [0, 0, 14, 0]}}
+               }
+              ]
+             },
+             {
+              "id": "aplace",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "", "bind": {"from": "item", "field": "place"}}], "textStyle": "small"},
+              "style": {"base": {"padding": [14, 0, 0, 0], "width": {"n": 130, "unit": "px"}}, "phone": {"hidden": true}}
+             },
+             {
+              "id": "aat",
+              "kind": "text",
+              "props": {"level": "p", "runs": [{"text": "", "bind": {"from": "item", "field": "at"}}], "textStyle": "num"},
+              "style": {"base": {"padding": [13, 0, 0, 0], "width": {"n": 44, "unit": "px"}}}
+             },
+             {
+              "id": "aack",
+              "kind": "button",
+              "props": {"label": "Acknowledge", "icon": "check"},
+              "style": {
+               "base": {
+                "height": {"n": 28, "unit": "px"},
+                "padding": [0, 10, 0, 8],
+                "radius": 6,
+                "size": 13,
+                "weight": 600,
+                "gap": 7,
+                "iconSize": 15,
+                "nowrap": true,
+                "justify": "center",
+                "transition": {"what": "colour", "ms": 120, "ease": "out"},
+                "bg": {"style": "panel"},
+                "color": {"style": "ink"},
+                "border": {"width": 1, "color": {"style": "line"}},
+                "margin": [9, 0, 0, 0]
+               },
+               "phone": {
+                "width": {"n": 44, "unit": "px"},
+                "height": {"n": 44, "unit": "px"},
+                "margin": [3, 0, 3, 0],
+                "padding": [0, 0, 0, 14],
+                "gap": 30,
+                "overflow": "clip",
+                "justify": "start",
+                "minWidth": {"n": 44, "unit": "px"}
+               },
+               "hover": {"bg": {"style": "sunk"}},
+               "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}},
+               "when": [
+                {
+                 "state": "ack",
+                 "is": "yes",
+                 "decl": {"bg": {"style": "ok", "alpha": 0.14}, "color": {"style": "ok"}, "borderColor": {"style": "ok", "alpha": 0.3}}
+                }
+               ]
+              },
+              "on": [{"on": "click", "do": {"set": "ack", "to": "yes"}}]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "id": "amr",
+          "kind": "row",
+          "style": {"base": {"align": "center", "gap": 8, "padding": [8, 16, 8, 16], "justify": "center"}, "phone": {"direction": "row"}},
+          "children": [
+           {
+            "id": "amore",
+            "kind": "button",
+            "props": {"label": "Show the older alerts", "done": "That is everything today"},
+            "style": {
+             "base": {
+              "height": {"n": 32, "unit": "px"},
+              "padding": [0, 12, 0, 12],
+              "radius": 6,
+              "size": 13.5,
+              "weight": 600,
+              "gap": 7,
+              "nowrap": true,
+              "justify": "center",
+              "transition": {"what": "colour", "ms": 120, "ease": "out"},
+              "color": {"style": "ink"}
+             },
+             "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+             "hover": {"bg": {"style": "sunk"}},
+             "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+            },
+            "on": [{"on": "click", "do": {"more": "alist"}}]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "ackdlg",
+        "kind": "column",
+        "props": {"layer": "dialog", "labelledBy": "ackh", "closedBy": "none"},
+        "style": {
+         "base": {
+          "width": {"n": 440, "unit": "px"},
+          "maxWidth": {"fillLess": 32},
+          "padding": 20,
+          "gap": 16,
+          "bg": {"style": "panel"},
+          "color": {"style": "ink"},
+          "radius": 10,
+          "border": {"width": 1, "color": {"style": "line"}},
+          "shadow": {"style": "dialog"},
+          "backdrop": {"style": "scrim", "alpha": 0.5},
+          "opacity": 0,
+          "scale": 0.97,
+          "transition": {"what": "all", "ms": 160, "ease": "out", "opening": true}
+         },
+         "open": {"opacity": 1, "scale": 1}
+        },
+        "children": [
+         {
+          "id": "ackt",
+          "kind": "column",
+          "style": {"base": {"gap": 6}},
+          "children": [
+           {"id": "ackh", "kind": "text", "props": {"level": "h2", "runs": [{"text": "Silence the depot siren?"}], "textStyle": "h2"}},
+           {
+            "id": "ackp",
+            "kind": "text",
+            "props": {
+             "level": "p",
+             "runs": [{"text": "The siren at Northgate stops for 30 minutes. New critical alerts still ring on this desk."}],
+             "textStyle": "body"
+            },
+            "style": {"base": {"color": {"style": "muted"}}}
+           }
+          ]
+         },
+         {
+          "id": "ackb",
+          "kind": "row",
+          "style": {"base": {"align": "center", "gap": 8, "justify": "end"}, "phone": {"direction": "row"}},
+          "children": [
+           {
+            "id": "ackc",
+            "kind": "button",
+            "props": {"label": "Keep it on", "opens": "ackdlg", "command": "close"},
+            "style": {
+             "base": {
+              "height": {"n": 32, "unit": "px"},
+              "padding": [0, 12, 0, 12],
+              "radius": 6,
+              "size": 13.5,
+              "weight": 600,
+              "gap": 7,
+              "nowrap": true,
+              "justify": "center",
+              "transition": {"what": "colour", "ms": 120, "ease": "out"},
+              "bg": {"style": "panel"},
+              "color": {"style": "ink"},
+              "border": {"width": 1, "color": {"style": "line"}}
+             },
+             "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+             "hover": {"bg": {"style": "sunk"}},
+             "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+            }
+           },
+           {
+            "id": "acko",
+            "kind": "button",
+            "props": {"label": "Silence siren", "opens": "ackdlg", "command": "close"},
+            "style": {
+             "base": {
+              "height": {"n": 32, "unit": "px"},
+              "padding": [0, 12, 0, 12],
+              "radius": 6,
+              "size": 13.5,
+              "weight": 600,
+              "gap": 7,
+              "nowrap": true,
+              "justify": "center",
+              "transition": {"what": "colour", "ms": 120, "ease": "out"},
+              "bg": {"style": "crit"},
+              "color": {"style": "oncrit"}
+             },
+             "phone": {"height": {"n": 44, "unit": "px"}, "minWidth": {"n": 44, "unit": "px"}},
+             "hover": {"bg": {"style": "crit", "alpha": 0.88}},
+             "focus": {"outline": {"color": {"style": "ring"}, "width": 2, "offset": 2}}
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

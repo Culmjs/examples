@@ -1,0 +1,63 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "ground",
+  "title": "Ground",
+  "slug": "/ground",
+  "on": true,
+  "inMenu": true,
+  "inFooter": false,
+  "root": {
+    "id": "groundroot",
+    "kind": "column",
+    "children": [
+      {
+        "id": "groundh",
+        "kind": "column",
+        "style": { "base": {"padding": [48, 40, 40, 40], "gap": 14}, "phone": {"padding": [28, 20, 40, 20]} },
+        "children": [
+          {
+            "id": "groundt",
+            "kind": "text",
+            "props": { "level": "h1", "textStyle": "h1", "runs": [{"text": "Ground"}] },
+            "style": { "base": {"fluidSize": {"min": 56, "max": 168}, "letterSpacing": -0.045, "color": "brand"} }
+          },
+          {
+            "id": "groundd",
+            "kind": "text",
+            "props": { "level": "p", "textStyle": "dek", "runs": [{"text": "Long reports from places where the land has not finished being decided."}] },
+            "style": { "base": {"maxWidth": {"n": 620, "unit": "px"}}, "phone": {"size": 20} }
+          }
+        ]
+      },
+      {
+        "id": "groundl",
+        "kind": "list",
+        "style": { "base": {"padding": [8, 40, 88, 40], "gap": 56}, "phone": {"padding": [8, 20, 56, 20], "gap": 40} },
+        "repeat": { "source": "articles", "filter": {"field": "section", "is": "Ground"}, "sort": {"field": "date", "dir": "desc"} },
+        "children": [
+          {
+            "id": "groundi",
+            "kind": "box",
+            "children": [
+              {
+                "use": "../pieces/card.json",
+                "id": "groundc",
+                "size": "row",
+                "bind": {
+                  "src": { "from": "item", "field": "img" },
+                  "alt": { "from": "item", "field": "alt" },
+                  "section": { "from": "item", "field": "section" },
+                  "title": { "from": "item", "field": "title" },
+                  "link": { "from": "item", "field": "href" },
+                  "dek": { "from": "item", "field": "dek" },
+                  "author": { "from": "item", "field": "author" },
+                  "day": { "from": "item", "field": "day" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

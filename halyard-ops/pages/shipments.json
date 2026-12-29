@@ -1,0 +1,4051 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "shipments",
+  "title": "Shipments",
+  "slug": "/shipments",
+  "icon": "",
+  "on": true,
+  "inMenu": true,
+  "inFooter": false,
+  "root": {
+    "id": "n1",
+    "kind": "column",
+    "name": "Page",
+    "slot": {},
+    "children": [
+      {
+        "id": "sh",
+        "kind": "column",
+        "style": {
+          "base": {
+            "gap": 16,
+            "padding": [
+              20,
+              24,
+              32,
+              24
+            ],
+            "width": "fill"
+          },
+          "phone": {
+            "padding": [
+              16,
+              14,
+              84,
+              14
+            ]
+          }
+        },
+        "slot": {
+          "grow": 0,
+          "align": "stretch"
+        },
+        "name": "Stack",
+        "children": [
+          {
+            "id": "shhead",
+            "kind": "row",
+            "style": {
+              "base": {
+                "align": "end",
+                "gap": 12,
+                "justify": "between",
+                "width": "fill",
+                "wrap": true
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Side by side",
+            "children": [
+              {
+                "id": "shtitles",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 2
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "shh",
+                    "kind": "text",
+                    "props": {
+                      "level": "h1",
+                      "runs": [
+                        {
+                          "text": "Shipments"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "lineHeight": 1.2,
+                        "size": 26,
+                        "weight": 600
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  },
+                  {
+                    "id": "shsub",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "bind": {
+                            "field": "total",
+                            "from": "value"
+                          },
+                          "text": ""
+                        },
+                        {
+                          "text": " loads match. Sorting and filters run on the server."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "muted"
+                        },
+                        "lineHeight": 1.45,
+                        "size": 13
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  }
+                ]
+              },
+              {
+                "id": "shacts",
+                "kind": "row",
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "gap": 8,
+                    "wrap": true
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Side by side",
+                "children": [
+                  {
+                    "id": "shexport",
+                    "kind": "button",
+                    "props": {
+                      "disabled": true,
+                      "icon": "download",
+                      "label": "Export"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "#00000000",
+                        "border": {
+                          "color": {
+                            "style": "line"
+                          },
+                          "width": 1
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "font": "up:barlow",
+                        "gap": 8,
+                        "minHeight": {
+                          "n": 36,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          9,
+                          12,
+                          9,
+                          12
+                        ],
+                        "radius": 5,
+                        "size": 13,
+                        "weight": 500
+                      },
+                      "disabled": {
+                        "opacity": 0.45
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": "brand",
+                          "offset": 2,
+                          "width": 2
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "color": "ink"
+                      },
+                      "phone": {
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "minWidth": {
+                          "n": 44,
+                          "unit": "px"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Button"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "shbar",
+            "kind": "row",
+            "style": {
+              "base": {
+                "align": "center",
+                "gap": 8,
+                "width": "fill",
+                "wrap": true
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Side by side",
+            "children": [
+              {
+                "id": "shsearch",
+                "kind": "form",
+                "on": [
+                  {
+                    "do": {
+                      "from": "q",
+                      "value": "q"
+                    },
+                    "on": "submit"
+                  },
+                  {
+                    "do": {
+                      "to": 1,
+                      "value": "page"
+                    },
+                    "on": "submit"
+                  }
+                ],
+                "required": false,
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "direction": "row",
+                    "gap": 8
+                  },
+                  "phone": {
+                    "direction": "row",
+                    "width": "fill"
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Form",
+                "children": [
+                  {
+                    "id": "shq",
+                    "kind": "field",
+                    "props": {
+                      "input": "search",
+                      "key": "q",
+                      "placeholder": "Shipment, city, carrier or cargo"
+                    },
+                    "slot": {
+                      "grow": 1
+                    },
+                    "style": {
+                      "base": {
+                        "bg": {
+                          "style": "panel"
+                        },
+                        "border": {
+                          "color": {
+                            "style": "line"
+                          },
+                          "width": 1
+                        },
+                        "height": {
+                          "n": 38,
+                          "unit": "px"
+                        },
+                        "input": {
+                          "size": 13
+                        },
+                        "placeholder": {
+                          "style": "muted"
+                        },
+                        "radius": 5,
+                        "width": {
+                          "n": 270,
+                          "unit": "px"
+                        }
+                      },
+                      "focus": {
+                        "border": {
+                          "color": "brand",
+                          "width": 1
+                        }
+                      }
+                    },
+                    "name": "Field"
+                  },
+                  {
+                    "id": "shgo",
+                    "kind": "button",
+                    "props": {
+                      "icon": "search",
+                      "label": "Search"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "#00000000",
+                        "border": {
+                          "color": {
+                            "style": "line"
+                          },
+                          "width": 1
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "font": "up:barlow",
+                        "gap": 8,
+                        "minHeight": {
+                          "n": 36,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          9,
+                          12,
+                          9,
+                          12
+                        ],
+                        "radius": 5,
+                        "size": 13,
+                        "weight": 500
+                      },
+                      "disabled": {
+                        "opacity": 0.45
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": "brand",
+                          "offset": 2,
+                          "width": 2
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "color": "ink"
+                      },
+                      "phone": {
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "minWidth": {
+                          "n": 44,
+                          "unit": "px"
+                        }
+                      }
+                    },
+                    "slot": {},
+                    "name": "Button"
+                  }
+                ]
+              },
+              {
+                "id": "shseg",
+                "kind": "row",
+                "props": {
+                  "keys": "arrows"
+                },
+                "style": {
+                  "base": {
+                    "gap": 6,
+                    "wrap": true
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Side by side",
+                "children": [
+                  {
+                    "id": "sg1",
+                    "kind": "button",
+                    "on": [
+                      {
+                        "do": {
+                          "to": "all",
+                          "value": "status"
+                        },
+                        "on": "click"
+                      },
+                      {
+                        "do": {
+                          "to": 1,
+                          "value": "page"
+                        },
+                        "on": "click"
+                      }
+                    ],
+                    "props": {
+                      "label": "All"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "#00000000",
+                        "border": {
+                          "color": {
+                            "style": "line"
+                          },
+                          "width": 1
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "font": "up:barlow",
+                        "gap": 8,
+                        "minHeight": {
+                          "n": 36,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          9,
+                          12,
+                          9,
+                          12
+                        ],
+                        "radius": 5,
+                        "size": 13,
+                        "weight": 500
+                      },
+                      "disabled": {
+                        "opacity": 0.45
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": "brand",
+                          "offset": 2,
+                          "width": 2
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "color": "ink"
+                      },
+                      "phone": {
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "minWidth": {
+                          "n": 44,
+                          "unit": "px"
+                        }
+                      },
+                      "when": [
+                        {
+                          "decl": {
+                            "bg": {
+                              "style": "raised"
+                            },
+                            "border": {
+                              "color": "brand",
+                              "width": 1
+                            },
+                            "color": "ink"
+                          },
+                          "is": "all",
+                          "state": "site.status"
+                        }
+                      ]
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Button"
+                  },
+                  {
+                    "id": "sg2",
+                    "kind": "button",
+                    "on": [
+                      {
+                        "do": {
+                          "to": "ontime",
+                          "value": "status"
+                        },
+                        "on": "click"
+                      },
+                      {
+                        "do": {
+                          "to": 1,
+                          "value": "page"
+                        },
+                        "on": "click"
+                      }
+                    ],
+                    "props": {
+                      "label": "On time"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "#00000000",
+                        "border": {
+                          "color": {
+                            "style": "line"
+                          },
+                          "width": 1
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "font": "up:barlow",
+                        "gap": 8,
+                        "minHeight": {
+                          "n": 36,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          9,
+                          12,
+                          9,
+                          12
+                        ],
+                        "radius": 5,
+                        "size": 13,
+                        "weight": 500
+                      },
+                      "disabled": {
+                        "opacity": 0.45
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": "brand",
+                          "offset": 2,
+                          "width": 2
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "color": "ink"
+                      },
+                      "phone": {
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "minWidth": {
+                          "n": 44,
+                          "unit": "px"
+                        }
+                      },
+                      "when": [
+                        {
+                          "decl": {
+                            "bg": {
+                              "style": "raised"
+                            },
+                            "border": {
+                              "color": "brand",
+                              "width": 1
+                            },
+                            "color": "ink"
+                          },
+                          "is": "ontime",
+                          "state": "site.status"
+                        }
+                      ]
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Button"
+                  },
+                  {
+                    "id": "sg3",
+                    "kind": "button",
+                    "on": [
+                      {
+                        "do": {
+                          "to": "atrisk",
+                          "value": "status"
+                        },
+                        "on": "click"
+                      },
+                      {
+                        "do": {
+                          "to": 1,
+                          "value": "page"
+                        },
+                        "on": "click"
+                      }
+                    ],
+                    "props": {
+                      "label": "At risk"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "#00000000",
+                        "border": {
+                          "color": {
+                            "style": "line"
+                          },
+                          "width": 1
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "font": "up:barlow",
+                        "gap": 8,
+                        "minHeight": {
+                          "n": 36,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          9,
+                          12,
+                          9,
+                          12
+                        ],
+                        "radius": 5,
+                        "size": 13,
+                        "weight": 500
+                      },
+                      "disabled": {
+                        "opacity": 0.45
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": "brand",
+                          "offset": 2,
+                          "width": 2
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "color": "ink"
+                      },
+                      "phone": {
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "minWidth": {
+                          "n": 44,
+                          "unit": "px"
+                        }
+                      },
+                      "when": [
+                        {
+                          "decl": {
+                            "bg": {
+                              "style": "raised"
+                            },
+                            "border": {
+                              "color": "brand",
+                              "width": 1
+                            },
+                            "color": "ink"
+                          },
+                          "is": "atrisk",
+                          "state": "site.status"
+                        }
+                      ]
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Button"
+                  },
+                  {
+                    "id": "sg4",
+                    "kind": "button",
+                    "on": [
+                      {
+                        "do": {
+                          "to": "delayed",
+                          "value": "status"
+                        },
+                        "on": "click"
+                      },
+                      {
+                        "do": {
+                          "to": 1,
+                          "value": "page"
+                        },
+                        "on": "click"
+                      }
+                    ],
+                    "props": {
+                      "label": "Delayed"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "#00000000",
+                        "border": {
+                          "color": {
+                            "style": "line"
+                          },
+                          "width": 1
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "font": "up:barlow",
+                        "gap": 8,
+                        "minHeight": {
+                          "n": 36,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          9,
+                          12,
+                          9,
+                          12
+                        ],
+                        "radius": 5,
+                        "size": 13,
+                        "weight": 500
+                      },
+                      "disabled": {
+                        "opacity": 0.45
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": "brand",
+                          "offset": 2,
+                          "width": 2
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "color": "ink"
+                      },
+                      "phone": {
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "minWidth": {
+                          "n": 44,
+                          "unit": "px"
+                        }
+                      },
+                      "when": [
+                        {
+                          "decl": {
+                            "bg": {
+                              "style": "raised"
+                            },
+                            "border": {
+                              "color": "brand",
+                              "width": 1
+                            },
+                            "color": "ink"
+                          },
+                          "is": "delayed",
+                          "state": "site.status"
+                        }
+                      ]
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Button"
+                  },
+                  {
+                    "id": "sg5",
+                    "kind": "button",
+                    "on": [
+                      {
+                        "do": {
+                          "to": "delivered",
+                          "value": "status"
+                        },
+                        "on": "click"
+                      },
+                      {
+                        "do": {
+                          "to": 1,
+                          "value": "page"
+                        },
+                        "on": "click"
+                      }
+                    ],
+                    "props": {
+                      "label": "Delivered"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "#00000000",
+                        "border": {
+                          "color": {
+                            "style": "line"
+                          },
+                          "width": 1
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "font": "up:barlow",
+                        "gap": 8,
+                        "minHeight": {
+                          "n": 36,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          9,
+                          12,
+                          9,
+                          12
+                        ],
+                        "radius": 5,
+                        "size": 13,
+                        "weight": 500
+                      },
+                      "disabled": {
+                        "opacity": 0.45
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": "brand",
+                          "offset": 2,
+                          "width": 2
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "color": "ink"
+                      },
+                      "phone": {
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "minWidth": {
+                          "n": 44,
+                          "unit": "px"
+                        }
+                      },
+                      "when": [
+                        {
+                          "decl": {
+                            "bg": {
+                              "style": "raised"
+                            },
+                            "border": {
+                              "color": "brand",
+                              "width": 1
+                            },
+                            "color": "ink"
+                          },
+                          "is": "delivered",
+                          "state": "site.status"
+                        }
+                      ]
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Button"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "shpanel",
+            "kind": "column",
+            "state": [
+              {
+                "initial": "loading",
+                "name": "board",
+                "values": [
+                  "loading",
+                  "ready",
+                  "error"
+                ]
+              }
+            ],
+            "style": {
+              "base": {
+                "bg": {
+                  "style": "panel"
+                },
+                "border": {
+                  "color": {
+                    "style": "line"
+                  },
+                  "width": 1
+                },
+                "gap": 0,
+                "padding": 0,
+                "radius": 6
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Stack",
+            "children": [
+              {
+                "id": "shskel",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 12,
+                    "padding": [
+                      10,
+                      0,
+                      10,
+                      0
+                    ]
+                  },
+                  "when": [
+                    {
+                      "decl": {
+                        "hidden": true
+                      },
+                      "is": "ready",
+                      "state": "board"
+                    },
+                    {
+                      "decl": {
+                        "hidden": true
+                      },
+                      "is": "error",
+                      "state": "board"
+                    }
+                  ]
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Stack",
+                "children": [
+                  {
+                    "id": "shskel0",
+                    "kind": "box",
+                    "style": {
+                      "base": {
+                        "animate": "pulse",
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "height": {
+                          "n": 14,
+                          "unit": "px"
+                        },
+                        "radius": 3,
+                        "width": {
+                          "n": 80,
+                          "unit": "%"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Box"
+                  },
+                  {
+                    "id": "shskel1",
+                    "kind": "box",
+                    "style": {
+                      "base": {
+                        "animate": "pulse",
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "height": {
+                          "n": 14,
+                          "unit": "px"
+                        },
+                        "radius": 3,
+                        "width": {
+                          "n": 80,
+                          "unit": "%"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Box"
+                  },
+                  {
+                    "id": "shskel2",
+                    "kind": "box",
+                    "style": {
+                      "base": {
+                        "animate": "pulse",
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "height": {
+                          "n": 14,
+                          "unit": "px"
+                        },
+                        "radius": 3,
+                        "width": {
+                          "n": 80,
+                          "unit": "%"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Box"
+                  },
+                  {
+                    "id": "shskel3",
+                    "kind": "box",
+                    "style": {
+                      "base": {
+                        "animate": "pulse",
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "height": {
+                          "n": 14,
+                          "unit": "px"
+                        },
+                        "radius": 3,
+                        "width": {
+                          "n": 80,
+                          "unit": "%"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Box"
+                  },
+                  {
+                    "id": "shskel4",
+                    "kind": "box",
+                    "style": {
+                      "base": {
+                        "animate": "pulse",
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "height": {
+                          "n": 14,
+                          "unit": "px"
+                        },
+                        "radius": 3,
+                        "width": {
+                          "n": 80,
+                          "unit": "%"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Box"
+                  },
+                  {
+                    "id": "shskel5",
+                    "kind": "box",
+                    "style": {
+                      "base": {
+                        "animate": "pulse",
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "height": {
+                          "n": 14,
+                          "unit": "px"
+                        },
+                        "radius": 3,
+                        "width": {
+                          "n": 80,
+                          "unit": "%"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Box"
+                  }
+                ]
+              },
+              {
+                "id": "sherr",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "The board did not load. Check that the operations service is running, then search again."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "color": {
+                      "style": "bad"
+                    },
+                    "hidden": true,
+                    "padding": [
+                      10,
+                      0,
+                      10,
+                      0
+                    ],
+                    "size": 13
+                  },
+                  "when": [
+                    {
+                      "decl": {
+                        "hidden": false
+                      },
+                      "is": "error",
+                      "state": "board"
+                    }
+                  ]
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Text"
+              },
+              {
+                "id": "shscroll",
+                "kind": "box",
+                "style": {
+                  "base": {
+                    "maxHeight": {
+                      "n": 640,
+                      "unit": "px"
+                    },
+                    "overflow": "scroll-y",
+                    "width": "fill"
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Box",
+                "children": [
+                  {
+                    "id": "shtable",
+                    "kind": "table",
+                    "live": {
+                      "else": [
+                        {
+                          "is": "error",
+                          "show": "board"
+                        }
+                      ],
+                      "load": "view",
+                      "rows": "rows",
+                      "send": {
+                        "page": {
+                          "value": "page"
+                        },
+                        "q": {
+                          "value": "q"
+                        },
+                        "sort": {
+                          "value": "sort"
+                        },
+                        "status": {
+                          "value": "status"
+                        }
+                      },
+                      "source": "shipments",
+                      "then": [
+                        {
+                          "field": "total",
+                          "store": "total"
+                        },
+                        {
+                          "is": "ready",
+                          "show": "board"
+                        }
+                      ]
+                    },
+                    "props": {
+                      "header": true
+                    },
+                    "repeat": {
+                      "max": 25,
+                      "source": "shiprow"
+                    },
+                    "style": {
+                      "base": {
+                        "minWidth": {
+                          "n": 940,
+                          "unit": "px"
+                        },
+                        "size": 13,
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {},
+                    "name": "Table",
+                    "children": [
+                      {
+                        "id": "tablerowshipment",
+                        "kind": "table-row",
+                        "style": {
+                          "base": {
+                            "borderBottom": {
+                              "color": {
+                                "style": "line"
+                              },
+                              "width": 1
+                            }
+                          }
+                        },
+                        "slot": {},
+                        "name": "Table row",
+                        "children": [
+                          {
+                            "id": "hid",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "panel"
+                                },
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ],
+                                "sticky": "top",
+                                "textAlign": "start"
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "hidb",
+                                "kind": "button",
+                                "on": [
+                                  {
+                                    "do": {
+                                      "to": "id",
+                                      "value": "sort"
+                                    },
+                                    "on": "click"
+                                  },
+                                  {
+                                    "do": {
+                                      "to": 1,
+                                      "value": "page"
+                                    },
+                                    "on": "click"
+                                  }
+                                ],
+                                "props": {
+                                  "icon": "chevrons-up-down",
+                                  "iconAfter": true,
+                                  "label": "Shipment"
+                                },
+                                "style": {
+                                  "base": {
+                                    "bg": "#00000000",
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "font": "up:barlow",
+                                    "gap": 6,
+                                    "padding": [
+                                      4,
+                                      0,
+                                      4,
+                                      0
+                                    ],
+                                    "size": 12,
+                                    "weight": 600
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": "brand",
+                                      "offset": 2,
+                                      "width": 2
+                                    }
+                                  },
+                                  "hover": {
+                                    "color": "ink"
+                                  },
+                                  "phone": {
+                                    "minHeight": {
+                                      "n": 44,
+                                      "unit": "px"
+                                    },
+                                    "minWidth": {
+                                      "n": 44,
+                                      "unit": "px"
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "decl": {
+                                        "color": "brand"
+                                      },
+                                      "is": "id",
+                                      "state": "site.sort"
+                                    }
+                                  ]
+                                },
+                                "slot": {},
+                                "name": "Button"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "hstatus",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "panel"
+                                },
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ],
+                                "sticky": "top",
+                                "textAlign": "start"
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "hstatust",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Status"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "size": 12,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "hfrom",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "panel"
+                                },
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ],
+                                "sticky": "top",
+                                "textAlign": "start"
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "hfromb",
+                                "kind": "button",
+                                "on": [
+                                  {
+                                    "do": {
+                                      "to": "from",
+                                      "value": "sort"
+                                    },
+                                    "on": "click"
+                                  },
+                                  {
+                                    "do": {
+                                      "to": 1,
+                                      "value": "page"
+                                    },
+                                    "on": "click"
+                                  }
+                                ],
+                                "props": {
+                                  "icon": "chevrons-up-down",
+                                  "iconAfter": true,
+                                  "label": "From"
+                                },
+                                "style": {
+                                  "base": {
+                                    "bg": "#00000000",
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "font": "up:barlow",
+                                    "gap": 6,
+                                    "padding": [
+                                      4,
+                                      0,
+                                      4,
+                                      0
+                                    ],
+                                    "size": 12,
+                                    "weight": 600
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": "brand",
+                                      "offset": 2,
+                                      "width": 2
+                                    }
+                                  },
+                                  "hover": {
+                                    "color": "ink"
+                                  },
+                                  "phone": {
+                                    "minHeight": {
+                                      "n": 44,
+                                      "unit": "px"
+                                    },
+                                    "minWidth": {
+                                      "n": 44,
+                                      "unit": "px"
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "decl": {
+                                        "color": "brand"
+                                      },
+                                      "is": "from",
+                                      "state": "site.sort"
+                                    }
+                                  ]
+                                },
+                                "slot": {},
+                                "name": "Button"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "hto",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "panel"
+                                },
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ],
+                                "sticky": "top",
+                                "textAlign": "start"
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "htob",
+                                "kind": "button",
+                                "on": [
+                                  {
+                                    "do": {
+                                      "to": "to",
+                                      "value": "sort"
+                                    },
+                                    "on": "click"
+                                  },
+                                  {
+                                    "do": {
+                                      "to": 1,
+                                      "value": "page"
+                                    },
+                                    "on": "click"
+                                  }
+                                ],
+                                "props": {
+                                  "icon": "chevrons-up-down",
+                                  "iconAfter": true,
+                                  "label": "To"
+                                },
+                                "style": {
+                                  "base": {
+                                    "bg": "#00000000",
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "font": "up:barlow",
+                                    "gap": 6,
+                                    "padding": [
+                                      4,
+                                      0,
+                                      4,
+                                      0
+                                    ],
+                                    "size": 12,
+                                    "weight": 600
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": "brand",
+                                      "offset": 2,
+                                      "width": 2
+                                    }
+                                  },
+                                  "hover": {
+                                    "color": "ink"
+                                  },
+                                  "phone": {
+                                    "minHeight": {
+                                      "n": 44,
+                                      "unit": "px"
+                                    },
+                                    "minWidth": {
+                                      "n": 44,
+                                      "unit": "px"
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "decl": {
+                                        "color": "brand"
+                                      },
+                                      "is": "to",
+                                      "state": "site.sort"
+                                    }
+                                  ]
+                                },
+                                "slot": {},
+                                "name": "Button"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "hcarrier",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "panel"
+                                },
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ],
+                                "sticky": "top",
+                                "textAlign": "start"
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "hcarrierb",
+                                "kind": "button",
+                                "on": [
+                                  {
+                                    "do": {
+                                      "to": "carrier",
+                                      "value": "sort"
+                                    },
+                                    "on": "click"
+                                  },
+                                  {
+                                    "do": {
+                                      "to": 1,
+                                      "value": "page"
+                                    },
+                                    "on": "click"
+                                  }
+                                ],
+                                "props": {
+                                  "icon": "chevrons-up-down",
+                                  "iconAfter": true,
+                                  "label": "Carrier"
+                                },
+                                "style": {
+                                  "base": {
+                                    "bg": "#00000000",
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "font": "up:barlow",
+                                    "gap": 6,
+                                    "padding": [
+                                      4,
+                                      0,
+                                      4,
+                                      0
+                                    ],
+                                    "size": 12,
+                                    "weight": 600
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": "brand",
+                                      "offset": 2,
+                                      "width": 2
+                                    }
+                                  },
+                                  "hover": {
+                                    "color": "ink"
+                                  },
+                                  "phone": {
+                                    "minHeight": {
+                                      "n": 44,
+                                      "unit": "px"
+                                    },
+                                    "minWidth": {
+                                      "n": 44,
+                                      "unit": "px"
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "decl": {
+                                        "color": "brand"
+                                      },
+                                      "is": "carrier",
+                                      "state": "site.sort"
+                                    }
+                                  ]
+                                },
+                                "slot": {},
+                                "name": "Button"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "hcargo",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "panel"
+                                },
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ],
+                                "sticky": "top",
+                                "textAlign": "start"
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "hcargot",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Cargo"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "size": 12,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "hweight",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "panel"
+                                },
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ],
+                                "sticky": "top",
+                                "textAlign": "start"
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "hweightt",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Weight"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "size": 12,
+                                    "weight": 600
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "heta",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "panel"
+                                },
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ],
+                                "sticky": "top",
+                                "textAlign": "start"
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "hetab",
+                                "kind": "button",
+                                "on": [
+                                  {
+                                    "do": {
+                                      "to": "eta",
+                                      "value": "sort"
+                                    },
+                                    "on": "click"
+                                  },
+                                  {
+                                    "do": {
+                                      "to": 1,
+                                      "value": "page"
+                                    },
+                                    "on": "click"
+                                  }
+                                ],
+                                "props": {
+                                  "icon": "chevrons-up-down",
+                                  "iconAfter": true,
+                                  "label": "ETA"
+                                },
+                                "style": {
+                                  "base": {
+                                    "bg": "#00000000",
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "font": "up:barlow",
+                                    "gap": 6,
+                                    "padding": [
+                                      4,
+                                      0,
+                                      4,
+                                      0
+                                    ],
+                                    "size": 12,
+                                    "weight": 600
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": "brand",
+                                      "offset": 2,
+                                      "width": 2
+                                    }
+                                  },
+                                  "hover": {
+                                    "color": "ink"
+                                  },
+                                  "phone": {
+                                    "minHeight": {
+                                      "n": 44,
+                                      "unit": "px"
+                                    },
+                                    "minWidth": {
+                                      "n": 44,
+                                      "unit": "px"
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "decl": {
+                                        "color": "brand"
+                                      },
+                                      "is": "eta",
+                                      "state": "site.sort"
+                                    }
+                                  ]
+                                },
+                                "slot": {},
+                                "name": "Button"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "hdelay",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "panel"
+                                },
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ],
+                                "sticky": "top",
+                                "textAlign": "start"
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "hdelayb",
+                                "kind": "button",
+                                "on": [
+                                  {
+                                    "do": {
+                                      "to": "delay",
+                                      "value": "sort"
+                                    },
+                                    "on": "click"
+                                  },
+                                  {
+                                    "do": {
+                                      "to": 1,
+                                      "value": "page"
+                                    },
+                                    "on": "click"
+                                  }
+                                ],
+                                "props": {
+                                  "icon": "chevrons-up-down",
+                                  "iconAfter": true,
+                                  "label": "Delay"
+                                },
+                                "style": {
+                                  "base": {
+                                    "bg": "#00000000",
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "font": "up:barlow",
+                                    "gap": 6,
+                                    "padding": [
+                                      4,
+                                      0,
+                                      4,
+                                      0
+                                    ],
+                                    "size": 12,
+                                    "weight": 600
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": "brand",
+                                      "offset": 2,
+                                      "width": 2
+                                    }
+                                  },
+                                  "hover": {
+                                    "color": "ink"
+                                  },
+                                  "phone": {
+                                    "minHeight": {
+                                      "n": 44,
+                                      "unit": "px"
+                                    },
+                                    "minWidth": {
+                                      "n": 44,
+                                      "unit": "px"
+                                    }
+                                  },
+                                  "when": [
+                                    {
+                                      "decl": {
+                                        "color": "brand"
+                                      },
+                                      "is": "delay",
+                                      "state": "site.sort"
+                                    }
+                                  ]
+                                },
+                                "slot": {},
+                                "name": "Button"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "shrow",
+                        "kind": "table-row",
+                        "style": {
+                          "base": {
+                            "borderBottom": {
+                              "color": {
+                                "style": "line"
+                              },
+                              "width": 1
+                            },
+                            "transition": {
+                              "ease": "out",
+                              "ms": 160,
+                              "what": "colour"
+                            }
+                          },
+                          "hover": {
+                            "bg": {
+                              "style": "raised"
+                            }
+                          }
+                        },
+                        "slot": {},
+                        "name": "Table row",
+                        "children": [
+                          {
+                            "id": "cid",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ]
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "bind": {
+                                  "label": {
+                                    "field": "id",
+                                    "from": "item"
+                                  }
+                                },
+                                "id": "shpick",
+                                "kind": "button",
+                                "props": {
+                                  "command": "show-modal",
+                                  "label": "",
+                                  "opens": "shipdlg"
+                                },
+                                "style": {
+                                  "base": {
+                                    "bg": "#00000000",
+                                    "color": "brand",
+                                    "font": "up:jetbrains-mono",
+                                    "padding": [
+                                      4,
+                                      0,
+                                      4,
+                                      0
+                                    ],
+                                    "size": 12,
+                                    "weight": 600
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": "brand",
+                                      "offset": 2,
+                                      "width": 2
+                                    }
+                                  },
+                                  "hover": {
+                                    "underline": true
+                                  },
+                                  "phone": {
+                                    "minHeight": {
+                                      "n": 44,
+                                      "unit": "px"
+                                    }
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Button"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "cstatus",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ]
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "shst",
+                                "kind": "row",
+                                "style": {
+                                  "base": {
+                                    "align": "center",
+                                    "direction": "row",
+                                    "gap": 7
+                                  },
+                                  "phone": {
+                                    "direction": "row"
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Side by side",
+                                "children": [
+                                  {
+                                    "bind": {
+                                      "src": {
+                                        "field": "dot",
+                                        "from": "item"
+                                      }
+                                    },
+                                    "id": "shdot",
+                                    "kind": "image",
+                                    "props": {
+                                      "alt": "",
+                                      "height": 8,
+                                      "width": 8
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Image"
+                                  },
+                                  {
+                                    "id": "shstt",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "bind": {
+                                            "field": "status",
+                                            "from": "item"
+                                          },
+                                          "text": ""
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "lineHeight": 1.35,
+                                        "size": 13
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "cfrom",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ]
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "tfrom",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "bind": {
+                                        "field": "from",
+                                        "from": "item"
+                                      },
+                                      "text": ""
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.35,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "cto",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ]
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "tto",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "bind": {
+                                        "field": "to",
+                                        "from": "item"
+                                      },
+                                      "text": ""
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.35,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "ccarrier",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ]
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "tcarrier",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "bind": {
+                                        "field": "carrier",
+                                        "from": "item"
+                                      },
+                                      "text": ""
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.35,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "ccargo",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ]
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "tcargo",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "bind": {
+                                        "field": "cargo",
+                                        "from": "item"
+                                      },
+                                      "text": ""
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "lineHeight": 1.35,
+                                    "size": 13
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "cweight",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ]
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "tweight",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "bind": {
+                                        "field": "weight",
+                                        "from": "item"
+                                      },
+                                      "text": ""
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.35,
+                                    "size": 12
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "ceta",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ]
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "teta",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "bind": {
+                                        "field": "eta",
+                                        "from": "item"
+                                      },
+                                      "text": ""
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.35,
+                                    "size": 12
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "cdelay",
+                            "kind": "table-cell",
+                            "style": {
+                              "base": {
+                                "nowrap": true,
+                                "padding": [
+                                  7,
+                                  12,
+                                  7,
+                                  12
+                                ]
+                              }
+                            },
+                            "slot": {},
+                            "name": "Table cell",
+                            "children": [
+                              {
+                                "id": "tdelay",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "bind": {
+                                        "field": "delay",
+                                        "from": "item"
+                                      },
+                                      "text": ""
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.35,
+                                    "size": 12
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Text"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "shpager",
+            "kind": "row",
+            "style": {
+              "base": {
+                "align": "center",
+                "gap": 8,
+                "justify": "end",
+                "width": "fill"
+              },
+              "phone": {
+                "direction": "row"
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Side by side",
+            "children": [
+              {
+                "id": "shprev",
+                "kind": "button",
+                "on": [
+                  {
+                    "do": {
+                      "by": -1,
+                      "value": "page"
+                    },
+                    "on": "click"
+                  }
+                ],
+                "props": {
+                  "icon": "chevron-left",
+                  "label": "Previous"
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "border": {
+                      "color": {
+                        "style": "line"
+                      },
+                      "width": 1
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "font": "up:barlow",
+                    "gap": 8,
+                    "minHeight": {
+                      "n": 36,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      9,
+                      12,
+                      9,
+                      12
+                    ],
+                    "radius": 5,
+                    "size": 13,
+                    "weight": 500
+                  },
+                  "disabled": {
+                    "opacity": 0.45
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  },
+                  "hover": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "phone": {
+                    "minHeight": {
+                      "n": 44,
+                      "unit": "px"
+                    },
+                    "minWidth": {
+                      "n": 44,
+                      "unit": "px"
+                    }
+                  },
+                  "when": [
+                    {
+                      "decl": {
+                        "hidden": true
+                      },
+                      "is": "1",
+                      "state": "site.page"
+                    }
+                  ]
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Button"
+              },
+              {
+                "id": "shpage",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Page "
+                    },
+                    {
+                      "bind": {
+                        "field": "page",
+                        "from": "value"
+                      },
+                      "text": ""
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "lineHeight": 1.35,
+                    "size": 12
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Text"
+              },
+              {
+                "id": "shnext",
+                "kind": "button",
+                "on": [
+                  {
+                    "do": {
+                      "by": 1,
+                      "value": "page"
+                    },
+                    "on": "click"
+                  }
+                ],
+                "props": {
+                  "icon": "chevron-right",
+                  "iconAfter": true,
+                  "label": "Next"
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "border": {
+                      "color": {
+                        "style": "line"
+                      },
+                      "width": 1
+                    },
+                    "color": {
+                      "style": "muted"
+                    },
+                    "font": "up:barlow",
+                    "gap": 8,
+                    "minHeight": {
+                      "n": 36,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      9,
+                      12,
+                      9,
+                      12
+                    ],
+                    "radius": 5,
+                    "size": 13,
+                    "weight": 500
+                  },
+                  "disabled": {
+                    "opacity": 0.45
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  },
+                  "hover": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "phone": {
+                    "minHeight": {
+                      "n": 44,
+                      "unit": "px"
+                    },
+                    "minWidth": {
+                      "n": 44,
+                      "unit": "px"
+                    }
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Button"
+              }
+            ]
+          },
+          {
+            "id": "shipdlg",
+            "kind": "column",
+            "props": {
+              "closedBy": "any",
+              "labelledBy": "sdh",
+              "layer": "dialog"
+            },
+            "state": [
+              {
+                "initial": "loading",
+                "name": "record",
+                "values": [
+                  "loading",
+                  "ready",
+                  "error"
+                ]
+              }
+            ],
+            "style": {
+              "base": {
+                "backdrop": "#05080acc",
+                "bg": {
+                  "style": "panel"
+                },
+                "border": {
+                  "color": {
+                    "style": "line"
+                  },
+                  "width": 1
+                },
+                "color": "ink",
+                "gap": 14,
+                "maxWidth": {
+                  "fillLess": 32
+                },
+                "padding": 18,
+                "radius": 8,
+                "width": {
+                  "n": 520,
+                  "unit": "px"
+                }
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Stack",
+            "children": [
+              {
+                "id": "sdhead",
+                "kind": "row",
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "justify": "between"
+                  },
+                  "phone": {
+                    "direction": "row"
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Side by side",
+                "children": [
+                  {
+                    "id": "sdh",
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [
+                        {
+                          "text": "Shipment "
+                        },
+                        {
+                          "bind": {
+                            "field": "shipment",
+                            "from": "value"
+                          },
+                          "text": ""
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 16,
+                        "weight": 600
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  },
+                  {
+                    "id": "sdx",
+                    "kind": "button",
+                    "props": {
+                      "command": "close",
+                      "icon": "close",
+                      "label": "Close",
+                      "opens": "shipdlg"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "#00000000",
+                        "border": {
+                          "color": {
+                            "style": "line"
+                          },
+                          "width": 1
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "font": "up:barlow",
+                        "gap": 8,
+                        "minHeight": {
+                          "n": 36,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          9,
+                          12,
+                          9,
+                          12
+                        ],
+                        "radius": 5,
+                        "size": 13,
+                        "weight": 500
+                      },
+                      "disabled": {
+                        "opacity": 0.45
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": "brand",
+                          "offset": 2,
+                          "width": 2
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "raised"
+                        },
+                        "color": "ink"
+                      },
+                      "phone": {
+                        "minHeight": {
+                          "n": 44,
+                          "unit": "px"
+                        },
+                        "minWidth": {
+                          "n": 44,
+                          "unit": "px"
+                        }
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Button"
+                  }
+                ]
+              },
+              {
+                "id": "sdload",
+                "kind": "row",
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "gap": 8
+                  },
+                  "phone": {
+                    "direction": "row"
+                  },
+                  "when": [
+                    {
+                      "decl": {
+                        "hidden": true
+                      },
+                      "is": "ready",
+                      "state": "record"
+                    },
+                    {
+                      "decl": {
+                        "hidden": true
+                      },
+                      "is": "error",
+                      "state": "record"
+                    }
+                  ]
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Side by side",
+                "children": [
+                  {
+                    "id": "sdspin",
+                    "kind": "icon",
+                    "props": {
+                      "name": "loader-circle"
+                    },
+                    "style": {
+                      "base": {
+                        "animate": "spin",
+                        "color": "brand",
+                        "size": 16
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Icon"
+                  },
+                  {
+                    "id": "sdloadt",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Reading the shipment record"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": {
+                          "style": "muted"
+                        },
+                        "size": 13
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Text"
+                  }
+                ]
+              },
+              {
+                "id": "sderr",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "The record did not load. Close this and try again."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "color": {
+                      "style": "bad"
+                    },
+                    "hidden": true,
+                    "padding": [
+                      10,
+                      0,
+                      10,
+                      0
+                    ],
+                    "size": 13
+                  },
+                  "when": [
+                    {
+                      "decl": {
+                        "hidden": false
+                      },
+                      "is": "error",
+                      "state": "record"
+                    }
+                  ]
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Text"
+              },
+              {
+                "id": "sdlist",
+                "kind": "list",
+                "live": {
+                  "else": [
+                    {
+                      "is": "error",
+                      "show": "record"
+                    }
+                  ],
+                  "load": "view",
+                  "rows": "rows",
+                  "send": {
+                    "id": {
+                      "value": "shipment"
+                    }
+                  },
+                  "source": "shipment",
+                  "then": [
+                    {
+                      "is": "ready",
+                      "show": "record"
+                    }
+                  ]
+                },
+                "props": {
+                  "marker": "none"
+                },
+                "repeat": {
+                  "max": 1,
+                  "source": "shiprow"
+                },
+                "style": {
+                  "base": {
+                    "padding": 0
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "List",
+                "children": [
+                  {
+                    "id": "sdrow",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "gap": 14
+                      }
+                    },
+                    "slot": {},
+                    "name": "Stack",
+                    "children": [
+                      {
+                        "id": "sdroute",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "bind": {
+                                "field": "from",
+                                "from": "item"
+                              },
+                              "text": ""
+                            },
+                            {
+                              "text": " to "
+                            },
+                            {
+                              "bind": {
+                                "field": "to",
+                                "from": "item"
+                              },
+                              "text": ""
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "lineHeight": 1.2,
+                            "size": 20,
+                            "weight": 600
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      },
+                      {
+                        "id": "sdfacts",
+                        "kind": "grid",
+                        "props": {
+                          "cols": 3,
+                          "phoneCols": 2
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 14
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Grid",
+                        "children": [
+                          {
+                            "id": "f1",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "gap": 2
+                              }
+                            },
+                            "slot": {
+                              "cols": 1,
+                              "rows": 1
+                            },
+                            "name": "Stack",
+                            "children": [
+                              {
+                                "id": "fl1",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Status"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 11,
+                                    "weight": 500
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "fv1",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "bind": {
+                                        "field": "status",
+                                        "from": "item"
+                                      },
+                                      "text": ""
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.35,
+                                    "size": 12
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "f2",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "gap": 2
+                              }
+                            },
+                            "slot": {
+                              "cols": 1,
+                              "rows": 1
+                            },
+                            "name": "Stack",
+                            "children": [
+                              {
+                                "id": "fl2",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "ETA"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 11,
+                                    "weight": 500
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "fv2",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "bind": {
+                                        "field": "eta",
+                                        "from": "item"
+                                      },
+                                      "text": ""
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.35,
+                                    "size": 12
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "f3",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "gap": 2
+                              }
+                            },
+                            "slot": {
+                              "cols": 1,
+                              "rows": 1
+                            },
+                            "name": "Stack",
+                            "children": [
+                              {
+                                "id": "fl3",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Delay"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 11,
+                                    "weight": 500
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "fv3",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "bind": {
+                                        "field": "delay",
+                                        "from": "item"
+                                      },
+                                      "text": ""
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.35,
+                                    "size": 12
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "f4",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "gap": 2
+                              }
+                            },
+                            "slot": {
+                              "cols": 1,
+                              "rows": 1
+                            },
+                            "name": "Stack",
+                            "children": [
+                              {
+                                "id": "fl4",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Carrier"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 11,
+                                    "weight": 500
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "fv4",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "bind": {
+                                        "field": "carrier",
+                                        "from": "item"
+                                      },
+                                      "text": ""
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.35,
+                                    "size": 12
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "f5",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "gap": 2
+                              }
+                            },
+                            "slot": {
+                              "cols": 1,
+                              "rows": 1
+                            },
+                            "name": "Stack",
+                            "children": [
+                              {
+                                "id": "fl5",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Cargo"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 11,
+                                    "weight": 500
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "fv5",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "bind": {
+                                        "field": "cargo",
+                                        "from": "item"
+                                      },
+                                      "text": ""
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.35,
+                                    "size": 12
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "f6",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "gap": 2
+                              }
+                            },
+                            "slot": {
+                              "cols": 1,
+                              "rows": 1
+                            },
+                            "name": "Stack",
+                            "children": [
+                              {
+                                "id": "fl6",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Weight"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 11,
+                                    "weight": 500
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "fv6",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "bind": {
+                                        "field": "weight",
+                                        "from": "item"
+                                      },
+                                      "text": ""
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.35,
+                                    "size": 12
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "f7",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "gap": 2
+                              }
+                            },
+                            "slot": {
+                              "cols": 1,
+                              "rows": 1
+                            },
+                            "name": "Stack",
+                            "children": [
+                              {
+                                "id": "fl7",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Distance run"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 11,
+                                    "weight": 500
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "fv7",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "bind": {
+                                        "field": "progress",
+                                        "from": "item"
+                                      },
+                                      "text": ""
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.35,
+                                    "size": 12
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "f8",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "gap": 2
+                              }
+                            },
+                            "slot": {
+                              "cols": 1,
+                              "rows": 1
+                            },
+                            "name": "Stack",
+                            "children": [
+                              {
+                                "id": "fl8",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Hold temperature"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "muted"
+                                    },
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.4,
+                                    "size": 11,
+                                    "weight": 500
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "fv8",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "bind": {
+                                        "field": "temp",
+                                        "from": "item"
+                                      },
+                                      "text": ""
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "font": "up:jetbrains-mono",
+                                    "lineHeight": 1.35,
+                                    "size": 12
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "sdnote",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "bind": {
+                                "field": "note",
+                                "from": "item"
+                              },
+                              "text": ""
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "raised"
+                            },
+                            "padding": [
+                              10,
+                              12,
+                              10,
+                              12
+                            ],
+                            "radius": 5,
+                            "size": 13
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "shisle",
+            "kind": "island",
+            "props": {
+              "island": "rowpick",
+              "settings": {}
+            },
+            "style": {
+              "base": {
+                "height": {
+                  "n": 1,
+                  "unit": "px"
+                }
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Island"
+          },
+          {
+            "id": "shtab",
+            "kind": "row",
+            "props": {
+              "as": "nav",
+              "keys": "arrows"
+            },
+            "style": {
+              "base": {
+                "hidden": true
+              },
+              "phone": {
+                "bg": {
+                  "style": "panel"
+                },
+                "borderTop": {
+                  "color": {
+                    "style": "line"
+                  },
+                  "width": 1
+                },
+                "direction": "row",
+                "gap": 2,
+                "hidden": false,
+                "padding": [
+                  4,
+                  6,
+                  4,
+                  6
+                ],
+                "pin": "bottom",
+                "wrap": false,
+                "z": 20
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Side by side",
+            "children": [
+              {
+                "id": "shtab0",
+                "kind": "button",
+                "props": {
+                  "icon": "lucide:layout-dashboard",
+                  "label": "Overview",
+                  "link": {
+                    "page": "/"
+                  }
+                },
+                "slot": {
+                  "grow": 1
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "color": {
+                      "style": "muted"
+                    },
+                    "gap": 4,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      6,
+                      2,
+                      6,
+                      2
+                    ],
+                    "radius": 4,
+                    "size": 11,
+                    "weight": 500
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  }
+                },
+                "name": "Button"
+              },
+              {
+                "id": "shtab1",
+                "kind": "button",
+                "props": {
+                  "current": true,
+                  "icon": "lucide:package",
+                  "label": "Shipments",
+                  "link": {
+                    "page": "/shipments"
+                  }
+                },
+                "slot": {
+                  "grow": 1
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "color": {
+                      "style": "muted"
+                    },
+                    "gap": 4,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      6,
+                      2,
+                      6,
+                      2
+                    ],
+                    "radius": 4,
+                    "size": 11,
+                    "weight": 500
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  }
+                },
+                "name": "Button"
+              },
+              {
+                "id": "shtab2",
+                "kind": "button",
+                "props": {
+                  "icon": "lucide:truck",
+                  "label": "Fleet",
+                  "link": {
+                    "page": "/fleet"
+                  }
+                },
+                "slot": {
+                  "grow": 1
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "color": {
+                      "style": "muted"
+                    },
+                    "gap": 4,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      6,
+                      2,
+                      6,
+                      2
+                    ],
+                    "radius": 4,
+                    "size": 11,
+                    "weight": 500
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  }
+                },
+                "name": "Button"
+              },
+              {
+                "id": "shtab3",
+                "kind": "button",
+                "props": {
+                  "icon": "bell",
+                  "label": "Alerts",
+                  "link": {
+                    "page": "/alerts"
+                  }
+                },
+                "slot": {
+                  "grow": 1
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "color": {
+                      "style": "muted"
+                    },
+                    "gap": 4,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      6,
+                      2,
+                      6,
+                      2
+                    ],
+                    "radius": 4,
+                    "size": 11,
+                    "weight": 500
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  }
+                },
+                "name": "Button"
+              },
+              {
+                "id": "shtab4",
+                "kind": "button",
+                "props": {
+                  "icon": "settings",
+                  "label": "Settings",
+                  "link": {
+                    "page": "/settings"
+                  }
+                },
+                "slot": {
+                  "grow": 1
+                },
+                "style": {
+                  "base": {
+                    "bg": "#00000000",
+                    "color": {
+                      "style": "muted"
+                    },
+                    "gap": 4,
+                    "minHeight": {
+                      "n": 48,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      6,
+                      2,
+                      6,
+                      2
+                    ],
+                    "radius": 4,
+                    "size": 11,
+                    "weight": 500
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "raised"
+                    },
+                    "color": "ink"
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": "brand",
+                      "offset": 2,
+                      "width": 2
+                    }
+                  }
+                },
+                "name": "Button"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

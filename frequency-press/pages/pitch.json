@@ -1,0 +1,848 @@
+// Frequency Press — Subscribe & Pitch (compact tally + calendly + google-forms embeds, and listener pitch form with select/radio/date/checkbox)
+{
+  "$schema": "../culm.schema.json",
+  "id": "pitch",
+  "title": "Subscribe & Pitch a Story — Frequency Press",
+  "navLabel": "Pitch",
+  "slug": "/pitch",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "ptroot",
+    "kind": "column",
+    "name": "Pitch Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "pthero",
+        "kind": "column",
+        "name": "Pitch Hero Band",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "studio" },
+            "color": { "style": "studioink" },
+            "padding": [52, 24, 52, 24],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [32, 16, 36, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "ptherogrid",
+            "kind": "grid",
+            "name": "Pitch Hero Split",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 36
+              }
+            },
+            "children": [
+              {
+                "id": "ptherocopy",
+                "kind": "column",
+                "name": "Pitch Intro Column",
+                "style": { "base": { "gap": 14, "justify": "center" } },
+                "children": [
+                  {
+                    "id": "pteye",
+                    "kind": "text",
+                    "name": "Pitch Eyebrow",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrowstudio",
+                      "runs": [{ "text": "SUBMISSIONS · EDITORIAL DESK · PUBLIC RECORDS" }]
+                    }
+                  },
+                  {
+                    "id": "pth1",
+                    "kind": "text",
+                    "name": "Pitch Headline",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [{ "text": "SUBSCRIBE & PITCH AN INVESTIGATION" }]
+                    },
+                    "style": {
+                      "base": {
+                        "color": { "style": "studioink" },
+                        "balance": true
+                      },
+                      "phone": {
+                        "size": 42
+                      }
+                    }
+                  },
+                  {
+                    "id": "ptdeck",
+                    "kind": "text",
+                    "name": "Pitch Deck",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "Independent producers, whistleblowers, and listeners can book an editorial desk call, route primary records through our intake links, or submit a structured story pitch directly below." }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:ibm-plex-sans",
+                        "size": 17,
+                        "lineHeight": 1.6,
+                        "color": { "style": "studiomuted" },
+                        "maxWidth": { "n": 540, "unit": "px" }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "ptsvgbox",
+                "kind": "column",
+                "name": "Desk Intake Graphic Plate",
+                "style": {
+                  "base": {
+                    "bg": { "style": "studiocard" },
+                    "border": { "width": 1, "color": { "style": "studioline" } },
+                    "radius": 6,
+                    "padding": [20, 20, 20, 20],
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "ptsvglbl",
+                    "kind": "text",
+                    "name": "Intake Signal Label",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrowstudio",
+                      "runs": [{ "text": "ASSIGNMENT DESK · RESPONSE WINDOW 72 HOURS" }]
+                    }
+                  },
+                  {
+                    "id": "ptsvg",
+                    "kind": "shape",
+                    "name": "Broadcast Desk Signal Plate",
+                    "props": {
+                      "label": "Editorial intake desk oscilloscope signal graphic",
+                      "geometry": { "type": "scene", "view": [460, 150] },
+                      "marks": [
+                        { "rect": [0, 0, 460, 150, 4], "fill": { "style": "studio" } },
+                        { "grid": { "cols": 8, "rows": 4 }, "stroke": { "color": { "style": "studioline" }, "width": 1 }, "opacity": 0.55 },
+                        { "wave": { "y": 75, "amp": 32, "freq": 3.5 }, "stroke": { "color": { "style": "marigold" }, "width": 2.4 } },
+                        { "circle": [380, 75, 34], "stroke": { "color": { "style": "studioink" }, "width": 1.8 } },
+                        { "circle": [380, 75, 10], "fill": { "style": "marigold" } },
+                        { "label": "DESK OPEN · SEASON 05 COMMISSIONING", "at": [18, 134], "size": 11, "font": "up:ibm-plex-mono", "fill": { "style": "studiomuted" } }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ptembedsec",
+        "kind": "column",
+        "name": "Compact Form Embeds Section",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [52, 24, 52, 24],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [32, 16, 36, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "ptembedinner",
+            "kind": "column",
+            "name": "Embeds Inner",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "ptembedhdr",
+                "kind": "column",
+                "name": "Embeds Header",
+                "style": { "base": { "gap": 6 } },
+                "children": [
+                  {
+                    "id": "ptembedeye",
+                    "kind": "text",
+                    "name": "Embeds Eyebrow",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrow",
+                      "runs": [{ "text": "EXTERNAL DESK PORTALS · COMPACT STATIC LINKS" }]
+                    }
+                  },
+                  {
+                    "id": "ptembedh2",
+                    "kind": "text",
+                    "name": "Embeds Heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "Direct Tip Drop, Editor Booking & FOIA Intake" }]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "ptembedgrid",
+                "kind": "grid",
+                "name": "Compact Embeds Grid",
+                "props": { "cols": 3, "tabletCols": 1, "phoneCols": 1 },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 20
+                  }
+                },
+                "children": [
+                  {
+                    "id": "embcard1",
+                    "kind": "column",
+                    "name": "Tally Tip Intake Card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 6,
+                        "padding": [20, 20, 20, 20],
+                        "gap": 12,
+                        "justify": "between"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "embt1",
+                        "kind": "text",
+                        "name": "Tally Heading",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [{ "text": "Whistleblower Tip Drop" }]
+                        }
+                      },
+                      {
+                        "id": "embd1",
+                        "kind": "text",
+                        "name": "Tally Copy",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "Encrypted document lead sheet via Tally. No account required to send a tip." }]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-sans",
+                            "size": 14,
+                            "lineHeight": 1.55,
+                            "color": { "style": "muted" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "embtally",
+                        "kind": "embed",
+                        "name": "Tally Compact Embed",
+                        "props": {
+                          "provider": "tally",
+                          "id": "w4freq26"
+                        },
+                        "style": {
+                          "base": {
+                            "radius": 4
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "embcard2",
+                    "kind": "column",
+                    "name": "Calendly Booking Card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 6,
+                        "padding": [20, 20, 20, 20],
+                        "gap": 12,
+                        "justify": "between"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "embt2",
+                        "kind": "text",
+                        "name": "Calendly Heading",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [{ "text": "Book an Editorial Call" }]
+                        }
+                      },
+                      {
+                        "id": "embd2",
+                        "kind": "text",
+                        "name": "Calendly Copy",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "Reserve a 20-minute pitch review slot with our senior audio editors on Calendly." }]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-sans",
+                            "size": 14,
+                            "lineHeight": 1.55,
+                            "color": { "style": "muted" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "embcal",
+                        "kind": "embed",
+                        "name": "Calendly Compact Embed",
+                        "props": {
+                          "provider": "calendly",
+                          "id": "frequency-press/editorial-pitch"
+                        },
+                        "style": {
+                          "base": {
+                            "radius": 4
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "embcard3",
+                    "kind": "column",
+                    "name": "Google Forms Correction Card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 6,
+                        "padding": [20, 20, 20, 20],
+                        "gap": 12,
+                        "justify": "between"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "embt3",
+                        "kind": "text",
+                        "name": "Google Forms Heading",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [{ "text": "FOIA & Correction Log" }]
+                        }
+                      },
+                      {
+                        "id": "embd3",
+                        "kind": "text",
+                        "name": "Google Forms Copy",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "Request raw exhibit scans or flag a transcript timestamp correction via Google Forms." }]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-sans",
+                            "size": 14,
+                            "lineHeight": 1.55,
+                            "color": { "style": "muted" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "embgform",
+                        "kind": "embed",
+                        "name": "Google Forms Compact Embed",
+                        "props": {
+                          "provider": "google-forms",
+                          "id": "1FAIpQLSeFrequencyPressFOIA2026IntakeForm"
+                        },
+                        "style": {
+                          "base": {
+                            "radius": 4
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ptformsec",
+        "kind": "column",
+        "name": "Listener Pitch Form Section",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "paper" },
+            "padding": [56, 24, 68, 24],
+            "align": "center",
+            "borderTop": { "width": 1, "color": { "style": "line" } }
+          },
+          "phone": {
+            "padding": [32, 16, 44, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "ptformgrid",
+            "kind": "grid",
+            "name": "Pitch Form & Guidelines Split",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 36
+              }
+            },
+            "children": [
+              {
+                "id": "ptformcard",
+                "kind": "column",
+                "name": "Pitch Form Card",
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 6,
+                    "padding": [28, 28, 28, 28],
+                    "gap": 18
+                  },
+                  "phone": {
+                    "padding": [20, 16, 20, 16]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "ptformeye",
+                    "kind": "text",
+                    "name": "Form Eyebrow",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrow",
+                      "runs": [{ "text": "NATIVE LISTENER PITCH SHEET" }]
+                    }
+                  },
+                  {
+                    "id": "ptformh2",
+                    "kind": "text",
+                    "name": "Pitch Form Heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "Submit a Story Pitch" }]
+                    }
+                  },
+                  {
+                    "id": "pitchform",
+                    "kind": "form",
+                    "name": "Listener Pitch Form",
+                    "props": {
+                      "formId": "listener-pitch"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "gap": 18
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "fldemail",
+                        "kind": "field",
+                        "name": "Reporter Email",
+                        "props": {
+                          "name": "email",
+                          "input": "email",
+                          "label": "Your Email Address",
+                          "placeholder": "reporter@example.org",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": {
+                              "bg": { "style": "paper" },
+                              "color": "ink",
+                              "border": { "style": "line" },
+                              "radius": 4
+                            }
+                          },
+                          "invalid": {
+                            "color": { "style": "marigoldink" },
+                            "input": {
+                              "border": { "style": "marigoldink" }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fldbeat",
+                        "kind": "field",
+                        "name": "Reporting Beat Select",
+                        "props": {
+                          "name": "email",
+                          "input": "select",
+                          "label": "Reporting Beat",
+                          "placeholder": "Choose an investigative desk...",
+                          "required": true,
+                          "options": [
+                            { "value": "climate", "label": "Climate & Watersheds" },
+                            { "value": "finance", "label": "Public Finance & Bonds" },
+                            { "value": "civic", "label": "Courts & Civic Records" },
+                            { "value": "tech", "label": "Signal, Telecom & Tech" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": {
+                              "bg": { "style": "paper" },
+                              "color": "ink",
+                              "border": { "style": "line" },
+                              "radius": 4
+                            }
+                          },
+                          "invalid": {
+                            "color": { "style": "marigoldink" },
+                            "input": {
+                              "border": { "style": "marigoldink" }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fldformat",
+                        "kind": "field",
+                        "name": "Broadcast Format Radio",
+                        "props": {
+                          "name": "subject",
+                          "input": "radio",
+                          "label": "Proposed Broadcast Format",
+                          "required": true,
+                          "options": [
+                            { "value": "series", "label": "Six-Part Documentary Series" },
+                            { "value": "dispatch", "label": "Standalone 45-Minute Dispatch" },
+                            { "value": "field-tape", "label": "Raw Field Tape or FOIA Tip" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "paper" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "radius": 4,
+                            "padding": [14, 16, 14, 16],
+                            "font": "up:ibm-plex-sans",
+                            "size": 14,
+                            "color": "ink",
+                            "input": {
+                              "color": "brand"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "flddate",
+                        "kind": "field",
+                        "name": "Target Embargo Date",
+                        "props": {
+                          "name": "message",
+                          "input": "date",
+                          "label": "Target Hearing or Embargo Date (Wednesdays)",
+                          "min": "2026-12-02",
+                          "max": "2028-12-27",
+                          "step": 7
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": {
+                              "bg": { "style": "paper" },
+                              "color": "ink",
+                              "border": { "style": "line" },
+                              "radius": 4
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fldconsent",
+                        "kind": "field",
+                        "name": "Primary Record Checkbox",
+                        "props": {
+                          "name": "name",
+                          "input": "checkbox",
+                          "label": "I confirm primary public records or direct tape support this pitch.",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "paper" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "radius": 4,
+                            "padding": [12, 14, 12, 14],
+                            "font": "up:ibm-plex-sans",
+                            "size": 14,
+                            "color": "ink",
+                            "input": {
+                              "color": "brand"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "ptsubmit",
+                        "kind": "button",
+                        "name": "Submit Pitch Button",
+                        "slot": { "align": "start" },
+                        "props": {
+                          "label": "Transmit Story Pitch"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": "brand",
+                            "color": { "style": "onbrand" },
+                            "font": "up:ibm-plex-mono",
+                            "size": 13,
+                            "weight": 600,
+                            "padding": [12, 22, 12, 22],
+                            "minHeight": { "n": 44, "unit": "px" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "ptguidecol",
+                "kind": "column",
+                "name": "Editorial Commissioning Guidelines",
+                "style": { "base": { "gap": 20 } },
+                "children": [
+                  {
+                    "id": "ptguideh2",
+                    "kind": "text",
+                    "name": "Guidelines Heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "Commissioning Standards & Desk Rates" }]
+                    },
+                    "style": {
+                      "base": { "balance": true },
+                      "phone": { "size": 30 }
+                    }
+                  },
+                  {
+                    "id": "ptguidep1",
+                    "kind": "text",
+                    "name": "Guidelines Copy 1",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [{ "text": "Frequency commissions narrative audio investigations anchored in verifiable records—FOIA disclosures, public hearings, utility logs, or primary field tape. We pay competitive day rates for freelance field producers and fund records-request fees directly." }]
+                    }
+                  },
+                  {
+                    "id": "ptdet1",
+                    "kind": "details",
+                    "name": "Source Protection Accordion",
+                    "props": {
+                      "summary": "How do you handle anonymous records and metadata?",
+                      "marker": "plus",
+                      "open": true
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "bg",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [16, 18, 16, 18],
+                        "font": "up:ibm-plex-sans",
+                        "size": 15,
+                        "color": "ink"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "ptdet1p",
+                        "kind": "text",
+                        "name": "Source Protection Answer",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [{ "text": "Do not send sensitive documents from a workplace device or corporate network. Use the Tally intake portal above to arrange an out-of-band Signal or physical mail drop with our managing editor." }]
+                        },
+                        "style": { "base": { "padding": [10, 0, 0, 0] } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ptdet2",
+                    "kind": "details",
+                    "name": "Syndication Accordion",
+                    "props": {
+                      "summary": "Can community stations rebroadcast Frequency series?",
+                      "marker": "plus"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "bg",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [16, 18, 16, 18],
+                        "font": "up:ibm-plex-sans",
+                        "size": 15,
+                        "color": "ink"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "ptdet2p",
+                        "kind": "text",
+                        "name": "Syndication Answer",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [{ "text": "Yes. Non-commercial FM stations and university broadcasters may air all seasons royalty-free with attribution and transcript links." }]
+                        },
+                        "style": { "base": { "padding": [10, 0, 0, 0] } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ptsubbox",
+                    "kind": "column",
+                    "name": "RSS & Dispatch Subscription Card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "studio" },
+                        "color": { "style": "studioink" },
+                        "radius": 6,
+                        "padding": [24, 24, 24, 24],
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "ptsubeye",
+                        "kind": "text",
+                        "name": "RSS Eyebrow",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "eyebrowstudio",
+                          "runs": [{ "text": "OPEN BROADCAST FEEDS" }]
+                        }
+                      },
+                      {
+                        "id": "ptsubh3",
+                        "kind": "text",
+                        "name": "RSS Heading",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [{ "text": "Subscribe Without Algorithmic Gatekeepers" }]
+                        },
+                        "style": { "base": { "color": { "style": "studioink" } } }
+                      },
+                      {
+                        "id": "ptsubp",
+                        "kind": "text",
+                        "name": "RSS Copy",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "Full-length episodes, uncompressed transcripts, and machine-readable Markdown editions publish simultaneously every Wednesday at 06:00 Pacific." }]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-sans",
+                            "size": 14,
+                            "lineHeight": 1.6,
+                            "color": { "style": "studiomuted" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "ptsubcopy",
+                        "kind": "button",
+                        "name": "Copy Page Address Button",
+                        "slot": { "align": "start" },
+                        "props": {
+                          "label": "Copy Desk URL",
+                          "icon": "rss",
+                          "done": "Desk URL copied"
+                        },
+                        "on": [
+                          { "on": "click", "do": { "copy": "address" } }
+                        ],
+                        "style": {
+                          "base": {
+                            "bg": "accent",
+                            "color": "on-accent",
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 16, 10, 16],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

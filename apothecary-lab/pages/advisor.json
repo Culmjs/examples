@@ -1,0 +1,618 @@
+// Regimen Lab & Advisor — keep: true + fetch: "self" Island with WebMCP acts + Dynamic Visibility Registration (<details>, popover, <dialog>)
+{
+  "$schema": "../culm.schema.json",
+  "id": "advisor",
+  "title": "Regimen Lab & Compounding Advisor",
+  "navLabel": "Advisor",
+  "slug": "/advisor",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "advroot",
+    "kind": "column",
+    "name": "Advisor Page",
+    "style": { "base": { "width": "fill", "align": "center", "gap": 0 } },
+    "children": [
+      {
+        "id": "advhero",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 24, 36, 24],
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+          },
+          "phone": { "padding": [28, 16, 24, 16] }
+        },
+        "children": [
+          {
+            "id": "advhead",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 10 } },
+            "children": [
+              { "id": "adveye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Interactive Compounding Workbench · keep: true + fetch: \"self\"" }] } },
+              { "id": "advh1", "kind": "text", "required": true, "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Clinical Regimen Lab" }] }, "style": { "base": { "balance": true }, "phone": { "size": 36 } } },
+              { "id": "advlead", "kind": "text", "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Assemble an AM/PM protocol across our 12 active formulations. Conflicts, pH sequencing, and pregnancy safety are computed live from /assets/regimen-matrix.json and exposed via WebMCP island acts." }] }, "style": { "base": { "maxWidth": { "n": 740, "unit": "px" } } } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "islandband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [40, 24, 52, 24],
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+          },
+          "phone": { "padding": [28, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "islandwrap",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 18 } },
+            "children": [
+              {
+                "id": "islsecintro",
+                "kind": "column",
+                "style": { "base": { "gap": 4 } },
+                "children": [
+                  { "id": "islseceye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Live Formulation Matrix · 12 Active Profiles" }] } },
+                  { "id": "islsech2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Protocol Workbench" }] }, "style": { "base": { "balance": true }, "phone": { "size": 30 } } }
+                ]
+              },
+              {
+                "id": "regimenisland",
+                "kind": "island",
+                "name": "Vespera Regimen Builder Island",
+                "props": {
+                  "island": "regimen-lab",
+                  "settings": {
+                    "defaultSkinType": "combination",
+                    "currency": "EUR"
+                  }
+                },
+                "acts": [
+                  "add_formulation",
+                  "configure_skin_profile",
+                  "evaluate_regimen",
+                  "clear_regimen"
+                ],
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "padding": [28, 28, 28, 28],
+                    "radius": 12,
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } }
+                  },
+                  "phone": { "padding": [18, 16, 18, 16] }
+                },
+                "children": [
+                  {
+                    "id": "rlframe",
+                    "kind": "column",
+                    "style": { "base": { "width": "fill", "gap": 20 } },
+                    "children": [
+                      {
+                        "id": "rltopbar",
+                        "kind": "row",
+                        "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 12, "padding": [0, 0, 14, 0], "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] } } },
+                        "children": [
+                          {
+                            "id": "rltitle",
+                            "kind": "text",
+                            "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Regimen Composer & Assay" }] },
+                            "style": { "base": { "balance": true } }
+                          },
+                          {
+                            "id": "rlstatus",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "FALLBACK READY · AWAITING HYDRATION" }] },
+                            "style": { "base": { "color": { "style": "olive" }, "weight": 600 } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rlprofile",
+                        "kind": "box",
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "padding": [14, 16, 14, 16],
+                            "radius": 8,
+                            "bg": { "style": "paper" },
+                            "border": { "width": 1, "color": { "style": "line" } }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rlproftext",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Profile: Combination Skin · Retinoid Tolerance 3/5 · Gestational Filter Off" }] }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rlcontrols",
+                        "kind": "box",
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "padding": [14, 16, 14, 16],
+                            "radius": 8,
+                            "bg": { "style": "paper" },
+                            "border": { "width": 1, "color": { "style": "line" } }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rlctrlhint",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Interactive selector hydrates here using kept DOM nodes (#w-rlcontrols, #w-rllist, #w-rlreport) and fetches /assets/regimen-matrix.json." }] },
+                            "style": { "base": { "size": 14, "color": { "style": "muted" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rlgrid",
+                        "kind": "grid",
+                        "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+                        "style": { "base": { "width": "fill", "gap": 20 } },
+                        "children": [
+                          {
+                            "id": "rllist",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "padding": [16, 16, 16, 16],
+                                "radius": 8,
+                                "bg": { "style": "paper" },
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "gap": 8
+                              }
+                            },
+                            "children": [
+                              { "id": "rllisttitle", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "ACTIVE PROTOCOL SLOTS (AM / PM)" }] }, "style": { "base": { "color": { "style": "amber" }, "weight": 600 } } },
+                              { "id": "rllistempty", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "No formulations staged yet. Select a bottle above or invoke add_formulation via WebMCP." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } }
+                            ]
+                          },
+                          {
+                            "id": "rlreport",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "padding": [16, 16, 16, 16],
+                                "radius": 8,
+                                "bg": { "style": "paper" },
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "gap": 8
+                              }
+                            },
+                            "children": [
+                              { "id": "rlreptitle", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "CLINICAL COMPATIBILITY & pH SEQUENCE" }] }, "style": { "base": { "color": { "style": "olive" }, "weight": 600 } } },
+                              { "id": "rlrepbody", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Compatibility summary, conflict alerts, and batch compounding total appear here once hydrated." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dynband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "state": [
+          { "name": "sensnote", "values": "on-off", "initial": "off" },
+          { "name": "phunit", "values": ["ph", "pka"], "initial": "ph" },
+          { "name": "patchdone", "values": "on-off", "initial": "off" }
+        ],
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [52, 24, 68, 24],
+            "bg": { "style": "paper" }
+          },
+          "phone": { "padding": [32, 16, 44, 16] }
+        },
+        "children": [
+          {
+            "id": "dyninner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "align": "start", "gap": 24 } },
+            "children": [
+              {
+                "id": "dynhead",
+                "kind": "column",
+                "style": { "base": { "gap": 8, "maxWidth": { "n": 760, "unit": "px" } } },
+                "children": [
+                  { "id": "dyneye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Dispensing Safety Controls · Dynamic WebMCP Registration" }] } },
+                  { "id": "dynh2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Safety Dossiers, Popover & Patch Modal" }] }, "style": { "base": { "balance": true }, "phone": { "size": 30 } } },
+                  { "id": "dynlead", "kind": "text", "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Hidden safety tools live inside a closed disclosure, a native popover, and a modal dialog—registered dynamically via MutationObserver and toggle events without resizing the viewport." }] } }
+                ]
+              },
+              {
+                "id": "dyngrid",
+                "kind": "grid",
+                "props": { "cols": 3, "tabletCols": 1, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 20 } },
+                "children": [
+                  {
+                    "id": "detcard",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": [22, 22, 22, 22],
+                        "radius": 10,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      { "id": "dettag", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "01 · CLOSED <DETAILS>" }] }, "style": { "base": { "color": { "style": "amber" }, "weight": 600 } } },
+                      {
+                        "id": "sensdetails",
+                        "kind": "details",
+                        "name": "Contraindication Disclosure",
+                        "props": {
+                          "summary": "Pharmacist Sensitivity Protocol",
+                          "open": false
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "padding": [12, 14, 12, 14],
+                            "radius": 8,
+                            "bg": { "style": "paper" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "color": { "style": "ink" },
+                            "size": 15,
+                            "weight": 600
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "sensbody",
+                            "kind": "column",
+                            "style": { "base": { "gap": 12, "padding": [12, 0, 4, 0] } },
+                            "children": [
+                              {
+                                "id": "senstext",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "When stacking acids above 10% or retinaldehyde 0.08%, activate the sensitivity buffer flag to enforce 48-hour recovery spacing." }] },
+                                "style": { "base": { "size": 14, "weight": 400, "color": { "style": "muted" } } }
+                              },
+                              {
+                                "id": "sensbtn",
+                                "kind": "button",
+                                "props": { "label": "Toggle Sensitivity Buffer Flag" },
+                                "tool": {
+                                  "name": "toggle_sensitivity_alert",
+                                  "description": "Toggle the pharmacist sensitivity buffer protocol banner inside the contraindication disclosure."
+                                },
+                                "on": [{ "on": "click", "do": { "toggle": "sensnote" } }],
+                                "style": {
+                                  "base": {
+                                    "padding": [10, 14, 10, 14],
+                                    "minHeight": { "n": 44, "unit": "px" },
+                                    "radius": 6,
+                                    "bg": "brand",
+                                    "color": { "style": "onbrand" },
+                                    "font": "up:ibm-plex-mono",
+                                    "size": 11,
+                                    "weight": 600
+                                  }
+                                }
+                              },
+                              {
+                                "id": "sensbanner",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SENSITIVITY BUFFER ACTIVE · 48H SPACING ENFORCED" }] },
+                                "style": {
+                                  "base": {
+                                    "hidden": true,
+                                    "padding": [8, 10, 8, 10],
+                                    "radius": 6,
+                                    "bg": { "style": "olivesoft" },
+                                    "color": { "style": "olive" },
+                                    "weight": 600
+                                  },
+                                  "when": [{ "state": "sensnote", "is": "on", "decl": { "hidden": false } }]
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "popcard",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": [22, 22, 22, 22],
+                        "radius": 10,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      { "id": "poptag", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "02 · NATIVE POPOVER" }] }, "style": { "base": { "color": { "style": "olive" }, "weight": 600 } } },
+                      { "id": "poph3", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "pH Buffer & Wait-Time Chart" }] } },
+                      { "id": "popdesc", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Open the clinical pH quick-reference popover to reveal its unit switcher and close action." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } },
+                      {
+                        "id": "openpoprow",
+                        "kind": "row",
+                        "children": [
+                          {
+                            "id": "openpopbtn",
+                            "kind": "button",
+                            "props": { "label": "Open pH Buffer Popover" },
+                            "tool": {
+                              "name": "open_ph_popover",
+                              "description": "Open the pH Buffer & Wait-Time quick-reference popover layer on the Advisor page."
+                            },
+                            "on": [{ "on": "click", "do": { "open": "phpopover" } }],
+                            "style": {
+                              "base": {
+                                "padding": [10, 16, 10, 16],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "bg": { "style": "paper" },
+                                "border": { "width": 1, "color": { "style": "olive" } },
+                                "color": { "style": "olive" },
+                                "font": "up:ibm-plex-mono",
+                                "size": 11,
+                                "weight": 600
+                              },
+                              "hover": { "bg": { "style": "olivesoft" } }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "phpopover",
+                        "kind": "column",
+                        "name": "pH Buffer Popover",
+                        "props": { "layer": "popover-auto" },
+                        "style": {
+                          "base": {
+                            "maxWidth": { "n": 420, "unit": "px" },
+                            "padding": [24, 24, 24, 24],
+                            "radius": 12,
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "amber" } },
+                            "gap": 14
+                          }
+                        },
+                        "children": [
+                          { "id": "pphead", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "pH & Wait-Time Reference" }] } },
+                          { "id": "ppbody", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Apply low-pH acids (N° 01, N° 03, N° 08) first. Wait 10 minutes before layering neutral peptides (N° 09) or retinaldehyde (N° 02)." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } },
+                          {
+                            "id": "ppmetric",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Scale Mode: Standard pH (3.2 — 6.2)" }] },
+                            "style": {
+                              "base": { "padding": [8, 10, 8, 10], "radius": 6, "bg": { "style": "paper" }, "color": { "style": "ink" } },
+                              "when": [{ "state": "phunit", "is": "pka", "decl": { "bg": { "style": "ambersoft" }, "color": { "style": "amber" } } }]
+                            }
+                          },
+                          {
+                            "id": "ppactions",
+                            "kind": "row",
+                            "style": { "base": { "gap": 10, "wrap": true } },
+                            "children": [
+                              {
+                                "id": "phunitbtn",
+                                "kind": "button",
+                                "props": { "label": "Switch pH / pKa Mode" },
+                                "tool": {
+                                  "name": "toggle_ph_metric",
+                                  "description": "Step the popover clinical scale indicator between pH and pKa buffer mode."
+                                },
+                                "on": [{ "on": "click", "do": { "step": "phunit", "by": 1, "over": ["ph", "pka"] } }],
+                                "style": {
+                                  "base": {
+                                    "padding": [10, 14, 10, 14],
+                                    "minHeight": { "n": 44, "unit": "px" },
+                                    "radius": 6,
+                                    "bg": "brand",
+                                    "color": { "style": "onbrand" },
+                                    "font": "up:ibm-plex-mono",
+                                    "size": 11,
+                                    "weight": 600
+                                  }
+                                }
+                              },
+                              {
+                                "id": "closepopbtn",
+                                "kind": "button",
+                                "props": { "label": "Close Popover" },
+                                "tool": {
+                                  "name": "close_ph_popover",
+                                  "description": "Close the pH Buffer & Wait-Time quick-reference popover layer."
+                                },
+                                "on": [{ "on": "click", "do": { "close": "phpopover" } }],
+                                "style": {
+                                  "base": {
+                                    "padding": [10, 14, 10, 14],
+                                    "minHeight": { "n": 44, "unit": "px" },
+                                    "radius": 6,
+                                    "bg": { "style": "paper" },
+                                    "border": { "width": 1, "color": { "style": "line" } },
+                                    "color": { "style": "ink" },
+                                    "font": "up:ibm-plex-mono",
+                                    "size": 11,
+                                    "weight": 500
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "dlgcard",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": [22, 22, 22, 22],
+                        "radius": 10,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      { "id": "dlgtag", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "03 · MODAL <DIALOG>" }] }, "style": { "base": { "color": { "style": "amber" }, "weight": 600 } } },
+                      { "id": "dlgh3", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Patch-Test Consent Modal" }] } },
+                      { "id": "dlgdesc", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Launch the modal laboratory patch-test guide to inspect and verify dynamic dialog tool registration." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } },
+                      {
+                        "id": "opendlgrow",
+                        "kind": "row",
+                        "children": [
+                          {
+                            "id": "opendlgbtn",
+                            "kind": "button",
+                            "props": { "label": "Open Patch-Test Dialog" },
+                            "tool": {
+                              "name": "open_patch_dialog",
+                              "description": "Open the modal Compounding Patch-Test Consent dialog on the Advisor page."
+                            },
+                            "on": [{ "on": "click", "do": { "open": "patchdialog" } }],
+                            "style": {
+                              "base": {
+                                "padding": [10, 16, 10, 16],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 6,
+                                "bg": { "style": "paper" },
+                                "border": { "width": 1, "color": { "style": "amber" } },
+                                "color": { "style": "amber" },
+                                "font": "up:ibm-plex-mono",
+                                "size": 11,
+                                "weight": 600
+                              },
+                              "hover": { "bg": { "style": "ambersoft" } }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "patchdialog",
+                        "kind": "column",
+                        "name": "Patch-Test Modal Dialog",
+                        "props": { "layer": "dialog" },
+                        "style": {
+                          "base": {
+                            "maxWidth": { "n": 480, "unit": "px" },
+                            "padding": [28, 28, 28, 28],
+                            "radius": 12,
+                            "bg": { "style": "surface" },
+                            "border": { "width": 1, "color": { "style": "amber" } },
+                            "gap": 14
+                          }
+                        },
+                        "children": [
+                          { "id": "pdhead", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Compounding Patch-Test Consent" }] } },
+                          { "id": "pdbody", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Before applying high-concentration AHA (10%), Azelaic (15%), or Retinaldehyde (0.08%), dispense one drop behind the ear and observe for 24 hours." }] }, "style": { "base": { "size": 14, "color": { "style": "muted" } } } },
+                          {
+                            "id": "pdbadge",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "PATCH-TEST PROTOCOL ACKNOWLEDGED" }] },
+                            "style": {
+                              "base": {
+                                "hidden": true,
+                                "padding": [8, 10, 8, 10],
+                                "radius": 6,
+                                "bg": { "style": "olivesoft" },
+                                "color": { "style": "olive" },
+                                "weight": 600
+                              },
+                              "when": [{ "state": "patchdone", "is": "on", "decl": { "hidden": false } }]
+                            }
+                          },
+                          {
+                            "id": "pdactions",
+                            "kind": "row",
+                            "style": { "base": { "gap": 10, "wrap": true } },
+                            "children": [
+                              {
+                                "id": "patchbtn",
+                                "kind": "button",
+                                "props": { "label": "Acknowledge Patch Protocol" },
+                                "tool": {
+                                  "name": "toggle_patch_checklist",
+                                  "description": "Toggle the 24-hour patch-test protocol acknowledgment inside the modal dialog."
+                                },
+                                "on": [{ "on": "click", "do": { "toggle": "patchdone" } }],
+                                "style": {
+                                  "base": {
+                                    "padding": [10, 14, 10, 14],
+                                    "minHeight": { "n": 44, "unit": "px" },
+                                    "radius": 6,
+                                    "bg": "brand",
+                                    "color": { "style": "onbrand" },
+                                    "font": "up:ibm-plex-mono",
+                                    "size": 11,
+                                    "weight": 600
+                                  }
+                                }
+                              },
+                              {
+                                "id": "closedlgbtn",
+                                "kind": "button",
+                                "props": { "label": "Close Modal" },
+                                "tool": {
+                                  "name": "close_patch_dialog",
+                                  "description": "Close the modal Compounding Patch-Test Consent dialog."
+                                },
+                                "on": [{ "on": "click", "do": { "close": "patchdialog" } }],
+                                "style": {
+                                  "base": {
+                                    "padding": [10, 14, 10, 14],
+                                    "minHeight": { "n": 44, "unit": "px" },
+                                    "radius": 6,
+                                    "bg": { "style": "paper" },
+                                    "border": { "width": 1, "color": { "style": "line" } },
+                                    "color": { "style": "ink" },
+                                    "font": "up:ibm-plex-mono",
+                                    "size": 11,
+                                    "weight": 500
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

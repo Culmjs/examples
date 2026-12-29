@@ -1,0 +1,22 @@
+// One restaurant on the home page: a lit doorway, the name, the words, the hours.
+{
+  "id": "house", "name": "House",
+  "settings": [
+    { "key": "title", "label": "Name", "type": "text", "part": "hname", "field": "text" },
+    { "key": "place", "label": "Place", "type": "text", "part": "hplace", "field": "text" },
+    { "key": "words", "label": "Words", "type": "text", "part": "hwords", "field": "text" },
+    { "key": "hours", "label": "Hours", "type": "text", "part": "hhours", "field": "text" }
+  ],
+  "root": {
+    "id": "hrow", "kind": "grid",
+    "style": { "base": { "width": "fill", "columns": [{ "fr": 5 }, { "fr": 6 }, { "fr": 3 }], "gap": 40, "padding": [34, 0, 36, 0], "borderTop": { "width": 1, "color": { "style": "rule" } } }, "tablet": { "columns": [{ "fr": 4 }, { "fr": 5 }], "gap": 20 }, "phone": { "columns": [{ "fr": 1 }], "gap": 10, "padding": [26, 0, 28, 0] } },
+    "children": [
+      { "id": "hname", "kind": "text", "props": { "level": "h3", "runs": [{ "text": "Name" }] }, "style": { "base": { "font": "up:cormorant", "size": 46, "weight": 300, "lineHeight": 1.02, "color": "ink" }, "phone": { "size": 38 } } },
+      { "id": "hcopy", "kind": "column", "style": { "base": { "gap": 8 } }, "children": [
+        { "id": "hplace", "kind": "text", "props": { "level": "p", "textStyle": "caps", "runs": [{ "text": "Place" }] }, "style": { "base": { "smallCaps": true } } },
+        { "id": "hwords", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Words" }] }, "style": { "base": { "maxWidth": { "n": 52, "unit": "ch" } } } }
+      ] },
+      { "id": "hhours", "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "Hours" }] } }
+    ]
+  }
+}

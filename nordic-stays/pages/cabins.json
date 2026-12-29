@@ -1,0 +1,203 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "cabins",
+  "title": "Architectural Cabin Collection",
+  "navLabel": "Cabins",
+  "slug": "/cabins",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "grid",
+  "root": {
+    "id": "cabinsroot",
+    "kind": "column",
+    "name": "Cabins Page",
+    "state": [
+      { "name": "specs", "values": ["compact", "detailed"], "initial": "compact" },
+      { "name": "dossier", "values": "on-off", "initial": "off" }
+    ],
+    "style": { "base": { "width": "fill", "align": "center" } },
+    "children": [
+      {
+        "id": "cabhero",
+        "kind": "column",
+        "name": "Cabins Header Band",
+        "props": { "as": "section" },
+        "style": {
+          "base": { "width": "fill", "align": "center", "padding": [48, 24, 40, 24], "bg": { "style": "mist" }, "border": { "width": 1, "color": "line", "sides": ["bottom"] } },
+          "phone": { "padding": [32, 16, 28, 16] }
+        },
+        "children": [
+          {
+            "id": "cabheroin",
+            "kind": "column",
+            "name": "Cabins Header Inner",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 16 } },
+            "children": [
+              { "id": "cabeye", "kind": "text", "name": "Catalogue Eyebrow", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "ARCHITECTURAL CATALOGUE · SIX CABINS" }] } },
+              {
+                "id": "cabh1",
+                "kind": "text",
+                "name": "Catalogue Heading",
+                "required": true,
+                "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Timber, slate, and glass tuned to each terrain." }] },
+                "style": { "base": { "maxWidth": { "n": 780, "unit": "px" }, "balance": true }, "phone": { "size": 34 } }
+              },
+              {
+                "id": "cablead",
+                "kind": "text",
+                "name": "Catalogue Lead",
+                "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Filter by fjord edge, highland ridge, pine forest, or private wood-fired sauna. Every cabin runs off-grid on solar micro-storage." }] },
+                "style": { "base": { "maxWidth": { "n": 680, "unit": "px" } } }
+              },
+              {
+                "id": "filterrow",
+                "kind": "row",
+                "name": "Filter and Spec Toolbar",
+                "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 14 } },
+                "children": [
+                  {
+                    "id": "filtergrp",
+                    "kind": "row",
+                    "name": "Terrain Filter Buttons",
+                    "style": { "base": { "gap": 8, "wrap": true } },
+                    "children": [
+                      { "id": "fall", "kind": "button", "name": "Filter All", "props": { "label": "All terrains" }, "tool": { "name": "show_all_cabins", "description": "Clear any terrain filter and show all Fjordline cabins." }, "on": [{ "on": "click", "do": { "filter": "cabinlist" } }], "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 20, "bg": "bg", "color": "ink", "size": 13, "cursor": "pointer" }, "current": { "bg": "brand", "color": "bg" } } },
+                      { "id": "ffjord", "kind": "button", "name": "Filter Fjord", "props": { "label": "Fjordside", "tag": "fjord" }, "tool": { "name": "filter_fjord_cabins", "description": "Filter the cabin catalogue to fjordside architectural cabins." }, "on": [{ "on": "click", "do": { "filter": "cabinlist" } }], "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 20, "bg": "bg", "color": "ink", "size": 13, "cursor": "pointer" }, "current": { "bg": "brand", "color": "bg" } } },
+                      { "id": "fhigh", "kind": "button", "name": "Filter Highland", "props": { "label": "Highland", "tag": "highland" }, "on": [{ "on": "click", "do": { "filter": "cabinlist" } }], "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 20, "bg": "bg", "color": "ink", "size": 13, "cursor": "pointer" }, "current": { "bg": "brand", "color": "bg" } } },
+                      { "id": "fforest", "kind": "button", "name": "Filter Forest", "props": { "label": "Pine Forest", "tag": "forest" }, "on": [{ "on": "click", "do": { "filter": "cabinlist" } }], "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 20, "bg": "bg", "color": "ink", "size": 13, "cursor": "pointer" }, "current": { "bg": "brand", "color": "bg" } } },
+                      { "id": "fsauna", "kind": "button", "name": "Filter Sauna", "props": { "label": "Private Sauna", "tag": "sauna" }, "tool": { "name": "filter_sauna_cabins", "description": "Filter the cabin catalogue to cabins with a private wood-fired sauna." }, "on": [{ "on": "click", "do": { "filter": "cabinlist" } }], "style": { "base": { "surface": "button", "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 20, "bg": "bg", "color": "ink", "size": 13, "cursor": "pointer" }, "current": { "bg": "brand", "color": "bg" } } }
+                    ]
+                  },
+                  {
+                    "id": "specbtn",
+                    "kind": "button",
+                    "name": "Toggle Elevation Specs",
+                    "hide": { "phone": true },
+                    "props": { "label": "Toggle elevation notes" },
+                    "tool": { "name": "toggle_elevation_specs", "description": "Switch architectural elevation and orientation annotations between compact and detailed view (desktop only)." },
+                    "on": [{ "on": "click", "do": { "step": "specs", "by": 1, "over": ["compact", "detailed"] } }],
+                    "style": { "base": { "surface": "button", "padding": [8, 14, 8, 14], "bg": "bg", "font": "sys:mono", "size": 12, "color": "brand", "cursor": "pointer" } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cablistsec",
+        "kind": "column",
+        "name": "Cabin Catalogue Section",
+        "props": { "as": "section" },
+        "style": { "base": { "width": "fill", "align": "center", "padding": [48, 24, 60, 24] }, "phone": { "padding": [28, 16, 40, 16] } },
+        "children": [
+          {
+            "id": "cablistwrap",
+            "kind": "column",
+            "name": "Catalogue Container",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 28 } },
+            "children": [
+              {
+                "id": "specbanner",
+                "kind": "box",
+                "name": "Detailed Architectural Banner",
+                "style": {
+                  "base": { "surface": "card", "hidden": true, "padding": [14, 18, 14, 18], "bg": "accentSoft" },
+                  "when": [{ "state": "specs", "is": "detailed", "decl": { "hidden": false } }]
+                },
+                "children": [
+                  { "id": "specbtxt", "kind": "text", "name": "Spec Banner Copy", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "ARCHITECTURAL NOTES ACTIVE · Triple-glazed low-iron glass (U=0.62) · Untreated heart pine & Norwegian spruce · Reversible rock anchors" }] } }
+                ]
+              },
+              {
+                "id": "cabinlist",
+                "kind": "list",
+                "name": "Cabins Repeating List",
+                "repeat": { "source": "cabins", "max": 6 },
+                "props": { "marker": "none", "chunk": 3, "showFirst": true },
+                "style": { "base": { "direction": "row", "wrap": true, "gap": 24, "width": "fill" } },
+                "children": [
+                  {
+                    "id": "cabinrow",
+                    "kind": "column",
+                    "name": "Cabin Catalogue Card",
+                    "slot": { "grow": 1, "basis": { "n": 340, "unit": "px" } },
+                    "bind": { "tag": { "from": "item", "field": "tags" } },
+                    "style": {
+                      "base": { "surface": "card", "padding": [18, 18, 20, 18], "bg": "bg", "shadow": { "style": "card" }, "gap": 10 },
+                      "phone": { "width": "fill" }
+                    },
+                    "children": [
+                      { "id": "crimg", "kind": "image", "name": "Cabin SVG Drawing", "props": { "width": 640, "height": 360, "fit": "cover" }, "bind": { "src": { "from": "item", "field": "drawing" }, "alt": { "from": "item", "field": "alt" } }, "style": { "base": { "width": "fill", "radius": 4 } } },
+                      { "id": "crreg", "kind": "text", "name": "Cabin Region", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "", "bind": { "from": "item", "field": "region" } }] } },
+                      { "id": "crtit", "kind": "text", "name": "Cabin Title", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "", "bind": { "from": "item", "field": "title" } }] } },
+                      { "id": "crelev", "kind": "text", "name": "Cabin Elevation", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "elevation" } }] }, "style": { "base": { "hidden": true, "color": "brand" }, "when": [{ "state": "specs", "is": "detailed", "decl": { "hidden": false } }] } },
+                      { "id": "crsum", "kind": "text", "name": "Cabin Description", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "", "bind": { "from": "item", "field": "summary" } }] } },
+                      { "id": "crspec", "kind": "text", "name": "Cabin Specs", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "specs" } }] } },
+                      {
+                        "id": "crfoot",
+                        "kind": "row",
+                        "name": "Cabin Card Footer",
+                        "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 10 } },
+                        "children": [
+                          { "id": "crrate", "kind": "text", "name": "Cabin Rate", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "", "bind": { "from": "item", "field": "rate" } }] } },
+                          { "id": "crlink", "kind": "button", "name": "Reserve Cabin Link", "props": { "label": "Reserve", "link": { "page": "/reserve" }, "icon": "arrow-right", "iconAfter": true }, "style": { "base": { "minHeight": { "n": 44, "unit": "px" }, "padding": [10, 16, 10, 16], "radius": 6, "bg": "brand", "color": "bg", "size": 13 } } }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "morerow",
+                "kind": "row",
+                "name": "Load More Row",
+                "style": { "base": { "justify": "center", "width": "fill" } },
+                "children": [
+                  {
+                    "id": "morebtn",
+                    "kind": "button",
+                    "name": "Show More Cabins",
+                    "props": { "label": "Show remaining cabins", "busy": "Loading drawings…", "done": "All six cabins shown" },
+                    "tool": { "name": "show_more_cabins", "description": "Reveal the remaining hidden cabins in the Fjordline cabin catalogue." },
+                    "on": [{ "on": "click", "do": { "more": "cabinlist" } }],
+                    "style": { "base": { "surface": "button", "padding": [12, 24, 12, 24], "bg": "accentSoft", "color": "ink", "font": "sys:mono", "size": 13, "cursor": "pointer" } }
+                  }
+                ]
+              },
+              {
+                "id": "archdetails",
+                "kind": "details",
+                "name": "Architect Material Dossier",
+                "props": { "summary": "Architectural & Off-Grid Engineering Dossier", "marker": "chevron-end" },
+                "style": { "base": { "surface": "card", "width": "fill", "padding": [20, 22, 20, 22], "bg": "accentSoft" } },
+                "children": [
+                  {
+                    "id": "archwrap",
+                    "kind": "column",
+                    "name": "Dossier Body",
+                    "style": { "base": { "gap": 12, "padding": [14, 0, 0, 0] } },
+                    "children": [
+                      { "id": "archp", "kind": "text", "name": "Dossier Copy", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Every Fjordline structure is pre-fabricated in Vestland from FSC Norwegian spruce and pinned to bedrock with reversible stainless steel micro-piles. Rainwater is UV-filtered; greywater passes through birch-charcoal reed beds." }] } },
+                      {
+                        "id": "dossierbtn",
+                        "kind": "button",
+                        "name": "Toggle Energy Telemetry",
+                        "props": { "label": "Toggle solar & timber dossier note" },
+                        "tool": { "name": "toggle_architect_dossier", "description": "Toggle the off-grid solar storage and timber load specification inside the architect dossier." },
+                        "on": [{ "on": "click", "do": { "toggle": "dossier" } }],
+                        "style": { "base": { "surface": "button", "padding": [8, 14, 8, 14], "bg": "bg", "font": "sys:mono", "size": 12, "color": "brand", "cursor": "pointer" } }
+                      },
+                      { "id": "dossiertxt", "kind": "text", "name": "Dossier Energy Note", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "STORAGE SPEC: 14.4 kWh LiFePO4 battery bank · 3.2 kWp matte-black alpine solar array · 72h winter autonomy." }] }, "style": { "base": { "hidden": true, "color": "brand" }, "when": [{ "state": "dossier", "is": "on", "decl": { "hidden": false } }] } }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

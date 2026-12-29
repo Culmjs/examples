@@ -1,0 +1,903 @@
+// Yield & FX page: Responsive scroll-x rate ledger, kept in-page FX calculator island (fetch: "self"), and filterable/paginated corridors list
+{
+  "$schema": "../culm.schema.json",
+  "id": "rates",
+  "title": "Multi-Currency Yields & FX Corridors — Vaultline",
+  "navLabel": "Rates",
+  "slug": "/rates",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "ratesroot",
+    "kind": "column",
+    "name": "Rates Page",
+    "style": {
+      "base": {
+        "align": "stretch",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "rateshero",
+        "kind": "column",
+        "name": "Rates Page Banner",
+        "style": {
+          "base": {
+            "bg": { "style": "forest" },
+            "padding": [48, 24, 48, 24],
+            "align": "center",
+            "border": {
+              "width": 2,
+              "color": { "style": "brass" },
+              "sides": ["bottom"]
+            }
+          },
+          "phone": { "padding": [32, 16, 32, 16] }
+        },
+        "children": [
+          {
+            "id": "ratesherowrap",
+            "kind": "column",
+            "name": "Banner Inner",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "rateseye",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "INSTITUTIONAL RATE SHEET · DECEMBER 10, 2026 · 16:00 UTC" }]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "letterSpacing": 0.12,
+                    "color": { "style": "forest-brass" }
+                  }
+                }
+              },
+              {
+                "id": "ratesh1",
+                "kind": "text",
+                "required": true,
+                "props": {
+                  "level": "h1",
+                  "textStyle": "h1",
+                  "runs": [{ "text": "Sovereign yields & FX corridors." }]
+                },
+                "style": {
+                  "base": { "color": { "style": "on-forest" }, "balance": true },
+                  "phone": { "size": 34 }
+                }
+              },
+              {
+                "id": "rateslead",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    { "text": "Transparent institutional yield schedules, central-bank clearing cutoffs, and live corridor conversion pricing with zero hidden FX markups." }
+                  ]
+                },
+                "style": {
+                  "base": { "color": { "style": "forest-muted" }, "maxWidth": { "n": 66, "unit": "ch" } },
+                  "phone": { "size": 16 }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ledgerband",
+        "kind": "column",
+        "name": "Multi-Currency Rate Ledger Section",
+        "style": {
+          "base": {
+            "padding": [56, 24, 56, 24],
+            "align": "center"
+          },
+          "phone": { "padding": [36, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "ledgerwrap",
+            "kind": "column",
+            "name": "Ledger Container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "ledgerhead",
+                "kind": "column",
+                "name": "Ledger Header",
+                "style": { "base": { "gap": 8 } },
+                "children": [
+                  {
+                    "id": "ledgereye",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "INDICATIVE SOVEREIGN RATE LEDGER" }] }
+                  },
+                  {
+                    "id": "ledgerh2",
+                    "kind": "text",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Multi-currency treasury yield schedule" }] },
+                    "style": { "base": { "balance": true }, "phone": { "size": 28 } }
+                  }
+                ]
+              },
+              {
+                "id": "tablescroll",
+                "kind": "box",
+                "name": "Responsive Scrollable Rate Table Wrapper",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "overflow": "scroll-x",
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 4,
+                    "shadow": { "style": "card" }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "ratetable",
+                    "kind": "table",
+                    "name": "Sovereign Yield Table",
+                    "props": { "header": true },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "minWidth": { "n": 860, "unit": "px" },
+                        "font": "up:ibm-plex-mono",
+                        "size": 13,
+                        "color": "ink"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "rhead",
+                        "kind": "table-row",
+                        "style": {
+                          "base": {
+                            "bg": { "style": "surface-alt" },
+                            "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+                          }
+                        },
+                        "children": [
+                          { "id": "rh1", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "start", "weight": 600, "color": { "style": "muted" } } }, "children": [{ "id": "rh1t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "CCY" }] } }] },
+                          { "id": "rh2", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "start", "weight": 600, "color": { "style": "muted" } } }, "children": [{ "id": "rh2t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Sovereign Instrument" }] } }] },
+                          { "id": "rh3", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end", "weight": 600, "color": { "style": "muted" } } }, "children": [{ "id": "rh3t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Overnight" }] } }] },
+                          { "id": "rh4", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end", "weight": 600, "color": { "style": "muted" } } }, "children": [{ "id": "rh4t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "30-Day" }] } }] },
+                          { "id": "rh5", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end", "weight": 600, "color": { "style": "muted" } } }, "children": [{ "id": "rh5t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "90-Day" }] } }] },
+                          { "id": "rh6", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end", "weight": 600, "color": { "style": "muted" } } }, "children": [{ "id": "rh6t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "180-Day" }] } }] },
+                          { "id": "rh7", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "start", "weight": 600, "color": { "style": "muted" } } }, "children": [{ "id": "rh7t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Cutoff (UTC)" }] } }] },
+                          { "id": "rh8", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "start", "weight": 600, "color": { "style": "muted" } } }, "children": [{ "id": "rh8t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Clearing Rail" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "rrow1",
+                        "kind": "table-row",
+                        "style": { "base": { "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] } } },
+                        "children": [
+                          { "id": "r1c1", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "weight": 600, "color": "brand" } }, "children": [{ "id": "r1c1t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "USD" }] } }] },
+                          { "id": "r1c2", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-sans" } }, "children": [{ "id": "r1c2t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "US Treasury T-Bill Ladder" }] } }] },
+                          { "id": "r1c3", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end", "weight": 600, "color": { "style": "positive" } } }, "children": [{ "id": "r1c3t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "5.18%" }] } }] },
+                          { "id": "r1c4", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end" } }, "children": [{ "id": "r1c4t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "5.21%" }] } }] },
+                          { "id": "r1c5", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end" } }, "children": [{ "id": "r1c5t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "5.14%" }] } }] },
+                          { "id": "r1c6", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end" } }, "children": [{ "id": "r1c6t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "4.96%" }] } }] },
+                          { "id": "r1c7", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "color": { "style": "muted" } } }, "children": [{ "id": "r1c7t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "21:00 UTC" }] } }] },
+                          { "id": "r1c8", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-sans" } }, "children": [{ "id": "r1c8t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Fedwire / DTC" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "rrow2",
+                        "kind": "table-row",
+                        "style": { "base": { "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] } } },
+                        "children": [
+                          { "id": "r2c1", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "weight": 600, "color": "brand" } }, "children": [{ "id": "r2c1t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "GBP" }] } }] },
+                          { "id": "r2c2", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-sans" } }, "children": [{ "id": "r2c2t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "UK HM Treasury Gilt Bills" }] } }] },
+                          { "id": "r2c3", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end", "weight": 600, "color": { "style": "positive" } } }, "children": [{ "id": "r2c3t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "4.74%" }] } }] },
+                          { "id": "r2c4", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end" } }, "children": [{ "id": "r2c4t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "4.76%" }] } }] },
+                          { "id": "r2c5", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end" } }, "children": [{ "id": "r2c5t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "4.68%" }] } }] },
+                          { "id": "r2c6", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end" } }, "children": [{ "id": "r2c6t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "4.52%" }] } }] },
+                          { "id": "r2c7", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "color": { "style": "muted" } } }, "children": [{ "id": "r2c7t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "17:00 UTC" }] } }] },
+                          { "id": "r2c8", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-sans" } }, "children": [{ "id": "r2c8t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "CHAPS / CREST" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "rrow3",
+                        "kind": "table-row",
+                        "style": { "base": { "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] } } },
+                        "children": [
+                          { "id": "r3c1", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "weight": 600, "color": "brand" } }, "children": [{ "id": "r3c1t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "SGD" }] } }] },
+                          { "id": "r3c2", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-sans" } }, "children": [{ "id": "r3c2t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Monetary Authority of Singapore T-Bill" }] } }] },
+                          { "id": "r3c3", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end", "weight": 600, "color": { "style": "positive" } } }, "children": [{ "id": "r3c3t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "3.55%" }] } }] },
+                          { "id": "r3c4", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end" } }, "children": [{ "id": "r3c4t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "3.60%" }] } }] },
+                          { "id": "r3c5", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end" } }, "children": [{ "id": "r3c5t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "3.54%" }] } }] },
+                          { "id": "r3c6", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end" } }, "children": [{ "id": "r3c6t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "3.41%" }] } }] },
+                          { "id": "r3c7", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "color": { "style": "muted" } } }, "children": [{ "id": "r3c7t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "09:00 UTC" }] } }] },
+                          { "id": "r3c8", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-sans" } }, "children": [{ "id": "r3c8t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "MEPS+ / FAST" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "rrow4",
+                        "kind": "table-row",
+                        "style": { "base": { "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] } } },
+                        "children": [
+                          { "id": "r4c1", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "weight": 600, "color": "brand" } }, "children": [{ "id": "r4c1t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "EUR" }] } }] },
+                          { "id": "r4c2", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-sans" } }, "children": [{ "id": "r4c2t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Eurozone AAA Sovereign Bills (ESTR)" }] } }] },
+                          { "id": "r4c3", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end", "weight": 600, "color": { "style": "positive" } } }, "children": [{ "id": "r4c3t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "3.42%" }] } }] },
+                          { "id": "r4c4", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end" } }, "children": [{ "id": "r4c4t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "3.45%" }] } }] },
+                          { "id": "r4c5", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end" } }, "children": [{ "id": "r4c5t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "3.38%" }] } }] },
+                          { "id": "r4c6", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end" } }, "children": [{ "id": "r4c6t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "3.24%" }] } }] },
+                          { "id": "r4c7", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "color": { "style": "muted" } } }, "children": [{ "id": "r4c7t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "16:30 UTC" }] } }] },
+                          { "id": "r4c8", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-sans" } }, "children": [{ "id": "r4c8t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "TARGET2 / Clearstream" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "rrow5",
+                        "kind": "table-row",
+                        "children": [
+                          { "id": "r5c1", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "weight": 600, "color": "brand" } }, "children": [{ "id": "r5c1t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "CHF" }] } }] },
+                          { "id": "r5c2", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-sans" } }, "children": [{ "id": "r5c2t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Swiss Confederation Money Market" }] } }] },
+                          { "id": "r5c3", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end", "weight": 600, "color": { "style": "positive" } } }, "children": [{ "id": "r5c3t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "1.25%" }] } }] },
+                          { "id": "r5c4", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end" } }, "children": [{ "id": "r5c4t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "1.28%" }] } }] },
+                          { "id": "r5c5", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end" } }, "children": [{ "id": "r5c5t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "1.22%" }] } }] },
+                          { "id": "r5c6", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "end" } }, "children": [{ "id": "r5c6t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "1.15%" }] } }] },
+                          { "id": "r5c7", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "color": { "style": "muted" } } }, "children": [{ "id": "r5c7t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "15:30 UTC" }] } }] },
+                          { "id": "r5c8", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-sans" } }, "children": [{ "id": "r5c8t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "SIC / SIX SIS" }] } }] }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fxband",
+        "kind": "column",
+        "name": "FX Calculator Section",
+        "style": {
+          "base": {
+            "bg": { "style": "surface-alt" },
+            "padding": [56, 24, 56, 24],
+            "align": "center",
+            "border": {
+              "width": 1,
+              "color": { "style": "line" },
+              "sides": ["top", "bottom"]
+            }
+          },
+          "phone": { "padding": [36, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "fxwrap",
+            "kind": "column",
+            "name": "FX Calculator Wrapper",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "fxhead",
+                "kind": "column",
+                "style": { "base": { "gap": 8 } },
+                "children": [
+                  {
+                    "id": "fxeye",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "LIVE DESK PRICING · PROGRESSIVE IN-PAGE ISLAND" }] }
+                  },
+                  {
+                    "id": "fxh2",
+                    "kind": "text",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Institutional FX & sovereign carry calculator" }] },
+                    "style": { "phone": { "size": 28 } }
+                  }
+                ]
+              },
+              {
+                "id": "fxcalc",
+                "kind": "island",
+                "name": "FX Calculator Kept Island",
+                "props": {
+                  "island": "fx-calc",
+                  "settings": {
+                    "defaultCorridor": "USD-EUR",
+                    "defaultNotional": 5000000
+                  }
+                },
+                "acts": ["quoteCorridor"],
+                "style": { "base": { "width": "fill" } },
+                "children": [
+                  {
+                    "id": "fxcard",
+                    "kind": "column",
+                    "name": "FX Calculator Surface",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [24, 24, 24, 24],
+                        "gap": 20,
+                        "shadow": { "style": "card" }
+                      },
+                      "phone": { "padding": [16, 16, 16, 16] }
+                    },
+                    "children": [
+                      {
+                        "id": "fxtopbar",
+                        "kind": "row",
+                        "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 12 } },
+                        "children": [
+                          {
+                            "id": "fxcardtitle",
+                            "kind": "text",
+                            "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Spot Execution & Target Yield Quote" }] }
+                          },
+                          {
+                            "id": "fxstatus",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "Indicative fallback rates" }] },
+                            "style": {
+                              "base": {
+                                "size": 12,
+                                "bg": { "style": "pill-bg" },
+                                "color": "brand",
+                                "padding": [4, 10, 4, 10],
+                                "radius": 4
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "fxcontrols",
+                        "kind": "grid",
+                        "style": {
+                          "base": {
+                            "columns": [{ "fr": 1 }, { "fr": 1.2 }, { "fr": 1.2 }],
+                            "gap": 16
+                          },
+                          "tablet": { "columns": [{ "fr": 1 }] }
+                        },
+                        "children": [
+                          {
+                            "id": "fxpairwrap",
+                            "kind": "column",
+                            "style": { "base": { "gap": 6 } },
+                            "children": [
+                              {
+                                "id": "fxpairlbl",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "CORRIDOR PAIR" }] },
+                                "style": { "base": { "size": 11, "color": { "style": "muted" } } }
+                              },
+                              {
+                                "id": "fxpair",
+                                "kind": "box",
+                                "children": [
+                                  {
+                                    "id": "fxpairfb",
+                                    "kind": "text",
+                                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "USD -> EUR" }] }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "fxamtwrap",
+                            "kind": "column",
+                            "style": { "base": { "gap": 6 } },
+                            "children": [
+                              {
+                                "id": "fxamtlbl",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "NOTIONAL AMOUNT" }] },
+                                "style": { "base": { "size": 11, "color": { "style": "muted" } } }
+                              },
+                              {
+                                "id": "fxamount",
+                                "kind": "box",
+                                "children": [
+                                  {
+                                    "id": "fxamtfb",
+                                    "kind": "text",
+                                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "$5,000,000" }] }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "fxhorwrap",
+                            "kind": "column",
+                            "style": { "base": { "gap": 6 } },
+                            "children": [
+                              {
+                                "id": "fxhorlbl",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "POST-FX TREASURY HORIZON" }] },
+                                "style": { "base": { "size": 11, "color": { "style": "muted" } } }
+                              },
+                              {
+                                "id": "fxhorizon",
+                                "kind": "box",
+                                "children": [
+                                  {
+                                    "id": "fxhorfb",
+                                    "kind": "text",
+                                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "90 Days" }] }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "fxresults",
+                        "kind": "grid",
+                        "style": {
+                          "base": {
+                            "columns": [{ "fr": 1 }, { "fr": 1 }],
+                            "gap": 16
+                          },
+                          "phone": { "columns": [{ "fr": 1 }] }
+                        },
+                        "children": [
+                          {
+                            "id": "fxres1",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "bg": { "style": "surface-alt" },
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "radius": 4,
+                                "padding": [16, 16, 16, 16],
+                                "gap": 6
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "fxres1lbl",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SETTLEMENT PROCEEDS" }] },
+                                "style": { "base": { "size": 11, "color": { "style": "muted" } } }
+                              },
+                              {
+                                "id": "fxconverted",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "kpi", "runs": [{ "text": "€4,605,849" }] },
+                                "style": { "base": { "color": "brand" } }
+                              },
+                              {
+                                "id": "fxrate",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "0.9212 EUR (mid 0.9214 · 2.5 bps)" }] },
+                                "style": { "base": { "size": 12, "color": { "style": "muted" } } }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "fxres2",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "bg": { "style": "surface-alt" },
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "radius": 4,
+                                "padding": [16, 16, 16, 16],
+                                "gap": 6
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "fxres2lbl",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SPREAD SAVINGS & TARGET CARRY" }] },
+                                "style": { "base": { "size": 11, "color": { "style": "muted" } } }
+                              },
+                              {
+                                "id": "fxsavings",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "+$17,750 saved (35.5 bps tighter than Tier-1 desk)" }] },
+                                "style": { "base": { "size": 14, "weight": 600, "color": { "style": "positive" } } }
+                              },
+                              {
+                                "id": "fxyield",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "small", "runs": [{ "text": "+€38,386 over 90 Days at 3.38% EUR sovereign APY" }] }
+                              },
+                              {
+                                "id": "fxrail",
+                                "kind": "text",
+                                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "SEPA Instant / Fedwire · T+0 (4 min)" }] },
+                                "style": { "base": { "size": 12, "color": { "style": "brass-ink" } } }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "corridorband",
+        "kind": "column",
+        "name": "Filterable FX Corridors Section",
+        "style": {
+          "base": {
+            "padding": [56, 24, 68, 24],
+            "align": "center"
+          },
+          "phone": { "padding": [36, 16, 48, 16] }
+        },
+        "children": [
+          {
+            "id": "corridorwrap",
+            "kind": "column",
+            "name": "Corridors Container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "corridorhead",
+                "kind": "row",
+                "style": {
+                  "base": {
+                    "justify": "between",
+                    "align": "end",
+                    "wrap": true,
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "corridortitles",
+                    "kind": "column",
+                    "style": { "base": { "gap": 8 } },
+                    "children": [
+                      {
+                        "id": "corridoreye",
+                        "kind": "text",
+                        "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SETTLEMENT CORRIDORS" }] }
+                      },
+                      {
+                        "id": "corridorh2",
+                        "kind": "text",
+                        "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Filterable multi-currency rails" }] },
+                        "style": { "base": { "balance": true }, "phone": { "size": 28 } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "filterbar",
+                    "kind": "row",
+                    "name": "Corridor Filter Controls",
+                    "style": { "base": { "gap": 8, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "fbtnall",
+                        "kind": "button",
+                        "props": { "label": "All Desks" },
+                        "on": [{ "on": "click", "do": { "filter": "corridorlist" } }],
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4,
+                            "bg": { "style": "surface" },
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "cursor": "pointer"
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fbtng10",
+                        "kind": "button",
+                        "props": { "label": "G10 Core", "tag": "g10" },
+                        "on": [{ "on": "click", "do": { "filter": "corridorlist" } }],
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4,
+                            "bg": { "style": "surface" },
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "cursor": "pointer"
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fbtnemea",
+                        "kind": "button",
+                        "props": { "label": "EMEA Hub", "tag": "emea" },
+                        "on": [{ "on": "click", "do": { "filter": "corridorlist" } }],
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4,
+                            "bg": { "style": "surface" },
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "cursor": "pointer"
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fbtnapac",
+                        "kind": "button",
+                        "props": { "label": "APAC Desk", "tag": "apac" },
+                        "on": [{ "on": "click", "do": { "filter": "corridorlist" } }],
+                        "style": {
+                          "base": {
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4,
+                            "bg": { "style": "surface" },
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "cursor": "pointer"
+                          },
+                          "current": {
+                            "bg": "brand",
+                            "color": "bg",
+                            "border": { "width": 1, "color": "brand" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "corridorlist",
+                "kind": "list",
+                "name": "FX Settlement Corridors List",
+                "props": {
+                  "marker": "none",
+                  "divide": true,
+                  "chunk": 4,
+                  "showFirst": true
+                },
+                "repeat": {
+                  "source": "corridors"
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 4,
+                    "shadow": { "style": "card" }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "corridorrow",
+                    "kind": "grid",
+                    "name": "Corridor Row",
+                    "bind": {
+                      "tag": { "from": "item", "field": "tag" }
+                    },
+                    "style": {
+                      "base": {
+                        "columns": [{ "fr": 0.9 }, { "fr": 1.6 }, { "fr": 0.8 }, { "fr": 0.8 }, { "fr": 1 }],
+                        "gap": 12,
+                        "padding": [16, 20, 16, 20]
+                      },
+                      "tablet": {
+                        "columns": [{ "fr": 1 }, { "fr": 1 }],
+                        "gap": 8,
+                        "padding": [14, 16, 14, 16]
+                      },
+                      "phone": {
+                        "columns": [{ "fr": 1 }]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "crpair",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "pair" } }]
+                        },
+                        "style": { "base": { "weight": 600, "color": "brand", "size": 14 } }
+                      },
+                      {
+                        "id": "crrail",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "rail" } }]
+                        }
+                      },
+                      {
+                        "id": "crsettle",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "settlement" } }]
+                        },
+                        "style": { "base": { "color": { "style": "positive" } } }
+                      },
+                      {
+                        "id": "crspread",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "spread" } }]
+                        },
+                        "style": { "base": { "color": { "style": "brass-ink" }, "weight": 600 } }
+                      },
+                      {
+                        "id": "crcap",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "capacity" } }]
+                        },
+                        "style": { "base": { "color": { "style": "muted" } } }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "corridorpager",
+                "kind": "row",
+                "name": "Corridor List Controls",
+                "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 12 } },
+                "children": [
+                  {
+                    "id": "morecorridors",
+                    "kind": "button",
+                    "props": {
+                      "label": "Show More Corridors",
+                      "busy": "Loading…",
+                      "done": "All matching corridors shown"
+                    },
+                    "on": [{ "on": "click", "do": { "more": "corridorlist" } }],
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "font": "up:ibm-plex-sans",
+                        "size": 14,
+                        "weight": 600,
+                        "padding": [12, 18, 12, 18],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 4,
+                        "cursor": "pointer"
+                      }
+                    }
+                  },
+                  {
+                    "id": "turncontrols",
+                    "kind": "row",
+                    "style": { "base": { "gap": 8 } },
+                    "children": [
+                      {
+                        "id": "turnprev",
+                        "kind": "button",
+                        "props": { "label": "Previous", "icon": "chevron-left" },
+                        "on": [{ "on": "click", "do": { "turn": "corridorlist", "by": -1 } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "surface" },
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4,
+                            "cursor": "pointer"
+                          }
+                        }
+                      },
+                      {
+                        "id": "turnnext",
+                        "kind": "button",
+                        "props": { "label": "Next", "icon": "chevron-right", "iconAfter": true },
+                        "on": [{ "on": "click", "do": { "turn": "corridorlist", "by": 1 } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "surface" },
+                            "color": "ink",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "padding": [10, 14, 10, 14],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4,
+                            "cursor": "pointer"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

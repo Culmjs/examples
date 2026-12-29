@@ -1,0 +1,112 @@
+{
+  "budget": 12000,
+  "size": { "h": 420 },
+  "load": "now",
+  "keep": true,
+  "fetch": "self",
+  "settings": [
+    {
+      "key": "defaultSkinType",
+      "label": "Default Skin Type",
+      "type": "select",
+      "default": "combination",
+      "options": [
+        { "value": "dry", "label": "Dry / Lipid-Depleted" },
+        { "value": "combination", "label": "Combination" },
+        { "value": "oily", "label": "Oily / Congested" },
+        { "value": "sensitive", "label": "Sensitive / Reactive" }
+      ]
+    },
+    {
+      "key": "currency",
+      "label": "Display Currency",
+      "type": "text",
+      "default": "EUR"
+    }
+  ],
+  "acts": [
+    {
+      "name": "add_formulation",
+      "description": "Add one Vespera clinical formulation to the AM, PM, or dual protocol with a calibrated drop count (1 to 6 drops).",
+      "class": "page",
+      "input": [
+        {
+          "key": "sku",
+          "label": "Formulation SKU code (N01 through N12)",
+          "type": "select",
+          "options": [
+            { "value": "N01", "label": "N° 01 Acide Glycolique 10% Lotion" },
+            { "value": "N02", "label": "N° 02 Retinaldehyde 0.08% Emulsion" },
+            { "value": "N03", "label": "N° 03 Acide L-Ascorbique 15% + Ferulique" },
+            { "value": "N04", "label": "N° 04 Niacinamide 10% + Zinc PCA Serum" },
+            { "value": "N05", "label": "N° 05 Acide Azelaique 15% Suspension" },
+            { "value": "N06", "label": "N° 06 Ceramide NP + Cholesterol Baume" },
+            { "value": "N07", "label": "N° 07 Acide Hyaluronique Multi-Poids 2%" },
+            { "value": "N08", "label": "N° 08 BHA Acide Salicylique 2% Fluide" },
+            { "value": "N09", "label": "N° 09 Peptides Cuivre GHK-Cu 1% Concentre" },
+            { "value": "N10", "label": "N° 10 Bakuchiol 1.5% + Squalane Huile" },
+            { "value": "N11", "label": "N° 11 Acide Tranexamique 5% + Kojic Gel" },
+            { "value": "N12", "label": "N° 12 Panthenol B5 + Madecassoside Creme" }
+          ]
+        },
+        {
+          "key": "slot",
+          "label": "Application routine slot (am, pm, or both)",
+          "type": "select",
+          "options": [
+            { "value": "am", "label": "Morning (AM)" },
+            { "value": "pm", "label": "Evening (PM)" },
+            { "value": "both", "label": "Morning and Evening (AM + PM)" }
+          ]
+        },
+        {
+          "key": "drops",
+          "label": "Dispensed dosage in drops (1 to 6)",
+          "type": "number",
+          "min": 1,
+          "max": 6
+        }
+      ]
+    },
+    {
+      "name": "configure_skin_profile",
+      "description": "Update skin type, retinoid tolerance level (1 to 5), and gestational safety filter for regimen evaluation.",
+      "class": "page",
+      "input": [
+        {
+          "key": "skinType",
+          "label": "Clinical skin profile classification",
+          "type": "select",
+          "options": [
+            { "value": "dry", "label": "Dry / Lipid-Depleted" },
+            { "value": "combination", "label": "Combination" },
+            { "value": "oily", "label": "Oily / Congested" },
+            { "value": "sensitive", "label": "Sensitive / Reactive" }
+          ]
+        },
+        {
+          "key": "retinoidTolerance",
+          "label": "Retinoid and acid tolerance tier (1 = novice, 5 = experienced)",
+          "type": "number",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "key": "pregnancySafe",
+          "label": "Enforce strict pregnancy-safe ingredient screening",
+          "type": "switch"
+        }
+      ]
+    },
+    {
+      "name": "evaluate_regimen",
+      "description": "Compute active conflicts, clinical synergies, pH layering order, pregnancy-safety status, and compounding total for the staged regimen.",
+      "class": "read"
+    },
+    {
+      "name": "clear_regimen",
+      "description": "Remove all staged formulations from the Regimen Lab workbench and reset evaluation diagnostics.",
+      "class": "page"
+    }
+  ]
+}

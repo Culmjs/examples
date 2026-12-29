@@ -1,0 +1,123 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "home", "title": "Quire, a quarterly of literature and culture", "navLabel": "Home", "slug": "/", "on": true, "inMenu": false, "inFooter": true,
+  "root": {
+    "id": "homeroot", "kind": "column",
+    "children": [
+      {
+        "id": "mast", "kind": "column", "style": { "base": { "padding": [28, 40, 0, 40] }, "phone": { "padding": [20, 20, 0, 20] } },
+        "children": [
+          {
+            "id": "mastrow", "kind": "row",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "gap": 40, "align": "end", "justify": "between", "padding": [0, 0, 30, 0] }, "phone": { "direction": "column", "align": "start", "gap": 12, "padding": [0, 0, 24, 0] } },
+            "children": [
+              {
+                "id": "masthead", "kind": "text", "props": { "level": "h1", "runs": [{ "text": "Quire" }] },
+                "style": { "base": { "font": "up:libre-caslon-display", "size": 240, "fluidSize": { "min": 128, "max": 240, "vw": 21 }, "lineHeight": 1, "letterSpacing": -0.03, "weight": 400, "margin": [0, 0, 0, -8] } },
+                "motion": { "trigger": "load", "steps": [{ "target": "letters", "from": { "opacity": 0, "yPx": 46 }, "to": { "opacity": 1, "yPx": 0 }, "durationMs": 900, "staggerMs": 70, "ease": "expo-out" }] }
+              },
+              {
+                "id": "mastside", "kind": "column", "style": { "base": { "gap": 14, "maxWidth": { "n": 340, "unit": "px" }, "padding": [0, 0, 22, 0] }, "phone": { "padding": 0 } },
+                "children": [
+                  { "id": "mastwhat", "kind": "text", "props": { "level": "p", "textStyle": "deck", "runs": [{ "text": "A quarterly of literature and culture, in English and " }, { "text": "فارسی", "link": { "url": "/fa/" }, "style": { "font": "up:markazi-text" } }] } },
+                  { "id": "mastnow", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Issue 14, Winter 2026: Margins" }] }, "style": { "base": { "italic": true, "size": 18 } } }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "leadsec", "kind": "column", "style": { "base": { "padding": [0, 40, 88, 40] }, "phone": { "padding": [0, 20, 56, 20] } },
+        "children": [
+          {
+            "id": "lead", "kind": "row",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "gap": 44, "align": "end" }, "tablet": { "direction": "column", "align": "start", "gap": 28 }, "phone": { "direction": "column", "gap": 24 } },
+            "children": [
+              { "id": "leadpic", "kind": "image", "slot": { "grow": 7, "basis": { "n": 0, "unit": "px" } }, "props": { "assetId": "plate-spread.svg", "alt": "An open manuscript spread: a small ruled text block, and notes running diagonally through both wide margins", "width": 1200, "height": 900, "link": { "page": "/articles/what-the-margin-knows" } } },
+              {
+                "id": "leadcol", "kind": "column", "slot": { "grow": 5, "basis": { "n": 0, "unit": "px" } }, "style": { "base": { "gap": 20 } },
+                "children": [
+                  { "id": "leadtitle", "kind": "text", "props": { "level": "h2", "runs": [{ "text": "What the Margin Knows", "link": { "page": "/articles/what-the-margin-knows" }, "style": { "color": "ink", "underline": false } }] }, "style": { "base": { "font": "up:libre-caslon-display", "size": 72, "fluidSize": { "min": 46, "max": 72 }, "lineHeight": 1.02, "weight": 400, "letterSpacing": -0.01, "balance": true } } },
+                  { "id": "leaddeck", "kind": "text", "props": { "level": "p", "textStyle": "deck", "runs": [{ "text": "For a thousand years the most honest part of a book was the part nobody printed. Leila Moradi reads the notes that readers left for each other." }] } },
+                  { "id": "leadgo", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Read the essay", "link": { "page": "/articles/what-the-margin-knows" } }, { "text": ", 11 minutes, or " }, { "text": "read it in Persian", "link": { "url": "/fa/hashieh" } }] }, "style": { "base": { "size": 17 } } }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "contents", "kind": "column", "style": { "base": { "padding": [0, 40, 96, 40], "gap": 28 }, "phone": { "padding": [0, 20, 64, 20], "gap": 18 } },
+        "children": [
+          { "id": "conthead", "kind": "text", "slot": { "align": "center" }, "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "In this issue" }] }, "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "font": "up:libre-caslon-display" } } },
+          {
+            "id": "contgrid", "kind": "grid", "props": { "cols": 3, "tabletCols": 2, "phoneCols": 1 },
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "gap": 48 }, "phone": { "gap": 0 } },
+            "children": [
+              { "use": "../pieces/entry.json", "id": "c1", "page": "6", "title": "What the Margin Knows", "by": "Leila Moradi", "about": "Notes in the edge of the page, from the scholars of Isfahan to a library copy of Middlemarch with somebody’s telephone number in it." },
+              { "use": "../pieces/entry.json", "id": "c2", "page": "18", "title": "Eleven Letters to a Proofreader", "by": "Tomas Eklund", "about": "A novelist and the one person who read every draft. She corrected his commas for thirty years and, once, his marriage." },
+              { "use": "../pieces/entry.json", "id": "c3", "page": "31", "title": "شبِ بازار", "overrides": { "title": { "style": { "base": { "font": "up:markazi-text", "size": 30 } } } }, "by": "Nasrin Kaveh, with a translation", "about": "A story in Persian, printed facing its English. A bookseller in Shiraz closes early and will not say why." },
+              { "use": "../pieces/entry.json", "id": "c4", "page": "44", "title": "The Coast Has No Edge", "by": "Imogen Farrow", "about": "Walking the salt marsh where the map gives up. An essay on tide tables, inheritance and who gets to draw the line." },
+              { "use": "../pieces/entry.json", "id": "c5", "page": "58", "title": "Three Poems", "by": "Babak Sohrabi", "about": "On ladders, on the word for snow that is falling, and on his father’s handwriting." },
+              { "use": "../pieces/entry.json", "id": "c6", "page": "70", "title": "Small Print", "by": "The editors", "about": "Reviews in under two hundred words, set at the size they deserve. Nine books, one concert and a very good bakery." }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "quotesec", "kind": "column", "style": { "base": { "bg": { "style": "oxblood" }, "color": { "style": "onox" }, "padding": [104, 40, 104, 40] }, "phone": { "padding": [64, 20, 64, 20] } },
+        "children": [
+          { "id": "quotebox", "kind": "column", "style": { "base": { "width": "fill", "maxWidth": { "n": 1000, "unit": "px" }, "gap": 26 } }, "children": [
+            {
+              "id": "quote", "kind": "text", "props": { "level": "p", "runs": [{ "text": "“The printer leaves it empty. The reader never has.”" }] },
+              "style": { "base": { "font": "up:libre-caslon-display", "size": 84, "fluidSize": { "min": 42, "max": 84 }, "lineHeight": 1.06, "letterSpacing": -0.01, "margin": [0, 0, 0, -30], "textFill": { "from": { "style": "onox" }, "to": { "style": "blush" }, "angle": 100 } }, "tablet": { "margin": [0, 0, 0, -16] }, "phone": { "margin": [0, 0, 0, -8] } },
+              "motion": { "trigger": "enter-view", "steps": [{ "target": "words", "from": { "opacity": 0, "yPx": 18 }, "to": { "opacity": 1, "yPx": 0 }, "durationMs": 700, "staggerMs": 60, "ease": "expo-out" }] }
+            },
+            { "id": "quoteby", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Leila Moradi, page 9" }] }, "style": { "base": { "italic": true, "size": 18, "color": { "style": "blush" } } } }
+          ] }
+        ]
+      },
+      {
+        "id": "versesec", "kind": "column", "style": { "base": { "padding": [96, 40, 96, 40] }, "phone": { "padding": [64, 20, 64, 20] } },
+        "children": [
+          {
+            "id": "verse", "kind": "row",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "gap": 64, "align": "center" }, "tablet": { "direction": "column", "align": "stretch", "gap": 32 } },
+            "children": [
+              { "id": "versefa", "kind": "text", "slot": { "grow": 1, "basis": { "n": 0, "unit": "px" } }, "props": { "level": "p", "dir": "rtl", "runs": [{ "text": "این قافلهٔ عمر عجب می‌گذرد" }, { "br": true }, { "text": "دریاب دمی که با طرب می‌گذرد" }] }, "style": { "base": { "font": "up:markazi-text", "size": 52, "fluidSize": { "min": 34, "max": 52 }, "lineHeight": 1.5 } } },
+              { "id": "verseen", "kind": "column", "slot": { "grow": 1, "basis": { "n": 0, "unit": "px" } }, "style": { "base": { "gap": 14 } }, "children": [
+                { "id": "versetr", "kind": "text", "props": { "level": "p", "textStyle": "deck", "runs": [{ "text": "How strangely this caravan of a life goes by. Catch the breath of it that goes by in joy." }] }, "style": { "base": { "italic": true, "maxWidth": { "n": 34, "unit": "ch" } } } },
+                { "id": "versenote", "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "Attributed to Omar Khayyam. Every issue prints one quatrain in both languages and asks a different translator to fail at it." }] }, "style": { "base": { "maxWidth": { "n": 46, "unit": "ch" } } } }
+              ] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "backsec", "kind": "column", "style": { "base": { "padding": [0, 40, 104, 40], "gap": 32 }, "phone": { "padding": [0, 20, 64, 20], "gap": 24 } },
+        "children": [
+          { "id": "backhead", "kind": "row", "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "justify": "between", "align": "baseline", "gap": 20 }, "phone": { "direction": "row" } }, "children": [
+            { "id": "backh", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Back issues" }] }, "style": { "base": { "font": "up:libre-caslon-display" } } },
+            { "id": "backall", "kind": "text", "props": { "level": "p", "runs": [{ "text": "See the archive", "link": { "page": "/archive" } }] }, "style": { "base": { "size": 17, "nowrap": true } } }
+          ] },
+          { "id": "backgrid", "kind": "grid", "props": { "cols": 4, "tabletCols": 4, "phoneCols": 2 }, "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "gap": 32 }, "phone": { "gap": 18 } }, "children": [
+            { "use": "../pieces/cover.json", "id": "b14", "image": "cover-14.webp", "alt": "Cover of issue 14", "title": "Margins", "when": "Issue 14, Winter 2026" },
+            { "use": "../pieces/cover.json", "id": "b13", "image": "cover-13.webp", "alt": "Cover of issue 13", "title": "Salt", "when": "Issue 13, Autumn 2026" },
+            { "use": "../pieces/cover.json", "id": "b12", "image": "cover-12.webp", "alt": "Cover of issue 12", "title": "Rooms", "when": "Issue 12, Summer 2026" },
+            { "use": "../pieces/cover.json", "id": "b11", "image": "cover-11.webp", "alt": "Cover of issue 11", "title": "Weather", "when": "Issue 11, Spring 2026" }
+          ] }
+        ]
+      },
+      {
+        "id": "subsec", "kind": "column", "style": { "base": { "padding": [0, 40, 104, 40] }, "phone": { "padding": [0, 20, 64, 20] } },
+        "children": [
+          { "id": "subrow", "kind": "row", "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "gap": 40, "align": "center", "justify": "between", "borderTop": { "width": 3, "color": "ink", "style": "double" }, "padding": [40, 0, 0, 0] }, "phone": { "direction": "column", "align": "start", "gap": 24 } }, "children": [
+            { "id": "subline", "kind": "text", "props": { "level": "h2", "runs": [{ "text": "Ninety-six pages, four times a year" }] }, "style": { "base": { "font": "up:libre-caslon-display", "size": 52, "fluidSize": { "min": 36, "max": 52 }, "lineHeight": 1.1, "weight": 400, "padding": [10, 18, 14, 18], "bg": { "style": "panel" }, "textFill": { "from": "brand", "to": "ink", "angle": 90 } } } },
+            { "id": "subgo", "kind": "button", "props": { "label": "Subscribe", "link": { "page": "/subscribe" } }, "style": { "base": { "bg": "brand", "color": "bg", "size": 18, "weight": 400, "padding": [15, 30, 15, 30], "transition": { "what": "colour", "ms": 160, "ease": "out" } }, "hover": { "bg": "ink" } } }
+          ] }
+        ]
+      }
+    ]
+  }
+}

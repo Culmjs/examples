@@ -1,0 +1,1229 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "Spark & Wonder — Kids Discovery Museum, Portland",
+  "navLabel": "Explore",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "star",
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "name": "Home Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "align": "center",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "heroband",
+        "kind": "column",
+        "name": "Hero Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [52, 20, 64, 20],
+            "overflow": "clip"
+          },
+          "phone": {
+            "padding": [32, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "herowrap",
+            "kind": "row",
+            "name": "Hero Columns",
+            "slot": { "align": "center" },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "align": "center",
+                "justify": "between",
+                "wrap": true,
+                "gap": 40
+              },
+              "phone": {
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "heroleft",
+                "kind": "column",
+                "name": "Hero Copy",
+                "slot": { "grow": 1, "basis": { "n": 54, "unit": "%" } },
+                "style": {
+                  "base": {
+                    "gap": 20,
+                    "minWidth": { "n": 280, "unit": "px" }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "herobadges",
+                    "kind": "row",
+                    "name": "Live Status Badges",
+                    "style": {
+                      "base": {
+                        "align": "center",
+                        "wrap": true,
+                        "gap": 20
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "openbadge",
+                        "kind": "row",
+                        "name": "Open Today Pill",
+                        "style": {
+                          "base": {
+                            "bg": { "style": "card-mint" },
+                            "border": { "width": 2, "color": { "style": "bau-outline" } },
+                            "radius": 999,
+                            "padding": [6, 14, 6, 12],
+                            "align": "center",
+                            "gap": 8
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "opendot",
+                            "kind": "box",
+                            "name": "Live Pulse Dot",
+                            "style": {
+                              "base": {
+                                "width": { "n": 10, "unit": "px" },
+                                "height": { "n": 10, "unit": "px" },
+                                "radius": 999,
+                                "bg": { "style": "bau-emerald" },
+                                "pulse": { "kind": "ping", "ms": 1800 }
+                              }
+                            }
+                          },
+                          {
+                            "id": "opentext",
+                            "kind": "text",
+                            "props": {
+                              "level": "span",
+                              "runs": [{ "text": "OPEN TODAY · 9AM–5PM · PORTLAND" }]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:space-mono",
+                                "size": 11,
+                                "weight": 700,
+                                "color": "ink",
+                                "letterSpacing": 0.05
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "domebadge",
+                        "kind": "box",
+                        "name": "Beating Show Badge",
+                        "style": {
+                          "base": {
+                            "bg": { "style": "gold-solid" },
+                            "border": { "width": 2, "color": { "style": "bau-outline" } },
+                            "radius": 999,
+                            "padding": [6, 14, 6, 14],
+                            "pulse": { "kind": "beat", "ms": 2200 }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "domebadgetext",
+                            "kind": "text",
+                            "props": {
+                              "level": "span",
+                              "runs": [{ "text": "PLANETARIUM EVERY HOUR" }]
+                            },
+                            "style": {
+                              "base": {
+                                "color": { "style": "ink-fixed" },
+                                "font": "up:space-mono",
+                                "size": 11,
+                                "weight": 700,
+                                "letterSpacing": 0.05
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "herokicker",
+                    "kind": "text",
+                    "name": "Bouncy Letter Kicker",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "HOVER EACH LETTER TO BOUNCE • HANDS-ON LABS FOR AGES 3–14" }]
+                    },
+                    "motion": {
+                      "trigger": "load",
+                      "steps": [
+                        {
+                          "target": "letters",
+                          "from": { "opacity": 0, "yPx": 8 },
+                          "to": { "opacity": 1, "yPx": 0 },
+                          "durationMs": 420,
+                          "staggerMs": 14,
+                          "ease": "ease-out"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:space-mono",
+                        "size": 12,
+                        "weight": 700,
+                        "color": { "style": "cobalt-ink" },
+                        "letterSpacing": 0.06,
+                        "unitHover": { "yPx": -6, "color": { "style": "coral-ink" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "heading",
+                    "kind": "text",
+                    "name": "Hero Headline",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [
+                        { "text": "Touch, Build, Splash," },
+                        { "br": true },
+                        { "text": "Spark & Wonder!" }
+                      ]
+                    },
+                    "motion": {
+                      "trigger": "load",
+                      "steps": [
+                        {
+                          "target": "words",
+                          "from": { "opacity": 0, "yPx": 20 },
+                          "to": { "opacity": 1, "yPx": 0 },
+                          "durationMs": 550,
+                          "staggerMs": 75,
+                          "ease": "expo-out"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:fredoka",
+                        "size": 62,
+                        "weight": 700,
+                        "lineHeight": 1.03,
+                        "letterSpacing": -0.01,
+                        "color": "ink",
+                        "fluidSize": { "min": 38, "max": 62 },
+                        "unitHover": { "yPx": -10, "color": { "style": "cobalt-ink" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "herolead",
+                    "kind": "text",
+                    "name": "Hero Description",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        {
+                          "text": "Welcome to Portland's joyful children's science museum — four primary-colored halls where curious kids launch stomp rockets, bend rainbow lasers, crank giant gears, and pilot our cozy dome planetarium."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": "muted",
+                        "size": 19,
+                        "lineHeight": 1.55
+                      }
+                    }
+                  },
+                  {
+                    "id": "heroctas",
+                    "kind": "row",
+                    "name": "Hero Action Buttons",
+                    "style": {
+                      "base": {
+                        "wrap": true,
+                        "gap": 14,
+                        "padding": [6, 0, 0, 0]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "ctaexhibits",
+                        "kind": "button",
+                        "props": {
+                          "label": "Explore 12 Exhibits",
+                          "link": { "page": "/exhibits" }
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "cobalt-solid" },
+                            "color": { "style": "starlight" },
+                            "border": { "width": 2, "color": { "style": "bau-outline" } },
+                            "shadow": { "style": "bauhaus" },
+                            "radius": 16,
+                            "padding": [14, 26, 14, 26],
+                            "font": "up:fredoka",
+                            "size": 17,
+                            "weight": 600
+                          },
+                          "hover": {
+                            "bg": { "style": "coral-solid" },
+                            "color": { "style": "starlight" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "ctaworkshops",
+                        "kind": "button",
+                        "props": {
+                          "label": "Book a Saturday Lab",
+                          "link": { "page": "/workshops" }
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "gold-solid" },
+                            "color": { "style": "ink-fixed" },
+                            "border": { "width": 2, "color": { "style": "bau-outline" } },
+                            "shadow": { "style": "bauhaus" },
+                            "radius": 16,
+                            "padding": [14, 26, 14, 26],
+                            "font": "up:fredoka",
+                            "size": 17,
+                            "weight": 600
+                          },
+                          "hover": {
+                            "bg": { "style": "emerald-solid" },
+                            "color": { "style": "starlight" }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "herostamprow",
+                    "kind": "row",
+                    "name": "Merit Seal Strip",
+                    "style": {
+                      "base": {
+                        "align": "center",
+                        "gap": 16,
+                        "padding": [14, 0, 0, 0],
+                        "wrap": true
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "meritstamp",
+                        "kind": "shape",
+                        "name": "Junior Scientist Merit Stamp",
+                        "props": {
+                          "label": "Spark and Wonder Portland Kids Science Museum merit seal",
+                          "geometry": {
+                            "type": "stamp",
+                            "text": "SPARK & WONDER • PORTLAND KIDS SCIENCE MUSEUM • PLAY!  ",
+                            "center": "LAB",
+                            "rings": 2,
+                            "teeth": 24,
+                            "rotate": -6,
+                            "view": [180, 180]
+                          },
+                          "fill": { "style": "cobalt-ink" },
+                          "stroke": { "color": { "style": "coral-ink" }, "width": 2.4 }
+                        },
+                        "style": {
+                          "base": {
+                            "width": { "n": 132, "unit": "px" },
+                            "height": { "n": 132, "unit": "px" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "stampcaption",
+                        "kind": "column",
+                        "style": {
+                          "base": {
+                            "gap": 4,
+                            "maxWidth": { "n": 320, "unit": "px" }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "stamptitle",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [{ "text": "Earn Your Explorer Stamp Passport" }]
+                            },
+                            "style": {
+                              "base": {
+                                "font": "up:fredoka",
+                                "size": 17,
+                                "weight": 600,
+                                "color": "ink"
+                              }
+                            }
+                          },
+                          {
+                            "id": "stampbody",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "Collect all four Bauhaus hall stamps at the front desk to unlock a free take-home mini prism."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 14,
+                                "color": "muted",
+                                "lineHeight": 1.45
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "heroright",
+                "kind": "column",
+                "name": "Bauhaus Rocket Prism Art Card",
+                "slot": { "grow": 1, "basis": { "n": 40, "unit": "%" } },
+                "style": {
+                  "base": {
+                    "bg": { "style": "card-cream" },
+                    "border": { "width": 2, "color": { "style": "bau-outline" } },
+                    "shadow": { "style": "bauhaus" },
+                    "radius": 20,
+                    "padding": [16, 16, 16, 16],
+                    "minWidth": { "n": 280, "unit": "px" },
+                    "overflow": "clip"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "heroart",
+                    "kind": "shape",
+                    "name": "Bauhaus Rocket Prism and Gears Scene",
+                    "props": {
+                      "label": "Playful Bauhaus geometric illustration of a launch rocket, rainbow light prism, and colorful gears",
+                      "geometry": { "type": "scene", "view": [440, 400] },
+                      "marks": [
+                        { "circle": [336, 98, 62], "fill": { "style": "gold-solid" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 3 } },
+                        { "rect": [24, 304, 392, 74, 16], "fill": { "style": "card-sky" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 3 } },
+                        { "circle": [96, 340, 26], "fill": { "style": "bau-coral" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 3 } },
+                        { "circle": [96, 340, 9], "fill": { "style": "starlight" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 2.5 } },
+                        { "circle": [152, 340, 20], "fill": { "style": "bau-emerald" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 3 } },
+                        { "circle": [152, 340, 7], "fill": { "style": "starlight" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 2 } },
+                        { "circle": [204, 340, 24], "fill": { "style": "gold-solid" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 3 } },
+                        { "circle": [204, 340, 8], "fill": { "style": "starlight" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 2 } },
+                        { "path": "M282 190 L388 150 L388 174 L282 204 Z", "fill": { "style": "bau-coral" } },
+                        { "path": "M282 204 L388 176 L388 200 L282 218 Z", "fill": { "style": "gold-solid" } },
+                        { "path": "M282 218 L388 202 L388 226 L282 232 Z", "fill": { "style": "bau-emerald" } },
+                        { "path": "M282 232 L388 228 L388 252 L282 246 Z", "fill": { "style": "bau-blue" } },
+                        { "path": "M264 156 L326 266 L202 266 Z", "fill": { "style": "starlight" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 3.5 } },
+                        { "path": "M264 182 L302 250 L226 250 Z", "fill": { "style": "card-sky" } },
+                        { "path": "M126 42 C164 84 166 154 160 226 L92 226 C86 154 88 84 126 42 Z", "fill": { "style": "starlight" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 3.5 } },
+                        { "path": "M126 42 C146 66 156 96 159 114 L93 114 C96 96 106 66 126 42 Z", "fill": { "style": "bau-coral" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 3 } },
+                        { "path": "M92 174 L56 226 L94 226 Z", "fill": { "style": "bau-blue" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 3 } },
+                        { "path": "M160 174 L196 226 L158 226 Z", "fill": { "style": "bau-blue" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 3 } },
+                        { "circle": [126, 152, 22], "fill": { "style": "bau-blue" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 3 } },
+                        { "circle": [126, 152, 12], "fill": { "style": "gold-solid" } },
+                        { "path": "M104 228 L126 284 L148 228 Z", "fill": { "style": "gold-solid" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 2.5 } },
+                        { "path": "M114 228 L126 262 L138 228 Z", "fill": { "style": "bau-coral" } },
+                        { "rect": [260, 326, 126, 28, 14], "fill": { "style": "cobalt-solid" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 2.5 } },
+                        { "circle": [44, 72, 10], "fill": { "style": "bau-emerald" } },
+                        { "circle": [224, 66, 8], "fill": { "style": "bau-blue" } },
+                        { "circle": [56, 134, 6], "fill": { "style": "bau-coral" } }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "height": { "n": 360, "unit": "px" }
+                      },
+                      "phone": {
+                        "height": { "n": 270, "unit": "px" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hallsband",
+        "kind": "column",
+        "name": "Four Discovery Halls",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [64, 20, 64, 20],
+            "bg": { "style": "card-cream" },
+            "border": {
+              "width": 2,
+              "color": { "style": "bau-outline" },
+              "sides": ["top", "bottom"]
+            }
+          },
+          "phone": {
+            "padding": [40, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "hallsinner",
+            "kind": "column",
+            "slot": { "align": "center" },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 32
+              }
+            },
+            "children": [
+              {
+                "id": "hallshead",
+                "kind": "column",
+                "slot": { "align": "start" },
+                "style": { "base": { "gap": 10, "maxWidth": { "n": 680, "unit": "px" } } },
+                "children": [
+                  {
+                    "id": "hallseyebrow",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrow",
+                      "runs": [{ "text": "FOUR COLOR-CODED PLAY ZONES" }]
+                    }
+                  },
+                  {
+                    "id": "hallstitle",
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "Pick a Color, Start an Experiment" }]
+                    },
+                    "style": { "base": { "balance": true } }
+                  }
+                ]
+              },
+              {
+                "id": "hallsgrid",
+                "kind": "grid",
+                "name": "Discovery Hall Cards",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "columns": [{ "fr": 1 }, { "fr": 1 }],
+                    "gap": 24
+                  },
+                  "phone": {
+                    "columns": [{ "fr": 1 }],
+                    "gap": 18
+                  }
+                },
+                "children": [
+                  {
+                    "id": "hallsky",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "card-sky" },
+                        "border": { "width": 2, "color": { "style": "bau-outline" } },
+                        "shadow": { "style": "bauhaus" },
+                        "radius": 16,
+                        "padding": 26,
+                        "gap": 14
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hallskytop",
+                        "kind": "row",
+                        "style": { "base": { "align": "center", "justify": "between", "gap": 12 } },
+                        "children": [
+                          {
+                            "id": "hallskytag",
+                            "kind": "text",
+                            "props": { "level": "span", "runs": [{ "text": "HALL 01 · FLIGHT" }] },
+                            "style": {
+                              "base": {
+                                "bg": { "style": "cobalt-solid" },
+                                "color": { "style": "starlight" },
+                                "radius": 999,
+                                "padding": [5, 12, 5, 12],
+                                "font": "up:space-mono",
+                                "size": 11,
+                                "weight": 700
+                              }
+                            }
+                          },
+                          {
+                            "id": "hallskyicon",
+                            "kind": "shape",
+                            "props": {
+                              "geometry": { "type": "scene", "view": [48, 48] },
+                              "marks": [
+                                { "path": "M24 4 L34 26 L14 26 Z", "fill": { "style": "cobalt-solid" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 2 } },
+                                { "rect": [17, 26, 14, 12, 3], "fill": { "style": "starlight" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 2 } },
+                                { "circle": [24, 21, 4], "fill": { "style": "gold-solid" } }
+                              ]
+                            },
+                            "style": { "base": { "width": { "n": 44, "unit": "px" }, "height": { "n": 44, "unit": "px" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "hallskyh3",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Rocket & Flight Lab" }] }
+                      },
+                      {
+                        "id": "hallskyp",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "Stomp air-powered paper rockets toward the skylight, fire vortex cloud rings, and tune solar Mars rovers on basalt ramps." }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hallgold",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "card-gold" },
+                        "border": { "width": 2, "color": { "style": "bau-outline" } },
+                        "shadow": { "style": "bauhaus" },
+                        "radius": 16,
+                        "padding": 26,
+                        "gap": 14
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hallgoldtop",
+                        "kind": "row",
+                        "style": { "base": { "align": "center", "justify": "between", "gap": 12 } },
+                        "children": [
+                          {
+                            "id": "hallgoldtag",
+                            "kind": "text",
+                            "props": { "level": "span", "runs": [{ "text": "HALL 02 · OPTICS" }] },
+                            "style": {
+                              "base": {
+                                "bg": { "style": "gold-solid" },
+                                "color": { "style": "ink-fixed" },
+                                "border": { "width": 1, "color": { "style": "ink-fixed" } },
+                                "radius": 999,
+                                "padding": [5, 12, 5, 12],
+                                "font": "up:space-mono",
+                                "size": 11,
+                                "weight": 700
+                              }
+                            }
+                          },
+                          {
+                            "id": "hallgoldicon",
+                            "kind": "shape",
+                            "props": {
+                              "geometry": { "type": "scene", "view": [48, 48] },
+                              "marks": [
+                                { "path": "M24 6 L42 38 L6 38 Z", "fill": { "style": "starlight" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 2.2 } },
+                                { "line": [31, 20, 46, 14], "stroke": { "color": { "style": "bau-coral" }, "width": 3 } },
+                                { "line": [33, 25, 46, 25], "stroke": { "color": { "style": "bau-emerald" }, "width": 3 } },
+                                { "line": [35, 30, 46, 36], "stroke": { "color": { "style": "bau-blue" }, "width": 3 } }
+                              ]
+                            },
+                            "style": { "base": { "width": { "n": 44, "unit": "px" }, "height": { "n": 44, "unit": "px" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "hallgoldh3",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Light & Prism Studio" }] }
+                      },
+                      {
+                        "id": "hallgoldp",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "Split sunshine through giant acrylic prisms, step inside a soap-film rainbow wall, and steer safe red-green-blue beams." }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hallcoral",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "card-coral" },
+                        "border": { "width": 2, "color": { "style": "bau-outline" } },
+                        "shadow": { "style": "bauhaus" },
+                        "radius": 16,
+                        "padding": 26,
+                        "gap": 14
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hallcoraltop",
+                        "kind": "row",
+                        "style": { "base": { "align": "center", "justify": "between", "gap": 12 } },
+                        "children": [
+                          {
+                            "id": "hallcoraltag",
+                            "kind": "text",
+                            "props": { "level": "span", "runs": [{ "text": "HALL 03 · MECHANICS" }] },
+                            "style": {
+                              "base": {
+                                "bg": { "style": "coral-solid" },
+                                "color": { "style": "starlight" },
+                                "radius": 999,
+                                "padding": [5, 12, 5, 12],
+                                "font": "up:space-mono",
+                                "size": 11,
+                                "weight": 700
+                              }
+                            }
+                          },
+                          {
+                            "id": "hallcoralicon",
+                            "kind": "shape",
+                            "props": {
+                              "geometry": { "type": "scene", "view": [48, 48] },
+                              "marks": [
+                                { "circle": [18, 28, 12], "fill": { "style": "coral-solid" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 2.2 } },
+                                { "circle": [18, 28, 4], "fill": { "style": "starlight" } },
+                                { "circle": [34, 16, 9], "fill": { "style": "gold-solid" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 2.2 } },
+                                { "circle": [34, 16, 3], "fill": { "style": "starlight" } }
+                              ]
+                            },
+                            "style": { "base": { "width": { "n": 44, "unit": "px" }, "height": { "n": 44, "unit": "px" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "hallcoralh3",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Sound & Gears Workshop" }] }
+                      },
+                      {
+                        "id": "hallcoralp",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "Link giant wooden gears across a magnetic wall, build quake-proof bridges, and draw geometric sand stars with sound waves." }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "hallmint",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "card-mint" },
+                        "border": { "width": 2, "color": { "style": "bau-outline" } },
+                        "shadow": { "style": "bauhaus" },
+                        "radius": 16,
+                        "padding": 26,
+                        "gap": 14
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "hallminttop",
+                        "kind": "row",
+                        "style": { "base": { "align": "center", "justify": "between", "gap": 12 } },
+                        "children": [
+                          {
+                            "id": "hallminttag",
+                            "kind": "text",
+                            "props": { "level": "span", "runs": [{ "text": "HALL 04 · BIO LAB" }] },
+                            "style": {
+                              "base": {
+                                "bg": { "style": "emerald-solid" },
+                                "color": { "style": "starlight" },
+                                "radius": 999,
+                                "padding": [5, 12, 5, 12],
+                                "font": "up:space-mono",
+                                "size": 11,
+                                "weight": 700
+                              }
+                            }
+                          },
+                          {
+                            "id": "hallminticon",
+                            "kind": "shape",
+                            "props": {
+                              "geometry": { "type": "scene", "view": [48, 48] },
+                              "marks": [
+                                { "circle": [24, 24, 16], "fill": { "style": "emerald-solid" }, "stroke": { "color": { "style": "ink-fixed" }, "width": 2.2 } },
+                                { "circle": [20, 20, 6], "fill": { "style": "card-mint" } },
+                                { "circle": [30, 29, 4], "fill": { "style": "gold-solid" } }
+                              ]
+                            },
+                            "style": { "base": { "width": { "n": 44, "unit": "px" }, "height": { "n": 44, "unit": "px" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "hallminth3",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Living Critters Terrarium" }] }
+                      },
+                      {
+                        "id": "hallmintp",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "Zoom in on Oregon tidepool kelp under dual microscopes, wire salt-dough caterpillars, and tend our vertical strawberry farm." }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "calloutband",
+        "kind": "column",
+        "name": "Weekend Callout Band (MCP HTML+CSS Imported Base)",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [60, 20, 60, 20]
+          },
+          "phone": {
+            "padding": [36, 16, 36, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "calloutcard",
+            "kind": "column",
+            "name": "Mars Rover Weekend Callout",
+            "props": {
+              "as": "section"
+            },
+            "slot": { "align": "center" },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "bg": { "style": "card-gold" },
+                "border": {
+                  "color": { "style": "bau-outline" },
+                  "style": "solid",
+                  "width": 2
+                },
+                "shadow": { "style": "bauhaus" },
+                "padding": 32,
+                "radius": 16
+              },
+              "phone": {
+                "padding": 22
+              }
+            },
+            "children": [
+              {
+                "id": "columnnewthissatu",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 14
+                  }
+                },
+                "children": [
+                  {
+                    "id": "textnewthissaturd",
+                    "kind": "text",
+                    "props": {
+                      "level": "span",
+                      "runs": [{ "text": "NEW THIS SATURDAY · IMPORTED VIA CULM MCP" }]
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "coral-solid" },
+                        "color": { "style": "starlight" },
+                        "font": "up:space-mono",
+                        "letterSpacing": 0.08,
+                        "padding": [6, 14, 6, 14],
+                        "radius": 999,
+                        "size": 12,
+                        "weight": 700,
+                        "width": "fit"
+                      }
+                    }
+                  },
+                  {
+                    "id": "h2buildacardboard",
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "Build a Cardboard Mars Rover!" }]
+                    }
+                  },
+                  {
+                    "id": "textdropintothe",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "Drop into the Tinkering Garage between 10am and 4pm to wire solar motors, snap rubber-band axles, and test-drive your rover over volcanic sand dunes."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "maxWidth": { "n": 760, "unit": "px" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "rowreserveabench",
+                    "kind": "row",
+                    "style": {
+                      "base": {
+                        "gap": 12,
+                        "padding": [6, 0, 0, 0],
+                        "wrap": true
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "buttonreserveaben",
+                        "kind": "button",
+                        "props": {
+                          "label": "Reserve a Bench",
+                          "link": { "page": "/workshops" }
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "cobalt-solid" },
+                            "color": { "style": "starlight" },
+                            "border": { "width": 2, "color": { "style": "bau-outline" } },
+                            "padding": [12, 22, 12, 22],
+                            "radius": 16,
+                            "font": "up:fredoka",
+                            "size": 16,
+                            "weight": 600
+                          },
+                          "hover": {
+                            "bg": { "style": "coral-solid" },
+                            "color": { "style": "starlight" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "buttonseeall12",
+                        "kind": "button",
+                        "props": {
+                          "label": "See All 12 Exhibits",
+                          "link": { "page": "/exhibits" }
+                        },
+                        "style": {
+                          "base": {
+                            "bg": "bg",
+                            "border": {
+                              "color": { "style": "bau-outline" },
+                              "style": "solid",
+                              "width": 2
+                            },
+                            "color": "ink",
+                            "padding": [12, 22, 12, 22],
+                            "radius": 16,
+                            "font": "up:fredoka",
+                            "size": 16,
+                            "weight": 600
+                          },
+                          "hover": {
+                            "bg": { "style": "gold-solid" },
+                            "color": { "style": "ink-fixed" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "planetariumband",
+        "kind": "column",
+        "name": "Planetarium Dark Preview",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "bg": { "style": "planetarium" },
+            "color": { "style": "starlight" },
+            "padding": [64, 20, 64, 20]
+          },
+          "phone": {
+            "padding": [42, 16, 42, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "planetrow",
+            "kind": "row",
+            "slot": { "align": "center" },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "align": "center",
+                "justify": "between",
+                "wrap": true,
+                "gap": 36
+              }
+            },
+            "children": [
+              {
+                "id": "planetcopy",
+                "kind": "column",
+                "slot": { "grow": 1, "basis": { "n": 55, "unit": "%" } },
+                "style": { "base": { "gap": 16, "minWidth": { "n": 270, "unit": "px" } } },
+                "children": [
+                  {
+                    "id": "planeteyebrow",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "BESPOKE DARK PLANETARIUM THEME" }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:space-mono",
+                        "size": 12,
+                        "weight": 700,
+                        "color": "#FCD34D",
+                        "letterSpacing": 0.1
+                      }
+                    }
+                  },
+                  {
+                    "id": "planeth2",
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "runs": [{ "text": "Dim the Lights for Dome Mode!" }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:fredoka",
+                        "size": 38,
+                        "weight": 700,
+                        "color": { "style": "starlight" },
+                        "lineHeight": 1.12,
+                        "balance": true
+                      }
+                    }
+                  },
+                  {
+                    "id": "planetp",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Tap the button below to flip the entire museum website into our deep midnight planetarium sky — complete with glowing cobalt constellations and starlight contrast."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 17,
+                        "color": "#CBD5E1",
+                        "lineHeight": 1.6
+                      }
+                    }
+                  },
+                  {
+                    "id": "planetbtns",
+                    "kind": "row",
+                    "style": { "base": { "wrap": true, "gap": 12, "padding": [6, 0, 0, 0] } },
+                    "children": [
+                      {
+                        "id": "planetdarkbtn",
+                        "kind": "button",
+                        "props": {
+                          "label": "Switch to Planetarium Night",
+                          "icon": "star"
+                        },
+                        "on": [{ "on": "click", "do": { "scheme": "dark" } }],
+                        "style": {
+                          "base": {
+                            "bg": { "style": "gold-solid" },
+                            "color": { "style": "ink-fixed" },
+                            "radius": 16,
+                            "padding": [12, 20, 12, 20],
+                            "font": "up:fredoka",
+                            "size": 15,
+                            "weight": 600
+                          },
+                          "current": {
+                            "bg": { "style": "emerald-solid" },
+                            "color": { "style": "starlight" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "planetlightbtn",
+                        "kind": "button",
+                        "props": {
+                          "label": "Sunlit Buttercream Day"
+                        },
+                        "on": [{ "on": "click", "do": { "scheme": "light" } }],
+                        "style": {
+                          "base": {
+                            "bg": "#1E2A55",
+                            "color": { "style": "starlight" },
+                            "border": { "width": 2, "color": "#60A5FA" },
+                            "radius": 16,
+                            "padding": [12, 20, 12, 20],
+                            "font": "up:fredoka",
+                            "size": 15,
+                            "weight": 600
+                          },
+                          "current": {
+                            "bg": { "style": "cobalt-solid" },
+                            "color": { "style": "starlight" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "planetright",
+                "kind": "row",
+                "slot": { "grow": 1, "basis": { "n": 36, "unit": "%" } },
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "justify": "center",
+                    "gap": 20,
+                    "wrap": true
+                  }
+                },
+                "children": [
+                  {
+                    "id": "astrostamp",
+                    "kind": "shape",
+                    "name": "Astronomer Merit Badge Stamp",
+                    "props": {
+                      "label": "Junior Astronomer Merit Badge Portland Planetarium",
+                      "geometry": {
+                        "type": "stamp",
+                        "text": "JUNIOR ASTRONOMER MERIT BADGE • PORTLAND PLANETARIUM •",
+                        "center": "STAR",
+                        "rings": 2,
+                        "teeth": 20,
+                        "rotate": 8,
+                        "view": [190, 190]
+                      },
+                      "fill": { "style": "gold-solid" },
+                      "stroke": { "color": { "style": "star-sky" }, "width": 2.2 }
+                    },
+                    "style": {
+                      "base": {
+                        "width": { "n": 168, "unit": "px" },
+                        "height": { "n": 168, "unit": "px" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "constellation",
+                    "kind": "shape",
+                    "name": "Bauhaus Planetarium Constellation",
+                    "props": {
+                      "label": "Geometric ringed planet and star constellation",
+                      "geometry": { "type": "scene", "view": [200, 180] },
+                      "marks": [
+                        { "line": [28, 138, 72, 74], "stroke": { "color": { "style": "bau-blue" }, "width": 2, "dash": [4, 4] } },
+                        { "line": [72, 74, 146, 52], "stroke": { "color": { "style": "bau-blue" }, "width": 2, "dash": [4, 4] } },
+                        { "line": [146, 52, 168, 128], "stroke": { "color": { "style": "bau-blue" }, "width": 2, "dash": [4, 4] } },
+                        { "ellipse": [104, 96, 68, 20], "fill": "none", "stroke": { "color": { "style": "gold-solid" }, "width": 3 } },
+                        { "circle": [104, 96, 32], "fill": { "style": "cobalt-solid" }, "stroke": { "color": { "style": "starlight" }, "width": 2.5 } },
+                        { "circle": [104, 96, 12], "fill": { "style": "bau-coral" } },
+                        { "circle": [28, 138, 7], "fill": { "style": "gold-solid" } },
+                        { "circle": [72, 74, 6], "fill": { "style": "bau-emerald" } },
+                        { "circle": [146, 52, 8], "fill": { "style": "gold-solid" } },
+                        { "circle": [168, 128, 6], "fill": { "style": "bau-coral" } }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": { "n": 180, "unit": "px" },
+                        "height": { "n": 162, "unit": "px" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,406 @@
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "Аврора — Aurora Stage",
+  "centreMaxWidth": true,
+  "look": {
+    "id": "aurora",
+    "name": "Aurora Stage",
+    "family": "Editorial",
+    "brand": "#b8293d",
+    "ink": "#161518",
+    "bg": "#f5f3ee",
+    "accent": "#C9A96E",
+    "darkBg": "#111014",
+    "darkInk": "#F2EFE9",
+    "darkBrand": "#E86B7D",
+    "headingFont": "up:cormorant",
+    "bodyFont": "up:ibm-plex-sans",
+    "labelFont": "up:ibm-plex-mono",
+    "corners": 4,
+    "dark": "auto"
+  },
+  "styles": {
+    "colors": [
+      { "id": "ink", "name": "Charcoal Velvet", "value": "#161518", "darkValue": "#F2EFE9" },
+      { "id": "canvas", "name": "Plaster Alabaster", "value": "#f5f3ee", "darkValue": "#111014" },
+      { "id": "brand", "name": "Theatrical Carmine", "value": "#b8293d", "darkValue": "#E86B7D" },
+      { "id": "muted", "name": "Muted Stone", "value": "#554F49", "darkValue": "#BDB7AD" },
+      { "id": "line", "name": "Stage Hairline", "value": "#D7D0C2", "darkValue": "#312D38" },
+      { "id": "surface", "name": "Warm Plaster", "value": "#EDE9E0", "darkValue": "#1A181F" },
+      { "id": "surfacealt", "name": "Limestone Step", "value": "#E4DDD0", "darkValue": "#23202A" },
+      { "id": "gold", "name": "Champagne Gold", "value": "#C9A96E", "darkValue": "#D8BC84" },
+      { "id": "goldink", "name": "Aged Bronze", "value": "#6e521e", "darkValue": "#e4c992" },
+      { "id": "stage", "name": "Velvet Proscenium", "value": "#161518", "darkValue": "#0A090D" },
+      { "id": "stageink", "name": "Stage Chalk", "value": "#F5F3EE", "darkValue": "#F2EFE9" },
+      { "id": "stagemuted", "name": "Stage Ash", "value": "#C8C2B8", "darkValue": "#BEB8AE" },
+      { "id": "err", "name": "Invalid Carmine", "value": "#9E1B2E", "darkValue": "#FF8596" },
+      { "id": "errbg", "name": "Invalid Wash", "value": "#FCECEF", "darkValue": "#2C151B" }
+    ],
+    "text": [
+      {
+        "id": "eyebrow",
+        "name": "Eyebrow",
+        "decl": {
+          "font": "up:ibm-plex-mono",
+          "size": 11,
+          "color": { "style": "goldink" },
+          "weight": 600,
+          "upper": true,
+          "letterSpacing": 0.14
+        }
+      },
+      {
+        "id": "body",
+        "name": "Body",
+        "decl": {
+          "font": "up:ibm-plex-sans",
+          "size": 16,
+          "color": "ink",
+          "weight": 400,
+          "lineHeight": 1.62
+        }
+      },
+      {
+        "id": "lead",
+        "name": "Lead",
+        "decl": {
+          "font": "up:ibm-plex-sans",
+          "size": 19,
+          "color": "muted",
+          "weight": 400,
+          "lineHeight": 1.54
+        }
+      },
+      {
+        "id": "h3",
+        "name": "H3",
+        "decl": {
+          "font": "up:cormorant",
+          "size": 26,
+          "color": "ink",
+          "weight": 600,
+          "lineHeight": 1.18
+        }
+      },
+      {
+        "id": "h2",
+        "name": "H2",
+        "decl": {
+          "font": "up:cormorant",
+          "size": 40,
+          "color": "ink",
+          "weight": 600,
+          "lineHeight": 1.1,
+          "letterSpacing": -0.01
+        }
+      },
+      {
+        "id": "h1",
+        "name": "H1",
+        "decl": {
+          "font": "up:cormorant",
+          "size": 62,
+          "color": "ink",
+          "weight": 600,
+          "lineHeight": 1.03,
+          "letterSpacing": -0.02
+        }
+      }
+    ],
+    "space": {
+      "xs": 4,
+      "s": 8,
+      "m": 16,
+      "l": 24,
+      "xl": 44,
+      "2xl": 72
+    },
+    "shadows": [
+      { "id": "card", "name": "Card", "value": "soft" }
+    ],
+    "textRange": {
+      "min": 11,
+      "max": 96,
+      "displayMax": 240
+    }
+  },
+  "fonts": ["up:cormorant", "up:ibm-plex-sans", "up:ibm-plex-mono", "sys:serif", "sys:sans", "sys:mono"],
+  "languages": [{ "code": "bg" }],
+  "pages": ["home.json", "repertoire.json", "ensemble.json", "pass.json"],
+  "header": {
+    "id": "header",
+    "kind": "column",
+    "name": "Header",
+    "style": {
+      "base": {
+        "padding": [16, 24, 16, 24],
+        "align": "center",
+        "bg": "bg",
+        "border": { "width": 1, "color": "line", "sides": ["bottom"] },
+        "sticky": "top",
+        "z": 20
+      },
+      "phone": { "padding": [12, 16, 12, 16] }
+    },
+    "children": [
+      {
+        "id": "hdrow",
+        "kind": "row",
+        "name": "Header bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "align": "center",
+            "justify": "between",
+            "gap": 20
+          }
+        },
+        "children": [
+          {
+            "id": "hdbrand",
+            "kind": "row",
+            "name": "Brand lockup",
+            "style": { "base": { "align": "center", "gap": 12 } },
+            "children": [
+              {
+                "id": "hdmark",
+                "kind": "shape",
+                "name": "Aurora emblem",
+                "props": {
+                  "geometry": { "type": "scene", "view": [36, 36] },
+                  "marks": [
+                    { "arc": { "cx": 18, "cy": 18, "r": 15, "inner": 12.5, "start": -55, "end": 195 }, "fill": "brand" },
+                    { "arc": { "cx": 18, "cy": 18, "r": 9.5, "inner": 8, "start": 140, "end": 345 }, "fill": { "style": "gold" } },
+                    { "circle": [18, 18, 2.5], "fill": "ink" }
+                  ],
+                  "label": "Емблема на Аврора"
+                },
+                "style": { "base": { "width": { "n": 32, "unit": "px" }, "height": { "n": 32, "unit": "px" } } }
+              },
+              {
+                "id": "hdname",
+                "kind": "text",
+                "name": "Brand name",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    { "text": "АВРОРА", "link": { "page": "/" }, "style": { "weight": 700, "letterSpacing": 0.14 } }
+                  ]
+                },
+                "style": { "base": { "size": 16, "color": "ink", "nowrap": true } }
+              },
+              {
+                "id": "hdsub",
+                "kind": "text",
+                "name": "Brand city",
+                "hide": { "phone": true },
+                "props": {
+                  "level": "span",
+                  "runs": [{ "text": "· СОФИЯ" }]
+                },
+                "style": { "base": { "size": 11, "letterSpacing": 0.14, "color": "muted", "nowrap": true, "label": true } }
+              }
+            ]
+          },
+          {
+            "id": "hdright",
+            "kind": "row",
+            "name": "Navigation and scheme",
+            "style": { "base": { "align": "center", "gap": 20 }, "phone": { "gap": 10 } },
+            "children": [
+              {
+                "id": "hdnav",
+                "kind": "menu",
+                "name": "Main navigation",
+                "props": {
+                  "which": "menu",
+                  "foldOn": "phone",
+                  "toggle": "outline",
+                  "currentMark": "dot",
+                  "links": "inherit"
+                },
+                "style": {
+                  "base": {
+                    "gap": 24,
+                    "size": 14,
+                    "weight": 500,
+                    "color": "ink",
+                    "linkHover": { "color": "brand", "underline": true, "ms": 160 }
+                  },
+                  "current": { "color": "brand", "weight": 700 }
+                }
+              },
+              {
+                "id": "hdtoggle",
+                "kind": "button",
+                "name": "Stage lighting toggle",
+                "props": {
+                  "label": "Тъмна сцена",
+                  "tip": "Превключи между светла и тъмна сценична схема"
+                },
+                "on": [{ "on": "click", "do": { "scheme": "toggle" } }],
+                "style": {
+                  "base": {
+                    "padding": [9, 14, 9, 14],
+                    "minHeight": { "n": 40, "unit": "px" },
+                    "size": 12,
+                    "weight": 600,
+                    "letterSpacing": 0.04,
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "cursor": "pointer",
+                    "nowrap": true,
+                    "label": true
+                  },
+                  "phone": {
+                    "padding": [12, 14, 12, 14],
+                    "minHeight": { "n": 44, "unit": "px" }
+                  },
+                  "hover": { "borderColor": "brand", "color": "brand" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer",
+    "kind": "column",
+    "name": "Footer",
+    "style": {
+      "base": {
+        "padding": [48, 24, 48, 24],
+        "align": "center",
+        "bg": { "style": "stage" },
+        "color": { "style": "stageink" },
+        "border": { "width": 2, "color": { "style": "gold" }, "sides": ["top"] }
+      },
+      "phone": { "padding": [36, 16, 36, 16] }
+    },
+    "children": [
+      {
+        "id": "ftwrap",
+        "kind": "column",
+        "name": "Footer container",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 28
+          }
+        },
+        "children": [
+          {
+            "id": "fttop",
+            "kind": "row",
+            "name": "Footer top",
+            "style": {
+              "base": { "width": "fill", "justify": "between", "align": "end", "wrap": true, "gap": 24 },
+              "phone": { "direction": "column", "align": "start", "gap": 16 }
+            },
+            "children": [
+              {
+                "id": "ftcol",
+                "kind": "column",
+                "name": "Footer brand info",
+                "style": { "base": { "gap": 8 } },
+                "children": [
+                  {
+                    "id": "fttitle",
+                    "kind": "text",
+                    "name": "Footer brand",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        { "text": "АВРОРА", "style": { "weight": 700, "letterSpacing": 0.14 } },
+                        { "text": " / Aurora Stage", "style": { "italic": true, "color": { "style": "gold" } } }
+                      ]
+                    },
+                    "style": { "base": { "size": 20, "color": { "style": "stageink" } } }
+                  },
+                  {
+                    "id": "ftaddr",
+                    "kind": "text",
+                    "name": "Footer address",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "Съвременна хореография · София 1000, ул. „Г. С. Раковски“ 114 · Сезон 2026/27" }]
+                    },
+                    "style": { "base": { "size": 14, "color": { "style": "stagemuted" } } }
+                  }
+                ]
+              },
+              {
+                "id": "ftnav",
+                "kind": "menu",
+                "name": "Footer navigation",
+                "props": {
+                  "which": "footer",
+                  "links": "inherit"
+                },
+                "style": {
+                  "base": {
+                    "gap": 20,
+                    "size": 14,
+                    "weight": 500,
+                    "color": { "style": "stageink" },
+                    "linkHover": { "color": { "style": "gold" }, "underline": true, "ms": 160 }
+                  },
+                  "current": { "color": { "style": "gold" }, "weight": 700 }
+                }
+              }
+            ]
+          },
+          {
+            "id": "ftdiv",
+            "kind": "divider",
+            "name": "Footer rule",
+            "style": {
+              "base": {
+                "width": "fill",
+                "border": { "width": 1, "color": { "style": "gold" }, "sides": ["top"] },
+                "opacity": 0.3
+              }
+            }
+          },
+          {
+            "id": "ftbot",
+            "kind": "row",
+            "name": "Footer colophon",
+            "style": {
+              "base": { "width": "fill", "justify": "between", "align": "center", "wrap": true, "gap": 12 }
+            },
+            "children": [
+              {
+                "id": "ftcopy",
+                "kind": "text",
+                "name": "Copyright",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "© 2026 Танцова компания „Аврора“ · Каса: вт–нд, 11:00–20:00 ч." }]
+                },
+                "style": { "base": { "size": 13, "color": { "style": "stagemuted" } } }
+              },
+              {
+                "id": "ftemail",
+                "kind": "text",
+                "name": "Contact line",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "kasa@aurora-stage.example · +359 2 000 00 00" }]
+                },
+                "style": { "base": { "size": 13, "color": { "style": "gold" }, "label": true } }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

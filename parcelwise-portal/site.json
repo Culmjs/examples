@@ -1,0 +1,990 @@
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "Parcelwise",
+  "centreMaxWidth": true,
+  "look": {
+    "id": "parcelwise",
+    "name": "Parcelwise",
+    "family": "Industrial",
+    "brand": "#0b0b0b",
+    "ink": "#0b0b0b",
+    "bg": "#ffffff",
+    "darkBrand": "#ffd100",
+    "headingFont": "up:barlow-condensed",
+    "bodyFont": "up:barlow",
+    "corners": 0,
+    "dark": "light"
+  },
+  "styles": {
+    "colors": [
+      {
+        "id": "ink",
+        "name": "Ink",
+        "value": "#0b0b0b"
+      },
+      {
+        "id": "paper",
+        "name": "Paper",
+        "value": "#ffffff"
+      },
+      {
+        "id": "safety",
+        "name": "Safety yellow",
+        "value": "#ffd100"
+      },
+      {
+        "id": "dock",
+        "name": "Dock grey",
+        "value": "#ecebe4"
+      },
+      {
+        "id": "muted",
+        "name": "Muted",
+        "value": "#54534c"
+      },
+      {
+        "id": "line",
+        "name": "Line",
+        "value": "#c9c7bb"
+      },
+      {
+        "id": "alert",
+        "name": "Late red",
+        "value": "#b3121d"
+      },
+      {
+        "id": "go",
+        "name": "Delivered green",
+        "value": "#0b6b36"
+      }
+    ],
+    "text": [
+      {
+        "id": "display",
+        "name": "Display",
+        "decl": {
+          "font": "up:barlow-condensed",
+          "size": 120,
+          "weight": 800,
+          "lineHeight": 0.86,
+          "color": {
+            "style": "ink"
+          },
+          "upper": true,
+          "letterSpacing": -0.015
+        }
+      },
+      {
+        "id": "h1",
+        "name": "H1",
+        "decl": {
+          "font": "up:barlow-condensed",
+          "size": 84,
+          "weight": 800,
+          "lineHeight": 0.9,
+          "color": {
+            "style": "ink"
+          },
+          "upper": true,
+          "letterSpacing": -0.01
+        }
+      },
+      {
+        "id": "h2",
+        "name": "H2",
+        "decl": {
+          "font": "up:barlow-condensed",
+          "size": 48,
+          "weight": 800,
+          "lineHeight": 0.95,
+          "color": {
+            "style": "ink"
+          },
+          "upper": true
+        }
+      },
+      {
+        "id": "h3",
+        "name": "H3",
+        "decl": {
+          "font": "up:barlow-condensed",
+          "size": 28,
+          "weight": 700,
+          "lineHeight": 1.05,
+          "color": {
+            "style": "ink"
+          }
+        }
+      },
+      {
+        "id": "body",
+        "name": "Body",
+        "decl": {
+          "font": "up:barlow",
+          "size": 17,
+          "weight": 400,
+          "lineHeight": 1.5,
+          "color": {
+            "style": "ink"
+          }
+        }
+      },
+      {
+        "id": "small",
+        "name": "Small",
+        "decl": {
+          "font": "up:barlow",
+          "size": 15,
+          "weight": 400,
+          "lineHeight": 1.45,
+          "color": {
+            "style": "ink"
+          }
+        }
+      },
+      {
+        "id": "label",
+        "name": "Label",
+        "decl": {
+          "font": "up:barlow",
+          "size": 14,
+          "weight": 600,
+          "lineHeight": 1.3,
+          "color": {
+            "style": "ink"
+          }
+        }
+      },
+      {
+        "id": "stat",
+        "name": "Stat",
+        "decl": {
+          "font": "up:barlow-condensed",
+          "size": 40,
+          "weight": 800,
+          "lineHeight": 1,
+          "color": {
+            "style": "ink"
+          }
+        }
+      }
+    ],
+    "textRange": {
+      "min": 13,
+      "max": 200
+    }
+  },
+  "fonts": [
+    "up:barlow-condensed",
+    "up:barlow"
+  ],
+  "languages": [
+    {
+      "code": "en"
+    }
+  ],
+  "pages": [
+    "home.json",
+    "track.json",
+    "returns.json",
+    "help.json",
+    "account.json"
+  ],
+  "header": {
+    "id": "header",
+    "kind": "column",
+    "style": {
+      "phone": {
+        "padding": [
+          0,
+          18,
+          0,
+          18
+        ]
+      },
+      "base": {
+        "width": "fill",
+        "align": "center",
+        "bg": {
+          "style": "paper"
+        },
+        "borderBottom": {
+          "width": 6,
+          "color": {
+            "style": "ink"
+          }
+        },
+        "padding": [
+          0,
+          32,
+          0,
+          32
+        ]
+      }
+    },
+    "children": [
+      {
+        "id": "hbar",
+        "kind": "row",
+        "style": {
+          "phone": {
+            "direction": "row"
+          },
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1160,
+              "unit": "px"
+            },
+            "align": "center",
+            "justify": "between",
+            "gap": 20,
+            "minHeight": {
+              "n": 76,
+              "unit": "px"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "hlogo",
+            "kind": "row",
+            "props": {
+              "link": {
+                "page": "/"
+              }
+            },
+            "style": {
+              "phone": {
+                "direction": "row"
+              },
+              "focus": {
+                "outline": {
+                  "color": {
+                    "style": "ink"
+                  },
+                  "width": 3,
+                  "offset": 3
+                }
+              },
+              "base": {
+                "align": "center",
+                "minHeight": {
+                  "n": 46,
+                  "unit": "px"
+                },
+                "gap": 12,
+                "transition": {
+                  "what": "opacity",
+                  "ms": 120,
+                  "ease": "out"
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "hmark",
+                "kind": "image",
+                "props": {
+                  "assetId": "logo.svg",
+                  "alt": "",
+                  "width": 64,
+                  "height": 64
+                },
+                "style": {
+                  "base": {
+                    "width": {
+                      "n": 40,
+                      "unit": "px"
+                    },
+                    "height": {
+                      "n": 40,
+                      "unit": "px"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "hname",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "h2",
+                  "runs": [
+                    {
+                      "text": "Parcelwise"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "size": 34
+                  },
+                  "phone": {
+                    "size": 28
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "hright",
+            "kind": "row",
+            "style": {
+              "phone": {
+                "direction": "row",
+                "gap": 12
+              },
+              "base": {
+                "align": "center",
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "hserv",
+                "kind": "button",
+                "props": {
+                  "label": "Send",
+                  "opens": "servmenu",
+                  "command": "toggle-popover",
+                  "openOn": "hover",
+                  "icon": "chevron-down",
+                  "iconAfter": true
+                },
+                "style": {
+                  "base": {
+                    "height": {
+                      "n": 44,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      0,
+                      14,
+                      0,
+                      14
+                    ],
+                    "size": 19,
+                    "weight": 800,
+                    "font": "up:barlow-condensed",
+                    "upper": true,
+                    "letterSpacing": 0.02,
+                    "gap": 10,
+                    "radius": 0,
+                    "border": {
+                      "width": 3,
+                      "color": {
+                        "style": "ink"
+                      }
+                    },
+                    "justify": "center",
+                    "align": "center",
+                    "nowrap": true,
+                    "transition": {
+                      "what": "colour",
+                      "ms": 120,
+                      "ease": "out"
+                    },
+                    "bg": {
+                      "style": "paper"
+                    },
+                    "color": {
+                      "style": "ink"
+                    },
+                    "iconSize": 18
+                  },
+                  "hover": {
+                    "bg": {
+                      "style": "ink"
+                    },
+                    "color": {
+                      "style": "paper"
+                    }
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": {
+                        "style": "ink"
+                      },
+                      "width": 3,
+                      "offset": 3
+                    }
+                  },
+                  "expanded": {
+                    "bg": {
+                      "style": "safety"
+                    },
+                    "color": {
+                      "style": "ink"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "hnav",
+                "kind": "menu",
+                "props": {
+                  "which": "menu",
+                  "foldOn": "phone",
+                  "toggle": "outline",
+                  "currentMark": "dot"
+                },
+                "style": {
+                  "base": {
+                    "gap": 26,
+                    "size": 20,
+                    "weight": 700,
+                    "font": "up:barlow-condensed",
+                    "upper": true
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "servmenu",
+            "kind": "column",
+            "props": {
+              "layer": "popover-auto",
+              "keys": "arrows"
+            },
+            "style": {
+              "open": {
+                "opacity": 1
+              },
+              "base": {
+                "anchor": {
+                  "side": "bottom",
+                  "align": "end",
+                  "gap": 10
+                },
+                "width": {
+                  "n": 320,
+                  "unit": "px"
+                },
+                "bg": {
+                  "style": "paper"
+                },
+                "border": {
+                  "width": 4,
+                  "color": {
+                    "style": "ink"
+                  }
+                },
+                "padding": 0,
+                "opacity": 0,
+                "transition": {
+                  "what": "opacity",
+                  "ms": 140,
+                  "ease": "out",
+                  "opening": true
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "mi1",
+                "kind": "column",
+                "props": {
+                  "link": {
+                    "page": "/"
+                  }
+                },
+                "style": {
+                  "hover": {
+                    "bg": {
+                      "style": "safety"
+                    }
+                  },
+                  "focus": {
+                    "bg": {
+                      "style": "safety"
+                    },
+                    "outline": {
+                      "color": {
+                        "style": "ink"
+                      },
+                      "width": 3,
+                      "offset": -3
+                    }
+                  },
+                  "base": {
+                    "padding": [
+                      12,
+                      18,
+                      12,
+                      18
+                    ],
+                    "gap": 2,
+                    "transition": {
+                      "what": "colour",
+                      "ms": 100,
+                      "ease": "out"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "mi1a",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "h3",
+                      "runs": [
+                        {
+                          "text": "Services and prices"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 24
+                      }
+                    }
+                  },
+                  {
+                    "id": "mi1b",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "small",
+                      "runs": [
+                        {
+                          "text": "Next day, two day, and lockers"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": "ink"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "mi2",
+                "kind": "column",
+                "props": {
+                  "link": {
+                    "page": "/returns"
+                  }
+                },
+                "style": {
+                  "hover": {
+                    "bg": {
+                      "style": "safety"
+                    }
+                  },
+                  "focus": {
+                    "bg": {
+                      "style": "safety"
+                    },
+                    "outline": {
+                      "color": {
+                        "style": "ink"
+                      },
+                      "width": 3,
+                      "offset": -3
+                    }
+                  },
+                  "base": {
+                    "padding": [
+                      12,
+                      18,
+                      12,
+                      18
+                    ],
+                    "gap": 2,
+                    "transition": {
+                      "what": "colour",
+                      "ms": 100,
+                      "ease": "out"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "mi2a",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "h3",
+                      "runs": [
+                        {
+                          "text": "Return a parcel"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 24
+                      }
+                    }
+                  },
+                  {
+                    "id": "mi2b",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "small",
+                      "runs": [
+                        {
+                          "text": "Label by email in a minute"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": "ink"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "mi3",
+                "kind": "column",
+                "props": {
+                  "link": {
+                    "page": "/account"
+                  }
+                },
+                "style": {
+                  "hover": {
+                    "bg": {
+                      "style": "safety"
+                    }
+                  },
+                  "focus": {
+                    "bg": {
+                      "style": "safety"
+                    },
+                    "outline": {
+                      "color": {
+                        "style": "ink"
+                      },
+                      "width": 3,
+                      "offset": -3
+                    }
+                  },
+                  "base": {
+                    "padding": [
+                      12,
+                      18,
+                      12,
+                      18
+                    ],
+                    "gap": 2,
+                    "transition": {
+                      "what": "colour",
+                      "ms": 100,
+                      "ease": "out"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "mi3a",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "h3",
+                      "runs": [
+                        {
+                          "text": "Hold my deliveries"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 24
+                      }
+                    }
+                  },
+                  {
+                    "id": "mi3b",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "small",
+                      "runs": [
+                        {
+                          "text": "Going away? We will wait"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "color": "ink"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer",
+    "kind": "column",
+    "style": {
+      "phone": {
+        "padding": [
+          36,
+          18,
+          36,
+          18
+        ]
+      },
+      "base": {
+        "width": "fill",
+        "align": "center",
+        "bg": {
+          "style": "ink"
+        },
+        "padding": [
+          48,
+          32,
+          48,
+          32
+        ]
+      }
+    },
+    "children": [
+      {
+        "id": "fbar",
+        "kind": "row",
+        "style": {
+          "phone": {
+            "align": "start"
+          },
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1160,
+              "unit": "px"
+            },
+            "align": "end",
+            "justify": "between",
+            "gap": 32,
+            "wrap": true
+          }
+        },
+        "children": [
+          {
+            "id": "fl",
+            "kind": "column",
+            "style": {
+              "base": {
+                "gap": 10
+              }
+            },
+            "children": [
+              {
+                "id": "fname",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "h2",
+                  "runs": [
+                    {
+                      "text": "Parcelwise"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "color": {
+                      "style": "safety"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "fnote",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "small",
+                  "runs": [
+                    {
+                      "text": "Depots in Leeds, York, Wakefield and Norwich. Vans on the road Monday to Saturday, 7 am to 8 pm."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "color": {
+                      "style": "paper"
+                    },
+                    "maxWidth": {
+                      "n": 48,
+                      "unit": "ch"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "fnav",
+            "kind": "menu",
+            "props": {
+              "which": "footer"
+            },
+            "style": {
+              "base": {
+                "gap": 24,
+                "color": {
+                  "style": "paper"
+                },
+                "weight": 600,
+                "size": 16
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "agents": {
+    "tools": true
+  },
+  "backends": [
+    {
+      "name": "api",
+      "url": "http://localhost:6180"
+    }
+  ],
+  "values": [
+    {
+      "name": "parcel",
+      "type": "text",
+      "initial": "",
+      "keep": "tab"
+    },
+    {
+      "name": "retid",
+      "type": "text",
+      "initial": "",
+      "keep": "tab"
+    },
+    {
+      "name": "retcost",
+      "type": "text",
+      "initial": "",
+      "keep": "tab"
+    },
+    {
+      "name": "rethow",
+      "type": "text",
+      "initial": "",
+      "keep": "tab"
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "initial": "",
+      "keep": "view"
+    },
+    {
+      "name": "detail",
+      "type": "text",
+      "initial": "",
+      "keep": "view"
+    },
+    {
+      "name": "eta",
+      "type": "text",
+      "initial": "",
+      "keep": "view"
+    },
+    {
+      "name": "promised",
+      "type": "text",
+      "initial": "",
+      "keep": "view"
+    },
+    {
+      "name": "stage",
+      "type": "text",
+      "initial": "",
+      "keep": "view"
+    },
+    {
+      "name": "late",
+      "type": "text",
+      "initial": "",
+      "keep": "view"
+    },
+    {
+      "name": "checked",
+      "type": "text",
+      "initial": "",
+      "keep": "view"
+    },
+    {
+      "name": "stamp",
+      "type": "text",
+      "initial": "",
+      "keep": "view"
+    },
+    {
+      "name": "held",
+      "type": "text",
+      "initial": "",
+      "keep": "view"
+    }
+  ],
+  "liveSources": [
+    {
+      "name": "track",
+      "backend": "api",
+      "path": "/api/track"
+    },
+    {
+      "name": "parcels",
+      "backend": "api",
+      "path": "/api/parcels"
+    },
+    {
+      "name": "prefs",
+      "backend": "api",
+      "path": "/api/preferences"
+    },
+    {
+      "name": "receipt",
+      "backend": "api",
+      "path": "/api/return"
+    },
+    {
+      "name": "return",
+      "backend": "api",
+      "path": "/api/returns",
+      "method": "POST"
+    },
+    {
+      "name": "saveprefs",
+      "backend": "api",
+      "path": "/api/preferences",
+      "method": "POST"
+    },
+    {
+      "name": "redirect",
+      "backend": "api",
+      "path": "/api/redirect",
+      "method": "POST"
+    },
+    {
+      "name": "hold",
+      "backend": "api",
+      "path": "/api/hold",
+      "method": "POST"
+    }
+  ]
+}

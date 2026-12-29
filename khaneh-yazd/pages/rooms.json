@@ -1,0 +1,1883 @@
+// Rooms: a season filter over data/rooms.json, and the rates.
+{
+  "$schema": "../culm.schema.json",
+  "id": "rooms",
+  "title": "اتاق‌ها",
+  "navLabel": "اتاق‌ها",
+  "slug": "/rooms",
+  "on": true,
+  "inMenu": false,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "roomsroot",
+    "kind": "column",
+    "children": [
+      {
+        "id": "roomstop",
+        "kind": "column",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1424,
+              "unit": "px"
+            },
+            "padding": [
+              56,
+              32,
+              40,
+              32
+            ],
+            "gap": 20
+          },
+          "phone": {
+            "padding": [
+              28,
+              18,
+              28,
+              18
+            ],
+            "gap": 14
+          }
+        },
+        "children": [
+          {
+            "id": "roomsh",
+            "kind": "text",
+            "props": {
+              "level": "h1",
+              "textStyle": "display",
+              "runs": [
+                {
+                  "text": "رو به آفتاب، یا پشت به آن"
+                }
+              ]
+            },
+            "style": {
+              "base": {
+                "fluidSize": {
+                  "min": 54,
+                  "max": 132,
+                  "vw": 9
+                }
+              }
+            }
+          },
+          {
+            "id": "roomsp",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "textStyle": "lead",
+              "runs": [
+                {
+                  "text": "در خانهٔ حیاط‌دار، جهت اتاق مهم‌تر از اندازهٔ آن است. ضلع شمالی زمستان را گرم می‌کند و ضلع جنوبی تابستان را خنک. خانهٔ فیروزه‌ای در هر نقشه، اتاق شماست."
+                }
+              ]
+            },
+            "style": {
+              "base": {
+                "maxWidth": {
+                  "n": 64,
+                  "unit": "ch"
+                }
+              },
+              "phone": {
+                "size": 17
+              }
+            }
+          },
+          {
+            "id": "season",
+            "kind": "row",
+            "props": {
+              "keys": "arrows"
+            },
+            "style": {
+              "base": {
+                "gap": 0,
+                "padding": [
+                  12,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "phone": {
+                "direction": "row",
+                "wrap": true
+              }
+            },
+            "children": [
+              {
+                "id": "chall",
+                "kind": "button",
+                "props": {
+                  "label": "همهٔ سال"
+                },
+                "on": [
+                  {
+                    "on": "click",
+                    "do": {
+                      "filter": "roomlist"
+                    }
+                  }
+                ],
+                "style": {
+                  "base": {
+                    "bg": "#d8b48a00",
+                    "color": {
+                      "style": "ink"
+                    },
+                    "size": 16,
+                    "weight": 500,
+                    "padding": [
+                      10,
+                      18,
+                      10,
+                      18
+                    ],
+                    "border": {
+                      "width": 2,
+                      "color": {
+                        "style": "umber"
+                      }
+                    },
+                    "radius": 0
+                  },
+                  "hover": {
+                    "bg": {
+                      "style": "plaster"
+                    }
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "umber"
+                    },
+                    "color": {
+                      "style": "plaster"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "chwin",
+                "kind": "button",
+                "props": {
+                  "label": "پاییز و زمستان",
+                  "tag": "winter"
+                },
+                "on": [
+                  {
+                    "on": "click",
+                    "do": {
+                      "filter": "roomlist"
+                    }
+                  }
+                ],
+                "style": {
+                  "base": {
+                    "bg": "#d8b48a00",
+                    "color": {
+                      "style": "ink"
+                    },
+                    "size": 16,
+                    "weight": 500,
+                    "padding": [
+                      10,
+                      18,
+                      10,
+                      18
+                    ],
+                    "border": {
+                      "width": 2,
+                      "color": {
+                        "style": "umber"
+                      }
+                    },
+                    "radius": 0
+                  },
+                  "hover": {
+                    "bg": {
+                      "style": "plaster"
+                    }
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "umber"
+                    },
+                    "color": {
+                      "style": "plaster"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "chsum",
+                "kind": "button",
+                "props": {
+                  "label": "بهار و تابستان",
+                  "tag": "summer"
+                },
+                "on": [
+                  {
+                    "on": "click",
+                    "do": {
+                      "filter": "roomlist"
+                    }
+                  }
+                ],
+                "style": {
+                  "base": {
+                    "bg": "#d8b48a00",
+                    "color": {
+                      "style": "ink"
+                    },
+                    "size": 16,
+                    "weight": 500,
+                    "padding": [
+                      10,
+                      18,
+                      10,
+                      18
+                    ],
+                    "border": {
+                      "width": 2,
+                      "color": {
+                        "style": "umber"
+                      }
+                    },
+                    "radius": 0
+                  },
+                  "hover": {
+                    "bg": {
+                      "style": "plaster"
+                    }
+                  },
+                  "current": {
+                    "bg": {
+                      "style": "umber"
+                    },
+                    "color": {
+                      "style": "plaster"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "roomwrap",
+        "kind": "column",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1424,
+              "unit": "px"
+            },
+            "padding": [
+              0,
+              32,
+              96,
+              32
+            ]
+          },
+          "phone": {
+            "padding": [
+              0,
+              18,
+              56,
+              18
+            ]
+          }
+        },
+        "children": [
+          {
+            "id": "roomlist",
+            "kind": "list",
+            "repeat": {
+              "source": "rooms"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "gap": 28
+              },
+              "phone": {
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "rcard",
+                "kind": "grid",
+                "props": {},
+                "bind": {
+                  "tag": {
+                    "from": "item",
+                    "field": "tag"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "columns": [
+                      {
+                        "fr": 1.5
+                      },
+                      {
+                        "fr": 1.4
+                      },
+                      {
+                        "fr": 0.8
+                      }
+                    ],
+                    "bg": {
+                      "style": "plaster"
+                    },
+                    "gap": 0
+                  },
+                  "tablet": {
+                    "columns": [
+                      {
+                        "fr": 1.2
+                      },
+                      {
+                        "fr": 1.4
+                      },
+                      {
+                        "fr": 0.8
+                      }
+                    ]
+                  },
+                  "phone": {
+                    "columns": [
+                      {
+                        "fr": 1
+                      }
+                    ]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "rph",
+                    "kind": "image",
+                    "props": {
+                      "alt": "",
+                      "fit": "cover",
+                      "width": 1200,
+                      "height": 800
+                    },
+                    "bind": {
+                      "src": {
+                        "from": "item",
+                        "field": "photo"
+                      },
+                      "alt": {
+                        "from": "item",
+                        "field": "alt"
+                      }
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "height": {
+                          "n": 380,
+                          "unit": "px"
+                        }
+                      },
+                      "phone": {
+                        "height": {
+                          "n": 230,
+                          "unit": "px"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "rtx",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": [
+                          32,
+                          32,
+                          32,
+                          32
+                        ],
+                        "gap": 8,
+                        "justify": "center"
+                      },
+                      "phone": {
+                        "padding": [
+                          22,
+                          18,
+                          18,
+                          18
+                        ]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "rname",
+                        "kind": "text",
+                        "props": {
+                          "level": "h2",
+                          "textStyle": "h2",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": {
+                                "from": "item",
+                                "field": "name"
+                              }
+                            }
+                          ]
+                        },
+                        "style": {}
+                      },
+                      {
+                        "id": "rline",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": {
+                                "from": "item",
+                                "field": "line"
+                              }
+                            }
+                          ]
+                        },
+                        "style": {}
+                      },
+                      {
+                        "id": "rseason",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "small",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": {
+                                "from": "item",
+                                "field": "season"
+                              }
+                            }
+                          ]
+                        },
+                        "style": {}
+                      },
+                      {
+                        "id": "rnum",
+                        "kind": "row",
+                        "style": {
+                          "base": {
+                            "gap": 28,
+                            "padding": [
+                              10,
+                              0,
+                              0,
+                              0
+                            ]
+                          },
+                          "phone": {
+                            "direction": "row"
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rsize",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "",
+                                  "bind": {
+                                    "from": "item",
+                                    "field": "size"
+                                  }
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 18,
+                                "weight": 600
+                              }
+                            }
+                          },
+                          {
+                            "id": "rprice",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "",
+                                  "bind": {
+                                    "from": "item",
+                                    "field": "price"
+                                  }
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 18,
+                                "weight": 600
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "rplan",
+                    "kind": "image",
+                    "props": {
+                      "alt": "",
+                      "fit": "contain",
+                      "width": 340,
+                      "height": 380
+                    },
+                    "bind": {
+                      "src": {
+                        "from": "item",
+                        "field": "plan"
+                      },
+                      "alt": {
+                        "from": "item",
+                        "field": "planalt"
+                      }
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "height": {
+                          "n": 380,
+                          "unit": "px"
+                        },
+                        "padding": 28,
+                        "bg": {
+                          "style": "clay"
+                        },
+                        "border": {
+                          "width": 12,
+                          "color": {
+                            "style": "plaster"
+                          }
+                        }
+                      },
+                      "phone": {
+                        "hidden": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ratesec",
+        "kind": "column",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1424,
+              "unit": "px"
+            },
+            "padding": [
+              0,
+              32,
+              104,
+              32
+            ],
+            "gap": 14
+          },
+          "phone": {
+            "padding": [
+              0,
+              18,
+              64,
+              18
+            ]
+          }
+        },
+        "children": [
+          {
+            "id": "rateh",
+            "kind": "text",
+            "props": {
+              "level": "h2",
+              "textStyle": "h2",
+              "runs": [
+                {
+                  "text": "نرخ هر شب به تومان"
+                }
+              ]
+            }
+          },
+          {
+            "id": "ratep",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "textStyle": "body",
+              "runs": [
+                {
+                  "text": "برای دو نفر، با صبحانه. نرخ فروردین جداست، چون شهر پر می‌شود."
+                }
+              ]
+            },
+            "style": {
+              "base": {
+                "color": {
+                  "style": "soft"
+                }
+              }
+            }
+          },
+          {
+            "id": "ratescroll",
+            "kind": "box",
+            "style": {
+              "base": {
+                "width": "fill",
+                "overflow": "scroll-x",
+                "edgeFade": true
+              }
+            },
+            "children": [
+              {
+                "id": "rate",
+                "kind": "table",
+                "props": {
+                  "header": true
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "minWidth": {
+                      "n": 760,
+                      "unit": "px"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "rater0",
+                    "kind": "table-row",
+                    "style": {
+                      "base": {}
+                    },
+                    "children": [
+                      {
+                        "id": "rate00",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ],
+                            "bg": {
+                              "style": "umber"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate00t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "اتاق"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 15,
+                                "lineHeight": 1.7,
+                                "textAlign": "start",
+                                "color": {
+                                  "style": "plaster"
+                                },
+                                "weight": 600
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate01",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ],
+                            "bg": {
+                              "style": "umber"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate01t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "فروردین"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 15,
+                                "lineHeight": 1.7,
+                                "textAlign": "start",
+                                "color": {
+                                  "style": "plaster"
+                                },
+                                "weight": 600
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate02",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ],
+                            "bg": {
+                              "style": "umber"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate02t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "اردیبهشت تا شهریور"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 15,
+                                "lineHeight": 1.7,
+                                "textAlign": "start",
+                                "color": {
+                                  "style": "plaster"
+                                },
+                                "weight": 600
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate03",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ],
+                            "bg": {
+                              "style": "umber"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate03t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "مهر تا اسفند"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 15,
+                                "lineHeight": 1.7,
+                                "textAlign": "start",
+                                "color": {
+                                  "style": "plaster"
+                                },
+                                "weight": 600
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate04",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ],
+                            "bg": {
+                              "style": "umber"
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate04t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "تخت"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 15,
+                                "lineHeight": 1.7,
+                                "textAlign": "start",
+                                "color": {
+                                  "style": "plaster"
+                                },
+                                "weight": 600
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "rater1",
+                    "kind": "table-row",
+                    "style": {
+                      "base": {
+                        "border": {
+                          "width": 1,
+                          "color": {
+                            "style": "line"
+                          },
+                          "sides": [
+                            "bottom"
+                          ]
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "rate10",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate10t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "پنج‌دری"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start",
+                                "weight": 600
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate11",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate11t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "۸٬۲۰۰٬۰۰۰"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate12",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate12t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "۵٬۹۰۰٬۰۰۰"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate13",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate13t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "۶٬۸۰۰٬۰۰۰"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate14",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate14t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "یک دونفره، دو یک‌نفره"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "rater2",
+                    "kind": "table-row",
+                    "style": {
+                      "base": {
+                        "border": {
+                          "width": 1,
+                          "color": {
+                            "style": "line"
+                          },
+                          "sides": [
+                            "bottom"
+                          ]
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "rate20",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate20t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "سه‌دری"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start",
+                                "weight": 600
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate21",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate21t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "۵٬۱۰۰٬۰۰۰"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate22",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate22t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "۳٬۹۰۰٬۰۰۰"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate23",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate23t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "۴٬۲۰۰٬۰۰۰"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate24",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate24t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "یک دونفره"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "rater3",
+                    "kind": "table-row",
+                    "style": {
+                      "base": {
+                        "border": {
+                          "width": 1,
+                          "color": {
+                            "style": "line"
+                          },
+                          "sides": [
+                            "bottom"
+                          ]
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "rate30",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate30t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "تالار"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start",
+                                "weight": 600
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate31",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate31t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "۸٬۹۰۰٬۰۰۰"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate32",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate32t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "۷٬۵۰۰٬۰۰۰"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate33",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate33t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "۵٬۶۰۰٬۰۰۰"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate34",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate34t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "دو دونفره"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "rater4",
+                    "kind": "table-row",
+                    "style": {
+                      "base": {
+                        "border": {
+                          "width": 1,
+                          "color": {
+                            "style": "line"
+                          },
+                          "sides": [
+                            "bottom"
+                          ]
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "rate40",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate40t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "سرداب"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start",
+                                "weight": 600
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate41",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate41t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "۶٬۲۰۰٬۰۰۰"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate42",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate42t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "۵٬۴۰۰٬۰۰۰"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate43",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate43t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "۳٬۸۰۰٬۰۰۰"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate44",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate44t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "یک دونفره"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "rater5",
+                    "kind": "table-row",
+                    "style": {
+                      "base": {
+                        "border": {
+                          "width": 1,
+                          "color": {
+                            "style": "line"
+                          },
+                          "sides": [
+                            "bottom"
+                          ]
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "rate50",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate50t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "بالاخانه"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start",
+                                "weight": 600
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate51",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate51t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "۴٬۷۰۰٬۰۰۰"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate52",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate52t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "۳٬۹۰۰٬۰۰۰"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate53",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate53t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "بسته"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "rate54",
+                        "kind": "table-cell",
+                        "style": {
+                          "base": {
+                            "padding": [
+                              14,
+                              14,
+                              14,
+                              14
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "rate54t",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "runs": [
+                                {
+                                  "text": "دو یک‌نفره"
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "size": 16,
+                                "lineHeight": 1.7,
+                                "textAlign": "start"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+// A pull quote. It hangs into the left margin of a feature, sits large across the plates.
+{
+  "id": "pull", "name": "Pull quote",
+  "settings": [
+    { "key": "text", "label": "Quote", "type": "text", "part": "pt", "field": "text" },
+    { "key": "on", "label": "Laid out on", "type": "choice", "options": ["column", "interview", "plates"], "default": "column" }
+  ],
+  "variants": [
+    { "when": { "on": "interview" }, "patch": { "pull": { "style": { "base": { "float": "end", "width": { "n": 280, "unit": "px" }, "margin": [8, -50, 20, 32] }, "tablet": { "margin": [8, 0, 20, 28] } } } } },
+    { "when": { "on": "plates" }, "patch": { "pull": { "style": { "base": { "float": "start", "width": { "n": 58, "unit": "%" }, "margin": [8, 0, 64, 0], "borderTop": { "width": 0, "color": "brand" }, "padding": 0 } } }, "pt": { "style": { "base": { "size": 52, "lineHeight": 1.05 }, "tablet": { "size": 40 }, "phone": { "size": 32 } } } } }
+  ],
+  "root": {
+    "id": "pull", "kind": "box", "props": { "as": "aside" },
+    "style": { "base": { "float": "start", "width": { "n": 262, "unit": "px" }, "margin": [8, 38, 20, -300], "padding": [14, 0, 0, 0], "borderTop": { "width": 6, "color": "brand" } }, "tablet": { "margin": [8, 32, 20, 0], "width": { "n": 260, "unit": "px" } }, "phone": { "float": "start", "width": { "n": 100, "unit": "%" }, "margin": [16, 0, 28, 0] } },
+    "children": [{ "id": "pt", "kind": "text", "props": { "level": "p", "textStyle": "h2", "runs": [{ "text": "" }] } }]
+  }
+}

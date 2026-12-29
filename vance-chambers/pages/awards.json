@@ -1,0 +1,793 @@
+// Precedents & Arbitral Awards page: scroll progress bar + deep structured case ledger (depth 15 under limits.depth: 18) + copy legal citations + diagram & chart
+{
+  "$schema": "../culm.schema.json",
+  "id": "awards",
+  "title": "Reported Precedents & Arbitral Awards",
+  "navLabel": "Awards",
+  "slug": "/awards",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "awardsroot",
+    "kind": "column",
+    "name": "Awards Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "align": "center"
+      }
+    },
+    "children": [
+      {
+        "id": "awprogtrack",
+        "kind": "box",
+        "name": "Reading Progress Track",
+        "style": {
+          "base": {
+            "width": "fill",
+            "height": { "n": 3, "unit": "px" },
+            "bg": "line",
+            "sticky": "top",
+            "z": 20
+          }
+        },
+        "children": [
+          {
+            "id": "awprogbar",
+            "kind": "box",
+            "name": "Reading Progress Bar",
+            "on": [
+              {
+                "on": "scroll",
+                "do": { "progress": "page" }
+              }
+            ],
+            "style": {
+              "base": {
+                "width": { "n": 0, "unit": "%" },
+                "height": { "n": 3, "unit": "px" },
+                "bg": "brand"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "awheroband",
+        "kind": "column",
+        "name": "Awards Header Band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "paper" },
+            "padding": [56, 56, 48, 56],
+            "align": "center",
+            "borderBottom": { "width": 1, "color": "line" }
+          },
+          "phone": {
+            "padding": [36, 20, 32, 20]
+          }
+        },
+        "children": [
+          {
+            "id": "awherowrap",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 14
+              }
+            },
+            "children": [
+              {
+                "id": "aweye",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "REPORTED PRECEDENTS & ARBITRAL DIGEST" }] }
+              },
+              {
+                "id": "awtitle",
+                "kind": "text",
+                "required": true,
+                "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Landmark Awards & Case Ledger" }] },
+                "style": {
+                  "base": { "balance": true },
+                  "phone": { "size": 36 }
+                }
+              },
+              {
+                "id": "awlead",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    {
+                      "text": "Selected Admiralty Court judgments and sanitised arbitral awards argued by members of Chambers. Copy verified citations directly into skeleton arguments or arbitral pleadings."
+                    }
+                  ]
+                },
+                "style": { "base": { "maxWidth": { "n": 66, "unit": "ch" } } }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "awvizband",
+        "kind": "column",
+        "name": "Tribunal Analytics Band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": "bg",
+            "padding": [48, 56, 32, 56],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [32, 20, 24, 20]
+          }
+        },
+        "children": [
+          {
+            "id": "awvizwrap",
+            "kind": "grid",
+            "name": "Procedural Diagram and Caseload Grid",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "columns": [{ "fr": 6 }, { "fr": 6 }],
+                "gap": 24
+              },
+              "tablet": {
+                "columns": [{ "fr": 1 }]
+              },
+              "phone": {
+                "columns": [{ "fr": 1 }]
+              }
+            },
+            "children": [
+              {
+                "id": "awdiagcard",
+                "kind": "column",
+                "name": "Arbitral Procedure Card",
+                "style": {
+                  "base": {
+                    "bg": { "style": "paper" },
+                    "padding": [24, 24, 24, 24],
+                    "gap": 14,
+                    "border": { "width": 1, "color": "line" },
+                    "borderTop": { "width": 2, "color": "ink" },
+                    "radius": 2
+                  }
+                },
+                "children": [
+                  {
+                    "id": "awdiageye",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "PROCEDURAL ARCHITECTURE" }] }
+                  },
+                  {
+                    "id": "awdiagh",
+                    "kind": "text",
+                    "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Admiralty Dispute Sequence" }] },
+                    "style": { "base": { "balance": true } }
+                  },
+                  {
+                    "id": "awdiagshape",
+                    "kind": "shape",
+                    "name": "Arbitral Sequence Diagram",
+                    "props": {
+                      "geometry": {
+                        "type": "diagram",
+                        "dir": "LR",
+                        "view": [600, 170],
+                        "nodes": [
+                          { "id": "n1", "label": "Arrest", "sub": "Admiralty", "col": 0, "row": 0, "fill": "bg" },
+                          { "id": "n2", "label": "Security", "sub": "P&I LOU", "col": 1, "row": 0, "fill": "bg" },
+                          { "id": "n3", "label": "Tribunal", "sub": "LMAA / SIAC", "col": 2, "row": 0, "fill": "bg" },
+                          { "id": "n4", "label": "Enforce", "sub": "NY Conv.", "col": 3, "row": 0, "fill": "brand" }
+                        ],
+                        "edges": [
+                          ["n1", "n2", "24h"],
+                          ["n2", "n3", "Seat"],
+                          ["n3", "n4", "Award"]
+                        ]
+                      },
+                      "label": "Maritime dispute resolution flow from Admiralty arrest to New York Convention enforcement"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "height": { "n": 160, "unit": "px" }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "awchartcard",
+                "kind": "column",
+                "name": "Annual Awards Card",
+                "style": {
+                  "base": {
+                    "bg": { "style": "paper" },
+                    "padding": [24, 24, 24, 24],
+                    "gap": 14,
+                    "border": { "width": 1, "color": "line" },
+                    "borderTop": { "width": 2, "color": "brand" },
+                    "radius": 2
+                  }
+                },
+                "children": [
+                  {
+                    "id": "awcharteye",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "FIVE-YEAR CASELOAD" }] }
+                  },
+                  {
+                    "id": "awcharth",
+                    "kind": "text",
+                    "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Annual Awards & Vessel Arrests" }] },
+                    "style": { "base": { "balance": true } }
+                  },
+                  {
+                    "id": "awchartshape",
+                    "kind": "shape",
+                    "name": "Awards Caseload Chart",
+                    "props": {
+                      "geometry": {
+                        "type": "chart",
+                        "chart": "line",
+                        "view": [520, 170],
+                        "labels": ["2021", "2022", "2023", "2024", "2025"],
+                        "grid": true,
+                        "legend": true,
+                        "series": [
+                          { "name": "Awards", "values": [38, 44, 51, 59, 68], "color": "brand" },
+                          { "name": "Arrests", "values": [14, 19, 22, 27, 31], "color": "ink" }
+                        ]
+                      },
+                      "label": "Five-year Chambers trend of published arbitral awards and Admiralty emergency arrests from 2021 to 2025"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "height": { "n": 160, "unit": "px" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "awledgerband",
+        "kind": "column",
+        "name": "Structured Case Ledger Band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": "bg",
+            "padding": [32, 56, 72, 56],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [24, 20, 48, 20]
+          }
+        },
+        "children": [
+          {
+            "id": "awledgerwrap",
+            "kind": "column",
+            "name": "Ledger Container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 32
+              }
+            },
+            "children": [
+              {
+                "id": "awvolumes",
+                "kind": "column",
+                "name": "Archive Volumes",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 32
+                  }
+                },
+                "children": [
+                  {
+                    "id": "awvol1",
+                    "kind": "column",
+                    "name": "Volume I Admiralty and Shipping",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "gap": 20,
+                        "padding": [28, 28, 28, 28],
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 2
+                      },
+                      "phone": {
+                        "padding": [18, 16, 18, 16]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "awvol1head",
+                        "kind": "column",
+                        "style": { "base": { "gap": 6 } },
+                        "children": [
+                          {
+                            "id": "awvol1eye",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "VOLUME I · 2024–2025 DOCKET" }] }
+                          },
+                          {
+                            "id": "awvol1title",
+                            "kind": "text",
+                            "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Admiralty, Charterparty & Offshore Precedents" }] }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "awvol1body",
+                        "kind": "column",
+                        "name": "Volume I Body",
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "gap": 24
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "awdocket1",
+                            "kind": "column",
+                            "name": "Docket Group A — Shipping & Ice Clauses",
+                            "style": {
+                              "base": {
+                                "width": "fill",
+                                "gap": 20
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "awdocket1frame",
+                                "kind": "column",
+                                "name": "Docket Entry Frame 1",
+                                "style": { "base": { "width": "fill", "gap": 20 } },
+                                "children": [
+                                  {
+                                    "use": "../pieces/case-summary.json",
+                                    "id": "awcase1",
+                                    "emphasis": "landmark",
+                                    "sector": "CHARTERPARTY & ADMIRALTY",
+                                    "citation": "[2025] 2 Lloyd's Rep. 418",
+                                    "title": "The \"MV Baltic Star\" — Ice Clause & Safe Port Warranty",
+                                    "tribunal": "LMAA Final Award · Commercial Court s.69 Appeal Refused",
+                                    "holding": "Held that an owners' refusal to enter ice-bound approaches near Gdańsk did not trigger off-hire where charterers nominated a berth without icebreaker escort guaranteed under the bespoke Baltic Addendum.",
+                                    "counsel": "Łukasz Zieliński KC · Šárka Dvořáková",
+                                    "outcome": "Owners' hire claim upheld ($14.8M) + full costs",
+                                    "overrides": {
+                                      "ccard": { "style": { "base": { "bg": "bg" } } }
+                                    },
+                                    "children": [
+                                      {
+                                        "id": "aw1meta",
+                                        "kind": "column",
+                                        "name": "Procedural Record 1",
+                                        "style": {
+                                          "base": {
+                                            "width": "fill",
+                                            "padding": [12, 14, 12, 14],
+                                            "bg": { "style": "paper" },
+                                            "border": { "width": 1, "color": "line" },
+                                            "radius": 2
+                                          }
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "aw1panel",
+                                            "kind": "column",
+                                            "name": "Citation Bar Frame 1",
+                                            "style": { "base": { "width": "fill", "gap": 8 } },
+                                            "children": [
+                                              {
+                                                "id": "aw1row",
+                                                "kind": "row",
+                                                "name": "Citation Copy Row 1",
+                                                "style": {
+                                                  "base": {
+                                                    "width": "fill",
+                                                    "justify": "between",
+                                                    "align": "center",
+                                                    "wrap": true,
+                                                    "gap": 12
+                                                  },
+                                                  "phone": {
+                                                    "direction": "column",
+                                                    "align": "start"
+                                                  }
+                                                },
+                                                "children": [
+                                                  {
+                                                    "id": "aw1citebox",
+                                                    "kind": "box",
+                                                    "name": "Citation Code Wrapper 1",
+                                                    "style": { "base": { "padding": [4, 0, 4, 0] } },
+                                                    "children": [
+                                                      {
+                                                        "id": "aw1cite",
+                                                        "kind": "text",
+                                                        "name": "Verified Citation 1",
+                                                        "props": {
+                                                          "level": "p",
+                                                          "runs": [
+                                                            {
+                                                              "text": "The \"MV Baltic Star\" [2025] 2 Lloyd's Rep. 418 (LMAA; EWHC Comm)"
+                                                            }
+                                                          ]
+                                                        },
+                                                        "style": {
+                                                          "base": {
+                                                            "label": true,
+                                                            "size": 12,
+                                                            "weight": 600,
+                                                            "color": "ink"
+                                                          }
+                                                        }
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "id": "aw1copybtn",
+                                                    "kind": "button",
+                                                    "name": "Copy Citation 1",
+                                                    "props": {
+                                                      "label": "Copy Citation",
+                                                      "done": "Citation Copied"
+                                                    },
+                                                    "on": [{ "on": "click", "do": { "copy": "aw1cite" } }],
+                                                    "style": {
+                                                      "base": {
+                                                        "width": "fit",
+                                                        "label": true,
+                                                        "size": 11,
+                                                        "weight": 600,
+                                                        "upper": true,
+                                                        "letterSpacing": 0.09,
+                                                        "bg": "bg",
+                                                        "color": "brand",
+                                                        "border": { "width": 1, "color": "brand" },
+                                                        "padding": [12, 16, 12, 16],
+                                        "minHeight": { "n": 44, "unit": "px" },
+                                                        "radius": 2
+                                                      }
+                                                    }
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "use": "../pieces/case-summary.json",
+                                    "id": "awcase2",
+                                    "emphasis": "landmark",
+                                    "sector": "OFFSHORE ENERGY & TREATY",
+                                    "citation": "PCA Case No. 2024-19",
+                                    "title": "Nordic Offshore Interconnector v. Baltic Terminal Sp. z o.o.",
+                                    "tribunal": "Permanent Court of Arbitration · Three-Member Tribunal",
+                                    "holding": "Determined liability for anchor-drag damage to a subsea HVDC link across the Øresund Strait and rejected a sovereign-instrumentality jurisdictional objection raised in Gdańsk proceedings.",
+                                    "counsel": "Søren Østergaard · Żaneta Kowalczyk",
+                                    "outcome": "Award of €42.6M enforced under NY Convention",
+                                    "overrides": {
+                                      "ccard": { "style": { "base": { "bg": "bg" } } }
+                                    },
+                                    "children": [
+                                      {
+                                        "id": "aw2meta",
+                                        "kind": "column",
+                                        "name": "Procedural Record 2",
+                                        "style": {
+                                          "base": {
+                                            "width": "fill",
+                                            "padding": [12, 14, 12, 14],
+                                            "bg": { "style": "paper" },
+                                            "border": { "width": 1, "color": "line" },
+                                            "radius": 2
+                                          }
+                                        },
+                                        "children": [
+                                          {
+                                            "id": "aw2panel",
+                                            "kind": "column",
+                                            "name": "Citation Bar Frame 2",
+                                            "style": { "base": { "width": "fill", "gap": 8 } },
+                                            "children": [
+                                              {
+                                                "id": "aw2row",
+                                                "kind": "row",
+                                                "name": "Citation Copy Row 2",
+                                                "style": {
+                                                  "base": {
+                                                    "width": "fill",
+                                                    "justify": "between",
+                                                    "align": "center",
+                                                    "wrap": true,
+                                                    "gap": 12
+                                                  },
+                                                  "phone": {
+                                                    "direction": "column",
+                                                    "align": "start"
+                                                  }
+                                                },
+                                                "children": [
+                                                  {
+                                                    "id": "aw2citebox",
+                                                    "kind": "box",
+                                                    "name": "Citation Code Wrapper 2",
+                                                    "style": { "base": { "padding": [4, 0, 4, 0] } },
+                                                    "children": [
+                                                      {
+                                                        "id": "aw2cite",
+                                                        "kind": "text",
+                                                        "name": "Verified Citation 2",
+                                                        "props": {
+                                                          "level": "p",
+                                                          "runs": [
+                                                            {
+                                                              "text": "Nordic Offshore Interconnector v. Baltic Terminal Sp. z o.o., PCA Case No. 2024-19 (Final Award)"
+                                                            }
+                                                          ]
+                                                        },
+                                                        "style": {
+                                                          "base": {
+                                                            "label": true,
+                                                            "size": 12,
+                                                            "weight": 600,
+                                                            "color": "ink"
+                                                          }
+                                                        }
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "id": "aw2copybtn",
+                                                    "kind": "button",
+                                                    "name": "Copy Citation 2",
+                                                    "props": {
+                                                      "label": "Copy Citation",
+                                                      "done": "Citation Copied"
+                                                    },
+                                                    "on": [{ "on": "click", "do": { "copy": "aw2cite" } }],
+                                                    "style": {
+                                                      "base": {
+                                                        "width": "fit",
+                                                        "label": true,
+                                                        "size": 11,
+                                                        "weight": 600,
+                                                        "upper": true,
+                                                        "letterSpacing": 0.09,
+                                                        "bg": "bg",
+                                                        "color": "brand",
+                                                        "border": { "width": 1, "color": "brand" },
+                                                        "padding": [12, 16, 12, 16],
+                                        "minHeight": { "n": 44, "unit": "px" },
+                                                        "radius": 2
+                                                      }
+                                                    }
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "awvol2",
+                    "kind": "column",
+                    "name": "Volume II Commodities and Singapore",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "gap": 20,
+                        "padding": [28, 28, 28, 28],
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 2
+                      },
+                      "phone": {
+                        "padding": [18, 16, 18, 16]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "awvol2head",
+                        "kind": "column",
+                        "style": { "base": { "gap": 6 } },
+                        "children": [
+                          {
+                            "id": "awvol2eye",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "VOLUME II · SIAC, GAFTA & MARINE INSURANCE" }] }
+                          },
+                          {
+                            "id": "awvol2title",
+                            "kind": "text",
+                            "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Shipbuilding, General Average & Trade Awards" }] }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "awvol2list",
+                        "kind": "column",
+                        "style": { "base": { "width": "fill", "gap": 20 } },
+                        "children": [
+                          {
+                            "use": "../pieces/case-summary.json",
+                            "id": "awcase3",
+                            "emphasis": "reported",
+                            "sector": "SHIPBUILDING & FINANCE",
+                            "citation": "[2024] SGHC(I) 14",
+                            "title": "Vltava Bulk Holdings s.r.o. v. Pacific Shipyard Corp.",
+                            "tribunal": "Singapore International Commercial Court · SIAC Linked Award",
+                            "holding": "Upheld demand calls under three refund guarantees for LNG dual-fuel bulkers following engine-certification delays, clarifying autonomy principles under English and Singapore law.",
+                            "counsel": "Mei-Ling Lin SC · Čestmír Novák",
+                            "outcome": "Summary judgment entered for $31.4M",
+                            "children": [
+                              {
+                                "id": "aw3row",
+                                "kind": "row",
+                                "style": {
+                                  "base": {
+                                    "width": "fill",
+                                    "justify": "between",
+                                    "align": "center",
+                                    "wrap": true,
+                                    "gap": 12,
+                                    "padding": [10, 14, 10, 14],
+                                    "bg": { "style": "paper" },
+                                    "border": { "width": 1, "color": "line" },
+                                    "radius": 2
+                                  },
+                                  "phone": { "direction": "column", "align": "start" }
+                                },
+                                "children": [
+                                  {
+                                    "id": "aw3cite",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [{ "text": "Vltava Bulk Holdings s.r.o. v. Pacific Shipyard Corp. [2024] SGHC(I) 14" }]
+                                    },
+                                    "style": { "base": { "label": true, "size": 12, "weight": 600, "color": "ink" } }
+                                  },
+                                  {
+                                    "id": "aw3copybtn",
+                                    "kind": "button",
+                                    "props": { "label": "Copy Citation", "done": "Citation Copied" },
+                                    "on": [{ "on": "click", "do": { "copy": "aw3cite" } }],
+                                    "style": {
+                                      "base": {
+                                        "width": "fit",
+                                        "label": true,
+                                        "size": 11,
+                                        "weight": 600,
+                                        "upper": true,
+                                        "letterSpacing": 0.09,
+                                        "bg": "bg",
+                                        "color": "brand",
+                                        "border": { "width": 1, "color": "brand" },
+                                        "padding": [12, 16, 12, 16],
+                                        "minHeight": { "n": 44, "unit": "px" },
+                                        "radius": 2
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "use": "../pieces/case-summary.json",
+                            "id": "awcase4",
+                            "emphasis": "interim",
+                            "sector": "MARINE INSURANCE & COMMODITIES",
+                            "citation": "[2024] 1 Lloyd's Rep. 609",
+                            "title": "Danube Grain Charterers Kft. v. Underwriters at Lloyd's",
+                            "tribunal": "Commercial Court · General Average & War-Risks Preliminary Issue",
+                            "holding": "Construing war-risks detainment extensions alongside York-Antwerp Rule F substituted expenses for cargo transshipped via Łódź rail corridors after Black Sea port closures.",
+                            "counsel": "Gérard Lefèvre · Zoltán Szűcs",
+                            "outcome": "Declaratory relief granted on insured perils",
+                            "children": [
+                              {
+                                "id": "aw4row",
+                                "kind": "row",
+                                "style": {
+                                  "base": {
+                                    "width": "fill",
+                                    "justify": "between",
+                                    "align": "center",
+                                    "wrap": true,
+                                    "gap": 12,
+                                    "padding": [10, 14, 10, 14],
+                                    "bg": { "style": "paper" },
+                                    "border": { "width": 1, "color": "line" },
+                                    "radius": 2
+                                  },
+                                  "phone": { "direction": "column", "align": "start" }
+                                },
+                                "children": [
+                                  {
+                                    "id": "aw4cite",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [{ "text": "Danube Grain Charterers Kft. v. Underwriters at Lloyd's [2024] 1 Lloyd's Rep. 609" }]
+                                    },
+                                    "style": { "base": { "label": true, "size": 12, "weight": 600, "color": "ink" } }
+                                  },
+                                  {
+                                    "id": "aw4copybtn",
+                                    "kind": "button",
+                                    "props": { "label": "Copy Citation", "done": "Citation Copied" },
+                                    "on": [{ "on": "click", "do": { "copy": "aw4cite" } }],
+                                    "style": {
+                                      "base": {
+                                        "width": "fit",
+                                        "label": true,
+                                        "size": 11,
+                                        "weight": 600,
+                                        "upper": true,
+                                        "letterSpacing": 0.09,
+                                        "bg": "bg",
+                                        "color": "brand",
+                                        "border": { "width": 1, "color": "brand" },
+                                        "padding": [12, 16, 12, 16],
+                                        "minHeight": { "n": 44, "unit": "px" },
+                                        "radius": 2
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,885 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "atelier",
+  "title": "Kyoto & Geneva Salons",
+  "navLabel": "Salons",
+  "slug": "/atelier",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "atroot",
+    "kind": "column",
+    "name": "Atelier Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "bg": { "style": "obsidian" },
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "athero",
+        "kind": "column",
+        "name": "Atelier Hero",
+        "props": {
+          "as": "section",
+          "track": true,
+          "pattern": {
+            "tile": "dots",
+            "color": "brand",
+            "strength": 6,
+            "size": 24,
+            "fade": "bottom",
+            "drift": "y",
+            "driftMs": 50000
+          }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "obsidian" },
+            "padding": [84, 32, 84, 32],
+            "align": "center",
+            "spotlight": { "size": 520, "color": { "style": "gold" }, "strength": 0.15 },
+            "border": {
+              "width": 1,
+              "color": { "style": "caseedge" },
+              "sides": ["bottom"]
+            }
+          },
+          "tablet": { "padding": [64, 32, 64, 32] },
+          "phone": { "padding": [44, 20, 48, 20] }
+        },
+        "children": [
+          {
+            "id": "atherogrid",
+            "kind": "grid",
+            "name": "Atelier Hero Split",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "columns": [{ "fr": 1.15 }, { "fr": 0.85 }],
+                "gap": 48
+              },
+              "tablet": { "columns": [{ "fr": 1 }], "gap": 32 },
+              "phone": { "columns": [{ "fr": 1 }], "gap": 24 }
+            },
+            "children": [
+              {
+                "id": "atherocopy",
+                "kind": "column",
+                "name": "Atelier Introduction",
+                "style": { "base": { "justify": "center", "align": "start", "gap": 22 } },
+                "children": [
+                  {
+                    "id": "ath1",
+                    "kind": "text",
+                    "name": "Atelier Heading",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [{ "text": "Two Workshops, One Standard" }]
+                    },
+                    "style": {
+                      "base": {
+                        "fluidSize": { "min": 42, "max": 68 },
+                        "lineHeight": 1.0,
+                        "balance": true
+                      },
+                      "phone": { "size": 40 }
+                    },
+                    "motion": {
+                      "trigger": "load",
+                      "steps": [
+                        {
+                          "target": "self",
+                          "from": { "opacity": 0, "yPx": 14, "blur": 12 },
+                          "to": { "opacity": 1, "yPx": 0, "blur": 0 },
+                          "durationMs": 720,
+                          "ease": "expo-out"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "atlead",
+                    "kind": "text",
+                    "name": "Atelier Narrative",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        {
+                          "text": "Dials are lacquered and cured in Nakagyo-ku, Kyoto; calibres are machined, beveled, and regulated along Rue du Rhône in Geneva. Collectors are received individually by appointment."
+                        }
+                      ]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 50, "unit": "ch" } } }
+                  }
+                ]
+              },
+              {
+                "id": "atsealwrap",
+                "kind": "box",
+                "name": "Poincon KURO Seal Vitrine",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "maxWidth": { "n": 420, "unit": "px" },
+                    "place": "center",
+                    "bg": { "style": "void" },
+                    "border": { "width": 1, "color": { "style": "caseedge" } },
+                    "radius": 2,
+                    "padding": 24
+                  }
+                },
+                "children": [
+                  {
+                    "id": "poinconseal",
+                    "kind": "shape",
+                    "name": "Poincon KURO Hallmark Seal",
+                    "props": {
+                      "label": "Poinçon KURO Kyoto and Geneva horological hallmark emblem",
+                      "geometry": { "type": "scene", "view": [360, 320] },
+                      "fill": "none",
+                      "marks": [
+                        { "circle": [180, 140, 110], "fill": "none", "stroke": { "color": "brand", "width": 1.6 } },
+                        { "circle": [180, 140, 96], "fill": "none", "stroke": { "color": { "style": "golddim" }, "width": 0.9 } },
+                        { "line": [180, 30, 180, 38], "stroke": { "color": "brand", "width": 1.2 }, "repeat": { "count": 36, "rotate": [10, 180, 140] } },
+                        { "circle": [180, 140, 62], "fill": { "style": "void" }, "stroke": { "color": "brand", "width": 1.1 } },
+                        { "line": [180, 82, 180, 92], "stroke": { "color": "brand", "width": 1.4 }, "repeat": { "count": 4, "rotate": [90, 180, 140] } },
+                        { "label": "K-01", "at": [180, 148], "anchor": "middle", "size": 24, "weight": 500, "font": "up:cormorant-garamond", "fill": "ink" },
+                        { "label": "POINÇON KURO · KYOTO & GENEVA", "at": [180, 286], "anchor": "middle", "size": 10, "weight": 400, "font": "up:ibm-plex-mono", "fill": "brand" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "follow": { "x": 10, "y": 10, "rotate": 3.5, "lag": 0.28 }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "salonsec",
+        "kind": "column",
+        "name": "Salons Directory Section",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "chamber" },
+            "padding": [88, 32, 88, 32],
+            "align": "center",
+            "border": {
+              "width": 1,
+              "color": { "style": "caseedge" },
+              "sides": ["bottom"]
+            }
+          },
+          "tablet": { "padding": [64, 32, 64, 32] },
+          "phone": { "padding": [48, 20, 48, 20] }
+        },
+        "children": [
+          {
+            "id": "salonsinner",
+            "kind": "column",
+            "name": "Salons Container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 36
+              }
+            },
+            "children": [
+              {
+                "id": "salonh2",
+                "kind": "text",
+                "name": "Salons Heading",
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Kyoto & Geneva Salons" }] },
+                "style": { "base": { "balance": true }, "phone": { "size": 34 } }
+              },
+              {
+                "id": "salongrid",
+                "kind": "grid",
+                "name": "Salon Cards Grid",
+                "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 28 } },
+                "children": [
+                  {
+                    "id": "kyotocard",
+                    "kind": "column",
+                    "name": "Kyoto Atelier Card",
+                    "props": { "track": true },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "obsidian" },
+                        "border": { "width": 1, "color": { "style": "caseedge" } },
+                        "radius": 2,
+                        "padding": 36,
+                        "gap": 20,
+                        "spotlight": { "size": 360, "color": { "style": "gold" }, "strength": 0.15 }
+                      },
+                      "phone": { "padding": 24 }
+                    },
+                    "children": [
+                      {
+                        "id": "kyotostatus",
+                        "kind": "row",
+                        "name": "Kyoto Live Beacon",
+                        "style": { "base": { "align": "center", "gap": 12 } },
+                        "children": [
+                          {
+                            "id": "kyotoping",
+                            "kind": "box",
+                            "name": "Kyoto Availability Ping",
+                            "style": {
+                              "base": {
+                                "width": { "n": 8, "unit": "px" },
+                                "height": { "n": 8, "unit": "px" },
+                                "radius": 99,
+                                "bg": "brand",
+                                "color": "brand",
+                                "pulse": { "kind": "ping", "ms": 2600 }
+                              }
+                            }
+                          },
+                          {
+                            "id": "kyototag",
+                            "kind": "text",
+                            "name": "Kyoto Role",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "URUSHI & DIAL ATELIER · JST (UTC+9)" }] },
+                            "style": { "base": { "size": 11, "color": "brand", "letterSpacing": 0.14 } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "kyotoh3",
+                        "kind": "text",
+                        "name": "Kyoto Salon Title",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Kyoto Salon" }] },
+                        "style": { "base": { "size": 34 } }
+                      },
+                      {
+                        "id": "kyotoaddr",
+                        "kind": "text",
+                        "name": "Kyoto Full Address",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "412 Yanaginobanba-dori, Nakagyo-ku" },
+                            { "br": true },
+                            { "text": "Kyoto 604-8122, Japan" },
+                            { "br": true },
+                            { "text": "Tuesday – Saturday · 11:00 – 18:00" }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "kyotocopy",
+                        "kind": "button",
+                        "name": "Copy Kyoto Address",
+                        "slot": { "align": "start" },
+                        "props": {
+                          "label": "Copy Kyoto Address",
+                          "done": "Kyoto Address Copied"
+                        },
+                        "on": [{ "on": "click", "do": { "copy": "kyotoaddr" } }],
+                        "style": {
+                          "base": {
+                            "color": "brand",
+                            "border": { "width": 1, "color": { "style": "golddim" } },
+                            "padding": [11, 20, 11, 20],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 2,
+                            "font": "up:ibm-plex-mono",
+                            "size": 11,
+                            "upper": true,
+                            "letterSpacing": 0.14
+                          },
+                          "hover": { "bg": "brand", "color": { "style": "obsidian" }, "borderColor": "brand" }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "genevacard",
+                    "kind": "column",
+                    "name": "Geneva Atelier Card",
+                    "props": { "track": true },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "obsidian" },
+                        "border": { "width": 1, "color": { "style": "caseedge" } },
+                        "radius": 2,
+                        "padding": 36,
+                        "gap": 20,
+                        "spotlight": { "size": 360, "color": { "style": "gold" }, "strength": 0.15 }
+                      },
+                      "phone": { "padding": 24 }
+                    },
+                    "children": [
+                      {
+                        "id": "genevastatus",
+                        "kind": "row",
+                        "name": "Geneva Live Beacon",
+                        "style": { "base": { "align": "center", "gap": 12 } },
+                        "children": [
+                          {
+                            "id": "genevaping",
+                            "kind": "box",
+                            "name": "Geneva Availability Ping",
+                            "style": {
+                              "base": {
+                                "width": { "n": 8, "unit": "px" },
+                                "height": { "n": 8, "unit": "px" },
+                                "radius": 99,
+                                "bg": "brand",
+                                "color": "brand",
+                                "pulse": { "kind": "ping", "ms": 2600 }
+                              }
+                            }
+                          },
+                          {
+                            "id": "genevatag",
+                            "kind": "text",
+                            "name": "Geneva Role",
+                            "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "CALIBRE & REGULATION BENCH · CET (UTC+1)" }] },
+                            "style": { "base": { "size": 11, "color": "brand", "letterSpacing": 0.14 } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "genevah3",
+                        "kind": "text",
+                        "name": "Geneva Salon Title",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Geneva Salon" }] },
+                        "style": { "base": { "size": 34 } }
+                      },
+                      {
+                        "id": "genevaaddr",
+                        "kind": "text",
+                        "name": "Geneva Full Address",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "Rue du Rhône 42, 4e étage" },
+                            { "br": true },
+                            { "text": "1204 Genève, Switzerland" },
+                            { "br": true },
+                            { "text": "Monday – Friday · 10:00 – 18:00" }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "genevacopy",
+                        "kind": "button",
+                        "name": "Copy Geneva Address",
+                        "slot": { "align": "start" },
+                        "props": {
+                          "label": "Copy Geneva Address",
+                          "done": "Geneva Address Copied"
+                        },
+                        "on": [{ "on": "click", "do": { "copy": "genevaaddr" } }],
+                        "style": {
+                          "base": {
+                            "color": "brand",
+                            "border": { "width": 1, "color": { "style": "golddim" } },
+                            "padding": [11, 20, 11, 20],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 2,
+                            "font": "up:ibm-plex-mono",
+                            "size": 11,
+                            "upper": true,
+                            "letterSpacing": 0.14
+                          },
+                          "hover": { "bg": "brand", "color": { "style": "obsidian" }, "borderColor": "brand" }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "formsec",
+        "kind": "column",
+        "name": "Private Viewing Request Section",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "obsidian" },
+            "padding": [88, 32, 96, 32],
+            "align": "center"
+          },
+          "tablet": { "padding": [64, 32, 72, 32] },
+          "phone": { "padding": [48, 20, 56, 20] }
+        },
+        "children": [
+          {
+            "id": "formgrid",
+            "kind": "grid",
+            "name": "Viewing Inquiry Split",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "columns": [{ "fr": 0.85 }, { "fr": 1.15 }],
+                "gap": 52
+              },
+              "tablet": { "columns": [{ "fr": 1 }], "gap": 36 },
+              "phone": { "columns": [{ "fr": 1 }], "gap": 28 }
+            },
+            "children": [
+              {
+                "id": "formintro",
+                "kind": "column",
+                "name": "Viewing Protocol Notes",
+                "style": { "base": { "gap": 20 } },
+                "children": [
+                  {
+                    "id": "formh2",
+                    "kind": "text",
+                    "name": "Private Viewing Heading",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Request a Private Viewing" }] },
+                    "style": { "base": { "balance": true }, "phone": { "size": 34 } }
+                  },
+                  {
+                    "id": "formp1",
+                    "kind": "text",
+                    "name": "Viewing Guidance",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "Indicate your preferred salon, reference of interest, and approximate travel dates. Our salon director responds within forty-eight hours to arrange an unhurried table viewing with the watchmaker."
+                        }
+                      ]
+                    },
+                    "style": { "base": { "maxWidth": { "n": 44, "unit": "ch" } } }
+                  },
+                  {
+                    "id": "formdirect",
+                    "kind": "text",
+                    "name": "Direct Registry Note",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "mono",
+                      "runs": [
+                        { "text": "COLLECTOR DESK · CONCIERGE@KURO-HOROLOGY.EXAMPLE" },
+                        { "br": true },
+                        { "text": "ALLOCATION LEAD TIME · 14 TO 24 MONTHS" }
+                      ]
+                    },
+                    "style": { "base": { "size": 11, "color": "brand", "lineHeight": 1.8 } }
+                  },
+                  {
+                    "id": "stampbadge",
+                    "kind": "row",
+                    "name": "Official Hallmark Stamp Row",
+                    "style": {
+                      "base": {
+                        "align": "center",
+                        "gap": 20,
+                        "padding": [12, 0, 4, 0]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "kurostamp",
+                        "kind": "shape",
+                        "name": "Poinçon KURO Official Stamp",
+                        "props": {
+                          "label": "Poinçon KURO Kyoto Geneva hallmark seal",
+                          "geometry": {
+                            "type": "stamp",
+                            "text": "POINÇON KURO · KYOTO · GENEVA",
+                            "center": "K-01",
+                            "rings": 2
+                          },
+                          "stroke": { "color": "brand", "width": 1.5 },
+                          "fill": "ink"
+                        },
+                        "style": {
+                          "base": {
+                            "width": { "n": 116, "unit": "px" },
+                            "height": { "n": 116, "unit": "px" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "stampnote",
+                        "kind": "text",
+                        "name": "Hallmark Guarantee Note",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "Every timepiece leaves the bench with a numbered lacquer certificate and six-position chronometry sheet signed by its watchmaker." }
+                          ]
+                        },
+                        "style": { "base": { "size": 13, "maxWidth": { "n": 30, "unit": "ch" } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "monoform",
+                    "kind": "form",
+                    "name": "Archival Monograph Dispatch Form",
+                    "props": { "formId": "kuro-monograph-dispatch" },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "bg": { "style": "chamber" },
+                        "border": { "width": 1, "color": { "style": "caseedge" } },
+                        "radius": 2,
+                        "padding": 24,
+                        "gap": 14
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "monotitle",
+                        "kind": "text",
+                        "name": "Monograph Heading",
+                        "props": { "level": "h3", "textStyle": "eyebrow", "runs": [{ "text": "Archival Monograph Dispatch" }] }
+                      },
+                      {
+                        "id": "monomail",
+                        "kind": "field",
+                        "name": "Monograph Email Field",
+                        "props": {
+                          "name": "email",
+                          "label": "Collector Email",
+                          "placeholder": "collector@example.com",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:inter",
+                            "size": 13,
+                            "color": { "style": "stone" },
+                            "input": {
+                              "bg": { "style": "obsidian" },
+                              "color": "ink",
+                              "border": { "style": "caseedge" },
+                              "radius": 2
+                            }
+                          },
+                          "invalid": { "color": "brand" }
+                        }
+                      },
+                      {
+                        "id": "monocheck",
+                        "kind": "field",
+                        "name": "Printed Dossier Opt-In",
+                        "props": {
+                          "name": "subject",
+                          "input": "checkbox",
+                          "label": "Include printed Calibre K-01 specification plate"
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:inter",
+                            "size": 13,
+                            "color": { "style": "stone" },
+                            "bg": { "style": "obsidian" },
+                            "border": { "width": 1, "color": { "style": "caseedge" } },
+                            "radius": 2,
+                            "padding": 12,
+                            "input": {
+                              "bg": { "style": "obsidian" },
+                              "color": "brand",
+                              "border": { "style": "golddim" },
+                              "radius": 2
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "monosub",
+                        "kind": "button",
+                        "name": "Request Monograph",
+                        "slot": { "align": "start" },
+                        "props": { "label": "Request Monograph" },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "obsidian" },
+                            "color": "brand",
+                            "border": { "width": 1, "color": { "style": "golddim" } },
+                            "padding": [12, 22, 12, 22],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 2,
+                            "font": "up:ibm-plex-mono",
+                            "size": 11,
+                            "upper": true,
+                            "letterSpacing": 0.14,
+                            "transition": { "what": "colour", "ms": 200, "ease": "smooth" }
+                          },
+                          "hover": { "bg": "brand", "color": { "style": "obsidian" }, "borderColor": "brand" }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "viewingform",
+                "kind": "form",
+                "name": "Private Viewing Form",
+                "props": { "formId": "kuro-private-viewing" },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "chamber" },
+                    "border": { "width": 1, "color": { "style": "caseedge" } },
+                    "radius": 2,
+                    "padding": 36,
+                    "gap": 20
+                  },
+                  "phone": { "padding": 22 }
+                },
+                "children": [
+                  {
+                    "id": "fgrid2",
+                    "kind": "grid",
+                    "name": "Name and Email Row",
+                    "props": { "cols": 2, "tabletCols": 2, "phoneCols": 1 },
+                    "style": { "base": { "width": "fill", "gap": 18 } },
+                    "children": [
+                      {
+                        "id": "fldname",
+                        "kind": "field",
+                        "name": "Collector Name Field",
+                        "props": {
+                          "name": "name",
+                          "label": "Full Name",
+                          "placeholder": "Kenji Takahashi",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:inter",
+                            "size": 13,
+                            "letterSpacing": 0.02,
+                            "color": { "style": "stone" },
+                            "input": {
+                              "bg": { "style": "obsidian" },
+                              "color": "ink",
+                              "border": { "style": "caseedge" },
+                              "radius": 2
+                            }
+                          },
+                          "invalid": { "color": "brand" }
+                        }
+                      },
+                      {
+                        "id": "fldemail",
+                        "kind": "field",
+                        "name": "Collector Email Field",
+                        "props": {
+                          "name": "email",
+                          "label": "Email Address",
+                          "placeholder": "collector@example.com",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:inter",
+                            "size": 13,
+                            "letterSpacing": 0.02,
+                            "color": { "style": "stone" },
+                            "input": {
+                              "bg": { "style": "obsidian" },
+                              "color": "ink",
+                              "border": { "style": "caseedge" },
+                              "radius": 2
+                            }
+                          },
+                          "invalid": { "color": "brand" }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "fgrid3",
+                    "kind": "grid",
+                    "name": "Reference and Date Row",
+                    "props": { "cols": 2, "tabletCols": 2, "phoneCols": 1 },
+                    "style": { "base": { "width": "fill", "gap": 18 } },
+                    "children": [
+                      {
+                        "id": "fldref",
+                        "kind": "field",
+                        "name": "Reference of Interest Field",
+                        "props": {
+                          "name": "name",
+                          "input": "select",
+                          "label": "Reference of Interest",
+                          "required": true,
+                          "options": [
+                            { "value": "k01", "label": "Ref. K-01 — Urushi Noir" },
+                            { "value": "k02", "label": "Ref. K-02 — Tourbillon Sabi" },
+                            { "value": "k03", "label": "Ref. K-03 — Chronomètre Réserve" },
+                            { "value": "k04", "label": "Ref. K-04 — Maki-e Nocturne" },
+                            { "value": "k05", "label": "Ref. K-05 — Quantième Lunaire" },
+                            { "value": "k06", "label": "Ref. K-06 — Sonnerie Kiri" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:inter",
+                            "size": 13,
+                            "letterSpacing": 0.02,
+                            "color": { "style": "stone" },
+                            "input": {
+                              "bg": { "style": "obsidian" },
+                              "color": "ink",
+                              "border": { "style": "caseedge" },
+                              "radius": 2
+                            }
+                          },
+                          "invalid": { "color": "brand" }
+                        }
+                      },
+                      {
+                        "id": "flddate",
+                        "kind": "field",
+                        "name": "Preferred Viewing Date Field",
+                        "props": {
+                          "name": "name",
+                          "input": "date",
+                          "label": "Preferred Viewing Date",
+                          "min": "2026-12-11",
+                          "max": "2027-12-31",
+                          "step": 1
+                        },
+                        "style": {
+                          "base": {
+                            "font": "up:inter",
+                            "size": 13,
+                            "letterSpacing": 0.02,
+                            "color": { "style": "stone" },
+                            "input": {
+                              "bg": { "style": "obsidian" },
+                              "color": "ink",
+                              "border": { "style": "caseedge" },
+                              "radius": 2
+                            }
+                          },
+                          "invalid": { "color": "brand" }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "fldsalon",
+                    "kind": "field",
+                    "name": "Preferred Salon Radio Field",
+                    "props": {
+                      "name": "subject",
+                      "input": "radio",
+                      "label": "Preferred Salon",
+                      "required": true,
+                      "options": [
+                        { "value": "kyoto", "label": "Kyoto Salon — Nakagyo-ku" },
+                        { "value": "geneva", "label": "Geneva Salon — Rue du Rhône" },
+                        { "value": "private-video", "label": "Private Video Consultation" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:inter",
+                        "size": 13,
+                        "letterSpacing": 0.02,
+                        "color": { "style": "stone" },
+                        "bg": { "style": "obsidian" },
+                        "border": { "width": 1, "color": { "style": "caseedge" } },
+                        "radius": 2,
+                        "padding": 16,
+                        "input": {
+                          "bg": { "style": "obsidian" },
+                          "color": "brand",
+                          "border": { "style": "golddim" },
+                          "radius": 2
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fldmsg",
+                    "kind": "field",
+                    "name": "Viewing Notes Field",
+                    "props": {
+                      "name": "message",
+                      "label": "Commission & Travel Notes",
+                      "placeholder": "Share preferred dates, dial lacquer interests, or caliber questions.",
+                      "required": false
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:inter",
+                        "size": 13,
+                        "letterSpacing": 0.02,
+                        "color": { "style": "stone" },
+                        "input": {
+                          "bg": { "style": "obsidian" },
+                          "color": "ink",
+                          "border": { "style": "caseedge" },
+                          "radius": 2
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fldsubmit",
+                    "kind": "button",
+                    "name": "Submit Viewing Request",
+                    "slot": { "align": "start" },
+                    "props": { "label": "Submit Viewing Request" },
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": { "style": "obsidian" },
+                        "padding": [14, 30, 14, 30],
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "radius": 2,
+                        "font": "up:inter",
+                        "size": 12,
+                        "weight": 500,
+                        "upper": true,
+                        "letterSpacing": 0.16,
+                        "transition": { "what": "colour", "ms": 220, "ease": "smooth" }
+                      },
+                      "hover": { "bg": { "style": "ivory" }, "color": { "style": "obsidian" } }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

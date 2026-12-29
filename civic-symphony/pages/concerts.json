@@ -1,0 +1,537 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "concerts",
+  "title": "2026–27 Concert Calendar",
+  "navLabel": "Concerts",
+  "slug": "/concerts",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "calroot",
+    "kind": "column",
+    "name": "Concerts Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "padding": [48, 24, 64, 24],
+        "gap": 32
+      },
+      "phone": {
+        "padding": [32, 16, 48, 16]
+      }
+    },
+    "children": [
+      {
+        "id": "calhead",
+        "kind": "column",
+        "name": "Calendar Header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 12,
+            "padding": [0, 0, 20, 0],
+            "borderBottom": { "width": 1, "color": "line" }
+          }
+        },
+        "children": [
+          {
+            "id": "caleye",
+            "kind": "text",
+            "name": "Season Eyebrow",
+            "props": {
+              "level": "p",
+              "textStyle": "eyebrow",
+              "runs": [{ "text": "September 2026 – May 2027 · 12 Programs" }]
+            }
+          },
+          {
+            "id": "caltitle",
+            "kind": "text",
+            "name": "Calendar Heading",
+            "required": true,
+            "props": {
+              "level": "h1",
+              "textStyle": "h1",
+              "runs": [{ "text": "2026–27 Season Calendar" }]
+            },
+            "style": {
+              "base": { "balance": true },
+              "phone": { "size": 38 }
+            }
+          },
+          {
+            "id": "callead",
+            "kind": "text",
+            "name": "Calendar Lead",
+            "props": {
+              "level": "p",
+              "textStyle": "lead",
+              "runs": [
+                {
+                  "text": "Filter performances by series, step through the season window, or expand the full 12-concert roster. Every control is declared as a WebMCP page tool."
+                }
+              ]
+            },
+            "style": {
+              "base": { "maxWidth": { "n": 740, "unit": "px" } }
+            }
+          }
+        ]
+      },
+      {
+        "id": "filterbar",
+        "kind": "row",
+        "name": "Series Filter Controls",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 10,
+            "wrap": true,
+            "align": "center"
+          }
+        },
+        "children": [
+          {
+            "id": "fallbtn",
+            "kind": "button",
+            "name": "All Series",
+            "props": { "label": "All 12 Concerts" },
+            "on": [{ "on": "click", "do": { "filter": "concertlist" } }],
+            "tool": {
+              "name": "filterAllConcerts",
+              "description": "Clear any series filter and show all concerts in the 2026–27 season calendar."
+            },
+            "style": {
+              "base": {
+                "bg": { "style": "surface" },
+                "color": "ink",
+                "border": { "width": 1, "color": "line" },
+                "radius": 4,
+                "padding": [11, 16, 11, 16],
+                "minHeight": { "n": 44, "unit": "px" },
+                "size": 14,
+                "weight": 600,
+                "cursor": "pointer"
+              },
+              "current": {
+                "bg": "brand",
+                "color": "bg",
+                "border": { "width": 1, "color": "brand" }
+              }
+            }
+          },
+          {
+            "id": "fsymbtn",
+            "kind": "button",
+            "name": "Masterworks Symphonic",
+            "props": { "label": "Masterworks", "tag": "symphonic" },
+            "on": [{ "on": "click", "do": { "filter": "concertlist" } }],
+            "tool": {
+              "name": "filterSymphonic",
+              "description": "Filter the concert calendar to Masterworks Symphonic performances."
+            },
+            "style": {
+              "base": {
+                "bg": { "style": "surface" },
+                "color": "ink",
+                "border": { "width": 1, "color": "line" },
+                "radius": 4,
+                "padding": [11, 16, 11, 16],
+                "minHeight": { "n": 44, "unit": "px" },
+                "size": 14,
+                "weight": 600,
+                "cursor": "pointer"
+              },
+              "current": {
+                "bg": "brand",
+                "color": "bg",
+                "border": { "width": 1, "color": "brand" }
+              }
+            }
+          },
+          {
+            "id": "fchambtn",
+            "kind": "button",
+            "name": "Chamber Series",
+            "props": { "label": "Chamber", "tag": "chamber" },
+            "on": [{ "on": "click", "do": { "filter": "concertlist" } }],
+            "tool": {
+              "name": "filterChamber",
+              "description": "Filter the concert calendar to Harbor Chamber Series recitals."
+            },
+            "style": {
+              "base": {
+                "bg": { "style": "surface" },
+                "color": "ink",
+                "border": { "width": 1, "color": "line" },
+                "radius": 4,
+                "padding": [11, 16, 11, 16],
+                "minHeight": { "n": 44, "unit": "px" },
+                "size": 14,
+                "weight": 600,
+                "cursor": "pointer"
+              },
+              "current": {
+                "bg": "brand",
+                "color": "bg",
+                "border": { "width": 1, "color": "brand" }
+              }
+            }
+          },
+          {
+            "id": "fpopsbtn",
+            "kind": "button",
+            "name": "Civic Pops",
+            "props": { "label": "Civic Pops", "tag": "pops" },
+            "on": [{ "on": "click", "do": { "filter": "concertlist" } }],
+            "tool": {
+              "name": "filterPops",
+              "description": "Filter the concert calendar to Civic Pops and gala performances."
+            },
+            "style": {
+              "base": {
+                "bg": { "style": "surface" },
+                "color": "ink",
+                "border": { "width": 1, "color": "line" },
+                "radius": 4,
+                "padding": [11, 16, 11, 16],
+                "minHeight": { "n": 44, "unit": "px" },
+                "size": 14,
+                "weight": 600,
+                "cursor": "pointer"
+              },
+              "current": {
+                "bg": "brand",
+                "color": "bg",
+                "border": { "width": 1, "color": "brand" }
+              }
+            }
+          },
+          {
+            "id": "fcontbtn",
+            "kind": "button",
+            "name": "New Voices Contemporary",
+            "props": { "label": "New Voices", "tag": "contemporary" },
+            "on": [{ "on": "click", "do": { "filter": "concertlist" } }],
+            "tool": {
+              "name": "filterContemporary",
+              "description": "Filter the concert calendar to New Voices contemporary commissions."
+            },
+            "style": {
+              "base": {
+                "bg": { "style": "surface" },
+                "color": "ink",
+                "border": { "width": 1, "color": "line" },
+                "radius": 4,
+                "padding": [11, 16, 11, 16],
+                "minHeight": { "n": 44, "unit": "px" },
+                "size": 14,
+                "weight": 600,
+                "cursor": "pointer"
+              },
+              "current": {
+                "bg": "brand",
+                "color": "bg",
+                "border": { "width": 1, "color": "brand" }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "concertlist",
+        "kind": "list",
+        "name": "Season Concert List",
+        "props": {
+          "marker": "none",
+          "chunk": 4,
+          "showFirst": true
+        },
+        "repeat": { "source": "concerts" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "direction": "column",
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "concertrow",
+            "kind": "row",
+            "name": "Concert Card",
+            "bind": {
+              "tag": { "from": "item", "field": "series" }
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": "line" },
+                "borderLeft": { "width": 4, "color": "brand" },
+                "radius": 6,
+                "padding": [22, 24, 22, 24],
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "crowinfo",
+                "kind": "column",
+                "name": "Concert Program",
+                "slot": { "grow": 1, "basis": { "n": 420, "unit": "px" } },
+                "style": { "base": { "gap": 6 } },
+                "children": [
+                  {
+                    "id": "crowmeta",
+                    "kind": "row",
+                    "name": "Series and Date",
+                    "style": { "base": { "gap": 12, "wrap": true, "align": "center" } },
+                    "children": [
+                      {
+                        "id": "crowseries",
+                        "kind": "text",
+                        "name": "Series Label",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "eyebrow",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "seriesLabel" } }]
+                        }
+                      },
+                      {
+                        "id": "crowdate",
+                        "kind": "text",
+                        "name": "Date and Time",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "date" } }]
+                        },
+                        "style": {
+                          "base": { "size": 13, "weight": 600, "color": "brand" }
+                        }
+                      },
+                      {
+                        "id": "crowhall",
+                        "kind": "text",
+                        "name": "Venue Hall",
+                        "props": {
+                          "level": "p",
+                          "runs": [{ "text": "", "bind": { "from": "item", "field": "hall" } }]
+                        },
+                        "style": {
+                          "base": { "size": 13, "color": "muted" }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "crowtitle",
+                    "kind": "text",
+                    "name": "Title",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h3",
+                      "runs": [{ "text": "", "bind": { "from": "item", "field": "title" } }]
+                    }
+                  },
+                  {
+                    "id": "crowart",
+                    "kind": "text",
+                    "name": "Artists",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "", "bind": { "from": "item", "field": "artists" } }]
+                    },
+                    "style": {
+                      "base": { "size": 14, "weight": 500, "color": "ink" }
+                    }
+                  },
+                  {
+                    "id": "crowprog",
+                    "kind": "text",
+                    "name": "Repertoire",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "", "bind": { "from": "item", "field": "program" } }]
+                    },
+                    "style": {
+                      "base": { "size": 14, "color": "muted" }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "crowcta",
+                "kind": "column",
+                "name": "Price and Booking",
+                "style": {
+                  "base": { "gap": 10, "align": "end" },
+                  "phone": { "align": "start" }
+                },
+                "children": [
+                  {
+                    "id": "crowprice",
+                    "kind": "text",
+                    "name": "Price",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "", "bind": { "from": "item", "field": "price" } }]
+                    },
+                    "style": {
+                      "base": { "size": 16, "weight": 700, "color": "ink" }
+                    }
+                  },
+                  {
+                    "id": "crowbtn",
+                    "kind": "button",
+                    "name": "Reserve",
+                    "props": {
+                      "label": "Reserve Seats",
+                      "link": { "page": "/tickets" }
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": "bg",
+                        "radius": 4,
+                        "padding": [11, 18, 11, 18],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "size": 13,
+                        "weight": 600
+                      },
+                      "hover": {
+                        "bg": { "style": "velvet" },
+                        "color": { "style": "ivory" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pagerbar",
+        "kind": "row",
+        "name": "Calendar Window and Load More Controls",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "justify": "between",
+            "align": "center",
+            "wrap": true,
+            "gap": 14,
+            "padding": [8, 0, 0, 0]
+          }
+        },
+        "children": [
+          {
+            "id": "turngroup",
+            "kind": "row",
+            "name": "Window Step Controls",
+            "style": { "base": { "gap": 10, "wrap": true } },
+            "children": [
+              {
+                "id": "turnprevbtn",
+                "kind": "button",
+                "name": "Previous Concert Window",
+                "props": { "label": "← Previous Program" },
+                "on": [{ "on": "click", "do": { "turn": "concertlist", "by": -1 } }],
+                "tool": {
+                  "name": "prevConcertWindow",
+                  "description": "Rotate the displayed season concert list backward by one program."
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [11, 16, 11, 16],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 14,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  },
+                  "hover": {
+                    "border": { "width": 1, "color": "brand" },
+                    "color": "brand"
+                  }
+                }
+              },
+              {
+                "id": "turnnextbtn",
+                "kind": "button",
+                "name": "Next Concert Window",
+                "props": { "label": "Next Program →" },
+                "on": [{ "on": "click", "do": { "turn": "concertlist", "by": 1 } }],
+                "tool": {
+                  "name": "nextConcertWindow",
+                  "description": "Advance the displayed season concert list forward by one program."
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": "line" },
+                    "radius": 4,
+                    "padding": [11, 16, 11, 16],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 14,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  },
+                  "hover": {
+                    "border": { "width": 1, "color": "brand" },
+                    "color": "brand"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "morebtn",
+            "kind": "button",
+            "name": "Load More Concerts",
+            "props": {
+              "label": "Show More Concerts",
+              "busy": "Loading programs…",
+              "done": "All 12 concerts displayed"
+            },
+            "on": [{ "on": "click", "do": { "more": "concertlist" } }],
+            "tool": {
+              "name": "showMoreConcerts",
+              "description": "Reveal the next batch of 4 concerts in the 2026–27 season list."
+            },
+            "style": {
+              "base": {
+                "bg": "brand",
+                "color": "bg",
+                "radius": 4,
+                "padding": [12, 22, 12, 22],
+                "minHeight": { "n": 44, "unit": "px" },
+                "size": 14,
+                "weight": 600,
+                "cursor": "pointer"
+              },
+              "hover": {
+                "bg": { "style": "velvet" },
+                "color": { "style": "ivory" }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

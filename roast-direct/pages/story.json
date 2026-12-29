@@ -1,0 +1,599 @@
+// Story & Brew Guide
+// Uses Page.navLabel, styles.colors[].darkValue, modal <dialog> WebMCP isolation (open_water_guide / cycle_water_profile / close_water_guide), dynamic <details> WebMCP tool (toggle_compost_steps), radio/checkbox box paint + style.invalid + var(--s-radius) submit, scroll progress, and copy
+{
+  "$schema": "../culm.schema.json",
+  "id": "story",
+  "title": "Roastery Craft, Sourcing Ledger & Brew Guide",
+  "navLabel": "Roastery",
+  "slug": "/story",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "storyroot",
+    "kind": "column",
+    "name": "Story Page",
+    "style": { "base": { "width": "fill", "align": "center", "gap": 0 } },
+    "children": [
+      {
+        "id": "progtrack",
+        "kind": "box",
+        "name": "Reading Progress Track",
+        "style": {
+          "base": {
+            "width": "fill",
+            "height": { "n": 4, "unit": "px" },
+            "bg": "line",
+            "sticky": "top",
+            "z": 30
+          }
+        },
+        "children": [
+          {
+            "id": "progbar",
+            "kind": "box",
+            "name": "Reading Progress Fill",
+            "on": [{ "on": "scroll", "do": { "progress": "page" } }],
+            "style": {
+              "base": { "width": { "n": 0, "unit": "%" }, "height": { "n": 4, "unit": "px" }, "bg": "brand" }
+            }
+          }
+        ]
+      },
+      {
+        "id": "storyhero",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [52, 24, 44, 24],
+            "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+          },
+          "phone": { "padding": [32, 16, 28, 16] }
+        },
+        "children": [
+          {
+            "id": "shinner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 18 } },
+            "children": [
+              { "id": "sheye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Pier 11 Astoria · Transparency Ledger & Brew Manual" }] } },
+              { "id": "shh1", "kind": "text", "required": true, "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Cast-iron roasting and open farm-gate books." }] }, "style": { "base": { "balance": true }, "phone": { "size": 34 } } },
+              { "id": "shlead", "kind": "text", "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "We publish every FOB contract price we pay our partner producers in Huila, Gedeb, Kirinyaga, and Huehuetenango — and share the exact extraction recipes we pull on bar." }] } },
+              {
+                "id": "craftimg",
+                "kind": "image",
+                "name": "Cast-iron roast curve & V60 extraction diagram",
+                "props": {
+                  "assetId": "roastery-craft.svg",
+                  "alt": "Cast-iron drum roast temperature curve showing turning point, yellow phase, first crack at 195C, drop at 203C, alongside V60 1:16.5 extraction metrics",
+                  "width": 920,
+                  "height": 380
+                },
+                "style": { "base": { "width": "fill", "radius": 14, "shadow": { "style": "card" } } }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "brewband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "state": [{ "name": "ratio", "values": ["standard", "bright"], "initial": "standard" }],
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [52, 24, 52, 24],
+            "bg": { "style": "paper" },
+            "border": { "width": 1, "color": "line", "sides": ["bottom"] }
+          },
+          "phone": { "padding": [32, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "brewinner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 20 } },
+            "children": [
+              {
+                "id": "bhead",
+                "kind": "row",
+                "style": { "base": { "justify": "between", "align": "end", "wrap": true, "gap": 12 } },
+                "children": [
+                  {
+                    "id": "btitles",
+                    "kind": "column",
+                    "style": { "base": { "gap": 4 } },
+                    "children": [
+                      { "id": "bkeye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "House Pour-Over Protocol · Copy & State Controls" }] } },
+                      { "id": "bkh2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "House V60 Pour-Over Recipe" }] }, "style": { "base": { "balance": true } } }
+                    ]
+                  },
+                  {
+                    "id": "bactions",
+                    "kind": "row",
+                    "style": { "base": { "gap": 10, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "ratiobtn",
+                        "kind": "button",
+                        "props": { "label": "Toggle 1:16.5 / 1:15 Ratio" },
+                        "tool": {
+                          "name": "toggle_brew_ratio",
+                          "description": "Toggle the Story page pour-over recipe between 1:16.5 Standard Clarity and 1:15 Bright Concentrate."
+                        },
+                        "on": [{ "on": "click", "do": { "step": "ratio", "by": 1, "over": ["standard", "bright"] } }],
+                        "style": {
+                          "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "border": { "width": 1, "color": { "style": "sage" } }, "color": { "style": "sage" }, "font": "up:jetbrains-mono", "size": 12, "weight": 500 }
+                        }
+                      },
+                      {
+                        "id": "copyrecbtn",
+                        "kind": "button",
+                        "name": "Copy V60 Recipe",
+                        "props": {
+                          "label": "Copy Recipe",
+                          "done": "Recipe copied!",
+                          "busy": "Copying..."
+                        },
+                        "on": [{ "on": "click", "do": { "copy": "v60recipe" } }],
+                        "style": {
+                          "base": { "padding": [10, 18, 10, 18], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "bg": { "style": "emberbtn" }, "color": { "style": "cream" }, "weight": 600, "size": 14 }
+                        }
+                      },
+                      {
+                        "id": "copyurlbtn",
+                        "kind": "button",
+                        "name": "Copy Page Link",
+                        "props": {
+                          "label": "Share Guide",
+                          "done": "Link copied!"
+                        },
+                        "on": [{ "on": "click", "do": { "copy": "address" } }],
+                        "style": {
+                          "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "border": { "width": 1, "color": "line" }, "bg": "bg", "color": "ink", "weight": 600, "size": 14 }
+                        }
+                      },
+                      {
+                        "id": "wateropenbtn",
+                        "kind": "button",
+                        "name": "Open Water Chemistry Modal",
+                        "props": { "label": "Water Chemistry" },
+                        "tool": {
+                          "name": "open_water_guide",
+                          "description": "Open the Astoria brewing water chemistry modal dialog to inspect mineral targets."
+                        },
+                        "on": [{ "on": "click", "do": { "open": "waterdlg" } }],
+                        "style": {
+                          "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "border": { "width": 1, "color": "ink" }, "bg": "bg", "color": "ink", "weight": 600, "size": 14 },
+                          "hover": { "border": { "width": 1, "color": "brand" }, "color": "brand" }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "waterdlg",
+                "kind": "column",
+                "name": "Brewing Water Chemistry Modal",
+                "props": { "layer": "dialog", "labelledBy": "waterdlgh" },
+                "state": [{ "name": "water", "values": ["astoria", "thirdwave", "sca"], "initial": "astoria" }],
+                "style": {
+                  "base": {
+                    "maxWidth": { "n": 480, "unit": "px" },
+                    "padding": [28, 28, 28, 28],
+                    "radius": 14,
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "line" },
+                    "gap": 14
+                  }
+                },
+                "children": [
+                  { "id": "waterdlgeye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Modal Dialog · Astoria Extraction Water" }] } },
+                  { "id": "waterdlgh", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Brewing Water Mineral Targets" }] } },
+                  {
+                    "id": "waterastoria",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Astoria Coast Tap (Carbon Filtered): 42 ppm TDS · 18 ppm GH · 16 ppm KH · pH 7.1 — exceptionally soft coastal rain water, ideal for washed Ethiopian florals." }] },
+                    "style": {
+                      "base": { "hidden": true, "padding": [12, 14, 12, 14], "radius": 8, "bg": { "style": "paper" } },
+                      "when": [{ "state": "water", "is": "astoria", "decl": { "hidden": false } }]
+                    }
+                  },
+                  {
+                    "id": "watertw",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Remineralized Filter Spec: 78 ppm TDS · 45 ppm GH (Mg-forward) · 25 ppm KH · pH 7.2 — boosts juicy berry sweetness in Huila Pink Bourbon and Kenyan SL28." }] },
+                    "style": {
+                      "base": { "hidden": true, "padding": [12, 14, 12, 14], "radius": 8, "bg": { "style": "sagesoft" }, "color": { "style": "sage" } },
+                      "when": [{ "state": "water", "is": "thirdwave", "decl": { "hidden": false } }]
+                    }
+                  },
+                  {
+                    "id": "watersca",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "SCA Espresso Spec: 115 ppm TDS · 68 ppm GH · 40 ppm KH · pH 7.3 — buffers acidity cleanly under 9 bar extraction for Tide Line Espresso." }] },
+                    "style": {
+                      "base": { "hidden": true, "padding": [12, 14, 12, 14], "radius": 8, "bg": { "style": "embersoft" }, "color": "brand" },
+                      "when": [{ "state": "water", "is": "sca", "decl": { "hidden": false } }]
+                    }
+                  },
+                  {
+                    "id": "waterdlgacts",
+                    "kind": "row",
+                    "style": { "base": { "gap": 10, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "watercyclebtn",
+                        "kind": "button",
+                        "name": "Cycle Water Profile",
+                        "props": { "label": "Next Mineral Profile" },
+                        "tool": {
+                          "name": "cycle_water_profile",
+                          "description": "Cycle the brewing water mineral spec inside the open Water Chemistry dialog between Astoria tap, remineralized filter, and SCA espresso."
+                        },
+                        "on": [{ "on": "click", "do": { "step": "water", "by": 1, "over": ["astoria", "thirdwave", "sca"] } }],
+                        "style": {
+                          "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "bg": { "style": "sagebtn" }, "color": { "style": "cream" }, "weight": 600, "size": 14 }
+                        }
+                      },
+                      {
+                        "id": "waterclosebtn",
+                        "kind": "button",
+                        "name": "Close Water Modal",
+                        "props": { "label": "Close Guide" },
+                        "tool": {
+                          "name": "close_water_guide",
+                          "description": "Close the Astoria brewing water chemistry modal dialog and restore background page tools."
+                        },
+                        "on": [{ "on": "click", "do": { "close": "waterdlg" } }],
+                        "style": {
+                          "base": { "padding": [10, 16, 10, 16], "minHeight": { "n": 44, "unit": "px" }, "radius": 8, "bg": "ink", "color": "bg", "weight": 600, "size": 14 }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "v60recipe",
+                "kind": "column",
+                "name": "V60 Recipe Card",
+                "style": {
+                  "base": {
+                    "padding": [24, 24, 24, 24],
+                    "radius": 12,
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "line" },
+                    "gap": 10
+                  }
+                },
+                "children": [
+                  {
+                    "id": "rstandard",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "mono",
+                      "runs": [{ "text": "MODE: 1:16.5 CLARITY · 20g Coffee / 330g Water @ 94°C · Target Drawdown 2:55" }]
+                    },
+                    "style": {
+                      "base": { "hidden": true, "color": "brand", "weight": 500 },
+                      "when": [{ "state": "ratio", "is": "standard", "decl": { "hidden": false } }]
+                    }
+                  },
+                  {
+                    "id": "rbright",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "mono",
+                      "runs": [{ "text": "MODE: 1:15 BRIGHT CONCENTRATE · 22g Coffee / 330g Water @ 92°C · Target Drawdown 2:40" }]
+                    },
+                    "style": {
+                      "base": { "hidden": true, "color": { "style": "sage" }, "weight": 500 },
+                      "when": [{ "state": "ratio", "is": "bright", "decl": { "hidden": false } }]
+                    }
+                  },
+                  {
+                    "id": "recsteps",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        { "text": "1. Rinse bleached V60 paper filter thoroughly with hot water and preheat carafe." },
+                        { "br": true },
+                        { "text": "2. 0:00 — Pour 45g bloom in concentric circles; gentle swirl to saturate grounds. Wait until 0:40." },
+                        { "br": true },
+                        { "text": "3. 0:40 — First pulse pour steadily to 190g keeping water level low and steady." },
+                        { "br": true },
+                        { "text": "4. 1:35 — Final pour to 330g, followed by one clockwise Rao swirl to flatten the bed." },
+                        { "br": true },
+                        { "text": "5. 2:55 — Serve into warmed ceramic cups; let cool 3 minutes to unlock floral stone-fruit notes." }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ledgerband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": { "width": "fill", "align": "center", "padding": [52, 24, 52, 24], "border": { "width": 1, "color": "line", "sides": ["bottom"] } },
+          "phone": { "padding": [32, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "ledinner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 20 } },
+            "children": [
+              { "id": "ledeye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "2026 Direct-Trade Sourcing Ledger" }] } },
+              { "id": "ledh2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Farm-gate pricing ledger" }] }, "style": { "base": { "balance": true } } },
+              {
+                "id": "ledtable",
+                "kind": "table",
+                "props": { "header": true },
+                "style": { "base": { "width": "fill", "border": { "width": 1, "color": "line" }, "radius": 10 } },
+                "children": [
+                  {
+                    "id": "ltr0",
+                    "kind": "table-row",
+                    "style": { "base": { "bg": { "style": "paper" } } },
+                    "children": [
+                      { "id": "lh1", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "weight": 700, "size": 13, "font": "up:jetbrains-mono", "textAlign": "start" } }, "children": [{ "id": "lht1", "kind": "text", "props": { "level": "p", "runs": [{ "text": "PRODUCER & ORIGIN" }] } }] },
+                      { "id": "lh2", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "weight": 700, "size": 13, "font": "up:jetbrains-mono", "textAlign": "start" } }, "children": [{ "id": "lht2", "kind": "text", "props": { "level": "p", "runs": [{ "text": "FOB PRICE / LB" }] } }] },
+                      { "id": "lh3", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "weight": 700, "size": 13, "font": "up:jetbrains-mono", "textAlign": "start" } }, "children": [{ "id": "lht3", "kind": "text", "props": { "level": "p", "runs": [{ "text": "VS C-MARKET" }] } }] },
+                      { "id": "lh4", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "weight": 700, "size": 13, "font": "up:jetbrains-mono", "textAlign": "start" } }, "children": [{ "id": "lht4", "kind": "text", "props": { "level": "p", "runs": [{ "text": "CONTRACT" }] } }] }
+                    ]
+                  },
+                  {
+                    "id": "ltr1",
+                    "kind": "table-row",
+                    "children": [
+                      { "id": "l11", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "size": 15 } }, "children": [{ "id": "l11t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Finca La Palma · Huila, Colombia" }] } }] },
+                      { "id": "l12", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "size": 15, "font": "up:jetbrains-mono" } }, "children": [{ "id": "l12t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "$6.40 / lb" }] } }] },
+                      { "id": "l13", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "size": 15, "color": { "style": "sage" }, "weight": 600 } }, "children": [{ "id": "l13t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "+245%" }] } }] },
+                      { "id": "l14", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "size": 14, "color": "muted" } }, "children": [{ "id": "l14t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Direct · 4th Year" }] } }] }
+                    ]
+                  },
+                  {
+                    "id": "ltr2",
+                    "kind": "table-row",
+                    "children": [
+                      { "id": "l21", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "size": 15 } }, "children": [{ "id": "l21t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Worka Sakaro Co-op · Gedeb, Ethiopia" }] } }] },
+                      { "id": "l22", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "size": 15, "font": "up:jetbrains-mono" } }, "children": [{ "id": "l22t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "$7.15 / lb" }] } }] },
+                      { "id": "l23", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "size": 15, "color": { "style": "sage" }, "weight": 600 } }, "children": [{ "id": "l23t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "+286%" }] } }] },
+                      { "id": "l24", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "size": 14, "color": "muted" } }, "children": [{ "id": "l24t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Direct · 5th Year" }] } }] }
+                    ]
+                  },
+                  {
+                    "id": "ltr3",
+                    "kind": "table-row",
+                    "children": [
+                      { "id": "l31", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "size": 15 } }, "children": [{ "id": "l31t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Kamwangi Factory · Kirinyaga, Kenya" }] } }] },
+                      { "id": "l32", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "size": 15, "font": "up:jetbrains-mono" } }, "children": [{ "id": "l32t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "$7.80 / lb" }] } }] },
+                      { "id": "l33", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "size": 15, "color": { "style": "sage" }, "weight": 600 } }, "children": [{ "id": "l33t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "+321%" }] } }] },
+                      { "id": "l34", "kind": "table-cell", "style": { "base": { "padding": [12, 14, 12, 14], "size": 14, "color": "muted" } }, "children": [{ "id": "l34t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Auction + Direct" }] } }] }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "faqdet",
+                "kind": "details",
+                "name": "Packaging & Compostability FAQ",
+                "state": [{ "name": "compost", "values": "on-off", "initial": "off" }],
+                "props": {
+                  "summary": "Are Tide & Ember kraft bags home-compostable?",
+                  "marker": "chevron-end"
+                },
+                "style": {
+                  "base": { "padding": [16, 20, 16, 20], "radius": 10, "border": { "width": 1, "color": "line" }, "bg": { "style": "paper" } }
+                },
+                "children": [
+                  {
+                    "id": "faqp",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [{ "text": "Yes — our unbleached kraft exterior and plant-based PLA moisture barrier break down in municipal composting facilities once the tin tie is removed. Every shipment goes out carbon-neutral via Pacific Northwest ground couriers." }]
+                    },
+                    "style": { "base": { "padding": [10, 0, 12, 0] } }
+                  },
+                  {
+                    "id": "compostbtn",
+                    "kind": "button",
+                    "name": "Compost Preparation Steps",
+                    "props": { "label": "Show Compost Prep Checklist" },
+                    "tool": {
+                      "name": "toggle_compost_steps",
+                      "description": "Show or hide step-by-step municipal composting instructions inside the packaging FAQ."
+                    },
+                    "on": [{ "on": "click", "do": { "toggle": "compost" } }],
+                    "style": {
+                      "base": {
+                        "padding": [10, 14, 10, 14],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "radius": 8,
+                        "border": { "width": 1, "color": { "style": "sage" } },
+                        "color": { "style": "sage" },
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 500
+                      }
+                    }
+                  },
+                  {
+                    "id": "compoststeps",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "mono",
+                      "runs": [{ "text": "1. Peel off steel tin-tie · 2. Pop out degassing valve · 3. Drop kraft+PLA pouch in green municipal organics bin." }]
+                    },
+                    "style": {
+                      "base": { "hidden": true, "padding": [10, 12, 10, 12], "margin": [10, 0, 0, 0], "radius": 8, "bg": { "style": "sagesoft" }, "color": { "style": "sage" } },
+                      "when": [{ "state": "compost", "is": "on", "decl": { "hidden": false } }]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dropband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": { "width": "fill", "align": "center", "padding": [48, 24, 64, 24], "bg": { "style": "paper" } },
+          "phone": { "padding": [32, 16, 40, 16] }
+        },
+        "children": [
+          {
+            "id": "dropinner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 18 } },
+            "children": [
+              { "id": "dropeye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Micro-Lot Dispatch List · Weekly Friday Notes" }] } },
+              { "id": "droph2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Join the Friday Harvest Dispatch" }] }, "style": { "base": { "balance": true } } },
+              {
+                "id": "dropform",
+                "kind": "form",
+                "name": "Harvest Dispatch Signup",
+                "props": { "formId": "harvest-dispatch" },
+                "style": {
+                  "base": {
+                    "direction": "column",
+                    "gap": 16,
+                    "padding": [24, 24, 24, 24],
+                    "radius": 14,
+                    "bg": "bg",
+                    "border": { "width": 1, "color": "line" }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "droprow1",
+                    "kind": "grid",
+                    "props": { "cols": 2, "phoneCols": 1 },
+                    "style": { "base": { "gap": 16 } },
+                    "children": [
+                      {
+                        "id": "dropemail",
+                        "kind": "field",
+                        "props": {
+                          "name": "email",
+                          "input": "email",
+                          "label": "Dispatch Email",
+                          "placeholder": "reader@example.com",
+                          "required": true
+                        },
+                        "style": {
+                          "base": { "size": 14, "weight": 600, "color": "ink", "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 8 } },
+                          "invalid": { "color": "brand" }
+                        }
+                      },
+                      {
+                        "id": "dropdate",
+                        "kind": "field",
+                        "props": {
+                          "name": "name",
+                          "input": "date",
+                          "min": "2026-01-01",
+                          "max": "2027-12-31",
+                          "label": "First Preferred Roast Date"
+                        },
+                        "style": { "base": { "size": 14, "weight": 600, "color": "ink", "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 8 } } }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "dropradio",
+                    "kind": "field",
+                    "props": {
+                      "name": "subject",
+                      "input": "radio",
+                      "label": "Preferred Roast Track",
+                      "required": true,
+                      "options": [
+                        { "value": "filter-micro", "label": "Light Filter Micro-Lots (Ethiopia / Kenya / Peru)" },
+                        { "value": "sweet-balanced", "label": "Medium Highland Washed & Honey" },
+                        { "value": "espresso-blend", "label": "Coastal Espresso & Rich Cocoa Blends" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 14,
+                        "weight": 600,
+                        "color": "ink",
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 10,
+                        "padding": [14, 16, 14, 16],
+                        "input": { "bg": "bg", "color": "brand", "border": "line", "radius": 6 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "dropcb",
+                    "kind": "field",
+                    "props": {
+                      "name": "message",
+                      "input": "checkbox",
+                      "label": "Send me Pier 11 Friday cupping invites and producer harvest notes",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "size": 14,
+                        "weight": 500,
+                        "color": "ink",
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 10,
+                        "padding": [12, 14, 12, 14],
+                        "input": { "bg": "bg", "color": "brand", "border": "line", "radius": 4 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "dropsubmit",
+                    "kind": "button",
+                    "props": { "label": "Subscribe to Harvest Notes" },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "emberbtn" },
+                        "color": { "style": "cream" },
+                        "border": { "width": 1, "color": { "style": "emberbtn" } },
+                        "padding": [12, 20, 12, 20],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "weight": 600,
+                        "size": 15
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

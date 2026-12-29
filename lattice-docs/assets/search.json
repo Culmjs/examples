@@ -1,0 +1,506 @@
+[
+  {
+    "t": "Installation",
+    "s": "Getting started",
+    "u": "/start/installation/",
+    "x": "Add Lattice to a browser app, a Node service or a mobile runtime, and check that two replicas converge."
+  },
+  {
+    "t": "Install the package",
+    "s": "Installation",
+    "u": "/start/installation/#w-sinstallatih1",
+    "x": "The package ships ES modules with TypeScript declarations. There is no CommonJS build. If a tool in your project still needs one, load Latti"
+  },
+  {
+    "t": "Pick the entry points",
+    "s": "Installation",
+    "u": "/start/installation/#w-sinstallatih2",
+    "x": "Import only what a page needs. Each entry point is separately tree-shaken."
+  },
+  {
+    "t": "Check the install",
+    "s": "Installation",
+    "u": "/start/installation/#w-sinstallatih3",
+    "x": "Create two replicas, change both, and merge them. The two reads must be equal."
+  },
+  {
+    "t": "Next step",
+    "s": "Installation",
+    "u": "/start/installation/#w-sinstallatih4",
+    "x": "Follow the quickstart to put a document on a page and sync it between two browser windows."
+  },
+  {
+    "t": "Quickstart",
+    "s": "Getting started",
+    "u": "/start/quickstart/",
+    "x": "Build a shared checklist that keeps working offline and catches up when the connection returns."
+  },
+  {
+    "t": "Describe the document",
+    "s": "Quickstart",
+    "u": "/start/quickstart/#w-squickstarth1",
+    "x": "A shape names every field and the way concurrent edits to that field combine."
+  },
+  {
+    "t": "Start a relay",
+    "s": "Quickstart",
+    "u": "/start/quickstart/#w-squickstarth2",
+    "x": "The relay stores changes and passes them on. It never resolves a conflict, because replicas do that themselves."
+  },
+  {
+    "t": "Connect the page",
+    "s": "Quickstart",
+    "u": "/start/quickstart/#w-squickstarth3",
+    "x": "session.ready resolves when the local copy has loaded. It does not wait for the network, so the page is useful on a train."
+  },
+  {
+    "t": "Make a change",
+    "s": "Quickstart",
+    "u": "/start/quickstart/#w-squickstarth4",
+    "x": "Every edit goes through change. The function gets a draft that you mutate as a plain object."
+  },
+  {
+    "t": "See it converge",
+    "s": "Quickstart",
+    "u": "/start/quickstart/#w-squickstarth5",
+    "x": "Both windows show both items, in the same order, within one round trip. Read Core concepts to learn why the order is the same."
+  },
+  {
+    "t": "Core concepts",
+    "s": "Getting started",
+    "u": "/start/concepts/",
+    "x": "Replicas, changes, heads and merge. Four ideas explain everything Lattice does."
+  },
+  {
+    "t": "Replica",
+    "s": "Core concepts",
+    "u": "/start/concepts/#w-sconceptsh1",
+    "x": "A replica is one full copy of a document. Each browser tab, phone and server process holds its own. A replica can read and write at any time"
+  },
+  {
+    "t": "Change",
+    "s": "Core concepts",
+    "u": "/start/concepts/#w-sconceptsh2",
+    "x": "A change is a small, immutable set of operations made by one actor. It records the changes it was made on top of, so the history is a graph "
+  },
+  {
+    "t": "Heads",
+    "s": "Core concepts",
+    "u": "/start/concepts/#w-sconceptsh3",
+    "x": "The heads of a document are the changes that nothing else depends on. One head means that everybody agrees on what came last. Two heads mean"
+  },
+  {
+    "t": "Merge",
+    "s": "Core concepts",
+    "u": "/start/concepts/#w-sconceptsh4",
+    "x": "Merge takes the union of two histories and replays the operations in a fixed order. It has three properties, and the test suite checks each "
+  },
+  {
+    "t": "What Lattice does not do",
+    "s": "Core concepts",
+    "u": "/start/concepts/#w-sconceptsh5",
+    "x": ""
+  },
+  {
+    "t": "Modelling data",
+    "s": "Guides",
+    "u": "/guides/modelling-data/",
+    "x": "Choose a type for each field by asking what should happen when two people edit it at the same time."
+  },
+  {
+    "t": "Choose by collision",
+    "s": "Modelling data",
+    "u": "/guides/modelling-data/#w-gmodellingdh1",
+    "x": ""
+  },
+  {
+    "t": "Prefer many small fields",
+    "s": "Modelling data",
+    "u": "/guides/modelling-data/#w-gmodellingdh2",
+    "x": "A register holds one value and replaces it whole. If you store an address as one object in one register, a new postcode and a new street mad"
+  },
+  {
+    "t": "Key records by id",
+    "s": "Modelling data",
+    "u": "/guides/modelling-data/#w-gmodellingdh3",
+    "x": "Use a map keyed by id for records that people open one at a time, and keep the order in a separate list of ids. Moving a card then changes t"
+  },
+  {
+    "t": "Keep documents small enough to load",
+    "s": "Modelling data",
+    "u": "/guides/modelling-data/#w-gmodellingdh4",
+    "x": "A replica loads its whole document. Split a workspace into one document for each project or page. As a guide, stay under 50,000 changes for "
+  },
+  {
+    "t": "Offline first",
+    "s": "Guides",
+    "u": "/guides/offline-first/",
+    "x": "Load from the device, write to the device, and let the network catch up in its own time."
+  },
+  {
+    "t": "Choose a storage adapter",
+    "s": "Offline first",
+    "u": "/guides/offline-first/#w-gofflinefirh1",
+    "x": ""
+  },
+  {
+    "t": "Show the sync state",
+    "s": "Offline first",
+    "u": "/guides/offline-first/#w-gofflinefirh2",
+    "x": "People forgive a slow network. They do not forgive losing work without a word. Show what is still only on this device."
+  },
+  {
+    "t": "Handle a long absence",
+    "s": "Offline first",
+    "u": "/guides/offline-first/#w-gofflinefirh3",
+    "x": "A device that returns after a month sends its heads, and the relay answers with the changes it lacks. Nothing special is needed. Two things "
+  },
+  {
+    "t": "Compact old history",
+    "s": "Offline first",
+    "u": "/guides/offline-first/#w-gofflinefirh4",
+    "x": "Compaction replaces changes that every known replica has seen with one snapshot."
+  },
+  {
+    "t": "Presence and cursors",
+    "s": "Guides",
+    "u": "/guides/presence/",
+    "x": "Show who is here and where they are working, without writing any of it to the document."
+  },
+  {
+    "t": "Publish your state",
+    "s": "Presence and cursors",
+    "u": "/guides/presence/#w-gpresenceh1",
+    "x": "set merges into the state you published before. Lattice sends at most one update every 50 ms, and always sends the last one."
+  },
+  {
+    "t": "Anchor a cursor to the text",
+    "s": "Presence and cursors",
+    "u": "/guides/presence/#w-gpresenceh2",
+    "x": "An index such as 214 is wrong as soon as somebody types above it. doc.anchor returns a position that is tied to a character, so it moves wit"
+  },
+  {
+    "t": "Draw the others",
+    "s": "Presence and cursors",
+    "u": "/guides/presence/#w-gpresenceh3",
+    "x": "A peer leaves the list when its connection closes, or 15 seconds after its last heartbeat."
+  },
+  {
+    "t": "Working with conflicts",
+    "s": "Guides",
+    "u": "/guides/conflicts/",
+    "x": "Merge never fails, but it sometimes has to choose. Find those places and show them to people."
+  },
+  {
+    "t": "Read the values that lost",
+    "s": "Working with conflicts",
+    "u": "/guides/conflicts/#w-gconflictsh1",
+    "x": "conflicts returns null when the field has one value. A later write to the field settles the conflict for every replica."
+  },
+  {
+    "t": "How the winner is chosen",
+    "s": "Working with conflicts",
+    "u": "/guides/conflicts/#w-gconflictsh2",
+    "x": "The rule uses no wall clock. A laptop whose date is wrong cannot win every conflict."
+  },
+  {
+    "t": "Decide what people see",
+    "s": "Working with conflicts",
+    "u": "/guides/conflicts/#w-gconflictsh3",
+    "x": ""
+  },
+  {
+    "t": "Undo without erasing others",
+    "s": "Working with conflicts",
+    "u": "/guides/conflicts/#w-gconflictsh4",
+    "x": "doc.undo() reverts your own last change and leaves later changes by other people alone. It is a new change, so it syncs and it can be undone"
+  },
+  {
+    "t": "Access control",
+    "s": "Guides",
+    "u": "/guides/access-control/",
+    "x": "Decide on the relay who may read and write, and what to do when access is taken away."
+  },
+  {
+    "t": "Authorize a connection",
+    "s": "Access control",
+    "u": "/guides/access-control/#w-gaccessconth1",
+    "x": "The function runs when a session opens and again every time the client sends a new token. Return actor to bind the connection to a person. T"
+  },
+  {
+    "t": "Limit a write to some fields",
+    "s": "Access control",
+    "u": "/guides/access-control/#w-gaccessconth2",
+    "x": "A change that touches another field is rejected whole. The client gets LATTICE_FORBIDDEN and rolls the change back."
+  },
+  {
+    "t": "Take access away",
+    "s": "Access control",
+    "u": "/guides/access-control/#w-gaccessconth3",
+    "x": "For content that must become unreadable, encrypt each document with its own key and stop handing out the key. See encryption."
+  },
+  {
+    "t": "Audit",
+    "s": "Access control",
+    "u": "/guides/access-control/#w-gaccessconth4",
+    "x": "Every change carries its actor, its time and an optional message. Write them to your own log from the onChange hook of the server."
+  },
+  {
+    "t": "Document",
+    "s": "API reference",
+    "u": "/api/document/",
+    "x": "Create a replica, change it, read it, and move through its history."
+  },
+  {
+    "t": "createDoc",
+    "s": "Document",
+    "u": "/api/document/#w-adocumenth1",
+    "x": "Creates a replica of a shape. The replica is empty until you change it, merge into it or load it."
+  },
+  {
+    "t": "doc.change",
+    "s": "Document",
+    "u": "/api/document/#w-adocumenth2",
+    "x": "Runs a function on a draft and commits what it did as one change."
+  },
+  {
+    "t": "doc.read",
+    "s": "Document",
+    "u": "/api/document/#w-adocumenth3",
+    "x": "Returns the current value as frozen plain data. Unchanged parts keep their identity between reads, so === is a safe way to skip a render."
+  },
+  {
+    "t": "doc.subscribe",
+    "s": "Document",
+    "u": "/api/document/#w-adocumenth4",
+    "x": "Calls the listener when the selected value changes, for local and remote changes alike. Returns a function that stops it."
+  },
+  {
+    "t": "doc.merge",
+    "s": "Document",
+    "u": "/api/document/#w-adocumenth5",
+    "x": "Merges another replica, or bytes from save(). Returns the number of changes that were new."
+  },
+  {
+    "t": "doc.heads",
+    "s": "Document",
+    "u": "/api/document/#w-adocumenth6",
+    "x": "Returns the ids of the latest changes as a sorted array."
+  },
+  {
+    "t": "doc.at",
+    "s": "Document",
+    "u": "/api/document/#w-adocumenth7",
+    "x": "Returns a read-only view of the document at earlier heads."
+  },
+  {
+    "t": "doc.save",
+    "s": "Document",
+    "u": "/api/document/#w-adocumenth8",
+    "x": "Returns the whole document as a Uint8Array. The format is versioned, and every later release can read it."
+  },
+  {
+    "t": "Types",
+    "s": "API reference",
+    "u": "/api/types/",
+    "x": "Every replicated type, its operations and the rule it uses to combine concurrent edits."
+  },
+  {
+    "t": "register",
+    "s": "Types",
+    "u": "/api/types/#w-atypesh1",
+    "x": "Holds one value of any JSON type. The last write wins. See how the winner is chosen."
+  },
+  {
+    "t": "text",
+    "s": "Types",
+    "u": "/api/types/#w-atypesh2",
+    "x": "A sequence of characters with optional marks."
+  },
+  {
+    "t": "counter",
+    "s": "Types",
+    "u": "/api/types/#w-atypesh3",
+    "x": "A number that only takes additions. Concurrent additions are summed."
+  },
+  {
+    "t": "set",
+    "s": "Types",
+    "u": "/api/types/#w-atypesh4",
+    "x": "Holds unique values. An add wins over a concurrent delete of the same value, because losing an addition surprises people more than keeping o"
+  },
+  {
+    "t": "list",
+    "s": "Types",
+    "u": "/api/types/#w-atypesh5",
+    "x": "An ordered sequence of values or nested types."
+  },
+  {
+    "t": "map",
+    "s": "Types",
+    "u": "/api/types/#w-atypesh6",
+    "x": "A record with fixed keys, or map.of(type) for a record with any string key. Each key merges with the rule of its own type."
+  },
+  {
+    "t": "Sync session",
+    "s": "API reference",
+    "u": "/api/sync/",
+    "x": "Connect a document to a relay and watch the state of the connection."
+  },
+  {
+    "t": "connect",
+    "s": "Sync session",
+    "u": "/api/sync/#w-asynch1",
+    "x": ""
+  },
+  {
+    "t": "session.status",
+    "s": "Sync session",
+    "u": "/api/sync/#w-asynch2",
+    "x": "One of connecting, live, offline or refused."
+  },
+  {
+    "t": "session.pending",
+    "s": "Sync session",
+    "u": "/api/sync/#w-asynch3",
+    "x": "The number of local changes the relay has not confirmed."
+  },
+  {
+    "t": "session.ready",
+    "s": "Sync session",
+    "u": "/api/sync/#w-asynch4",
+    "x": "A promise that resolves when local storage has loaded."
+  },
+  {
+    "t": "session.flush",
+    "s": "Sync session",
+    "u": "/api/sync/#w-asynch5",
+    "x": "Sends pending changes now and resolves when the relay has confirmed them. It rejects with LATTICE_TIMEOUT after ten seconds."
+  },
+  {
+    "t": "session.presence",
+    "s": "Sync session",
+    "u": "/api/sync/#w-asynch6",
+    "x": "The presence of the people in this document: set, others and subscribe."
+  },
+  {
+    "t": "session.close",
+    "s": "Sync session",
+    "u": "/api/sync/#w-asynch7",
+    "x": "Closes the connection. Pending changes stay in storage and are sent by the next session."
+  },
+  {
+    "t": "Storage",
+    "s": "API reference",
+    "u": "/api/storage/",
+    "x": "The built-in adapters, and the five methods to write your own."
+  },
+  {
+    "t": "Adapter interface",
+    "s": "Storage",
+    "u": "/api/storage/#w-astorageh1",
+    "x": "append must be durable when its promise resolves. replace must be atomic: a crash leaves the old data or the new data, never a mix."
+  },
+  {
+    "t": "indexedDb",
+    "s": "Storage",
+    "u": "/api/storage/#w-astorageh2",
+    "x": "Stores each document in its own object store. Several tabs may share one database. They tell each other about changes over a BroadcastChanne"
+  },
+  {
+    "t": "sqlite",
+    "s": "Storage",
+    "u": "/api/storage/#w-astorageh3",
+    "x": "Uses one table, changes(doc, seq, bytes), in WAL mode. It needs node:sqlite or bun:sqlite, and never a native add-on."
+  },
+  {
+    "t": "memory",
+    "s": "Storage",
+    "u": "/api/storage/#w-astorageh4",
+    "x": "Keeps everything in a Map. Use it in tests."
+  },
+  {
+    "t": "Encrypt at rest",
+    "s": "Storage",
+    "u": "/api/storage/#w-astorageh5",
+    "x": "Wrap any adapter with encrypted(adapter, key). It encrypts each change with AES-256-GCM before it reaches the adapter. Document ids stay rea"
+  },
+  {
+    "t": "Server and errors",
+    "s": "API reference",
+    "u": "/api/server/",
+    "x": "Run a relay, hook into it, and look up every error code, limit and close code."
+  },
+  {
+    "t": "createServer",
+    "s": "Server and errors",
+    "u": "/api/server/#w-aserverh1",
+    "x": ""
+  },
+  {
+    "t": "Hooks",
+    "s": "Server and errors",
+    "u": "/api/server/#w-aserverh2",
+    "x": "Hooks run after the change is durable. They cannot reject it."
+  },
+  {
+    "t": "Client errors",
+    "s": "Server and errors",
+    "u": "/api/server/#w-aserverh3",
+    "x": ""
+  },
+  {
+    "t": "Relay errors",
+    "s": "Server and errors",
+    "u": "/api/server/#w-aserverh4",
+    "x": ""
+  },
+  {
+    "t": "Close codes",
+    "s": "Server and errors",
+    "u": "/api/server/#w-aserverh5",
+    "x": ""
+  },
+  {
+    "t": "Limits",
+    "s": "Server and errors",
+    "u": "/api/server/#w-aserverh6",
+    "x": ""
+  },
+  {
+    "t": "Changelog",
+    "s": "Releases",
+    "u": "/changelog/",
+    "x": "What changed in each release. Lattice follows semantic versioning from 2.0."
+  },
+  {
+    "t": "3.2.0",
+    "s": "Changelog",
+    "u": "/changelog/#w-changelogh1",
+    "x": "18 February 2026"
+  },
+  {
+    "t": "3.1.2",
+    "s": "Changelog",
+    "u": "/changelog/#w-changelogh2",
+    "x": "9 January 2026"
+  },
+  {
+    "t": "3.1.0",
+    "s": "Changelog",
+    "u": "/changelog/#w-changelogh3",
+    "x": "2 December 2025"
+  },
+  {
+    "t": "3.0.0",
+    "s": "Changelog",
+    "u": "/changelog/#w-changelogh4",
+    "x": "14 October 2025"
+  },
+  {
+    "t": "2.4.0",
+    "s": "Changelog",
+    "u": "/changelog/#w-changelogh5",
+    "x": "30 June 2025"
+  }
+]

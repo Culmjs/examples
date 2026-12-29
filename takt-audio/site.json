@@ -1,0 +1,469 @@
+// TAKT Instruments — Dieter Rams / Braun / Teenage Engineering hardware design system.
+// navigation: "swap" loads static pages in place.
+// while Home (track/pointer) and Modules (filter/more/turn/scheme) load in full without shipping nav.js.
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "TAKT Instruments",
+  "centreMaxWidth": true,
+  "navigation": "swap",
+  "look": {
+    "id": "takt-aluminum",
+    "name": "TAKT Anodized Aluminum",
+    "family": "Instrument",
+    "brand": "#B83600",
+    "accent": "#FF4D00",
+    "ink": "#1B1C1E",
+    "bg": "#E8E7E3",
+    "darkBg": "#141517",
+    "darkInk": "#ECEBE6",
+    "darkBrand": "#FF6B2B",
+    "headingFont": "up:space-grotesk",
+    "bodyFont": "up:ibm-plex-sans",
+    "labelFont": "up:ibm-plex-mono",
+    "corners": 4,
+    "dark": "auto"
+  },
+  "styles": {
+    "colors": [
+      {
+        "id": "chassis",
+        "name": "Anodized Chassis",
+        "value": "#E8E7E3",
+        "darkValue": "#141517"
+      },
+      {
+        "id": "panel",
+        "name": "Machined Faceplate",
+        "value": "#F2F1ED",
+        "darkValue": "#1D1F22"
+      },
+      {
+        "id": "well",
+        "name": "Recessed Well",
+        "value": "#DCDBD5",
+        "darkValue": "#0D0E10"
+      },
+      {
+        "id": "graphite",
+        "name": "Matte Graphite",
+        "value": "#1B1C1E",
+        "darkValue": "#ECEBE6"
+      },
+      {
+        "id": "legend",
+        "name": "Silkscreen Legend",
+        "value": "#4E5055",
+        "darkValue": "#A2A4AA"
+      },
+      {
+        "id": "hairline",
+        "name": "Panel Hairline",
+        "value": "#C3C2BA",
+        "darkValue": "#303339"
+      },
+      {
+        "id": "signal",
+        "name": "Signal Vermilion",
+        "value": "#FF4D00",
+        "darkValue": "#FF5B14"
+      },
+      {
+        "id": "signal-ink",
+        "name": "Vermilion Silkscreen",
+        "value": "#B83600",
+        "darkValue": "#FF7A3D"
+      },
+      {
+        "id": "oled",
+        "name": "OLED Bezel",
+        "value": "#141618",
+        "darkValue": "#0A0B0D"
+      },
+      {
+        "id": "oled-ink",
+        "name": "OLED Phosphor White",
+        "value": "#EBECE8",
+        "darkValue": "#EBECE8"
+      },
+      {
+        "id": "oled-muted",
+        "name": "OLED Scale Legend",
+        "value": "#A2A7AD",
+        "darkValue": "#A2A7AD"
+      },
+      {
+        "id": "oled-line",
+        "name": "OLED Reticle",
+        "value": "#2A2E33",
+        "darkValue": "#25292E"
+      },
+      {
+        "id": "amber",
+        "name": "Analog Amber LED",
+        "value": "#E09600",
+        "darkValue": "#F5A623"
+      },
+      {
+        "id": "phosphor",
+        "name": "Scope Phosphor",
+        "value": "#39D98A",
+        "darkValue": "#39D98A"
+      },
+      {
+        "id": "knob",
+        "name": "Knurled Cap",
+        "value": "#25272B",
+        "darkValue": "#2A2D33"
+      },
+      {
+        "id": "on-signal",
+        "name": "Ink on Signal",
+        "value": "#111214",
+        "darkValue": "#111214"
+      }
+    ],
+    "text": [
+      {
+        "id": "tech",
+        "name": "Technical Legend",
+        "decl": {
+          "font": "up:ibm-plex-mono",
+          "size": 12,
+          "color": { "style": "legend" },
+          "weight": 500,
+          "upper": true,
+          "letterSpacing": 0.08
+        }
+      },
+      {
+        "id": "mono",
+        "name": "Mono Spec",
+        "decl": {
+          "font": "up:ibm-plex-mono",
+          "size": 13,
+          "color": "ink",
+          "weight": 400,
+          "lineHeight": 1.5
+        }
+      },
+      {
+        "id": "body",
+        "name": "Body",
+        "decl": {
+          "font": "up:ibm-plex-sans",
+          "size": 16,
+          "color": "ink",
+          "weight": 400,
+          "lineHeight": 1.6
+        }
+      },
+      {
+        "id": "lead",
+        "name": "Lead",
+        "decl": {
+          "font": "up:ibm-plex-sans",
+          "size": 19,
+          "color": { "style": "legend" },
+          "weight": 400,
+          "lineHeight": 1.5
+        }
+      },
+      {
+        "id": "h3",
+        "name": "H3",
+        "decl": {
+          "font": "up:space-grotesk",
+          "size": 22,
+          "color": "ink",
+          "weight": 600,
+          "lineHeight": 1.2,
+          "letterSpacing": -0.02
+        }
+      },
+      {
+        "id": "h2",
+        "name": "H2",
+        "decl": {
+          "font": "up:space-grotesk",
+          "size": 34,
+          "color": "ink",
+          "weight": 600,
+          "lineHeight": 1.12,
+          "letterSpacing": -0.03
+        }
+      },
+      {
+        "id": "h1",
+        "name": "H1",
+        "decl": {
+          "font": "up:space-grotesk",
+          "size": 56,
+          "color": "ink",
+          "weight": 700,
+          "lineHeight": 1.04,
+          "letterSpacing": -0.035
+        }
+      }
+    ],
+    "space": {
+      "xs": 4,
+      "s": 8,
+      "m": 16,
+      "l": 24,
+      "xl": 40,
+      "2xl": 64
+    },
+    "shadows": [
+      {
+        "id": "panel",
+        "name": "Hardware Detent",
+        "value": "soft"
+      }
+    ],
+    "textRange": {
+      "min": 11,
+      "max": 96,
+      "displayMax": 240
+    }
+  },
+  "fonts": [
+    "up:space-grotesk",
+    "up:ibm-plex-sans",
+    "up:ibm-plex-mono"
+  ],
+  "languages": [
+    {
+      "code": "en"
+    }
+  ],
+  "pages": [
+    "home.json",
+    "patch-lab.json",
+    "modules.json",
+    "manual.json",
+    "atelier.json"
+  ],
+  "header": {
+    "id": "header",
+    "kind": "column",
+    "name": "Header",
+    "style": {
+      "base": {
+        "padding": [14, 24, 14, 24],
+        "align": "center",
+        "bg": { "style": "chassis" },
+        "border": {
+          "width": 1,
+          "color": { "style": "hairline" },
+          "sides": ["bottom"]
+        }
+      },
+      "phone": {
+        "padding": [12, 16, 12, 16]
+      }
+    },
+    "children": [
+      {
+        "id": "hrow",
+        "kind": "row",
+        "name": "Header Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "align": "center",
+            "justify": "between",
+            "wrap": true,
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "hbrandwrap",
+            "kind": "row",
+            "name": "Brand Mark",
+            "style": {
+              "base": {
+                "align": "center",
+                "gap": 10
+              }
+            },
+            "children": [
+              {
+                "id": "hmark",
+                "kind": "shape",
+                "name": "TAKT Dial Emblem",
+                "props": {
+                  "geometry": { "type": "scene", "view": [28, 28] },
+                  "marks": [
+                    { "rect": [1, 1, 26, 26, 4], "fill": { "style": "oled" } },
+                    { "circle": [14, 14, 8], "fill": "none", "stroke": { "color": { "style": "oled-ink" }, "width": 1.6 } },
+                    { "line": [14, 14, 20, 8], "stroke": { "color": { "style": "signal" }, "width": 2.4 } },
+                    { "circle": [6, 6, 1.8], "fill": { "style": "signal" } }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "width": { "n": 28, "unit": "px" },
+                    "height": { "n": 28, "unit": "px" }
+                  }
+                }
+              },
+              {
+                "id": "brand",
+                "kind": "text",
+                "name": "Site Name",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    { "text": "TAKT INSTRUMENTS", "link": { "page": "/" } }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:space-grotesk",
+                    "size": 16,
+                    "weight": 700,
+                    "letterSpacing": 0.06,
+                    "color": "ink"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "hnav",
+            "kind": "menu",
+            "name": "Primary Navigation",
+            "props": {
+              "which": "menu",
+              "currentMark": "dot",
+              "foldOn": "phone",
+              "toggle": "outline"
+            },
+            "style": {
+              "base": {
+                "font": "up:ibm-plex-mono",
+                "size": 13,
+                "weight": 500,
+                "upper": true,
+                "letterSpacing": 0.06,
+                "gap": 24,
+                "color": "ink"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer",
+    "kind": "column",
+    "name": "Footer",
+    "style": {
+      "base": {
+        "padding": [32, 24, 32, 24],
+        "align": "center",
+        "bg": { "style": "well" },
+        "border": {
+          "width": 1,
+          "color": { "style": "hairline" },
+          "sides": ["top"]
+        }
+      },
+      "phone": {
+        "padding": [24, 16, 24, 16]
+      }
+    },
+    "children": [
+      {
+        "id": "frow",
+        "kind": "row",
+        "name": "Footer Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "align": "center",
+            "justify": "between",
+            "wrap": true,
+            "gap": 20
+          }
+        },
+        "children": [
+          {
+            "id": "fmeta",
+            "kind": "column",
+            "name": "Colophon",
+            "style": {
+              "base": {
+                "gap": 4
+              }
+            },
+            "children": [
+              {
+                "id": "fnote",
+                "kind": "text",
+                "name": "Brand Footer",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    { "text": "TAKT INSTRUMENTS AB — SÖDERMALM, STOCKHOLM" }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "letterSpacing": 0.06,
+                    "color": "ink"
+                  }
+                }
+              },
+              {
+                "id": "fserial",
+                "kind": "text",
+                "name": "Serial Spec",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    { "text": "ANALOG POLYPHONIC SYNTHESIS · CALIBRATED AT 21 °C · CE / ROHS" }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:ibm-plex-mono",
+                    "size": 11,
+                    "color": { "style": "legend" },
+                    "letterSpacing": 0.04
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "fnav",
+            "kind": "menu",
+            "name": "Footer Navigation",
+            "props": {
+              "which": "footer"
+            },
+            "style": {
+              "base": {
+                "font": "up:ibm-plex-mono",
+                "size": 12,
+                "upper": true,
+                "letterSpacing": 0.06,
+                "gap": 20,
+                "color": { "style": "legend" }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

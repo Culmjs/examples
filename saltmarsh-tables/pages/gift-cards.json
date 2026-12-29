@@ -1,0 +1,40 @@
+// Gift cards: drawn radios, a checkbox, a switch and a slider. A person fills these in: they carry no agent tool.
+{
+  "$schema": "../culm.schema.json",
+  "id": "gifts", "title": "Saltmarsh gift cards", "navLabel": "Gift cards", "slug": "/gift-cards", "on": true, "inMenu": true, "inFooter": true, "icon": "",
+  "root": { "id": "giftroot", "kind": "column", "style": { "base": { "width": "fill", "align": "center", "gap": 0 } }, "children": [
+    { "id": "gwrap", "kind": "grid", "state": [{ "name": "card", "values": ["lamp", "tide"], "initial": "lamp" }], "style": { "base": { "width": "fill", "maxWidth": { "n": 1244, "unit": "px" }, "columns": [{ "fr": 1 }, { "fr": 1 }], "gap": 88, "padding": [88, 32, 112, 32] }, "tablet": { "gap": 40 }, "md": { "columns": [{ "fr": 1 }] }, "phone": { "padding": [48, 20, 64, 20], "gap": 44 } }, "children": [
+      { "id": "gcopy", "kind": "column", "style": { "base": { "gap": 26, "width": "fill" } }, "children": [
+        { "kind": "text", "required": true, "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Dinner, " }, { "text": "folded small", "style": { "italic": true } }] }, "style": { "base": { "size": 84, "balance": true }, "tablet": { "size": 60 }, "phone": { "size": 54 } } },
+        { "id": "cardlamp", "kind": "shape", "style": { "base": { "width": "fill", "aspect": 1.6 }, "when": [{ "state": "card", "is": "tide", "decl": { "hidden": true } }] }, "props": { "label": "Gift card with a lamp", "geometry": { "type": "scene", "view": [480, 300] }, "marks": [
+          { "rect": [0, 0, 480, 300, 6], "fill": "#0f251c" }, { "rect": [12, 12, 456, 276, 3], "stroke": { "color": "#cfa95f", "width": 1 } },
+          { "circle": [240, 136, 120], "fill": { "stops": [{ "color": "#f0c069", "at": 0, "alpha": 0.42 }, { "color": "#f0c069", "at": 100, "alpha": 0 }], "radial": [50, 50, 50] } },
+          { "path": "M222 168 C 206 150 206 122 224 104 L256 104 C 274 122 274 150 258 168 Z", "stroke": { "color": "#cfa95f", "width": 2 } },
+          { "path": "M240 158 C 228 146 234 132 240 118 C 246 132 252 146 240 158 Z", "fill": "#f0c069" },
+          { "rect": [218, 168, 44, 8], "fill": "#cfa95f" }, { "rect": [228, 176, 24, 16], "fill": "#cfa95f" }, { "rect": [214, 192, 52, 6], "fill": "#cfa95f" },
+          { "path": "M226 104 C 226 76 254 76 254 104", "stroke": { "color": "#cfa95f", "width": 2 } } ] } },
+        { "id": "cardtide", "kind": "shape", "style": { "base": { "width": "fill", "aspect": 1.6, "hidden": true }, "when": [{ "state": "card", "is": "tide", "decl": { "hidden": false } }] }, "props": { "label": "Gift card with the tide coming in", "geometry": { "type": "scene", "view": [480, 300] }, "marks": [
+          { "rect": [0, 0, 480, 300, 6], "fill": "#f4ecda" }, { "circle": [360, 92, 30], "fill": "#cfa95f" },
+          { "path": "M0 170 C 80 150 160 190 240 170 C 320 150 400 190 480 170 L480 300 L0 300 Z", "fill": "#8fa394" },
+          { "path": "M0 205 C 80 185 160 225 240 205 C 320 185 400 225 480 205 L480 300 L0 300 Z", "fill": "#4d6b5c" },
+          { "path": "M0 244 C 80 224 160 264 240 244 C 320 224 400 264 480 244 L480 300 L0 300 Z", "fill": "#14291f" },
+          { "rect": [12, 12, 456, 276, 3], "stroke": { "color": "#76551a", "width": 1 } } ] } },
+        { "kind": "row", "style": { "base": { "gap": 10 } }, "children": [
+          {"kind": "button", "props": {"label": "The lamp"}, "on": [{"on": "click", "do": {"set": "card", "to": "lamp"}}], "tool": {"name": "previewLampCard", "description": "Show the gift card with the lamp in the preview. Orders nothing."}, "style": {"base": {"bg": "#00000000", "color": "ink", "font": "up:eb-garamond", "size": 19, "smallCaps": true, "letterSpacing": 0.05, "padding": [10, 20, 12, 20], "radius": 2, "border": {"width": 1, "color": {"style": "rule"}}, "transition": {"what": "colour", "ms": 180, "ease": "smooth"}}, "hover": {"border": {"width": 1, "color": "brand"}, "color": "brand"}, "focus": {"outline": {"color": "brand", "width": 2, "offset": 3}}, "current": {"bg": {"style": "brass", "alpha": 0.16}, "border": {"width": 1, "color": "brand"}, "color": "brand"}}},
+          {"kind": "button", "props": {"label": "The tide"}, "on": [{"on": "click", "do": {"set": "card", "to": "tide"}}], "tool": {"name": "previewTideCard", "description": "Show the gift card with the tide in the preview. Orders nothing."}, "style": {"base": {"bg": "#00000000", "color": "ink", "font": "up:eb-garamond", "size": 19, "smallCaps": true, "letterSpacing": 0.05, "padding": [10, 20, 12, 20], "radius": 2, "border": {"width": 1, "color": {"style": "rule"}}, "transition": {"what": "colour", "ms": 180, "ease": "smooth"}}, "hover": {"border": {"width": 1, "color": "brand"}, "color": "brand"}, "focus": {"outline": {"color": "brand", "width": 2, "offset": 3}}, "current": {"bg": {"style": "brass", "alpha": 0.16}, "border": {"width": 1, "color": "brand"}, "color": "brand"}}}
+        ] },
+        { "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "Good at all three houses for two years. If the card outlives its owner's patience, we will take it back." }] } }
+      ] },
+      { "id": "giftform", "kind": "form", "props": { "formId": "Gift card" }, "style": { "base": { "width": "fill", "gap": 30 } }, "children": [
+        { "use": "../pieces/range-field.json", "overrides": { "f": { "props": { "post": "amount", "label": "Pounds, 25 to 500", "min": 25, "max": 500, "step": 25, "value": 100 } } } },
+        { "use": "../pieces/radio-field.json", "overrides": { "f": { "props": { "post": "design", "label": "On the front", "value": "lamp", "options": [{ "value": "lamp", "label": "The lamp" }, { "value": "tide", "label": "The tide" }] } } } },
+        { "use": "../pieces/radio-field.json", "overrides": { "f": { "props": { "post": "delivery", "label": "How it travels", "value": "post", "options": [{ "value": "post", "label": "By post, in a box with a match" }, { "value": "mail", "label": "By email, this minute" }, { "value": "desk", "label": "I will fetch it from The Lamp Room" }] } } } },
+        { "use": "../pieces/text-field.json", "overrides": { "f": { "props": { "name": "name", "label": "Who it is for", "required": true } } } },
+        { "use": "../pieces/text-field.json", "overrides": { "f": { "props": { "name": "email", "input": "email", "label": "Your email", "placeholder": "you@example.com", "required": true } } } },
+        { "use": "../pieces/text-field.json", "overrides": { "f": { "props": { "name": "message", "label": "Written inside", "placeholder": "We write it by hand, so keep it to a few lines", "rows": 3 }, "style": { "base": { "resize": "none", "colorScheme": "light", "placeholder": "#5b5a45", "input": { "bg": "#f7f0de", "color": "#14291f", "border": { "style": "rule" }, "radius": 2, "size": 19 } } } } } },
+        { "use": "../pieces/switch-field.json", "overrides": { "f": { "props": { "post": "wine", "label": "Add a bottle for the table, £38", "checked": true } } } },
+        { "use": "../pieces/tick-field.json", "overrides": { "f": { "props": { "post": "terms", "label": "I know it cannot be spent on a Monday", "required": true } } } },
+        { "use": "../pieces/brass-button.json", "words": "Order the card" }
+      ] }
+    ] } ] }
+}

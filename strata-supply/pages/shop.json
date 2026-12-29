@@ -1,0 +1,3420 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "shop",
+  "title": "Shop",
+  "slug": "/shop",
+  "icon": "",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "root": {
+    "id": "n1",
+    "kind": "column",
+    "name": "Page",
+    "slot": {},
+    "children": [
+      {
+        "id": "shoptop",
+        "kind": "column",
+        "style": {
+          "base": {
+            "align": "center",
+            "padding": [
+              28,
+              56,
+              12,
+              56
+            ],
+            "width": "fill"
+          },
+          "phone": {
+            "padding": [
+              32,
+              16,
+              32,
+              16
+            ]
+          },
+          "tablet": {
+            "padding": [
+              28,
+              32,
+              12,
+              32
+            ]
+          }
+        },
+        "slot": {
+          "grow": 0,
+          "align": "stretch"
+        },
+        "name": "Stack",
+        "children": [
+          {
+            "id": "shoptopin",
+            "kind": "column",
+            "style": {
+              "base": {
+                "gap": 12,
+                "maxWidth": {
+                  "n": 1240,
+                  "unit": "px"
+                },
+                "width": "fill"
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Stack",
+            "children": [
+              {
+                "id": "shoph",
+                "kind": "text",
+                "props": {
+                  "level": "h1",
+                  "runs": [
+                    {
+                      "text": "Twelve things, no filler"
+                    }
+                  ],
+                  "textStyle": "h1"
+                },
+                "style": {
+                  "base": {
+                    "balance": true
+                  },
+                  "phone": {
+                    "size": 52
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Text"
+              },
+              {
+                "id": "shopl",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "We would rather sell one good jug than nine that are fine."
+                    }
+                  ],
+                  "textStyle": "lead"
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Text"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shopmain",
+        "kind": "column",
+        "state": [
+          {
+            "initial": "feat",
+            "name": "sort",
+            "values": [
+              "feat",
+              "low",
+              "high"
+            ]
+          }
+        ],
+        "style": {
+          "base": {
+            "align": "center",
+            "padding": [
+              20,
+              56,
+              80,
+              56
+            ],
+            "width": "fill"
+          },
+          "phone": {
+            "padding": [
+              32,
+              16,
+              32,
+              16
+            ]
+          },
+          "tablet": {
+            "padding": [
+              20,
+              32,
+              80,
+              32
+            ]
+          }
+        },
+        "slot": {
+          "grow": 0,
+          "align": "stretch"
+        },
+        "name": "Stack",
+        "children": [
+          {
+            "id": "shopmainin",
+            "kind": "column",
+            "style": {
+              "base": {
+                "gap": 28,
+                "maxWidth": {
+                  "n": 1240,
+                  "unit": "px"
+                },
+                "width": "fill"
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Stack",
+            "children": [
+              {
+                "id": "shopbar",
+                "kind": "row",
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "gap": 18,
+                    "justify": "between",
+                    "width": "fill",
+                    "wrap": true
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Side by side",
+                "children": [
+                  {
+                    "id": "pills",
+                    "kind": "row",
+                    "props": {
+                      "keys": "arrows"
+                    },
+                    "style": {
+                      "base": {
+                        "gap": 8,
+                        "wrap": true
+                      },
+                      "phone": {
+                        "direction": "row"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "f0",
+                        "kind": "button",
+                        "on": [
+                          {
+                            "do": {
+                              "filter": "lfeat"
+                            },
+                            "on": "click"
+                          },
+                          {
+                            "do": {
+                              "filter": "llow"
+                            },
+                            "on": "click"
+                          },
+                          {
+                            "do": {
+                              "filter": "lhigh"
+                            },
+                            "on": "click"
+                          }
+                        ],
+                        "props": {
+                          "label": "All"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "paper"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "width": 2
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "padding": [
+                              11,
+                              18,
+                              11,
+                              18
+                            ],
+                            "radius": 999,
+                            "size": 16,
+                            "transition": {
+                              "ease": "out",
+                              "ms": 140,
+                              "what": "colour"
+                            },
+                            "weight": 700
+                          },
+                          "current": {
+                            "bg": {
+                              "style": "cobalt"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "cobalt"
+                              },
+                              "width": 2
+                            },
+                            "color": {
+                              "style": "cream"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "offset": 3,
+                              "width": 3
+                            }
+                          },
+                          "hover": {
+                            "bg": {
+                              "style": "butter"
+                            }
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Button"
+                      },
+                      {
+                        "id": "f1",
+                        "kind": "button",
+                        "on": [
+                          {
+                            "do": {
+                              "filter": "lfeat"
+                            },
+                            "on": "click"
+                          },
+                          {
+                            "do": {
+                              "filter": "llow"
+                            },
+                            "on": "click"
+                          },
+                          {
+                            "do": {
+                              "filter": "lhigh"
+                            },
+                            "on": "click"
+                          }
+                        ],
+                        "props": {
+                          "label": "Kitchen",
+                          "tag": "kitchen"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "paper"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "width": 2
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "padding": [
+                              11,
+                              18,
+                              11,
+                              18
+                            ],
+                            "radius": 999,
+                            "size": 16,
+                            "transition": {
+                              "ease": "out",
+                              "ms": 140,
+                              "what": "colour"
+                            },
+                            "weight": 700
+                          },
+                          "current": {
+                            "bg": {
+                              "style": "cobalt"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "cobalt"
+                              },
+                              "width": 2
+                            },
+                            "color": {
+                              "style": "cream"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "offset": 3,
+                              "width": 3
+                            }
+                          },
+                          "hover": {
+                            "bg": {
+                              "style": "butter"
+                            }
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Button"
+                      },
+                      {
+                        "id": "f2",
+                        "kind": "button",
+                        "on": [
+                          {
+                            "do": {
+                              "filter": "lfeat"
+                            },
+                            "on": "click"
+                          },
+                          {
+                            "do": {
+                              "filter": "llow"
+                            },
+                            "on": "click"
+                          },
+                          {
+                            "do": {
+                              "filter": "lhigh"
+                            },
+                            "on": "click"
+                          }
+                        ],
+                        "props": {
+                          "label": "Living",
+                          "tag": "living"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "paper"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "width": 2
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "padding": [
+                              11,
+                              18,
+                              11,
+                              18
+                            ],
+                            "radius": 999,
+                            "size": 16,
+                            "transition": {
+                              "ease": "out",
+                              "ms": 140,
+                              "what": "colour"
+                            },
+                            "weight": 700
+                          },
+                          "current": {
+                            "bg": {
+                              "style": "cobalt"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "cobalt"
+                              },
+                              "width": 2
+                            },
+                            "color": {
+                              "style": "cream"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "offset": 3,
+                              "width": 3
+                            }
+                          },
+                          "hover": {
+                            "bg": {
+                              "style": "butter"
+                            }
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Button"
+                      },
+                      {
+                        "id": "f3",
+                        "kind": "button",
+                        "on": [
+                          {
+                            "do": {
+                              "filter": "lfeat"
+                            },
+                            "on": "click"
+                          },
+                          {
+                            "do": {
+                              "filter": "llow"
+                            },
+                            "on": "click"
+                          },
+                          {
+                            "do": {
+                              "filter": "lhigh"
+                            },
+                            "on": "click"
+                          }
+                        ],
+                        "props": {
+                          "label": "Lighting",
+                          "tag": "lighting"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "paper"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "width": 2
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "padding": [
+                              11,
+                              18,
+                              11,
+                              18
+                            ],
+                            "radius": 999,
+                            "size": 16,
+                            "transition": {
+                              "ease": "out",
+                              "ms": 140,
+                              "what": "colour"
+                            },
+                            "weight": 700
+                          },
+                          "current": {
+                            "bg": {
+                              "style": "cobalt"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "cobalt"
+                              },
+                              "width": 2
+                            },
+                            "color": {
+                              "style": "cream"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "offset": 3,
+                              "width": 3
+                            }
+                          },
+                          "hover": {
+                            "bg": {
+                              "style": "butter"
+                            }
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Button"
+                      },
+                      {
+                        "id": "f4",
+                        "kind": "button",
+                        "on": [
+                          {
+                            "do": {
+                              "filter": "lfeat"
+                            },
+                            "on": "click"
+                          },
+                          {
+                            "do": {
+                              "filter": "llow"
+                            },
+                            "on": "click"
+                          },
+                          {
+                            "do": {
+                              "filter": "lhigh"
+                            },
+                            "on": "click"
+                          }
+                        ],
+                        "props": {
+                          "label": "Textiles",
+                          "tag": "textiles"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "paper"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "width": 2
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "padding": [
+                              11,
+                              18,
+                              11,
+                              18
+                            ],
+                            "radius": 999,
+                            "size": 16,
+                            "transition": {
+                              "ease": "out",
+                              "ms": 140,
+                              "what": "colour"
+                            },
+                            "weight": 700
+                          },
+                          "current": {
+                            "bg": {
+                              "style": "cobalt"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "cobalt"
+                              },
+                              "width": 2
+                            },
+                            "color": {
+                              "style": "cream"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "offset": 3,
+                              "width": 3
+                            }
+                          },
+                          "hover": {
+                            "bg": {
+                              "style": "butter"
+                            }
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Button"
+                      },
+                      {
+                        "id": "f5",
+                        "kind": "button",
+                        "on": [
+                          {
+                            "do": {
+                              "filter": "lfeat"
+                            },
+                            "on": "click"
+                          },
+                          {
+                            "do": {
+                              "filter": "llow"
+                            },
+                            "on": "click"
+                          },
+                          {
+                            "do": {
+                              "filter": "lhigh"
+                            },
+                            "on": "click"
+                          }
+                        ],
+                        "props": {
+                          "label": "Under £50",
+                          "tag": "under-50"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "paper"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "width": 2
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "padding": [
+                              11,
+                              18,
+                              11,
+                              18
+                            ],
+                            "radius": 999,
+                            "size": 16,
+                            "transition": {
+                              "ease": "out",
+                              "ms": 140,
+                              "what": "colour"
+                            },
+                            "weight": 700
+                          },
+                          "current": {
+                            "bg": {
+                              "style": "cobalt"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "cobalt"
+                              },
+                              "width": 2
+                            },
+                            "color": {
+                              "style": "cream"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "offset": 3,
+                              "width": 3
+                            }
+                          },
+                          "hover": {
+                            "bg": {
+                              "style": "butter"
+                            }
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Button"
+                      },
+                      {
+                        "id": "f6",
+                        "kind": "button",
+                        "on": [
+                          {
+                            "do": {
+                              "filter": "lfeat"
+                            },
+                            "on": "click"
+                          },
+                          {
+                            "do": {
+                              "filter": "llow"
+                            },
+                            "on": "click"
+                          },
+                          {
+                            "do": {
+                              "filter": "lhigh"
+                            },
+                            "on": "click"
+                          }
+                        ],
+                        "props": {
+                          "label": "Sale",
+                          "tag": "sale"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "paper"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "width": 2
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "padding": [
+                              11,
+                              18,
+                              11,
+                              18
+                            ],
+                            "radius": 999,
+                            "size": 16,
+                            "transition": {
+                              "ease": "out",
+                              "ms": 140,
+                              "what": "colour"
+                            },
+                            "weight": 700
+                          },
+                          "current": {
+                            "bg": {
+                              "style": "cobalt"
+                            },
+                            "border": {
+                              "color": {
+                                "style": "cobalt"
+                              },
+                              "width": 2
+                            },
+                            "color": {
+                              "style": "cream"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "offset": 3,
+                              "width": 3
+                            }
+                          },
+                          "hover": {
+                            "bg": {
+                              "style": "butter"
+                            }
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Button"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sorts",
+                    "kind": "row",
+                    "props": {
+                      "tabs": "list"
+                    },
+                    "style": {
+                      "base": {
+                        "bg": {
+                          "style": "butter"
+                        },
+                        "gap": 4,
+                        "padding": 5,
+                        "radius": 999
+                      },
+                      "phone": {
+                        "direction": "row"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Side by side",
+                    "children": [
+                      {
+                        "id": "sfeat",
+                        "kind": "button",
+                        "on": [
+                          {
+                            "do": {
+                              "set": "sort",
+                              "to": "feat"
+                            },
+                            "on": "click"
+                          }
+                        ],
+                        "props": {
+                          "label": "Our order",
+                          "tabs": "tab"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "butter"
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "padding": [
+                              10,
+                              15,
+                              10,
+                              15
+                            ],
+                            "radius": 999,
+                            "size": 15,
+                            "weight": 700
+                          },
+                          "current": {
+                            "bg": {
+                              "style": "ink"
+                            },
+                            "color": {
+                              "style": "cream"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "offset": 3,
+                              "width": 3
+                            }
+                          },
+                          "when": [
+                            {
+                              "decl": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "cream"
+                                }
+                              },
+                              "is": "feat",
+                              "state": "sort"
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Button"
+                      },
+                      {
+                        "id": "slow",
+                        "kind": "button",
+                        "on": [
+                          {
+                            "do": {
+                              "set": "sort",
+                              "to": "low"
+                            },
+                            "on": "click"
+                          }
+                        ],
+                        "props": {
+                          "label": "Lowest price",
+                          "tabs": "tab"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "butter"
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "padding": [
+                              10,
+                              15,
+                              10,
+                              15
+                            ],
+                            "radius": 999,
+                            "size": 15,
+                            "weight": 700
+                          },
+                          "current": {
+                            "bg": {
+                              "style": "ink"
+                            },
+                            "color": {
+                              "style": "cream"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "offset": 3,
+                              "width": 3
+                            }
+                          },
+                          "when": [
+                            {
+                              "decl": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "cream"
+                                }
+                              },
+                              "is": "low",
+                              "state": "sort"
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Button"
+                      },
+                      {
+                        "id": "shigh",
+                        "kind": "button",
+                        "on": [
+                          {
+                            "do": {
+                              "set": "sort",
+                              "to": "high"
+                            },
+                            "on": "click"
+                          }
+                        ],
+                        "props": {
+                          "label": "Highest price",
+                          "tabs": "tab"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": {
+                              "style": "butter"
+                            },
+                            "color": {
+                              "style": "ink"
+                            },
+                            "padding": [
+                              10,
+                              15,
+                              10,
+                              15
+                            ],
+                            "radius": 999,
+                            "size": 15,
+                            "weight": 700
+                          },
+                          "current": {
+                            "bg": {
+                              "style": "ink"
+                            },
+                            "color": {
+                              "style": "cream"
+                            }
+                          },
+                          "focus": {
+                            "outline": {
+                              "color": {
+                                "style": "ink"
+                              },
+                              "offset": 3,
+                              "width": 3
+                            }
+                          },
+                          "when": [
+                            {
+                              "decl": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "cream"
+                                }
+                              },
+                              "is": "high",
+                              "state": "sort"
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Button"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "shopcols",
+                "kind": "row",
+                "style": {
+                  "base": {
+                    "align": "start",
+                    "gap": 36,
+                    "width": "fill"
+                  },
+                  "tablet": {
+                    "direction": "column"
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Side by side",
+                "children": [
+                  {
+                    "id": "shoplist",
+                    "kind": "column",
+                    "slot": {
+                      "basis": {
+                        "n": 0,
+                        "unit": "px"
+                      },
+                      "grow": 1
+                    },
+                    "style": {
+                      "base": {
+                        "gap": 0,
+                        "width": "fill"
+                      }
+                    },
+                    "name": "Stack",
+                    "children": [
+                      {
+                        "id": "pfeat",
+                        "kind": "column",
+                        "props": {
+                          "tabs": "panel"
+                        },
+                        "style": {
+                          "base": {
+                            "align": "center",
+                            "gap": 32,
+                            "hidden": true,
+                            "width": "fill"
+                          },
+                          "when": [
+                            {
+                              "decl": {
+                                "hidden": false
+                              },
+                              "is": "feat",
+                              "state": "sort"
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "lfeat",
+                            "kind": "list",
+                            "props": {
+                              "chunk": 6,
+                              "marker": "none",
+                              "showFirst": true
+                            },
+                            "repeat": {
+                              "source": "products"
+                            },
+                            "style": {
+                              "base": {
+                                "direction": "row",
+                                "gap": 24,
+                                "padding": 0,
+                                "width": "fill",
+                                "wrap": true
+                              },
+                              "sm": {
+                                "gap": 14
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "List",
+                            "children": [
+                              {
+                                "bind": {
+                                  "tag": {
+                                    "field": "tags",
+                                    "from": "item"
+                                  }
+                                },
+                                "id": "rfeat",
+                                "kind": "column",
+                                "style": {
+                                  "base": {
+                                    "gap": 10,
+                                    "padding": [
+                                      0,
+                                      0,
+                                      6,
+                                      0
+                                    ],
+                                    "position": "relative",
+                                    "transition": {
+                                      "ease": "out",
+                                      "ms": 200,
+                                      "what": "transform"
+                                    },
+                                    "width": {
+                                      "n": 30.6,
+                                      "unit": "%"
+                                    }
+                                  },
+                                  "hover": {
+                                    "move": {
+                                      "x": {
+                                        "n": 0,
+                                        "unit": "px"
+                                      },
+                                      "y": {
+                                        "n": -6,
+                                        "unit": "px"
+                                      }
+                                    }
+                                  },
+                                  "md": {
+                                    "width": {
+                                      "n": 47.5,
+                                      "unit": "%"
+                                    }
+                                  },
+                                  "sm": {
+                                    "width": {
+                                      "n": 47.5,
+                                      "unit": "%"
+                                    }
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Stack",
+                                "children": [
+                                  {
+                                    "bind": {
+                                      "alt": {
+                                        "field": "alt",
+                                        "from": "item"
+                                      },
+                                      "src": {
+                                        "field": "picture",
+                                        "from": "item"
+                                      }
+                                    },
+                                    "id": "ifeat",
+                                    "kind": "image",
+                                    "props": {
+                                      "height": 600,
+                                      "width": 600
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "radius": 28,
+                                        "width": "fill"
+                                      },
+                                      "sm": {
+                                        "radius": 20
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Image"
+                                  },
+                                  {
+                                    "id": "bfeat",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Sale"
+                                        }
+                                      ]
+                                    },
+                                    "showIf": {
+                                      "field": "sale",
+                                      "from": "item"
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "animate": "pulse",
+                                        "bg": {
+                                          "style": "terra"
+                                        },
+                                        "color": {
+                                          "style": "cream"
+                                        },
+                                        "lineHeight": 1.2,
+                                        "padding": [
+                                          6,
+                                          13,
+                                          6,
+                                          13
+                                        ],
+                                        "radius": 999,
+                                        "size": 14,
+                                        "weight": 700,
+                                        "width": "fit"
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text",
+                                    "placement": {
+                                      "mode": "front",
+                                      "x": 14,
+                                      "y": 14
+                                    }
+                                  },
+                                  {
+                                    "id": "nfeat",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "h2",
+                                      "runs": [
+                                        {
+                                          "bind": {
+                                            "field": "name",
+                                            "from": "item"
+                                          },
+                                          "text": ""
+                                        }
+                                      ],
+                                      "textStyle": "h3"
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 23
+                                      },
+                                      "sm": {
+                                        "size": 19
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text"
+                                  },
+                                  {
+                                    "id": "dfeat",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "bind": {
+                                            "field": "line",
+                                            "from": "item"
+                                          },
+                                          "text": ""
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "size": 16
+                                      },
+                                      "sm": {
+                                        "size": 15
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text"
+                                  },
+                                  {
+                                    "id": "mfeat",
+                                    "kind": "row",
+                                    "style": {
+                                      "base": {
+                                        "align": "baseline",
+                                        "gap": 10,
+                                        "wrap": true
+                                      },
+                                      "phone": {
+                                        "direction": "row"
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Side by side",
+                                    "children": [
+                                      {
+                                        "id": "cfeat",
+                                        "kind": "text",
+                                        "props": {
+                                          "level": "p",
+                                          "runs": [
+                                            {
+                                              "bind": {
+                                                "field": "cost",
+                                                "from": "item"
+                                              },
+                                              "text": ""
+                                            }
+                                          ]
+                                        },
+                                        "style": {
+                                          "base": {
+                                            "size": 18,
+                                            "weight": 700
+                                          }
+                                        },
+                                        "slot": {
+                                          "grow": 0,
+                                          "align": "stretch"
+                                        },
+                                        "name": "Text"
+                                      },
+                                      {
+                                        "id": "wfeat",
+                                        "kind": "text",
+                                        "props": {
+                                          "level": "p",
+                                          "runs": [
+                                            {
+                                              "bind": {
+                                                "field": "was",
+                                                "from": "item"
+                                              },
+                                              "text": ""
+                                            }
+                                          ]
+                                        },
+                                        "showIf": {
+                                          "field": "was",
+                                          "from": "item"
+                                        },
+                                        "style": {
+                                          "base": {
+                                            "color": {
+                                              "style": "muted"
+                                            },
+                                            "size": 15
+                                          }
+                                        },
+                                        "slot": {
+                                          "grow": 0,
+                                          "align": "stretch"
+                                        },
+                                        "name": "Text"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "bind": {
+                                      "label": {
+                                        "field": "name",
+                                        "from": "item"
+                                      },
+                                      "link": {
+                                        "field": "href",
+                                        "from": "item"
+                                      }
+                                    },
+                                    "id": "afeat",
+                                    "kind": "button",
+                                    "props": {
+                                      "icon": "arrow-right",
+                                      "iconOnly": true,
+                                      "label": "Product"
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "bg": {
+                                          "alpha": 0,
+                                          "style": "ink"
+                                        },
+                                        "color": {
+                                          "alpha": 0,
+                                          "style": "ink"
+                                        },
+                                        "inset": {
+                                          "bottom": {
+                                            "n": 0,
+                                            "unit": "px"
+                                          },
+                                          "left": {
+                                            "n": 0,
+                                            "unit": "px"
+                                          },
+                                          "right": {
+                                            "n": 0,
+                                            "unit": "px"
+                                          },
+                                          "top": {
+                                            "n": 0,
+                                            "unit": "px"
+                                          }
+                                        },
+                                        "padding": 0,
+                                        "position": "absolute",
+                                        "radius": 28
+                                      },
+                                      "focus": {
+                                        "outline": {
+                                          "color": {
+                                            "style": "ink"
+                                          },
+                                          "offset": 3,
+                                          "width": 3
+                                        }
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Button"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "xfeat",
+                            "kind": "button",
+                            "on": [
+                              {
+                                "do": {
+                                  "more": "lfeat"
+                                },
+                                "on": "click"
+                              }
+                            ],
+                            "props": {
+                              "busy": "Fetching",
+                              "done": "That is everything",
+                              "label": "Show six more"
+                            },
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "cream"
+                                },
+                                "padding": [
+                                  15,
+                                  28,
+                                  15,
+                                  28
+                                ],
+                                "radius": 999,
+                                "size": 17,
+                                "weight": 700
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "offset": 3,
+                                  "width": 3
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "cobalt"
+                                }
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Button"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "plow",
+                        "kind": "column",
+                        "props": {
+                          "tabs": "panel"
+                        },
+                        "style": {
+                          "base": {
+                            "align": "center",
+                            "gap": 32,
+                            "hidden": true,
+                            "width": "fill"
+                          },
+                          "when": [
+                            {
+                              "decl": {
+                                "hidden": false
+                              },
+                              "is": "low",
+                              "state": "sort"
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "llow",
+                            "kind": "list",
+                            "props": {
+                              "chunk": 6,
+                              "marker": "none",
+                              "showFirst": true
+                            },
+                            "repeat": {
+                              "sort": {
+                                "dir": "asc",
+                                "field": "price"
+                              },
+                              "source": "products"
+                            },
+                            "style": {
+                              "base": {
+                                "direction": "row",
+                                "gap": 24,
+                                "padding": 0,
+                                "width": "fill",
+                                "wrap": true
+                              },
+                              "sm": {
+                                "gap": 14
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "List",
+                            "children": [
+                              {
+                                "bind": {
+                                  "tag": {
+                                    "field": "tags",
+                                    "from": "item"
+                                  }
+                                },
+                                "id": "rlow",
+                                "kind": "column",
+                                "style": {
+                                  "base": {
+                                    "gap": 10,
+                                    "padding": [
+                                      0,
+                                      0,
+                                      6,
+                                      0
+                                    ],
+                                    "position": "relative",
+                                    "transition": {
+                                      "ease": "out",
+                                      "ms": 200,
+                                      "what": "transform"
+                                    },
+                                    "width": {
+                                      "n": 30.6,
+                                      "unit": "%"
+                                    }
+                                  },
+                                  "hover": {
+                                    "move": {
+                                      "x": {
+                                        "n": 0,
+                                        "unit": "px"
+                                      },
+                                      "y": {
+                                        "n": -6,
+                                        "unit": "px"
+                                      }
+                                    }
+                                  },
+                                  "md": {
+                                    "width": {
+                                      "n": 47.5,
+                                      "unit": "%"
+                                    }
+                                  },
+                                  "sm": {
+                                    "width": {
+                                      "n": 47.5,
+                                      "unit": "%"
+                                    }
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Stack",
+                                "children": [
+                                  {
+                                    "bind": {
+                                      "alt": {
+                                        "field": "alt",
+                                        "from": "item"
+                                      },
+                                      "src": {
+                                        "field": "picture",
+                                        "from": "item"
+                                      }
+                                    },
+                                    "id": "ilow",
+                                    "kind": "image",
+                                    "props": {
+                                      "height": 600,
+                                      "width": 600
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "radius": 28,
+                                        "width": "fill"
+                                      },
+                                      "sm": {
+                                        "radius": 20
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Image"
+                                  },
+                                  {
+                                    "id": "blow",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Sale"
+                                        }
+                                      ]
+                                    },
+                                    "showIf": {
+                                      "field": "sale",
+                                      "from": "item"
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "animate": "pulse",
+                                        "bg": {
+                                          "style": "terra"
+                                        },
+                                        "color": {
+                                          "style": "cream"
+                                        },
+                                        "lineHeight": 1.2,
+                                        "padding": [
+                                          6,
+                                          13,
+                                          6,
+                                          13
+                                        ],
+                                        "radius": 999,
+                                        "size": 14,
+                                        "weight": 700,
+                                        "width": "fit"
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text",
+                                    "placement": {
+                                      "mode": "front",
+                                      "x": 14,
+                                      "y": 14
+                                    }
+                                  },
+                                  {
+                                    "id": "nlow",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "h2",
+                                      "runs": [
+                                        {
+                                          "bind": {
+                                            "field": "name",
+                                            "from": "item"
+                                          },
+                                          "text": ""
+                                        }
+                                      ],
+                                      "textStyle": "h3"
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 23
+                                      },
+                                      "sm": {
+                                        "size": 19
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text"
+                                  },
+                                  {
+                                    "id": "dlow",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "bind": {
+                                            "field": "line",
+                                            "from": "item"
+                                          },
+                                          "text": ""
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "size": 16
+                                      },
+                                      "sm": {
+                                        "size": 15
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text"
+                                  },
+                                  {
+                                    "id": "mlow",
+                                    "kind": "row",
+                                    "style": {
+                                      "base": {
+                                        "align": "baseline",
+                                        "gap": 10,
+                                        "wrap": true
+                                      },
+                                      "phone": {
+                                        "direction": "row"
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Side by side",
+                                    "children": [
+                                      {
+                                        "id": "clow",
+                                        "kind": "text",
+                                        "props": {
+                                          "level": "p",
+                                          "runs": [
+                                            {
+                                              "bind": {
+                                                "field": "cost",
+                                                "from": "item"
+                                              },
+                                              "text": ""
+                                            }
+                                          ]
+                                        },
+                                        "style": {
+                                          "base": {
+                                            "size": 18,
+                                            "weight": 700
+                                          }
+                                        },
+                                        "slot": {
+                                          "grow": 0,
+                                          "align": "stretch"
+                                        },
+                                        "name": "Text"
+                                      },
+                                      {
+                                        "id": "wlow",
+                                        "kind": "text",
+                                        "props": {
+                                          "level": "p",
+                                          "runs": [
+                                            {
+                                              "bind": {
+                                                "field": "was",
+                                                "from": "item"
+                                              },
+                                              "text": ""
+                                            }
+                                          ]
+                                        },
+                                        "showIf": {
+                                          "field": "was",
+                                          "from": "item"
+                                        },
+                                        "style": {
+                                          "base": {
+                                            "color": {
+                                              "style": "muted"
+                                            },
+                                            "size": 15
+                                          }
+                                        },
+                                        "slot": {
+                                          "grow": 0,
+                                          "align": "stretch"
+                                        },
+                                        "name": "Text"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "bind": {
+                                      "label": {
+                                        "field": "name",
+                                        "from": "item"
+                                      },
+                                      "link": {
+                                        "field": "href",
+                                        "from": "item"
+                                      }
+                                    },
+                                    "id": "alow",
+                                    "kind": "button",
+                                    "props": {
+                                      "icon": "arrow-right",
+                                      "iconOnly": true,
+                                      "label": "Product"
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "bg": {
+                                          "alpha": 0,
+                                          "style": "ink"
+                                        },
+                                        "color": {
+                                          "alpha": 0,
+                                          "style": "ink"
+                                        },
+                                        "inset": {
+                                          "bottom": {
+                                            "n": 0,
+                                            "unit": "px"
+                                          },
+                                          "left": {
+                                            "n": 0,
+                                            "unit": "px"
+                                          },
+                                          "right": {
+                                            "n": 0,
+                                            "unit": "px"
+                                          },
+                                          "top": {
+                                            "n": 0,
+                                            "unit": "px"
+                                          }
+                                        },
+                                        "padding": 0,
+                                        "position": "absolute",
+                                        "radius": 28
+                                      },
+                                      "focus": {
+                                        "outline": {
+                                          "color": {
+                                            "style": "ink"
+                                          },
+                                          "offset": 3,
+                                          "width": 3
+                                        }
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Button"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "xlow",
+                            "kind": "button",
+                            "on": [
+                              {
+                                "do": {
+                                  "more": "llow"
+                                },
+                                "on": "click"
+                              }
+                            ],
+                            "props": {
+                              "busy": "Fetching",
+                              "done": "That is everything",
+                              "label": "Show six more"
+                            },
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "cream"
+                                },
+                                "padding": [
+                                  15,
+                                  28,
+                                  15,
+                                  28
+                                ],
+                                "radius": 999,
+                                "size": 17,
+                                "weight": 700
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "offset": 3,
+                                  "width": 3
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "cobalt"
+                                }
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Button"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "phigh",
+                        "kind": "column",
+                        "props": {
+                          "tabs": "panel"
+                        },
+                        "style": {
+                          "base": {
+                            "align": "center",
+                            "gap": 32,
+                            "hidden": true,
+                            "width": "fill"
+                          },
+                          "when": [
+                            {
+                              "decl": {
+                                "hidden": false
+                              },
+                              "is": "high",
+                              "state": "sort"
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Stack",
+                        "children": [
+                          {
+                            "id": "lhigh",
+                            "kind": "list",
+                            "props": {
+                              "chunk": 6,
+                              "marker": "none",
+                              "showFirst": true
+                            },
+                            "repeat": {
+                              "sort": {
+                                "dir": "desc",
+                                "field": "price"
+                              },
+                              "source": "products"
+                            },
+                            "style": {
+                              "base": {
+                                "direction": "row",
+                                "gap": 24,
+                                "padding": 0,
+                                "width": "fill",
+                                "wrap": true
+                              },
+                              "sm": {
+                                "gap": 14
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "List",
+                            "children": [
+                              {
+                                "bind": {
+                                  "tag": {
+                                    "field": "tags",
+                                    "from": "item"
+                                  }
+                                },
+                                "id": "rhigh",
+                                "kind": "column",
+                                "style": {
+                                  "base": {
+                                    "gap": 10,
+                                    "padding": [
+                                      0,
+                                      0,
+                                      6,
+                                      0
+                                    ],
+                                    "position": "relative",
+                                    "transition": {
+                                      "ease": "out",
+                                      "ms": 200,
+                                      "what": "transform"
+                                    },
+                                    "width": {
+                                      "n": 30.6,
+                                      "unit": "%"
+                                    }
+                                  },
+                                  "hover": {
+                                    "move": {
+                                      "x": {
+                                        "n": 0,
+                                        "unit": "px"
+                                      },
+                                      "y": {
+                                        "n": -6,
+                                        "unit": "px"
+                                      }
+                                    }
+                                  },
+                                  "md": {
+                                    "width": {
+                                      "n": 47.5,
+                                      "unit": "%"
+                                    }
+                                  },
+                                  "sm": {
+                                    "width": {
+                                      "n": 47.5,
+                                      "unit": "%"
+                                    }
+                                  }
+                                },
+                                "slot": {},
+                                "name": "Stack",
+                                "children": [
+                                  {
+                                    "bind": {
+                                      "alt": {
+                                        "field": "alt",
+                                        "from": "item"
+                                      },
+                                      "src": {
+                                        "field": "picture",
+                                        "from": "item"
+                                      }
+                                    },
+                                    "id": "ihigh",
+                                    "kind": "image",
+                                    "props": {
+                                      "height": 600,
+                                      "width": 600
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "radius": 28,
+                                        "width": "fill"
+                                      },
+                                      "sm": {
+                                        "radius": 20
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Image"
+                                  },
+                                  {
+                                    "id": "bhigh",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "text": "Sale"
+                                        }
+                                      ]
+                                    },
+                                    "showIf": {
+                                      "field": "sale",
+                                      "from": "item"
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "animate": "pulse",
+                                        "bg": {
+                                          "style": "terra"
+                                        },
+                                        "color": {
+                                          "style": "cream"
+                                        },
+                                        "lineHeight": 1.2,
+                                        "padding": [
+                                          6,
+                                          13,
+                                          6,
+                                          13
+                                        ],
+                                        "radius": 999,
+                                        "size": 14,
+                                        "weight": 700,
+                                        "width": "fit"
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text",
+                                    "placement": {
+                                      "mode": "front",
+                                      "x": 14,
+                                      "y": 14
+                                    }
+                                  },
+                                  {
+                                    "id": "nhigh",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "h2",
+                                      "runs": [
+                                        {
+                                          "bind": {
+                                            "field": "name",
+                                            "from": "item"
+                                          },
+                                          "text": ""
+                                        }
+                                      ],
+                                      "textStyle": "h3"
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "size": 23
+                                      },
+                                      "sm": {
+                                        "size": 19
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text"
+                                  },
+                                  {
+                                    "id": "dhigh",
+                                    "kind": "text",
+                                    "props": {
+                                      "level": "p",
+                                      "runs": [
+                                        {
+                                          "bind": {
+                                            "field": "line",
+                                            "from": "item"
+                                          },
+                                          "text": ""
+                                        }
+                                      ]
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "color": {
+                                          "style": "muted"
+                                        },
+                                        "size": 16
+                                      },
+                                      "sm": {
+                                        "size": 15
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Text"
+                                  },
+                                  {
+                                    "id": "mhigh",
+                                    "kind": "row",
+                                    "style": {
+                                      "base": {
+                                        "align": "baseline",
+                                        "gap": 10,
+                                        "wrap": true
+                                      },
+                                      "phone": {
+                                        "direction": "row"
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Side by side",
+                                    "children": [
+                                      {
+                                        "id": "chigh",
+                                        "kind": "text",
+                                        "props": {
+                                          "level": "p",
+                                          "runs": [
+                                            {
+                                              "bind": {
+                                                "field": "cost",
+                                                "from": "item"
+                                              },
+                                              "text": ""
+                                            }
+                                          ]
+                                        },
+                                        "style": {
+                                          "base": {
+                                            "size": 18,
+                                            "weight": 700
+                                          }
+                                        },
+                                        "slot": {
+                                          "grow": 0,
+                                          "align": "stretch"
+                                        },
+                                        "name": "Text"
+                                      },
+                                      {
+                                        "id": "whigh",
+                                        "kind": "text",
+                                        "props": {
+                                          "level": "p",
+                                          "runs": [
+                                            {
+                                              "bind": {
+                                                "field": "was",
+                                                "from": "item"
+                                              },
+                                              "text": ""
+                                            }
+                                          ]
+                                        },
+                                        "showIf": {
+                                          "field": "was",
+                                          "from": "item"
+                                        },
+                                        "style": {
+                                          "base": {
+                                            "color": {
+                                              "style": "muted"
+                                            },
+                                            "size": 15
+                                          }
+                                        },
+                                        "slot": {
+                                          "grow": 0,
+                                          "align": "stretch"
+                                        },
+                                        "name": "Text"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "bind": {
+                                      "label": {
+                                        "field": "name",
+                                        "from": "item"
+                                      },
+                                      "link": {
+                                        "field": "href",
+                                        "from": "item"
+                                      }
+                                    },
+                                    "id": "ahigh",
+                                    "kind": "button",
+                                    "props": {
+                                      "icon": "arrow-right",
+                                      "iconOnly": true,
+                                      "label": "Product"
+                                    },
+                                    "style": {
+                                      "base": {
+                                        "bg": {
+                                          "alpha": 0,
+                                          "style": "ink"
+                                        },
+                                        "color": {
+                                          "alpha": 0,
+                                          "style": "ink"
+                                        },
+                                        "inset": {
+                                          "bottom": {
+                                            "n": 0,
+                                            "unit": "px"
+                                          },
+                                          "left": {
+                                            "n": 0,
+                                            "unit": "px"
+                                          },
+                                          "right": {
+                                            "n": 0,
+                                            "unit": "px"
+                                          },
+                                          "top": {
+                                            "n": 0,
+                                            "unit": "px"
+                                          }
+                                        },
+                                        "padding": 0,
+                                        "position": "absolute",
+                                        "radius": 28
+                                      },
+                                      "focus": {
+                                        "outline": {
+                                          "color": {
+                                            "style": "ink"
+                                          },
+                                          "offset": 3,
+                                          "width": 3
+                                        }
+                                      }
+                                    },
+                                    "slot": {
+                                      "grow": 0,
+                                      "align": "stretch"
+                                    },
+                                    "name": "Button"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "id": "xhigh",
+                            "kind": "button",
+                            "on": [
+                              {
+                                "do": {
+                                  "more": "lhigh"
+                                },
+                                "on": "click"
+                              }
+                            ],
+                            "props": {
+                              "busy": "Fetching",
+                              "done": "That is everything",
+                              "label": "Show six more"
+                            },
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "cream"
+                                },
+                                "padding": [
+                                  15,
+                                  28,
+                                  15,
+                                  28
+                                ],
+                                "radius": 999,
+                                "size": 17,
+                                "weight": 700
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "offset": 3,
+                                  "width": 3
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "cobalt"
+                                }
+                              }
+                            },
+                            "slot": {
+                              "grow": 0,
+                              "align": "stretch"
+                            },
+                            "name": "Button"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "panel",
+                    "kind": "column",
+                    "state": [
+                      {
+                        "initial": "off",
+                        "name": "asked",
+                        "values": "on-off"
+                      }
+                    ],
+                    "style": {
+                      "base": {
+                        "bg": {
+                          "style": "blush"
+                        },
+                        "gap": 14,
+                        "padding": 26,
+                        "radius": 32,
+                        "width": {
+                          "n": 330,
+                          "unit": "px"
+                        }
+                      },
+                      "phone": {
+                        "padding": 22
+                      },
+                      "tablet": {
+                        "width": "fill"
+                      }
+                    },
+                    "slot": {
+                      "grow": 0,
+                      "align": "stretch"
+                    },
+                    "name": "Stack",
+                    "children": [
+                      {
+                        "id": "panelh",
+                        "kind": "text",
+                        "props": {
+                          "level": "h2",
+                          "runs": [
+                            {
+                              "text": "Not here yet?"
+                            }
+                          ],
+                          "textStyle": "h2"
+                        },
+                        "style": {
+                          "base": {
+                            "balance": true,
+                            "size": 34
+                          },
+                          "phone": {
+                            "size": 32
+                          }
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      },
+                      {
+                        "id": "panels",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "Tell us what you are after and we will write when it lands."
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      },
+                      {
+                        "id": "watch",
+                        "kind": "form",
+                        "on": [
+                          {
+                            "do": {
+                              "set": "asked",
+                              "to": "on"
+                            },
+                            "on": "submit"
+                          },
+                          {
+                            "do": {
+                              "scrollTo": "panel"
+                            },
+                            "on": "submit"
+                          }
+                        ],
+                        "props": {
+                          "formId": "Stock alert"
+                        },
+                        "required": false,
+                        "style": {
+                          "base": {
+                            "gap": 14,
+                            "width": "fill"
+                          },
+                          "when": [
+                            {
+                              "decl": {
+                                "hidden": true
+                              },
+                              "is": "on",
+                              "state": "asked"
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Form",
+                        "children": [
+                          {
+                            "id": "wroom",
+                            "kind": "field",
+                            "props": {
+                              "input": "radio",
+                              "label": "For which room?",
+                              "options": [
+                                {
+                                  "label": "Kitchen",
+                                  "value": "kitchen"
+                                },
+                                {
+                                  "label": "Living room",
+                                  "value": "living"
+                                },
+                                {
+                                  "label": "Bedroom",
+                                  "value": "bedroom"
+                                }
+                              ],
+                              "post": "room",
+                              "value": "kitchen"
+                            },
+                            "style": {
+                              "base": {
+                                "appearance": "none",
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "border": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 2
+                                },
+                                "gap": 11,
+                                "input": {
+                                  "height": 24,
+                                  "width": 24
+                                },
+                                "mark": {
+                                  "color": {
+                                    "style": "terra"
+                                  },
+                                  "size": 12
+                                },
+                                "padding": [
+                                  5,
+                                  0,
+                                  5,
+                                  0
+                                ],
+                                "radius": 999,
+                                "size": 16,
+                                "transition": {
+                                  "ease": "out",
+                                  "ms": 120,
+                                  "what": "colour"
+                                }
+                              },
+                              "checked": {
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "border": {
+                                  "color": {
+                                    "style": "terra"
+                                  },
+                                  "width": 2
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "offset": 3,
+                                  "width": 3
+                                }
+                              }
+                            },
+                            "slot": {},
+                            "name": "Field"
+                          },
+                          {
+                            "id": "wmats",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "gap": 2,
+                                "width": "fill"
+                              }
+                            },
+                            "slot": {},
+                            "name": "Stack",
+                            "children": [
+                              {
+                                "id": "wmatst",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "Made of"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 16
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "wclay",
+                                "kind": "field",
+                                "name": "Field",
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "props": {
+                                  "checked": true,
+                                  "input": "checkbox",
+                                  "label": "Clay",
+                                  "post": "clay"
+                                },
+                                "style": {
+                                  "base": {
+                                    "appearance": "none",
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "border": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 2
+                                    },
+                                    "gap": 11,
+                                    "input": {
+                                      "height": 24,
+                                      "width": 24
+                                    },
+                                    "mark": {
+                                      "color": {
+                                        "style": "cream"
+                                      },
+                                      "size": 16
+                                    },
+                                    "padding": [
+                                      5,
+                                      0,
+                                      5,
+                                      0
+                                    ],
+                                    "radius": 7,
+                                    "size": 16,
+                                    "transition": {
+                                      "ease": "out",
+                                      "ms": 120,
+                                      "what": "colour"
+                                    }
+                                  },
+                                  "checked": {
+                                    "bg": {
+                                      "style": "cobalt"
+                                    },
+                                    "border": {
+                                      "color": {
+                                        "style": "cobalt"
+                                      },
+                                      "width": 2
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "offset": 3,
+                                      "width": 3
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "id": "wwood",
+                                "kind": "field",
+                                "name": "Field",
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "props": {
+                                  "input": "checkbox",
+                                  "label": "Wood",
+                                  "post": "wood"
+                                },
+                                "style": {
+                                  "base": {
+                                    "appearance": "none",
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "border": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 2
+                                    },
+                                    "gap": 11,
+                                    "input": {
+                                      "height": 24,
+                                      "width": 24
+                                    },
+                                    "mark": {
+                                      "color": {
+                                        "style": "cream"
+                                      },
+                                      "size": 16
+                                    },
+                                    "padding": [
+                                      5,
+                                      0,
+                                      5,
+                                      0
+                                    ],
+                                    "radius": 7,
+                                    "size": 16,
+                                    "transition": {
+                                      "ease": "out",
+                                      "ms": 120,
+                                      "what": "colour"
+                                    }
+                                  },
+                                  "checked": {
+                                    "bg": {
+                                      "style": "cobalt"
+                                    },
+                                    "border": {
+                                      "color": {
+                                        "style": "cobalt"
+                                      },
+                                      "width": 2
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "offset": 3,
+                                      "width": 3
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "id": "wwool",
+                                "kind": "field",
+                                "name": "Field",
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "props": {
+                                  "input": "checkbox",
+                                  "label": "Wool",
+                                  "post": "wool"
+                                },
+                                "style": {
+                                  "base": {
+                                    "appearance": "none",
+                                    "bg": {
+                                      "style": "paper"
+                                    },
+                                    "border": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "width": 2
+                                    },
+                                    "gap": 11,
+                                    "input": {
+                                      "height": 24,
+                                      "width": 24
+                                    },
+                                    "mark": {
+                                      "color": {
+                                        "style": "cream"
+                                      },
+                                      "size": 16
+                                    },
+                                    "padding": [
+                                      5,
+                                      0,
+                                      5,
+                                      0
+                                    ],
+                                    "radius": 7,
+                                    "size": 16,
+                                    "transition": {
+                                      "ease": "out",
+                                      "ms": 120,
+                                      "what": "colour"
+                                    }
+                                  },
+                                  "checked": {
+                                    "bg": {
+                                      "style": "cobalt"
+                                    },
+                                    "border": {
+                                      "color": {
+                                        "style": "cobalt"
+                                      },
+                                      "width": 2
+                                    }
+                                  },
+                                  "focus": {
+                                    "outline": {
+                                      "color": {
+                                        "style": "ink"
+                                      },
+                                      "offset": 3,
+                                      "width": 3
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "wprice",
+                            "kind": "field",
+                            "props": {
+                              "input": "range",
+                              "label": "Spend up to",
+                              "max": 200,
+                              "min": 20,
+                              "post": "price",
+                              "step": 10,
+                              "value": 80
+                            },
+                            "style": {
+                              "base": {
+                                "appearance": "none",
+                                "bg": {
+                                  "style": "cobalt"
+                                },
+                                "gap": 14,
+                                "input": {
+                                  "height": 10
+                                },
+                                "mark": {
+                                  "color": {
+                                    "style": "butter"
+                                  },
+                                  "size": 28
+                                },
+                                "padding": [
+                                  4,
+                                  0,
+                                  4,
+                                  0
+                                ],
+                                "radius": 999,
+                                "weight": 600
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "offset": 6,
+                                  "width": 3
+                                }
+                              },
+                              "hover": {
+                                "mark": {
+                                  "color": {
+                                    "style": "paper"
+                                  }
+                                }
+                              }
+                            },
+                            "slot": {},
+                            "name": "Field"
+                          },
+                          {
+                            "id": "wscale",
+                            "kind": "row",
+                            "style": {
+                              "base": {
+                                "justify": "between",
+                                "width": "fill"
+                              },
+                              "phone": {
+                                "direction": "row"
+                              }
+                            },
+                            "slot": {},
+                            "name": "Side by side",
+                            "children": [
+                              {
+                                "id": "wmin",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "£20"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 15
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              },
+                              {
+                                "id": "wmax",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "runs": [
+                                    {
+                                      "text": "£200"
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 15
+                                  }
+                                },
+                                "slot": {
+                                  "grow": 0,
+                                  "align": "stretch"
+                                },
+                                "name": "Text"
+                              }
+                            ]
+                          },
+                          {
+                            "id": "wsort",
+                            "kind": "field",
+                            "props": {
+                              "icon": "chevron-down",
+                              "input": "select",
+                              "label": "List them by",
+                              "options": [
+                                {
+                                  "group": "Price",
+                                  "label": "Lowest price",
+                                  "value": "price-low"
+                                },
+                                {
+                                  "group": "Price",
+                                  "label": "Highest price",
+                                  "value": "price-high"
+                                },
+                                {
+                                  "group": "Date",
+                                  "label": "Newest first",
+                                  "value": "new"
+                                },
+                                {
+                                  "group": "Date",
+                                  "label": "Oldest first",
+                                  "value": "old"
+                                }
+                              ],
+                              "post": "order",
+                              "value": "price-low"
+                            },
+                            "style": {
+                              "base": {
+                                "appearance": "none",
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "border": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 2
+                                },
+                                "gap": 7,
+                                "mark": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "size": 18
+                                },
+                                "padding": [
+                                  13,
+                                  16,
+                                  13,
+                                  16
+                                ],
+                                "radius": 16,
+                                "size": 16,
+                                "weight": 600
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "cobalt"
+                                  },
+                                  "offset": 2,
+                                  "width": 3
+                                }
+                              },
+                              "hover": {
+                                "borderColor": {
+                                  "style": "cobalt"
+                                }
+                              },
+                              "invalid": {
+                                "borderColor": {
+                                  "style": "terra"
+                                }
+                              }
+                            },
+                            "slot": {},
+                            "name": "Field"
+                          },
+                          {
+                            "id": "wsale",
+                            "kind": "field",
+                            "props": {
+                              "input": "switch",
+                              "label": "Only when it is on sale",
+                              "post": "sale"
+                            },
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "muted"
+                                },
+                                "gap": 12,
+                                "input": {
+                                  "height": 28,
+                                  "width": 50
+                                },
+                                "mark": {
+                                  "color": {
+                                    "style": "paper"
+                                  },
+                                  "size": 20
+                                },
+                                "padding": [
+                                  6,
+                                  0,
+                                  6,
+                                  0
+                                ],
+                                "radius": 999,
+                                "size": 16,
+                                "transition": {
+                                  "ease": "out",
+                                  "ms": 180,
+                                  "what": "all"
+                                }
+                              },
+                              "checked": {
+                                "bg": {
+                                  "style": "terra"
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "offset": 3,
+                                  "width": 3
+                                }
+                              }
+                            },
+                            "slot": {},
+                            "name": "Field"
+                          },
+                          {
+                            "id": "wmail",
+                            "kind": "field",
+                            "props": {
+                              "input": "email",
+                              "label": "Your email",
+                              "name": "email",
+                              "placeholder": "you@example.com",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "border": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 2
+                                },
+                                "gap": 7,
+                                "padding": [
+                                  13,
+                                  16,
+                                  13,
+                                  16
+                                ],
+                                "radius": 16,
+                                "size": 16,
+                                "weight": 600
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "cobalt"
+                                  },
+                                  "offset": 2,
+                                  "width": 3
+                                }
+                              },
+                              "hover": {
+                                "borderColor": {
+                                  "style": "cobalt"
+                                }
+                              },
+                              "invalid": {
+                                "borderColor": {
+                                  "style": "terra"
+                                }
+                              }
+                            },
+                            "slot": {},
+                            "name": "Field"
+                          },
+                          {
+                            "id": "wgo",
+                            "kind": "button",
+                            "props": {
+                              "label": "Keep an eye out"
+                            },
+                            "style": {
+                              "base": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "cream"
+                                },
+                                "gap": 8,
+                                "justify": "center",
+                                "padding": [
+                                  14,
+                                  24,
+                                  14,
+                                  24
+                                ],
+                                "radius": 999,
+                                "size": 16,
+                                "transition": {
+                                  "ease": "out",
+                                  "ms": 160,
+                                  "what": "all"
+                                },
+                                "weight": 700
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "offset": 3,
+                                  "width": 3
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "cobalt"
+                                }
+                              },
+                              "pressed": {
+                                "scale": 0.96
+                              }
+                            },
+                            "slot": {},
+                            "name": "Button"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "asked",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "Noted. This is a demonstration shop, so nothing was sent."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "hidden": true,
+                            "weight": 700
+                          },
+                          "when": [
+                            {
+                              "decl": {
+                                "hidden": false
+                              },
+                              "is": "on",
+                              "state": "asked"
+                            }
+                          ]
+                        },
+                        "slot": {
+                          "grow": 0,
+                          "align": "stretch"
+                        },
+                        "name": "Text"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

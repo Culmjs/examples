@@ -1,0 +1,565 @@
+// Signals page: 12-exoplanet filterable/chunked/turnable catalog + transit lightcurve line chart
+{
+  "$schema": "../culm.schema.json",
+  "id": "signals",
+  "title": "Exoplanet Transit Candidates — Kepler Array",
+  "navLabel": "Signals",
+  "slug": "/signals",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "sigroot",
+    "kind": "column",
+    "name": "Signals Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "padding": [48, 24, 72, 24],
+        "align": "center",
+        "gap": 40
+      },
+      "phone": {
+        "padding": [32, 16, 48, 16],
+        "gap": 28
+      }
+    },
+    "children": [
+      {
+        "id": "sighead",
+        "kind": "column",
+        "name": "Signals Header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 12
+          }
+        },
+        "children": [
+          {
+            "id": "sigeye",
+            "kind": "text",
+            "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SOUTHERN SKY TRANSIT SURVEY · EPOCH 2026.9" }] }
+          },
+          {
+            "id": "sigh1",
+            "kind": "text",
+            "required": true,
+            "props": {
+              "level": "h1",
+              "textStyle": "h1",
+              "runs": [{ "text": "Exoplanet Transit Signals" }]
+            },
+            "style": {
+              "base": { "balance": true },
+              "phone": { "size": 34 }
+            }
+          },
+          {
+            "id": "siglead",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "textStyle": "lead",
+              "runs": [
+                { "text": "Twelve high-priority exoplanet candidates correlated across L-, X-, and Ka-band baselines. Filter by physical class, step through viewing windows, or expand the full open catalog." }
+              ]
+            },
+            "style": { "base": { "maxWidth": { "n": 760, "unit": "px" } } }
+          }
+        ]
+      },
+      {
+        "id": "chartpanel",
+        "kind": "column",
+        "name": "Transit Lightcurve Panel",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "bg": { "style": "surface" },
+            "border": { "width": 1, "color": { "style": "line-hair" } },
+            "radius": 4,
+            "padding": [28, 28, 24, 28],
+            "gap": 16
+          },
+          "phone": {
+            "padding": [20, 16, 20, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "charthdr",
+            "kind": "row",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "charttitles",
+                "kind": "column",
+                "style": { "base": { "gap": 4 } },
+                "children": [
+                  {
+                    "id": "charteye",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "PHASE-FOLDED TRANSIT LIGHTCURVE · KPL-442C" }] }
+                  },
+                  {
+                    "id": "charth2",
+                    "kind": "text",
+                    "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Normalized Flux & X-Band Continuum Reference (x1000)" }] }
+                  }
+                ]
+              },
+              {
+                "id": "chartmeta",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "DEPTH 418 PPM · DURATION 4.12 H · 14 STACKED EPOCHS" }] },
+                "style": { "base": { "color": { "style": "amber" } } }
+              }
+            ]
+          },
+          {
+            "id": "transitchart",
+            "kind": "shape",
+            "name": "KPL-442c Transit Lightcurve Chart",
+            "props": {
+              "label": "KPL-442c phase-folded transit lightcurve showing 418 ppm dip at mid-transit against baseline continuum",
+              "geometry": {
+                "type": "chart",
+                "chart": "line",
+                "view": [780, 260],
+                "grid": true,
+                "legend": true,
+                "labels": ["-4.0h", "-3.0h", "-2.0h", "-1.0h", "Mid 0h", "+1.0h", "+2.0h", "+3.0h", "Phase +4.0h"],
+                "series": [
+                  {
+                    "name": "Observed Transit Flux",
+                    "color": { "style": "cyan" },
+                    "values": [998, 1001, 994, 624, 582, 619, 989, 1002, 999]
+                  },
+                  {
+                    "name": "Continuum Baseline",
+                    "color": { "style": "amber" },
+                    "values": [1000, 1000, 999, 1001, 1000, 999, 1001, 1000, 1000]
+                  }
+                ]
+              }
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "aspect": 3
+              },
+              "phone": {
+                "aspect": 1.65
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "catsec",
+        "kind": "column",
+        "name": "Candidate Catalog Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 20
+          }
+        },
+        "children": [
+          {
+            "id": "catbar",
+            "kind": "row",
+            "name": "Catalog Controls",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "fbar",
+                "kind": "row",
+                "name": "Filter Buttons",
+                "style": { "base": { "wrap": true, "gap": 8 } },
+                "children": [
+                  {
+                    "id": "fall",
+                    "kind": "button",
+                    "name": "Filter All",
+                    "props": { "label": "All (12)" },
+                    "on": [{ "on": "click", "do": { "filter": "candlist" } }],
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "color": { "style": "ink-soft" },
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-hair" } },
+                        "radius": 4,
+                        "padding": [11, 14, 11, 14],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "cursor": "pointer"
+                      },
+                      "current": {
+                        "bg": { "style": "cyan" },
+                        "color": { "style": "on-cyan" },
+                        "border": { "width": 1, "color": { "style": "cyan" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fhab",
+                    "kind": "button",
+                    "name": "Filter Habitable",
+                    "props": { "label": "Habitable Zone", "tag": "habitable" },
+                    "on": [{ "on": "click", "do": { "filter": "candlist" } }],
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "color": { "style": "ink-soft" },
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-hair" } },
+                        "radius": 4,
+                        "padding": [11, 14, 11, 14],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "cursor": "pointer"
+                      },
+                      "current": {
+                        "bg": { "style": "cyan" },
+                        "color": { "style": "on-cyan" },
+                        "border": { "width": 1, "color": { "style": "cyan" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fse",
+                    "kind": "button",
+                    "name": "Filter Super-Earth",
+                    "props": { "label": "Super-Earth", "tag": "super-earth" },
+                    "on": [{ "on": "click", "do": { "filter": "candlist" } }],
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "color": { "style": "ink-soft" },
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-hair" } },
+                        "radius": 4,
+                        "padding": [11, 14, 11, 14],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "cursor": "pointer"
+                      },
+                      "current": {
+                        "bg": { "style": "cyan" },
+                        "color": { "style": "on-cyan" },
+                        "border": { "width": 1, "color": { "style": "cyan" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fradio",
+                    "kind": "button",
+                    "name": "Filter Radio-Active",
+                    "props": { "label": "Radio-Active", "tag": "radio-active" },
+                    "on": [{ "on": "click", "do": { "filter": "candlist" } }],
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "color": { "style": "ink-soft" },
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-hair" } },
+                        "radius": 4,
+                        "padding": [11, 14, 11, 14],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "cursor": "pointer"
+                      },
+                      "current": {
+                        "bg": { "style": "cyan" },
+                        "color": { "style": "on-cyan" },
+                        "border": { "width": 1, "color": { "style": "cyan" } }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fconf",
+                    "kind": "button",
+                    "name": "Filter Confirmed",
+                    "props": { "label": "Confirmed", "tag": "confirmed" },
+                    "on": [{ "on": "click", "do": { "filter": "candlist" } }],
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "color": { "style": "ink-soft" },
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-hair" } },
+                        "radius": 4,
+                        "padding": [11, 14, 11, 14],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "cursor": "pointer"
+                      },
+                      "current": {
+                        "bg": { "style": "cyan" },
+                        "color": { "style": "on-cyan" },
+                        "border": { "width": 1, "color": { "style": "cyan" } }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "turnbar",
+                "kind": "row",
+                "name": "Window Turn Controls",
+                "style": { "base": { "gap": 8 } },
+                "children": [
+                  {
+                    "id": "turnprev",
+                    "kind": "button",
+                    "name": "Step Previous",
+                    "props": { "label": "Shift -1", "icon": "chevron-left" },
+                    "on": [{ "on": "click", "do": { "turn": "candlist", "by": -1 } }],
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "color": { "style": "ink" },
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-hair" } },
+                        "radius": 4,
+                        "padding": [11, 12, 11, 12],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "cursor": "pointer"
+                      }
+                    }
+                  },
+                  {
+                    "id": "turnnext",
+                    "kind": "button",
+                    "name": "Step Next",
+                    "props": { "label": "Shift +1", "icon": "chevron-right", "iconAfter": true },
+                    "on": [{ "on": "click", "do": { "turn": "candlist", "by": 1 } }],
+                    "style": {
+                      "base": {
+                        "font": "up:jetbrains-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "color": { "style": "ink" },
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-hair" } },
+                        "radius": 4,
+                        "padding": [11, 12, 11, 12],
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "cursor": "pointer"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "candlist",
+            "kind": "list",
+            "name": "Candidate Cards List",
+            "props": {
+              "marker": "none",
+              "chunk": 6,
+              "showFirst": true
+            },
+            "repeat": {
+              "source": "candidates"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "direction": "row",
+                "wrap": true,
+                "gap": 16,
+                "padding": [0, 0, 0, 0],
+                "margin": [0, 0, 0, 0]
+              }
+            },
+            "children": [
+              {
+                "id": "candcard",
+                "kind": "column",
+                "name": "Candidate Card",
+                "slot": {
+                  "grow": 1,
+                  "basis": { "n": 340, "unit": "px" }
+                },
+                "bind": {
+                  "tag": { "from": "item", "field": "tags" }
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line-hair" } },
+                    "radius": 4,
+                    "padding": [20, 20, 20, 20],
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "cctop",
+                    "kind": "row",
+                    "style": { "base": { "width": "fill", "justify": "between", "align": "center", "gap": 8 } },
+                    "children": [
+                      {
+                        "id": "cccode",
+                        "kind": "text",
+                        "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "KPL-000", "bind": { "from": "item", "field": "code" } }] },
+                        "style": { "base": { "font": "up:jetbrains-mono", "size": 20, "color": { "style": "cyan" } } }
+                      },
+                      {
+                        "id": "ccstat",
+                        "kind": "text",
+                        "props": { "level": "p", "runs": [{ "text": "Candidate", "bind": { "from": "item", "field": "status" } }] },
+                        "style": {
+                          "base": {
+                            "font": "up:jetbrains-mono",
+                            "size": 11,
+                            "weight": 700,
+                            "upper": true,
+                            "letterSpacing": 0.08,
+                            "color": { "style": "amber" },
+                            "bg": { "style": "amber-wash" },
+                            "padding": [3, 8, 3, 8],
+                            "radius": 3
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ccsub",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "mono",
+                      "runs": [
+                        { "text": "Cygnus", "bind": { "from": "item", "field": "constellation" } },
+                        { "text": " · " },
+                        { "text": "X-Band", "bind": { "from": "item", "field": "band" } }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "ccsum",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [{ "text": "Transit candidate summary.", "bind": { "from": "item", "field": "summary" } }]
+                    },
+                    "style": { "base": { "size": 14 } }
+                  },
+                  {
+                    "id": "ccstats",
+                    "kind": "grid",
+                    "props": { "cols": 3, "tabletCols": 3, "phoneCols": 3 },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "gap": 8,
+                        "padding": [12, 0, 0, 0],
+                        "border": { "width": 1, "color": { "style": "line-hair" }, "sides": ["top"] }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "ccst1",
+                        "kind": "column",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "ccst1l", "kind": "text", "props": { "level": "p", "runs": [{ "text": "PERIOD" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 11, "color": { "style": "ink-mute" } } } },
+                          { "id": "ccst1v", "kind": "text", "props": { "level": "p", "runs": [{ "text": "0 d", "bind": { "from": "item", "field": "period" } }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "weight": 600, "color": { "style": "ink" } } } }
+                        ]
+                      },
+                      {
+                        "id": "ccst2",
+                        "kind": "column",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "ccst2l", "kind": "text", "props": { "level": "p", "runs": [{ "text": "DIP" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 11, "color": { "style": "ink-mute" } } } },
+                          { "id": "ccst2v", "kind": "text", "props": { "level": "p", "runs": [{ "text": "0 ppm", "bind": { "from": "item", "field": "fluxDip" } }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "weight": 600, "color": { "style": "ink" } } } }
+                        ]
+                      },
+                      {
+                        "id": "ccst3",
+                        "kind": "column",
+                        "style": { "base": { "gap": 2 } },
+                        "children": [
+                          { "id": "ccst3l", "kind": "text", "props": { "level": "p", "runs": [{ "text": "SIGNAL" }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 11, "color": { "style": "ink-mute" } } } },
+                          { "id": "ccst3v", "kind": "text", "props": { "level": "p", "runs": [{ "text": "SNR 0", "bind": { "from": "item", "field": "snr" } }] }, "style": { "base": { "font": "up:jetbrains-mono", "size": 12, "weight": 600, "color": { "style": "emerald" } } } }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "morerow",
+            "kind": "row",
+            "style": { "base": { "width": "fill", "justify": "center", "padding": [12, 0, 0, 0] } },
+            "children": [
+              {
+                "id": "morecands",
+                "kind": "button",
+                "name": "Load More Candidates",
+                "props": {
+                  "label": "Load Remaining Candidates",
+                  "busy": "Correlating...",
+                  "done": "All 12 candidates loaded"
+                },
+                "on": [{ "on": "click", "do": { "more": "candlist" } }],
+                "style": {
+                  "base": {
+                    "font": "up:jetbrains-mono",
+                    "size": 13,
+                    "weight": 600,
+                    "color": { "style": "on-cyan" },
+                    "bg": { "style": "cyan" },
+                    "radius": 4,
+                    "padding": [12, 22, 12, 22],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "cursor": "pointer"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "archive",
+  "title": "Archive",
+  "slug": "/archive",
+  "on": true,
+  "inMenu": true,
+  "inFooter": false,
+  "root": {
+    "id": "archiveroot",
+    "kind": "column",
+    "children": [
+      {
+        "id": "archh",
+        "kind": "column",
+        "style": { "base": {"padding": [48, 40, 24, 40], "gap": 20}, "phone": {"padding": [28, 20, 40, 20]} },
+        "children": [
+          {
+            "id": "archt",
+            "kind": "text",
+            "props": { "level": "h1", "textStyle": "h1", "runs": [{"text": "Archive"}] },
+            "style": { "base": {"fluidSize": {"min": 56, "max": 168}, "letterSpacing": -0.045, "color": "brand"} }
+          },
+          {
+            "id": "archf",
+            "kind": "row",
+            "style": { "base": {"gap": 8, "wrap": true} },
+            "children": [
+              {
+                "id": "fall",
+                "kind": "button",
+                "props": { "label": "Everything" },
+                "on": [{"on": "click", "do": {"filter": "arch"}}],
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": { "style": "ink" },
+                    "border": { "width": 1, "color": {"style": "ink"} },
+                    "font": "up:barlow-condensed",
+                    "size": 19,
+                    "weight": 600,
+                    "padding": [9, 16, 9, 16]
+                  },
+                  "hover": { "bg": {"style": "flat"} },
+                  "current": { "bg": {"style": "ink"}, "color": "bg" }
+                }
+              },
+              {
+                "id": "fground",
+                "kind": "button",
+                "props": { "label": "Ground", "tag": "ground" },
+                "on": [{"on": "click", "do": {"filter": "arch"}}],
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": { "style": "ink" },
+                    "border": { "width": 1, "color": {"style": "ink"} },
+                    "font": "up:barlow-condensed",
+                    "size": 19,
+                    "weight": 600,
+                    "padding": [9, 16, 9, 16]
+                  },
+                  "hover": { "bg": {"style": "flat"} },
+                  "current": { "bg": {"style": "ink"}, "color": "bg" }
+                }
+              },
+              {
+                "id": "fvoices",
+                "kind": "button",
+                "props": { "label": "Voices", "tag": "voices" },
+                "on": [{"on": "click", "do": {"filter": "arch"}}],
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": { "style": "ink" },
+                    "border": { "width": 1, "color": {"style": "ink"} },
+                    "font": "up:barlow-condensed",
+                    "size": 19,
+                    "weight": 600,
+                    "padding": [9, 16, 9, 16]
+                  },
+                  "hover": { "bg": {"style": "flat"} },
+                  "current": { "bg": {"style": "ink"}, "color": "bg" }
+                }
+              },
+              {
+                "id": "fplates",
+                "kind": "button",
+                "props": { "label": "Plates", "tag": "plates" },
+                "on": [{"on": "click", "do": {"filter": "arch"}}],
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": { "style": "ink" },
+                    "border": { "width": 1, "color": {"style": "ink"} },
+                    "font": "up:barlow-condensed",
+                    "size": 19,
+                    "weight": 600,
+                    "padding": [9, 16, 9, 16]
+                  },
+                  "hover": { "bg": {"style": "flat"} },
+                  "current": { "bg": {"style": "ink"}, "color": "bg" }
+                }
+              },
+              {
+                "id": "ftidewater",
+                "kind": "button",
+                "props": { "label": "Tidewater", "tag": "tidewater" },
+                "on": [{"on": "click", "do": {"filter": "arch"}}],
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": { "style": "ink" },
+                    "border": { "width": 1, "color": {"style": "ink"} },
+                    "font": "up:barlow-condensed",
+                    "size": 19,
+                    "weight": 600,
+                    "padding": [9, 16, 9, 16]
+                  },
+                  "hover": { "bg": {"style": "flat"} },
+                  "current": { "bg": {"style": "ink"}, "color": "bg" }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "arch",
+        "kind": "list",
+        "props": { "chunk": 10 },
+        "style": { "base": {"padding": [8, 40, 40, 40], "gap": 0}, "phone": {"padding": [8, 20, 24, 20]} },
+        "repeat": { "source": "articles", "sort": {"field": "date", "dir": "desc"} },
+        "children": [
+          {
+            "id": "archi",
+            "kind": "row",
+            "bind": { "tag": {"from": "item", "field": "tags"} },
+            "style": {
+              "base": { "gap": 28, "align": "baseline", "padding": [16, 0, 16, 0], "borderTop": {"width": 1, "color": {"style": "line"}} },
+              "phone": { "direction": "column", "gap": 4 }
+            },
+            "children": [
+              {
+                "id": "archd",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "meta",
+                  "runs": [
+                    { "text": "No. " },
+                    { "text": "", "bind": {"from": "item", "field": "issue"} },
+                    { "text": ", " },
+                    { "text": "", "bind": {"from": "item", "field": "day"} }
+                  ]
+                },
+                "style": {
+                  "base": { "width": {"n": 190, "unit": "px"} },
+                  "tablet": { "width": {"n": 130, "unit": "px"} },
+                  "phone": { "width": {"n": 100, "unit": "%"} }
+                }
+              },
+              {
+                "id": "archtt",
+                "kind": "text",
+                "slot": { "grow": 1, "basis": {"n": 0, "unit": "px"} },
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [
+                    {
+                      "text": "",
+                      "bind": { "from": "item", "field": "title" },
+                      "bindHref": { "from": "item", "field": "href" },
+                      "style": { "color": "ink", "underline": false }
+                    }
+                  ]
+                },
+                "style": { "hover": {"underline": true} }
+              },
+              {
+                "id": "archa",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "meta",
+                  "runs": [
+                    { "text": "", "bind": {"from": "item", "field": "section"} },
+                    { "text": ", " },
+                    { "text": "", "bind": {"from": "item", "field": "author"} }
+                  ]
+                },
+                "style": {
+                  "base": { "width": {"n": 260, "unit": "px"} },
+                  "tablet": { "width": {"n": 190, "unit": "px"} },
+                  "phone": { "width": {"n": 100, "unit": "%"} }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "archm",
+        "kind": "box",
+        "style": { "base": {"padding": [0, 40, 88, 40]}, "phone": {"padding": [0, 20, 56, 20]} },
+        "children": [
+          {
+            "id": "archb",
+            "kind": "button",
+            "props": { "label": "Show older stories", "done": "That is all of them" },
+            "on": [{"on": "click", "do": {"more": "arch"}}],
+            "style": {
+              "base": {
+                "font": "up:barlow-condensed",
+                "size": 20,
+                "weight": 600,
+                "color": { "style": "ink" },
+                "bg": "bg",
+                "border": { "width": 1, "color": {"style": "ink"} },
+                "padding": [11, 20, 11, 20]
+              },
+              "hover": { "bg": {"style": "flat"} }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,544 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "inspect",
+  "title": "Live Trace & Log Inspector — Beacon Cloud",
+  "navLabel": "Inspect",
+  "slug": "/inspect",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "inspectroot",
+    "kind": "column",
+    "name": "Inspect Page Root",
+    "style": {
+      "base": {
+        "padding": [40, 24, 64, 24],
+        "align": "center",
+        "gap": 32
+      },
+      "phone": {
+        "padding": [24, 16, 48, 16],
+        "gap": 24
+      }
+    },
+    "children": [
+      {
+        "id": "inspecthero",
+        "kind": "column",
+        "name": "Inspector Intro",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 10
+          }
+        },
+        "children": [
+          {
+            "id": "inspectkicker",
+            "kind": "text",
+            "name": "Inspector Kicker",
+            "props": {
+              "level": "p",
+              "textStyle": "kicker",
+              "runs": [{ "text": "DIAGNOSTIC ISLAND" }]
+            }
+          },
+          {
+            "id": "inspecth1",
+            "kind": "text",
+            "name": "Inspector Title",
+            "required": true,
+            "props": {
+              "level": "h1",
+              "textStyle": "h1",
+              "runs": [{ "text": "Live Log & Latency Trace Inspector" }]
+            },
+            "style": {
+              "base": { "balance": true },
+              "phone": { "size": 30 }
+            }
+          },
+          {
+            "id": "inspectlead",
+            "kind": "text",
+            "name": "Inspector Lead",
+            "props": {
+              "level": "p",
+              "textStyle": "lead",
+              "runs": [
+                {
+                  "text": "Hydrates over preserved Culm fallback markup (#w-* hooks), fetches live telemetry from /api/incidents under connect-src 'self', and exposes typed analyze_traces and inspect_trace_id WebMCP acts."
+                }
+              ]
+            },
+            "style": {
+              "base": { "maxWidth": { "n": 780, "unit": "px" } }
+            }
+          }
+        ]
+      },
+      {
+        "id": "tracewrap",
+        "kind": "column",
+        "name": "Trace Inspector Shell",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "padding": [24, 24, 24, 24],
+            "bg": { "style": "surface" },
+            "radius": 12,
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" }
+            },
+            "borderTop": {
+              "width": 3,
+              "color": "brand"
+            }
+          },
+          "phone": {
+            "padding": [16, 14, 16, 14]
+          }
+        },
+        "children": [
+          {
+            "id": "traceisland",
+            "kind": "island",
+            "name": "Trace Analyzer Island",
+            "props": {
+              "island": "trace-inspector",
+              "settings": {
+                "defaultRegion": "all",
+                "defaultMinLatency": 0
+              }
+            },
+            "acts": ["analyze_traces", "inspect_trace_id"],
+            "style": {
+              "base": {
+                "width": "fill"
+              }
+            },
+            "children": [
+              {
+                "id": "tracefallback",
+                "kind": "column",
+                "name": "Kept Trace Workspace",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 18
+                  }
+                },
+                "children": [
+                  {
+                    "id": "tracetopbar",
+                    "kind": "row",
+                    "name": "Trace Status Header",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "align": "center",
+                        "wrap": true,
+                        "gap": 10
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "tracestatus",
+                        "kind": "text",
+                        "name": "Stream Status Text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "eyebrow",
+                          "runs": [
+                            { "text": "READY TO HYDRATE · /API/INCIDENTS TRACE STREAM" }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "tracefilterhint",
+                        "kind": "text",
+                        "name": "Active Filter Summary",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [
+                            { "text": "Region: all · Threshold: >= 0 ms" }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tracecontrols",
+                    "kind": "box",
+                    "name": "Interactive Filter Bar Slot",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "padding": [12, 14, 12, 14],
+                        "bg": "bg",
+                        "radius": 8,
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "tracecontrolsfb",
+                        "kind": "text",
+                        "name": "Controls Fallback Copy",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "meta",
+                          "runs": [
+                            { "text": "Interactive region, latency, and error-only filters mount here." }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tracemetrics",
+                    "kind": "grid",
+                    "name": "Kept KPI Strip",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "columns": [
+                          { "fr": 1 },
+                          { "fr": 1 },
+                          { "fr": 1 },
+                          { "fr": 1 }
+                        ],
+                        "gap": 12
+                      },
+                      "tablet": {
+                        "columns": [{ "fr": 1 }, { "fr": 1 }]
+                      },
+                      "phone": {
+                        "columns": [{ "fr": 1 }, { "fr": 1 }]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "kpibox1",
+                        "kind": "column",
+                        "name": "P50 Latency Tile",
+                        "style": {
+                          "base": {
+                            "padding": [14, 16, 14, 16],
+                            "bg": "bg",
+                            "radius": 8,
+                            "gap": 4,
+                            "border": {
+                              "width": 1,
+                              "color": { "style": "hairline" }
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "kpi50lbl",
+                            "kind": "text",
+                            "name": "P50 Label",
+                            "props": {
+                              "level": "span",
+                              "textStyle": "meta",
+                              "runs": [{ "text": "P50 LATENCY" }]
+                            }
+                          },
+                          {
+                            "id": "kpi50",
+                            "kind": "text",
+                            "name": "P50 Value",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "stat",
+                              "runs": [{ "text": "42 ms" }]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "kpibox2",
+                        "kind": "column",
+                        "name": "P95 Latency Tile",
+                        "style": {
+                          "base": {
+                            "padding": [14, 16, 14, 16],
+                            "bg": "bg",
+                            "radius": 8,
+                            "gap": 4,
+                            "border": {
+                              "width": 1,
+                              "color": { "style": "hairline" }
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "kpi95lbl",
+                            "kind": "text",
+                            "name": "P95 Label",
+                            "props": {
+                              "level": "span",
+                              "textStyle": "meta",
+                              "runs": [{ "text": "P95 LATENCY" }]
+                            }
+                          },
+                          {
+                            "id": "kpi95",
+                            "kind": "text",
+                            "name": "P95 Value",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "stat",
+                              "runs": [{ "text": "388 ms" }]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "kpibox3",
+                        "kind": "column",
+                        "name": "Error Rate Tile",
+                        "style": {
+                          "base": {
+                            "padding": [14, 16, 14, 16],
+                            "bg": "bg",
+                            "radius": 8,
+                            "gap": 4,
+                            "border": {
+                              "width": 1,
+                              "color": { "style": "hairline" }
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "kpierrlbl",
+                            "kind": "text",
+                            "name": "Error Rate Label",
+                            "props": {
+                              "level": "span",
+                              "textStyle": "meta",
+                              "runs": [{ "text": "5XX ERROR RATE" }]
+                            }
+                          },
+                          {
+                            "id": "kpierr",
+                            "kind": "text",
+                            "name": "Error Rate Value",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "stat",
+                              "runs": [{ "text": "25.0%" }]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "kpibox4",
+                        "kind": "column",
+                        "name": "Matched Traces Tile",
+                        "style": {
+                          "base": {
+                            "padding": [14, 16, 14, 16],
+                            "bg": "bg",
+                            "radius": 8,
+                            "gap": 4,
+                            "border": {
+                              "width": 1,
+                              "color": { "style": "hairline" }
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "kpicountlbl",
+                            "kind": "text",
+                            "name": "Matched Label",
+                            "props": {
+                              "level": "span",
+                              "textStyle": "meta",
+                              "runs": [{ "text": "MATCHED SPANS" }]
+                            }
+                          },
+                          {
+                            "id": "kpicount",
+                            "kind": "text",
+                            "name": "Matched Value",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "stat",
+                              "runs": [{ "text": "8" }]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tracelist",
+                    "kind": "column",
+                    "name": "Trace Waterfall Rows",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "gap": 8
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "tracelistfb",
+                        "kind": "text",
+                        "name": "Trace List Fallback",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "Enable JavaScript to stream live request waterfall spans from /api/incidents." }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tracedetail",
+                    "kind": "box",
+                    "name": "Selected Span Breakdown",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "padding": [16, 18, 16, 18],
+                        "bg": { "style": "code-bg" },
+                        "radius": 8,
+                        "overflow": "scroll-x"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "tracedetailtxt",
+                        "kind": "text",
+                        "name": "Span Detail Snippet",
+                        "props": {
+                          "level": "code",
+                          "textStyle": "codeblock",
+                          "runs": [
+                            { "text": "Select any trace row or invoke inspect_trace_id to view span breakdown." }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "traceclisec",
+        "kind": "column",
+        "name": "OTLP Export Snippet Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "padding": [20, 22, 20, 22],
+            "bg": "bg",
+            "radius": 10,
+            "gap": 12,
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" }
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "traceclitop",
+            "kind": "row",
+            "name": "OTLP Header",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "center",
+                "gap": 10
+              }
+            },
+            "children": [
+              {
+                "id": "traceclih3",
+                "kind": "text",
+                "name": "OTLP Title",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [{ "text": "Trace API Query" }]
+                },
+                "style": {
+                  "base": { "balance": true }
+                }
+              },
+              {
+                "id": "copycurlbtn",
+                "kind": "button",
+                "name": "Copy cURL Query",
+                "props": {
+                  "label": "Copy cURL",
+                  "done": "Copied!"
+                },
+                "on": [{ "on": "click", "do": { "copy": "clitrace" } }],
+                "style": {
+                  "base": {
+                    "bg": "brand",
+                    "color": { "style": "on-brand" },
+                    "padding": [8, 14, 8, 14],
+                    "radius": 6,
+                    "size": 12,
+                    "weight": 600
+                  },
+                  "phone": {
+                    "minHeight": { "n": 44, "unit": "px" }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "clitrace",
+            "kind": "text",
+            "name": "Trace cURL Snippet",
+            "props": {
+              "level": "code",
+              "textStyle": "codeblock",
+              "runs": [
+                {
+                  "text": "curl -sS 'http://localhost:4310/api/incidents?region=eu-west-1&minLatencyMs=200' | jq '.traces[] | {id, service, latencyMs, status}'"
+                }
+              ]
+            },
+            "style": {
+              "base": {
+                "padding": [14, 16, 14, 16],
+                "bg": { "style": "code-bg" },
+                "radius": 8,
+                "overflow": "scroll-x"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

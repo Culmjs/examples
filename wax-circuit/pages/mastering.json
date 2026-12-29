@@ -1,0 +1,350 @@
+// Pressing Lab Page — Mastering: Framed sandboxed island (run: "framed" groove-meter) + half-speed signal chain diagram & stamp
+{
+  "$schema": "../culm.schema.json",
+  "id": "mastering",
+  "title": "Pressing Lab — Half-Speed Mastering & Groove Telemetry",
+  "navLabel": "Mastering",
+  "slug": "/mastering",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "masroot",
+    "kind": "column",
+    "name": "Mastering Lab Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "padding": [40, 20, 60, 20],
+        "gap": 40
+      },
+      "phone": {
+        "padding": [24, 16, 40, 16],
+        "gap": 28
+      }
+    },
+    "children": [
+      {
+        "id": "mashead",
+        "kind": "row",
+        "name": "Mastering Header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "justify": "between",
+            "align": "center",
+            "wrap": true,
+            "gap": 24
+          }
+        },
+        "children": [
+          {
+            "id": "mastitles",
+            "kind": "column",
+            "name": "Mastering Title Stack",
+            "slot": { "grow": 1, "basis": { "n": 520, "unit": "px" } },
+            "style": { "base": { "gap": 10 } },
+            "children": [
+              {
+                "id": "maseye",
+                "kind": "text",
+                "name": "Mastering Eyebrow",
+                "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "ROOM B · NEUMANN VMS-70 · SANDBOXED TELEMETRY" }] }
+              },
+              {
+                "id": "mash1",
+                "kind": "text",
+                "name": "Mastering Headline",
+                "required": true,
+                "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Pressing & Groove Lab" }] },
+                "style": { "base": { "fluidSize": { "min": 32, "max": 52 }, "balance": true } }
+              },
+              {
+                "id": "maslead",
+                "kind": "text",
+                "name": "Mastering Intro",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    {
+                      "text": "Simulate inner-groove linear velocity, 10 kHz wavelength compression, and lacquer matrix etching inside our sandboxed lathe monitor."
+                    }
+                  ]
+                },
+                "style": { "base": { "size": 17, "maxWidth": { "n": 620, "unit": "px" } } }
+              }
+            ]
+          },
+          {
+            "id": "masstamp",
+            "kind": "shape",
+            "name": "Half-Speed Mastering Certification Stamp",
+            "props": {
+              "geometry": {
+                "type": "stamp",
+                "text": "WAX CIRCUIT DETROIT · HALF-SPEED 180G · ",
+                "center": "VMS-70",
+                "rings": 2,
+                "teeth": 28,
+                "rotate": -8,
+                "view": [180, 180]
+              },
+              "fill": "brand",
+              "stroke": { "color": { "style": "violet" }, "width": 1.6 }
+            },
+            "style": {
+              "base": {
+                "width": { "n": 148, "unit": "px" },
+                "height": { "n": 148, "unit": "px" }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "masframewrap",
+        "kind": "column",
+        "name": "Framed Groove Visualizer Container",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "masframehd",
+            "kind": "row",
+            "name": "Frame Header",
+            "style": { "base": { "justify": "between", "align": "center", "wrap": true, "gap": 12 } },
+            "children": [
+              {
+                "id": "masframeh2",
+                "kind": "text",
+                "name": "Groove Monitor Heading",
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Groove & RPM Monitor" }] },
+                "style": { "base": { "size": 26, "balance": true } }
+              },
+              {
+                "id": "masbadge",
+                "kind": "text",
+                "name": "Sandbox Tag",
+                "props": { "level": "p", "runs": [{ "text": "ISOLATED IFRAME · SANDBOX=ALLOW-SCRIPTS · ZERO NETWORK" }] },
+                "style": {
+                  "base": {
+                    "font": "up:ibm-plex-mono",
+                    "size": 11,
+                    "weight": 600,
+                    "color": { "style": "violet" },
+                    "letterSpacing": 0.08
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "masisland",
+            "kind": "island",
+            "name": "Framed Groove Meter Island",
+            "props": {
+              "island": "groove-meter",
+              "run": "framed",
+              "settings": {
+                "rpm": 45,
+                "matrix": "WC-042-A // HALF-SPEED \"DETROIT\""
+              }
+            },
+            "style": {
+              "base": {
+                "width": "fill"
+              }
+            },
+            "children": [
+              {
+                "id": "masfallback",
+                "kind": "column",
+                "name": "Groove Meter Fallback",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "bay" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "gap": 8
+                  }
+                },
+                "children": [
+                  {
+                    "id": "masfbtitle",
+                    "kind": "text",
+                    "name": "Fallback Heading",
+                    "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Neumann VMS-70 Groove Telemetry (Script Required)" }] },
+                    "style": { "base": { "size": 18 } }
+                  },
+                  {
+                    "id": "masfbtext",
+                    "kind": "text",
+                    "name": "Fallback Telemetry Summary",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "mono",
+                      "runs": [{ "text": "45 RPM at 112 mm radius: 52.8 cm/s linear velocity · 52.8 µm wavelength at 10 kHz." }]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "maschainsec",
+        "kind": "column",
+        "name": "Mastering Signal Chain Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 16,
+            "padding": [24, 0, 0, 0],
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["top"] }
+          }
+        },
+        "children": [
+          {
+            "id": "maschaineye",
+            "kind": "text",
+            "name": "Signal Chain Eyebrow",
+            "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "ANALOG CUTTING ARCHITECTURE" }] }
+          },
+          {
+            "id": "maschainh2",
+            "kind": "text",
+            "name": "Signal Chain Heading",
+            "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "From Quarter-Inch Master To 180g Stamping" }] },
+            "style": { "base": { "size": 26 } }
+          },
+          {
+            "id": "masdiag",
+            "kind": "shape",
+            "name": "Vinyl Pressing Signal Chain Diagram",
+            "props": {
+              "geometry": {
+                "type": "diagram",
+                "dir": "LR",
+                "view": [960, 210],
+                "nodes": [
+                  { "id": "tape", "label": "Studer A80", "sub": "1/4\" Master Tape", "col": 0, "row": 0, "fill": { "style": "bay" } },
+                  { "id": "lathe", "label": "Neumann VMS-70", "sub": "Half-Speed Cut", "col": 1, "row": 0, "fill": "accent" },
+                  { "id": "silver", "label": "Silver Bath", "sub": "Electroforming", "col": 2, "row": 0, "fill": { "style": "bay" } },
+                  { "id": "press", "label": "180g Press", "sub": "Virgin PVC", "col": 3, "row": 0, "fill": "brand" }
+                ],
+                "edges": [
+                  ["tape", "lathe", "15 IPS"],
+                  ["lathe", "silver", "Cut"],
+                  ["silver", "press", "Stamp"]
+                ]
+              }
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "aspect": 3.9
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "masnotes",
+        "kind": "grid",
+        "name": "Mastering Standards Grid",
+        "props": { "cols": 3, "tabletCols": 2, "phoneCols": 1 },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 20
+          }
+        },
+        "children": [
+          {
+            "id": "mn1",
+            "kind": "column",
+            "name": "Standard Half-Speed",
+            "style": {
+              "base": {
+                "bg": { "style": "bay" },
+                "border": { "width": 1, "color": { "style": "line" } },
+                "padding": [20, 20, 20, 20],
+                "gap": 8
+              }
+            },
+            "children": [
+              { "id": "mn1h3", "kind": "text", "name": "Half-Speed Title", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Half-Speed Cutting" }] }, "style": { "base": { "size": 19 } } },
+              { "id": "mn1p", "kind": "text", "name": "Half-Speed Copy", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Both master playback and platter spin at 50% speed, doubling the cutting head's high-frequency tracking precision." }] }, "style": { "base": { "size": 15, "color": { "style": "muted" } } } }
+            ]
+          },
+          {
+            "id": "mn2",
+            "kind": "column",
+            "name": "Standard Sub-Bass",
+            "style": {
+              "base": {
+                "bg": { "style": "bay" },
+                "border": { "width": 1, "color": { "style": "line" } },
+                "padding": [20, 20, 20, 20],
+                "gap": 8
+              }
+            },
+            "children": [
+              { "id": "mn2h3", "kind": "text", "name": "Elliptical Filter Title", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Elliptical Mono < 120Hz" }] }, "style": { "base": { "size": 19 } } },
+              { "id": "mn2p", "kind": "text", "name": "Elliptical Filter Copy", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Sub-bass stays strictly lateral so deep Detroit kick drums never throw the stylus out of the groove." }] }, "style": { "base": { "size": 15, "color": { "style": "muted" } } } }
+            ]
+          },
+          {
+            "id": "mn3",
+            "kind": "column",
+            "name": "Standard Booking",
+            "style": {
+              "base": {
+                "bg": { "style": "bay" },
+                "border": { "width": 1, "color": { "style": "line" } },
+                "padding": [20, 20, 20, 20],
+                "gap": 12,
+                "justify": "between"
+              }
+            },
+            "children": [
+              { "id": "mn3h3", "kind": "text", "name": "Book Cutting Title", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Reserve A Pressing Slot" }] }, "style": { "base": { "size": 19 } } },
+              { "id": "mn3p", "kind": "text", "name": "Book Cutting Copy", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Need custom 180g runs or stockist allocations? Jump straight to our swappable Stockists & Dispatch desk." }] }, "style": { "base": { "size": 15, "color": { "style": "muted" } } } },
+              {
+                "id": "mn3btn",
+                "kind": "button",
+                "name": "Go To Stockists Swap Link",
+                "props": {
+                  "label": "OPEN STOCKISTS & FORM →",
+                  "link": { "page": "/stockists" }
+                },
+                "style": {
+                  "base": {
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 700,
+                    "padding": [14, 16, 14, 16],
+                    "bg": { "style": "acid" },
+                    "color": { "style": "acid-ink" },
+                    "radius": 2
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

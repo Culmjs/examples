@@ -1,0 +1,66 @@
+{
+  "budget": 7500,
+  "size": { "h": 340 },
+  "load": "now",
+  "keep": true,
+  "fetch": "self",
+  "guide": "Interactive Track Seat Matrix island for Systems Summit '27 workshops. Mounts over kept #w-* fallback nodes and fetches /assets/workshops.json.",
+  "acts": [
+    {
+      "name": "selectWorkshop",
+      "description": "Select a hands-on workshop track, seat count (1 to 6), and optional hardware loaner in the Track Seat Matrix.",
+      "class": "page",
+      "input": [
+        {
+          "key": "workshop",
+          "label": "Workshop identifier",
+          "type": "select",
+          "options": [
+            { "value": "raft-sim", "label": "LAB-01: Deterministic Raft & Paxos Simulation" },
+            { "value": "egraph-opt", "label": "LAB-02: Equality Saturation & E-Graph Compilers" },
+            { "value": "uring-kv", "label": "LAB-03: Zero-Copy io_uring NVMe Storage Engine" },
+            { "value": "wasm-jit", "label": "LAB-04: Cranelift & WebAssembly Component JITs" }
+          ]
+        },
+        {
+          "key": "seats",
+          "label": "Number of lab seats to preview (1 to 6)",
+          "type": "number",
+          "min": 1,
+          "max": 6
+        },
+        {
+          "key": "hardwareLoan",
+          "label": "Include Summit bare-metal / USB-C hardware loaner kit",
+          "type": "switch"
+        }
+      ]
+    },
+    {
+      "name": "queryWorkshopMatrix",
+      "description": "Query the Track Seat Matrix for workshops matching a track filter and minimum open seat count.",
+      "class": "read",
+      "input": [
+        {
+          "key": "track",
+          "label": "Track filter (all, consensus, compilers, storage, runtime)",
+          "type": "select",
+          "options": [
+            { "value": "all", "label": "All Tracks" },
+            { "value": "consensus", "label": "Consensus" },
+            { "value": "compilers", "label": "Compilers" },
+            { "value": "storage", "label": "Storage" },
+            { "value": "runtime", "label": "Runtime" }
+          ]
+        },
+        {
+          "key": "minOpenSeats",
+          "label": "Minimum open seats required (0 to 40)",
+          "type": "number",
+          "min": 0,
+          "max": 40
+        }
+      ]
+    }
+  ]
+}

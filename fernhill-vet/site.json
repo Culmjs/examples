@@ -1,0 +1,788 @@
+// Fernhill: look, values, the one backend and its requests, header (with the session check) and footer.
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "Fernhill",
+  "centreMaxWidth": true,
+  "look": {
+    "id": "fernhill",
+    "name": "Fernhill",
+    "family": "Friendly",
+    "brand": "#143A35",
+    "ink": "#143A35",
+    "bg": "#F7F7F0",
+    "headingFont": "up:gabarito",
+    "bodyFont": "up:atkinson-hyperlegible",
+    "corners": 14,
+    "dark": "light"
+  },
+  "styles": {
+    "colors": [
+      {
+        "id": "ink",
+        "name": "Bottle green",
+        "value": "#143A35"
+      },
+      {
+        "id": "chalk",
+        "name": "Chalk",
+        "value": "#F7F7F0"
+      },
+      {
+        "id": "white",
+        "name": "White",
+        "value": "#FFFFFF"
+      },
+      {
+        "id": "sky",
+        "name": "Duck egg",
+        "value": "#BFE0DC"
+      },
+      {
+        "id": "sun",
+        "name": "Marigold",
+        "value": "#F5B83D"
+      },
+      {
+        "id": "lilac",
+        "name": "Lilac",
+        "value": "#CFC3E8"
+      },
+      {
+        "id": "rose",
+        "name": "Coral",
+        "value": "#F4A08A"
+      },
+      {
+        "id": "fern",
+        "name": "Fern",
+        "value": "#2F6B4A"
+      },
+      {
+        "id": "dog",
+        "name": "Dachshund",
+        "value": "#A34A28"
+      },
+      {
+        "id": "mist",
+        "name": "Mist",
+        "value": "#D5DBD0"
+      },
+      {
+        "id": "soft",
+        "name": "Soft ink",
+        "value": "#47605B"
+      },
+      {
+        "id": "alarm",
+        "name": "Alarm",
+        "value": "#A1260D"
+      }
+    ],
+    "text": [
+      {
+        "id": "h1",
+        "name": "H1",
+        "decl": {
+          "font": "up:gabarito",
+          "size": 88,
+          "weight": 800,
+          "lineHeight": 0.96,
+          "letterSpacing": -0.03,
+          "color": "ink"
+        }
+      },
+      {
+        "id": "h2",
+        "name": "H2",
+        "decl": {
+          "font": "up:gabarito",
+          "size": 56,
+          "weight": 800,
+          "lineHeight": 1,
+          "letterSpacing": -0.025,
+          "color": "ink"
+        }
+      },
+      {
+        "id": "h3",
+        "name": "H3",
+        "decl": {
+          "font": "up:gabarito",
+          "size": 24,
+          "weight": 700,
+          "lineHeight": 1.2,
+          "letterSpacing": -0.005,
+          "color": "ink"
+        }
+      },
+      {
+        "id": "price",
+        "name": "Price",
+        "decl": {
+          "font": "up:gabarito",
+          "size": 72,
+          "weight": 800,
+          "lineHeight": 1,
+          "letterSpacing": -0.03,
+          "color": "ink"
+        }
+      },
+      {
+        "id": "dog",
+        "name": "On the dog",
+        "decl": {
+          "font": "up:gabarito",
+          "size": 28,
+          "weight": 700,
+          "lineHeight": 1.15,
+          "letterSpacing": 0,
+          "color": "ink"
+        }
+      },
+      {
+        "id": "lead",
+        "name": "Lead",
+        "decl": {
+          "font": "up:atkinson-hyperlegible",
+          "size": 21,
+          "weight": 400,
+          "lineHeight": 1.45,
+          "letterSpacing": 0,
+          "color": "ink"
+        }
+      },
+      {
+        "id": "body",
+        "name": "Body",
+        "decl": {
+          "font": "up:atkinson-hyperlegible",
+          "size": 18,
+          "weight": 400,
+          "lineHeight": 1.5,
+          "letterSpacing": 0,
+          "color": "ink"
+        }
+      },
+      {
+        "id": "strong",
+        "name": "Strong",
+        "decl": {
+          "font": "up:atkinson-hyperlegible",
+          "size": 18,
+          "weight": 700,
+          "lineHeight": 1.4,
+          "letterSpacing": 0,
+          "color": "ink"
+        }
+      },
+      {
+        "id": "small",
+        "name": "Small",
+        "decl": {
+          "font": "up:atkinson-hyperlegible",
+          "size": 16,
+          "weight": 400,
+          "lineHeight": 1.45,
+          "letterSpacing": 0,
+          "color": "ink"
+        }
+      }
+    ],
+    "space": {
+      "xs": 4,
+      "s": 8,
+      "m": 16,
+      "l": 24,
+      "xl": 40,
+      "2xl": 64
+    },
+    "shadows": [],
+    "textRange": {
+      "min": 14,
+      "max": 120
+    }
+  },
+  "fonts": [
+    "up:gabarito",
+    "up:atkinson-hyperlegible"
+  ],
+  "languages": [
+    {
+      "code": "en"
+    }
+  ],
+  "navigation": "swap",
+  "origins": {
+    "img": [
+      "http://localhost:4780"
+    ]
+  },
+  "backends": [
+    {
+      "name": "desk",
+      "url": "http://localhost:4780"
+    }
+  ],
+  "values": [
+    {
+      "name": "signed",
+      "type": "text",
+      "initial": "no",
+      "keep": "tab"
+    },
+    {
+      "name": "who",
+      "type": "text",
+      "initial": "",
+      "keep": "tab"
+    },
+    {
+      "name": "petsn",
+      "type": "text",
+      "initial": "wait",
+      "keep": "view"
+    },
+    {
+      "name": "apptsn",
+      "type": "text",
+      "initial": "wait",
+      "keep": "view"
+    },
+    {
+      "name": "sent",
+      "type": "text",
+      "initial": "",
+      "keep": "view"
+    }
+  ],
+  "liveSources": [
+    {
+      "name": "me",
+      "backend": "desk",
+      "path": "/api/me",
+      "cookies": true
+    },
+    {
+      "name": "waiting",
+      "backend": "desk",
+      "path": "/api/waiting",
+      "cookies": true
+    },
+    {
+      "name": "login",
+      "backend": "desk",
+      "path": "/api/login",
+      "method": "POST",
+      "cookies": true
+    },
+    {
+      "name": "logout",
+      "backend": "desk",
+      "path": "/api/logout",
+      "method": "POST",
+      "cookies": true
+    },
+    {
+      "name": "pets",
+      "backend": "desk",
+      "path": "/api/pets",
+      "cookies": true
+    },
+    {
+      "name": "appointments",
+      "backend": "desk",
+      "path": "/api/appointments",
+      "cookies": true
+    },
+    {
+      "name": "records",
+      "backend": "desk",
+      "path": "/api/records",
+      "cookies": true
+    },
+    {
+      "name": "message",
+      "backend": "desk",
+      "path": "/api/message",
+      "method": "POST",
+      "cookies": true
+    },
+    {
+      "name": "slots",
+      "backend": "desk",
+      "path": "/api/slots",
+      "cookies": true
+    }
+  ],
+  "agents": {
+    "tools": true
+  },
+  "pages": [
+    "home.json",
+    "services.json",
+    "team.json",
+    "visit.json",
+    "book.json",
+    "sign-in.json",
+    "my-animals.json",
+    "records.json"
+  ],
+  "header": {
+    "id": "header",
+    "kind": "column",
+    "style": {
+      "base": {
+        "width": "fill",
+        "bg": {
+          "style": "chalk"
+        },
+        "padding": [
+          16,
+          56,
+          16,
+          56
+        ],
+        "align": "center"
+      },
+      "tablet": {
+        "padding": [
+          14,
+          32,
+          14,
+          32
+        ]
+      },
+      "phone": {
+        "padding": [
+          12,
+          20,
+          12,
+          20
+        ]
+      }
+    },
+    "name": "Header",
+    "children": [
+      {
+        "id": "hrow",
+        "kind": "row",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1160,
+              "unit": "px"
+            },
+            "align": "center",
+            "justify": "between",
+            "gap": 20
+          }
+        },
+        "children": [
+          {
+            "id": "hbrand",
+            "kind": "row",
+            "style": {
+              "base": {
+                "gap": 12,
+                "align": "center"
+              }
+            },
+            "children": [
+              {
+                "id": "hmark",
+                "kind": "image",
+                "props": {
+                  "assetId": "mark.svg",
+                  "alt": "",
+                  "width": 44,
+                  "height": 44
+                },
+                "style": {
+                  "base": {
+                    "width": {
+                      "n": 44,
+                      "unit": "px"
+                    },
+                    "height": {
+                      "n": 44,
+                      "unit": "px"
+                    }
+                  },
+                  "phone": {
+                    "width": {
+                      "n": 38,
+                      "unit": "px"
+                    },
+                    "height": {
+                      "n": 38,
+                      "unit": "px"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "hname",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "h3",
+                  "runs": [
+                    {
+                      "text": "Fernhill",
+                      "link": {
+                        "page": "/"
+                      }
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "size": 28,
+                    "weight": 800
+                  },
+                  "phone": {
+                    "size": 24
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "hright",
+            "kind": "row",
+            "style": {
+              "base": {
+                "gap": 28,
+                "align": "center"
+              },
+              "phone": {
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "hnav",
+                "kind": "menu",
+                "props": {
+                  "which": "menu",
+                  "foldOn": "phone",
+                  "toggle": "outline"
+                },
+                "style": {
+                  "base": {
+                    "gap": 26,
+                    "size": 17,
+                    "weight": 700,
+                    "font": "up:gabarito",
+                    "color": {
+                      "style": "ink"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "hin",
+                "kind": "button",
+                "props": {
+                  "label": "Sign in",
+                  "link": {
+                    "page": "/sign-in"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "padding": [
+                      10,
+                      18,
+                      10,
+                      18
+                    ],
+                    "radius": 28,
+                    "size": 16,
+                    "weight": 700,
+                    "font": "up:gabarito",
+                    "transition": {
+                      "what": "colour",
+                      "ms": 160,
+                      "ease": "out"
+                    },
+                    "color": {
+                      "style": "ink"
+                    },
+                    "border": {
+                      "width": 2,
+                      "color": {
+                        "style": "ink"
+                      }
+                    },
+                    "nowrap": true
+                  },
+                  "hover": {
+                    "bg": {
+                      "style": "ink"
+                    },
+                    "color": {
+                      "style": "chalk"
+                    }
+                  },
+                  "when": [
+                    {
+                      "state": "site.signed",
+                      "is": "yes",
+                      "decl": {
+                        "hidden": true
+                      }
+                    }
+                  ],
+                  "focus": {
+                    "outline": {
+                      "color": {
+                        "style": "ink"
+                      },
+                      "width": 3,
+                      "offset": 3
+                    }
+                  }
+                }
+              },
+              {
+                "id": "hmine",
+                "kind": "button",
+                "props": {
+                  "label": "Your animals",
+                  "link": {
+                    "page": "/my-animals"
+                  }
+                },
+                "style": {
+                  "base": {
+                    "padding": [
+                      10,
+                      18,
+                      10,
+                      18
+                    ],
+                    "radius": 28,
+                    "size": 16,
+                    "weight": 700,
+                    "font": "up:gabarito",
+                    "transition": {
+                      "what": "colour",
+                      "ms": 160,
+                      "ease": "out"
+                    },
+                    "bg": {
+                      "style": "ink"
+                    },
+                    "color": {
+                      "style": "chalk"
+                    },
+                    "nowrap": true,
+                    "hidden": true
+                  },
+                  "hover": {
+                    "bg": {
+                      "style": "fern"
+                    }
+                  },
+                  "when": [
+                    {
+                      "state": "site.signed",
+                      "is": "yes",
+                      "decl": {
+                        "hidden": false
+                      }
+                    }
+                  ],
+                  "focus": {
+                    "outline": {
+                      "color": {
+                        "style": "ink"
+                      },
+                      "width": 3,
+                      "offset": 3
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "session",
+        "kind": "box",
+        "style": {
+          "base": {}
+        },
+        "live": {
+          "source": "me",
+          "load": "view",
+          "then": [
+            {
+              "store": "signed",
+              "field": "signed"
+            },
+            {
+              "store": "who",
+              "field": "name"
+            }
+          ]
+        },
+        "children": []
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer",
+    "kind": "column",
+    "style": {
+      "base": {
+        "width": "fill",
+        "bg": {
+          "style": "ink"
+        },
+        "color": {
+          "style": "chalk"
+        },
+        "padding": [
+          56,
+          56,
+          40,
+          56
+        ],
+        "align": "center"
+      },
+      "tablet": {
+        "padding": [
+          48,
+          32,
+          36,
+          32
+        ]
+      },
+      "phone": {
+        "padding": [
+          40,
+          20,
+          32,
+          20
+        ]
+      }
+    },
+    "name": "Footer",
+    "children": [
+      {
+        "id": "frow",
+        "kind": "row",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1160,
+              "unit": "px"
+            },
+            "justify": "between",
+            "align": "end",
+            "gap": 32,
+            "wrap": true
+          }
+        },
+        "children": [
+          {
+            "id": "faddr",
+            "kind": "column",
+            "style": {
+              "base": {
+                "gap": 6
+              }
+            },
+            "children": [
+              {
+                "id": "fn",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "h3",
+                  "runs": [
+                    {
+                      "text": "Fernhill Veterinary Practice"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "color": {
+                      "style": "chalk"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "fa",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "body",
+                  "runs": [
+                    {
+                      "text": "The Old Dairy, Lantern Lane, Harrowdale"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "color": {
+                      "style": "sky"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "ft",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "body",
+                  "runs": [
+                    {
+                      "text": "01632 960 210, day and night"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "color": {
+                      "style": "sky"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "fnav",
+            "kind": "menu",
+            "props": {
+              "which": "footer"
+            },
+            "style": {
+              "base": {
+                "gap": 24,
+                "color": {
+                  "style": "chalk"
+                },
+                "size": 17,
+                "linkHover": {
+                  "underline": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

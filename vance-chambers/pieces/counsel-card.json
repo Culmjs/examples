@@ -1,0 +1,241 @@
+// Reusable piece: CounselCard — barrister directory entry with silk/senior/junior variants
+{
+  "$schema": "../culm.schema.json",
+  "id": "counselcard",
+  "name": "Counsel Card",
+  "settings": [
+    { "key": "barrister", "label": "Barrister Name", "type": "text", "part": "cname", "field": "text" },
+    { "key": "rank", "label": "Silk / Call Year", "type": "text", "part": "crank", "field": "text" },
+    { "key": "seat", "label": "Chambers Seat", "type": "text", "part": "cseat", "field": "text" },
+    { "key": "practice", "label": "Practice Focus", "type": "text", "part": "cprac", "field": "text" },
+    { "key": "note", "label": "Biographical Note", "type": "text", "part": "cnote", "field": "text" },
+    { "key": "forums", "label": "Arbitral Forums", "type": "text", "part": "cforums", "field": "text" },
+    {
+      "key": "tier",
+      "label": "Seniority Tier",
+      "type": "choice",
+      "options": ["silk", "senior", "junior"],
+      "default": "senior"
+    }
+  ],
+  "variants": [
+    {
+      "when": { "tier": "silk" },
+      "patch": {
+        "card": {
+          "style": {
+            "base": {
+              "bg": { "style": "paper" },
+              "borderTop": { "width": 2, "color": "brand" }
+            }
+          }
+        },
+        "crank": {
+          "style": {
+            "base": {
+              "color": "brand"
+            }
+          }
+        }
+      }
+    },
+    {
+      "when": { "tier": "senior" },
+      "patch": {
+        "card": {
+          "style": {
+            "base": {
+              "bg": "bg",
+              "borderTop": { "width": 1, "color": "ink" }
+            }
+          }
+        },
+        "crank": {
+          "style": {
+            "base": {
+              "color": { "style": "brass" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "when": { "tier": "junior" },
+      "patch": {
+        "card": {
+          "style": {
+            "base": {
+              "bg": "bg",
+              "borderTop": { "width": 1, "color": "line" }
+            }
+          }
+        },
+        "crank": {
+          "style": {
+            "base": {
+              "color": "muted"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "root": {
+    "id": "card",
+    "kind": "column",
+    "name": "Counsel Card",
+    "style": {
+      "base": {
+        "width": "fill",
+        "height": "fill",
+        "bg": "bg",
+        "padding": [22, 22, 22, 22],
+        "gap": 10,
+        "border": {
+          "width": 1,
+          "color": "line"
+        },
+        "borderTop": {
+          "width": 1,
+          "color": "ink"
+        },
+        "radius": 2
+      }
+    },
+    "children": [
+      {
+        "id": "ctop",
+        "kind": "row",
+        "name": "Rank and Seat Row",
+        "style": {
+          "base": {
+            "width": "fill",
+            "justify": "between",
+            "align": "baseline",
+            "wrap": true,
+            "gap": 8
+          }
+        },
+        "children": [
+          {
+            "id": "crank",
+            "kind": "text",
+            "name": "Rank",
+            "props": {
+              "level": "p",
+              "runs": [{ "text": "King's Counsel · Call 2004" }]
+            },
+            "style": {
+              "base": {
+                "label": true,
+                "size": 11,
+                "weight": 600,
+                "upper": true,
+                "letterSpacing": 0.12,
+                "color": { "style": "brass" }
+              }
+            }
+          },
+          {
+            "id": "cseat",
+            "kind": "text",
+            "name": "Seat",
+            "props": {
+              "level": "p",
+              "runs": [{ "text": "London" }]
+            },
+            "style": {
+              "base": {
+                "label": true,
+                "size": 12,
+                "weight": 500,
+                "color": "muted"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "cname",
+        "kind": "text",
+        "name": "Barrister Name",
+        "props": {
+          "level": "h3",
+          "textStyle": "h3",
+          "runs": [{ "text": "Counsel Name" }]
+        }
+      },
+      {
+        "id": "cprac",
+        "kind": "text",
+        "name": "Practice Focus",
+        "props": {
+          "level": "p",
+          "runs": [{ "text": "Admiralty & Commercial Arbitration" }]
+        },
+        "style": {
+          "base": {
+            "label": true,
+            "size": 13,
+            "weight": 600,
+            "color": "ink",
+            "lineHeight": 1.4
+          }
+        }
+      },
+      {
+        "id": "cnote",
+        "kind": "text",
+        "name": "Biographical Note",
+        "props": {
+          "level": "p",
+          "runs": [{ "text": "Acts as lead advocate in London and Singapore maritime arbitrations." }]
+        },
+        "style": {
+          "base": {
+            "size": 15,
+            "lineHeight": 1.58,
+            "color": "muted"
+          }
+        }
+      },
+      {
+        "id": "cfoot",
+        "kind": "row",
+        "name": "Forums Footer",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [12, 0, 0, 0],
+            "margin": [4, 0, 0, 0],
+            "borderTop": {
+              "width": 1,
+              "color": "line"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "cforums",
+            "kind": "text",
+            "name": "Arbitral Forums",
+            "props": {
+              "level": "p",
+              "runs": [{ "text": "LMAA · LCIA · SIAC" }]
+            },
+            "style": {
+              "base": {
+                "label": true,
+                "size": 11,
+                "weight": 600,
+                "letterSpacing": 0.1,
+                "upper": true,
+                "color": "muted"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

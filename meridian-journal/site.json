@@ -1,0 +1,471 @@
+// The site: its look, its text styles, the order of its pages, and its header and footer.
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "Meridian",
+  "centreMaxWidth": true,
+  "look": {
+    "id": "default",
+    "name": "Default",
+    "family": "Minimal",
+    "brand": "#c83e2b",
+    "ink": "#141311",
+    "bg": "#faf7f0",
+    "headingFont": "up:newsreader",
+    "bodyFont": "up:dm-sans",
+    "corners": 0,
+    "dark": "auto",
+    "darkBg": "#121110",
+    "darkBrand": "#E2614E",
+    "darkInk": "#F2EDE4"
+  },
+  "styles": {
+    "colors": [
+      {
+        "id": "ink",
+        "name": "Ink",
+        "value": "#141311"
+      },
+      {
+        "id": "canvas",
+        "name": "Canvas",
+        "value": "#faf7f0"
+      },
+      {
+        "id": "brand",
+        "name": "Brand",
+        "value": "#c83e2b"
+      },
+      {
+        "id": "muted",
+        "name": "Muted",
+        "value": "#5c574f",
+        "darkValue": "#ada59a"
+      },
+      {
+        "id": "line",
+        "name": "Line",
+        "value": "#dcd4c6",
+        "darkValue": "#2d2a26"
+      },
+      {
+        "id": "paper",
+        "name": "Paper",
+        "value": "#f2ece0",
+        "darkValue": "#1b1917"
+      },
+      {
+        "id": "surface",
+        "name": "Surface",
+        "value": "#ffffff",
+        "darkValue": "#1b1917"
+      }
+    ],
+    "text": [
+      {
+        "id": "eyebrow",
+        "name": "Eyebrow",
+        "decl": {
+          "font": "up:dm-sans",
+          "size": 11,
+          "color": "muted",
+          "weight": 600,
+          "upper": true,
+          "letterSpacing": 0.12
+        }
+      },
+      {
+        "id": "body",
+        "name": "Body",
+        "decl": {
+          "font": "up:dm-sans",
+          "size": 17,
+          "color": "ink",
+          "weight": 400,
+          "lineHeight": 1.6
+        }
+      },
+      {
+        "id": "lead",
+        "name": "Lead",
+        "decl": {
+          "font": "up:dm-sans",
+          "size": 20,
+          "color": "muted",
+          "weight": 400,
+          "lineHeight": 1.5
+        }
+      },
+      {
+        "id": "h3",
+        "name": "H3",
+        "decl": {
+          "font": "up:newsreader",
+          "size": 24,
+          "color": "ink",
+          "weight": 600,
+          "lineHeight": 1.25
+        }
+      },
+      {
+        "id": "h2",
+        "name": "H2",
+        "decl": {
+          "font": "up:newsreader",
+          "size": 32,
+          "color": "ink",
+          "weight": 700,
+          "lineHeight": 1.2
+        }
+      },
+      {
+        "id": "h1",
+        "name": "H1",
+        "decl": {
+          "font": "up:newsreader",
+          "size": 48,
+          "color": "ink",
+          "weight": 700,
+          "lineHeight": 1.1
+        }
+      }
+    ],
+    "space": {
+      "xs": 4,
+      "s": 8,
+      "m": 16,
+      "l": 24,
+      "xl": 40,
+      "2xl": 64
+    },
+    "shadows": [
+      {
+        "id": "card",
+        "name": "Card",
+        "value": "soft"
+      }
+    ],
+    "textRange": {
+      "min": 11,
+      "max": 96,
+      "displayMax": 240
+    }
+  },
+  "fonts": [
+    "up:newsreader",
+    "up:dm-sans",
+    "sys:sans"
+  ],
+  "languages": [
+    {
+      "code": "en"
+    }
+  ],
+  "pages": [
+    "home.json",
+    "archive.json",
+    "essay.json",
+    "about.json"
+  ],
+  "header": {
+    "id": "header",
+    "kind": "column",
+    "name": "Header",
+    "style": {
+      "base": {
+        "padding": [
+          14,
+          24,
+          14,
+          24
+        ],
+        "align": "center",
+        "border": {
+          "width": 1,
+          "color": "line",
+          "sides": [
+            "bottom"
+          ]
+        },
+        "bg": "bg"
+      },
+      "phone": {
+        "padding": [
+          12,
+          16,
+          12,
+          16
+        ]
+      }
+    },
+    "children": [
+      {
+        "id": "hrow",
+        "kind": "row",
+        "name": "Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1120,
+              "unit": "px"
+            },
+            "align": "center",
+            "justify": "between",
+            "wrap": true,
+            "gap": 20
+          },
+          "phone": {
+            "gap": 8
+          }
+        },
+        "children": [
+          {
+            "id": "brand",
+            "kind": "text",
+            "name": "Site name",
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "text": "MERIDIAN",
+                  "link": {
+                    "page": "/"
+                  },
+                  "style": {
+                    "weight": 700,
+                    "color": "ink"
+                  }
+                },
+                {
+                  "style": {
+                    "color": "muted"
+                  },
+                  "text": "  ·  "
+                },
+                {
+                  "style": {
+                    "color": "brand",
+                    "weight": 600
+                  },
+                  "text": "NO. 14"
+                }
+              ]
+            },
+            "style": {
+              "base": {
+                "size": 19,
+                "weight": 700,
+                "color": "ink",
+                "font": "up:newsreader",
+                "letterSpacing": 0.14
+              },
+              "phone": {
+                "letterSpacing": 0.06,
+                "size": 14
+              }
+            }
+          },
+          {
+            "id": "hnav",
+            "kind": "menu",
+            "name": "Menu",
+            "props": {
+              "which": "menu",
+              "foldOn": "phone"
+            },
+            "style": {
+              "base": {
+                "gap": 24,
+                "letterSpacing": 0.08,
+                "linkHover": {
+                  "color": "brand",
+                  "ms": 180,
+                  "underline": true
+                },
+                "size": 13,
+                "upper": true,
+                "weight": 500
+              },
+              "current": {
+                "color": "brand",
+                "weight": 700
+              }
+            }
+          },
+          {
+            "id": "schemebtn",
+            "kind": "button",
+            "on": [
+              {
+                "do": {
+                  "scheme": "toggle"
+                },
+                "on": "click"
+              }
+            ],
+            "props": {
+              "icon": "lucide:contrast",
+              "label": "Theme"
+            },
+            "style": {
+              "base": {
+                "bg": "bg",
+                "border": {
+                  "color": "line",
+                  "width": 1
+                },
+                "color": "ink",
+                "letterSpacing": 0.1,
+                "minHeight": {
+                  "n": 44,
+                  "unit": "px"
+                },
+                "padding": [
+                  10,
+                  14,
+                  10,
+                  14
+                ],
+                "size": 12,
+                "transition": {
+                  "ease": "smooth",
+                  "ms": 180,
+                  "what": "colour"
+                },
+                "upper": true,
+                "weight": 600
+              },
+              "phone": {
+                "padding": [
+                  8,
+                  10,
+                  8,
+                  10
+                ],
+                "size": 11
+              },
+              "hover": {
+                "borderColor": "brand",
+                "color": "brand"
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Button"
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer",
+    "kind": "column",
+    "name": "Footer",
+    "style": {
+      "base": {
+        "padding": [
+          36,
+          24,
+          36,
+          24
+        ],
+        "align": "center",
+        "border": {
+          "width": 1,
+          "color": "line",
+          "sides": [
+            "top"
+          ]
+        },
+        "bg": "bg"
+      },
+      "phone": {
+        "padding": [
+          28,
+          16,
+          28,
+          16
+        ]
+      }
+    },
+    "children": [
+      {
+        "id": "frow",
+        "kind": "row",
+        "name": "Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": {
+              "n": 1120,
+              "unit": "px"
+            },
+            "align": "center",
+            "justify": "between",
+            "wrap": true,
+            "gap": 20
+          },
+          "phone": {
+            "align": "start",
+            "direction": "column",
+            "gap": 12
+          }
+        },
+        "children": [
+          {
+            "id": "fnote",
+            "kind": "text",
+            "name": "Note",
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "text": "MERIDIAN",
+                  "style": {
+                    "color": "ink",
+                    "weight": 700
+                  }
+                },
+                {
+                  "text": "  —  Quarterly of Architecture & Material Culture  ·  ISSN 2814-0932  ·  Zurich & Lisbon"
+                }
+              ]
+            },
+            "style": {
+              "base": {
+                "size": 13,
+                "color": "muted",
+                "lineHeight": 1.5
+              }
+            }
+          },
+          {
+            "id": "fnav",
+            "kind": "menu",
+            "name": "Menu",
+            "props": {
+              "which": "footer"
+            },
+            "style": {
+              "base": {
+                "gap": 20,
+                "letterSpacing": 0.06,
+                "linkHover": {
+                  "color": "brand",
+                  "ms": 180,
+                  "underline": true
+                },
+                "size": 13,
+                "upper": true,
+                "weight": 500
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

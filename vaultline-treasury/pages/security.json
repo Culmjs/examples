@@ -1,0 +1,707 @@
+// Security & Audit page: Custody architecture diagram, audit stamp seal, SOC2/ISO matrix, copyable SHA proofs, and expandable governance details
+{
+  "$schema": "../culm.schema.json",
+  "id": "security",
+  "title": "Security, Custody & Audit Controls — Vaultline",
+  "navLabel": "Security",
+  "slug": "/security",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "secroot",
+    "kind": "column",
+    "name": "Security Page",
+    "style": {
+      "base": {
+        "align": "stretch",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "sechero",
+        "kind": "column",
+        "name": "Security Page Banner",
+        "style": {
+          "base": {
+            "bg": { "style": "forest" },
+            "padding": [48, 24, 48, 24],
+            "align": "center",
+            "border": {
+              "width": 2,
+              "color": { "style": "brass" },
+              "sides": ["bottom"]
+            }
+          },
+          "phone": { "padding": [32, 16, 32, 16] }
+        },
+        "children": [
+          {
+            "id": "secherogrid",
+            "kind": "grid",
+            "name": "Security Banner Grid",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "columns": [{ "fr": 1.6 }, { "n": 160, "unit": "px" }],
+                "gap": 24
+              },
+              "phone": {
+                "columns": [{ "fr": 1 }]
+              }
+            },
+            "children": [
+              {
+                "id": "secherocopy",
+                "kind": "column",
+                "style": { "base": { "gap": 12 } },
+                "children": [
+                  {
+                    "id": "seceye",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "SOC 2 TYPE II · ISO 27001 · SWIFT CSP · BANKRUPTCY-REMOTE CUSTODY" }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "letterSpacing": 0.12,
+                        "color": { "style": "forest-brass" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "sech1",
+                    "kind": "text",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [{ "text": "Cryptographic custody & independent audit." }]
+                    },
+                    "style": {
+                      "base": { "color": { "style": "on-forest" }, "balance": true },
+                      "phone": { "size": 34 }
+                    }
+                  },
+                  {
+                    "id": "seclead",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        { "text": "Segregated client accounts, hardware-backed quorum signing, and verifiable daily reserve Merkle attestations audited continuously." }
+                      ]
+                    },
+                    "style": {
+                      "base": { "color": { "style": "forest-muted" }, "maxWidth": { "n": 64, "unit": "ch" } },
+                      "phone": { "size": 16 }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "auditstamp",
+                "kind": "shape",
+                "name": "Verified Audit Seal Stamp",
+                "props": {
+                  "geometry": {
+                    "type": "stamp",
+                    "text": "SOC 2 TYPE II · ISO 27001 · ",
+                    "center": "2026",
+                    "rings": 2,
+                    "teeth": 24,
+                    "view": [160, 160]
+                  },
+                  "stroke": { "color": { "style": "forest-brass" }, "width": 2 },
+                  "fill": { "style": "on-forest" },
+                  "label": "Verified SOC 2 Type II and ISO 27001 2026 institutional audit seal"
+                },
+                "style": {
+                  "base": {
+                    "width": { "n": 148, "unit": "px" },
+                    "height": { "n": 148, "unit": "px" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "diagband",
+        "kind": "column",
+        "name": "Custody Flow Diagram Section",
+        "style": {
+          "base": {
+            "padding": [56, 24, 56, 24],
+            "align": "center"
+          },
+          "phone": { "padding": [36, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "diagwrap",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "diaghead",
+                "kind": "column",
+                "style": { "base": { "gap": 8 } },
+                "children": [
+                  {
+                    "id": "diageye",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SETTLEMENT & CUSTODY TOPOLOGY" }] }
+                  },
+                  {
+                    "id": "diagh2",
+                    "kind": "text",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Four-stage segregated clearing pipeline" }] },
+                    "style": { "phone": { "size": 28 } }
+                  }
+                ]
+              },
+              {
+                "id": "diagcard",
+                "kind": "box",
+                "name": "Custody Architecture Diagram Card",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "overflow": "scroll-x",
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 4,
+                    "padding": [20, 20, 20, 20],
+                    "shadow": { "style": "card" }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "custodydiag",
+                    "kind": "shape",
+                    "name": "Custody Settlement Architecture Diagram",
+                    "props": {
+                      "geometry": {
+                        "type": "diagram",
+                        "dir": "LR",
+                        "view": [840, 140],
+                        "nodes": [
+                          { "id": "corp", "label": "Corporate Treasury", "sub": "ERP / API", "fill": "bg" },
+                          { "id": "hsm", "label": "Dual-Control HSM", "sub": "FIPS 140-3", "fill": "accent" },
+                          { "id": "cust", "label": "Segregated Vault", "sub": "Entity Title", "fill": "deep" },
+                          { "id": "cb", "label": "Central Clearing", "sub": "Fed / BoE / ECB", "fill": "brand" }
+                        ],
+                        "edges": [
+                          ["corp", "hsm", "FIDO2"],
+                          ["hsm", "cust", "M-of-N"],
+                          ["cust", "cb", "T+0 DVP"]
+                        ]
+                      },
+                      "label": "Segregated custody and central clearing architecture diagram"
+                    },
+                    "style": {
+                      "base": {
+                        "minWidth": { "n": 680, "unit": "px" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "matrixband",
+        "kind": "column",
+        "name": "Compliance Matrix Section",
+        "style": {
+          "base": {
+            "bg": { "style": "surface-alt" },
+            "padding": [56, 24, 56, 24],
+            "align": "center",
+            "border": {
+              "width": 1,
+              "color": { "style": "line" },
+              "sides": ["top", "bottom"]
+            }
+          },
+          "phone": { "padding": [36, 16, 36, 16] }
+        },
+        "children": [
+          {
+            "id": "matrixwrap",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "matrixhead",
+                "kind": "column",
+                "style": { "base": { "gap": 8 } },
+                "children": [
+                  {
+                    "id": "matrixeye",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "CERTIFICATIONS & ATTESTATIONS" }] }
+                  },
+                  {
+                    "id": "matrixh2",
+                    "kind": "text",
+                    "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Assurance matrix & audit identifiers" }] },
+                    "style": { "base": { "balance": true }, "phone": { "size": 28 } }
+                  }
+                ]
+              },
+              {
+                "id": "secscroll",
+                "kind": "box",
+                "name": "Scrollable Compliance Table Wrapper",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "overflow": "scroll-x",
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 4,
+                    "shadow": { "style": "card" }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "sectable",
+                    "kind": "table",
+                    "name": "SOC2 and ISO Compliance Matrix",
+                    "props": { "header": true },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "minWidth": { "n": 760, "unit": "px" },
+                        "font": "up:ibm-plex-sans",
+                        "size": 14,
+                        "color": "ink"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "sth",
+                        "kind": "table-row",
+                        "style": { "base": { "bg": { "style": "surface-alt" }, "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] } } },
+                        "children": [
+                          { "id": "sth1", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "start", "weight": 600, "color": { "style": "muted" } } }, "children": [{ "id": "sth1t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Framework" }] } }] },
+                          { "id": "sth2", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "start", "weight": 600, "color": { "style": "muted" } } }, "children": [{ "id": "sth2t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Scope & Control Family" }] } }] },
+                          { "id": "sth3", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "start", "weight": 600, "color": { "style": "muted" } } }, "children": [{ "id": "sth3t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Assessor" }] } }] },
+                          { "id": "sth4", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "start", "weight": 600, "color": { "style": "muted" } } }, "children": [{ "id": "sth4t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Status" }] } }] },
+                          { "id": "sth5", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "textAlign": "start", "weight": 600, "color": { "style": "muted" } } }, "children": [{ "id": "sth5t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Valid Through" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "str1",
+                        "kind": "table-row",
+                        "style": { "base": { "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] } } },
+                        "children": [
+                          { "id": "s1c1", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "weight": 600, "font": "up:ibm-plex-mono" } }, "children": [{ "id": "s1c1t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "SOC 2 Type II" }] } }] },
+                          { "id": "s1c2", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16] } }, "children": [{ "id": "s1c2t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Security, Availability, Processing Integrity, Confidentiality" }] } }] },
+                          { "id": "s1c3", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16] } }, "children": [{ "id": "s1c3t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Deloitte & Touche LLP" }] } }] },
+                          { "id": "s1c4", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-mono", "weight": 600, "color": { "style": "positive" } } }, "children": [{ "id": "s1c4t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Unqualified" }] } }] },
+                          { "id": "s1c5", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-mono" } }, "children": [{ "id": "s1c5t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "2027-09-30" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "str2",
+                        "kind": "table-row",
+                        "style": { "base": { "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] } } },
+                        "children": [
+                          { "id": "s2c1", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "weight": 600, "font": "up:ibm-plex-mono" } }, "children": [{ "id": "s2c1t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "ISO/IEC 27001:2022" }] } }] },
+                          { "id": "s2c2", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16] } }, "children": [{ "id": "s2c2t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Information Security Management across UK, US, CH, SG" }] } }] },
+                          { "id": "s2c3", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16] } }, "children": [{ "id": "s2c3t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "BSI Assurance UK" }] } }] },
+                          { "id": "s2c4", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-mono", "weight": 600, "color": { "style": "positive" } } }, "children": [{ "id": "s2c4t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Certified" }] } }] },
+                          { "id": "s2c5", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-mono" } }, "children": [{ "id": "s2c5t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "2028-03-15" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "str3",
+                        "kind": "table-row",
+                        "style": { "base": { "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] } } },
+                        "children": [
+                          { "id": "s3c1", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "weight": 600, "font": "up:ibm-plex-mono" } }, "children": [{ "id": "s3c1t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "SWIFT CSP 2026" }] } }] },
+                          { "id": "s3c2", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16] } }, "children": [{ "id": "s3c2t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "ISO 20022 Payment Messaging & HSM Signing Architecture" }] } }] },
+                          { "id": "s3c3", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16] } }, "children": [{ "id": "s3c3t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "KPMG Advisory" }] } }] },
+                          { "id": "s3c4", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-mono", "weight": 600, "color": { "style": "positive" } } }, "children": [{ "id": "s3c4t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Compliant" }] } }] },
+                          { "id": "s3c5", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-mono" } }, "children": [{ "id": "s3c5t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "2027-12-31" }] } }] }
+                        ]
+                      },
+                      {
+                        "id": "str4",
+                        "kind": "table-row",
+                        "children": [
+                          { "id": "s4c1", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "weight": 600, "font": "up:ibm-plex-mono" } }, "children": [{ "id": "s4c1t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "ISAE 3402 Type II" }] } }] },
+                          { "id": "s4c2", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16] } }, "children": [{ "id": "s4c2t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Financial Reporting Controls for Institutional Custody" }] } }] },
+                          { "id": "s4c3", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16] } }, "children": [{ "id": "s4c3t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "PwC Assurance" }] } }] },
+                          { "id": "s4c4", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-mono", "weight": 600, "color": { "style": "positive" } } }, "children": [{ "id": "s4c4t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Verified" }] } }] },
+                          { "id": "s4c5", "kind": "table-cell", "style": { "base": { "padding": [14, 16, 14, 16], "font": "up:ibm-plex-mono" } }, "children": [{ "id": "s4c5t", "kind": "text", "props": { "level": "p", "runs": [{ "text": "2027-06-30" }] } }] }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "proofgrid",
+                "kind": "grid",
+                "name": "Copyable Audit Proofs Grid",
+                "style": {
+                  "base": {
+                    "columns": [{ "fr": 1 }, { "fr": 1 }],
+                    "gap": 18
+                  },
+                  "tablet": { "columns": [{ "fr": 1 }] }
+                },
+                "children": [
+                  {
+                    "id": "proofcard1",
+                    "kind": "column",
+                    "name": "Daily Reserve Merkle Proof Card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [20, 20, 20, 20],
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "p1top",
+                        "kind": "row",
+                        "style": { "base": { "justify": "between", "align": "center", "gap": 10, "wrap": true } },
+                        "children": [
+                          {
+                            "id": "p1lbl",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "RESERVE MERKLE ROOT (SHA-256)" }] }
+                          },
+                          {
+                            "id": "copymerkle",
+                            "kind": "button",
+                            "props": {
+                              "label": "Copy SHA-256",
+                              "icon": "copy",
+                              "done": "Copied SHA-256"
+                            },
+                            "on": [{ "on": "click", "do": { "copy": "merklesha" } }],
+                            "style": {
+                              "base": {
+                                "bg": { "style": "pill-bg" },
+                                "color": "brand",
+                                "font": "up:ibm-plex-mono",
+                                "size": 12,
+                                "weight": 600,
+                                "padding": [10, 14, 10, 14],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 4,
+                                "cursor": "pointer"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "merklesha",
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [{ "text": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" }]
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "surface-alt" },
+                            "color": "ink",
+                            "size": 12,
+                            "border": { "width": 1, "color": { "style": "line" } }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "proofcard2",
+                    "kind": "column",
+                    "name": "SOC 2 Bridge Letter ID Card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "padding": [20, 20, 20, 20],
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "p2top",
+                        "kind": "row",
+                        "style": { "base": { "justify": "between", "align": "center", "gap": 10, "wrap": true } },
+                        "children": [
+                          {
+                            "id": "p2lbl",
+                            "kind": "text",
+                            "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "SOC 2 TYPE II CERTIFICATE ID" }] }
+                          },
+                          {
+                            "id": "copysoc2",
+                            "kind": "button",
+                            "props": {
+                              "label": "Copy Audit ID",
+                              "icon": "copy",
+                              "done": "Copied Audit ID"
+                            },
+                            "on": [{ "on": "click", "do": { "copy": "soc2id" } }],
+                            "style": {
+                              "base": {
+                                "bg": { "style": "pill-bg" },
+                                "color": "brand",
+                                "font": "up:ibm-plex-mono",
+                                "size": 12,
+                                "weight": 600,
+                                "padding": [10, 14, 10, 14],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 4,
+                                "cursor": "pointer"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "soc2id",
+                        "kind": "text",
+                        "props": {
+                          "level": "code",
+                          "runs": [{ "text": "VLT-SOC2-2026-Q4-DTT-884192-VERIFIED" }]
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "surface-alt" },
+                            "color": "ink",
+                            "size": 12,
+                            "border": { "width": 1, "color": { "style": "line" } }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "controlsband",
+        "kind": "column",
+        "name": "Expandable Controls Section",
+        "style": {
+          "base": {
+            "padding": [56, 24, 72, 24],
+            "align": "center"
+          },
+          "phone": { "padding": [36, 16, 48, 16] }
+        },
+        "children": [
+          {
+            "id": "controlswrap",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1140, "unit": "px" },
+                "gap": 18
+              }
+            },
+            "children": [
+              {
+                "id": "controlseye",
+                "kind": "text",
+                "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "TECHNICAL CONTROL SPECIFICATIONS" }] }
+              },
+              {
+                "id": "controlsh2",
+                "kind": "text",
+                "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Governance & operational safeguards" }] },
+                "style": { "base": { "balance": true }, "phone": { "size": 28 } }
+              },
+              {
+                "id": "det1",
+                "kind": "details",
+                "name": "Control 1 Dual Key HSM",
+                "props": {
+                  "name": "secctrl",
+                  "open": true,
+                  "summary": "01. Dual-Control Hardware Security Module (FIPS 140-3 Level 3) Signing",
+                  "marker": "plus"
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 4,
+                    "padding": [18, 20, 18, 20],
+                    "font": "up:ibm-plex-sans",
+                    "size": 15,
+                    "weight": 600,
+                    "color": "ink"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "det1body",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        { "text": "Every outbound wire, FX settlement instruction, and maturity reallocation above policy limits is cryptographically signed inside dedicated FIPS 140-3 Level 3 HSM partitions. No single Vaultline operator or client administrator can authorize fund movement unilaterally." }
+                      ]
+                    },
+                    "style": { "base": { "padding": [12, 0, 0, 0], "weight": 400 } }
+                  }
+                ]
+              },
+              {
+                "id": "det2",
+                "kind": "details",
+                "name": "Control 2 Segregation",
+                "props": {
+                  "name": "secctrl",
+                  "summary": "02. Bankruptcy-Remote Custodial Ring-Fencing & Direct CUSIP Ownership",
+                  "marker": "plus"
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 4,
+                    "padding": [18, 20, 18, 20],
+                    "font": "up:ibm-plex-sans",
+                    "size": 15,
+                    "weight": 600,
+                    "color": "ink"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "det2body",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        { "text": "Sovereign bills and cash reserves are titled directly to each institutional entity's segregated custodial account at clearing custodians (BNY Mellon, Clearstream, SIX SIS). Vaultline never rehypothecates, pledges, or commingles client balances." }
+                      ]
+                    },
+                    "style": { "base": { "padding": [12, 0, 0, 0], "weight": 400 } }
+                  }
+                ]
+              },
+              {
+                "id": "det3",
+                "kind": "details",
+                "name": "Control 3 Sanctions",
+                "props": {
+                  "name": "secctrl",
+                  "summary": "03. Real-Time OFAC, EU, HM Treasury & MAS Sanctions Screening",
+                  "marker": "plus"
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 4,
+                    "padding": [18, 20, 18, 20],
+                    "font": "up:ibm-plex-sans",
+                    "size": 15,
+                    "weight": 600,
+                    "color": "ink"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "det3body",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        { "text": "All counterparty accounts, IBAN/BIC beneficiaries, and ISO 20022 pacs.008 instructions undergo deterministic pre-trade screening against consolidated sanctions registries with immutable audit logging retained for seven years." }
+                      ]
+                    },
+                    "style": { "base": { "padding": [12, 0, 0, 0], "weight": 400 } }
+                  }
+                ]
+              },
+              {
+                "id": "det4",
+                "kind": "details",
+                "name": "Control 4 ERP API",
+                "props": {
+                  "name": "secctrl",
+                  "summary": "04. Mutual-TLS ERP Connectivity & Read-Only Auditor Portals",
+                  "marker": "plus"
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 4,
+                    "padding": [18, 20, 18, 20],
+                    "font": "up:ibm-plex-sans",
+                    "size": 15,
+                    "weight": 600,
+                    "color": "ink"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "det4body",
+                    "kind": "text",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        { "text": "Direct SAP S/4HANA, Oracle NetSuite, and Kyriba connectors authenticate over mTLS with IP allow-listing, while external auditors receive scoped, time-bounded read-only access to daily reconciliation ledgers." }
+                      ]
+                    },
+                    "style": { "base": { "padding": [12, 0, 0, 0], "weight": 400 } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

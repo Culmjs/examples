@@ -1,0 +1,1063 @@
+// Home page — TAKT-8 flagship analog polyphonic synthesizer.
+// A tracked hero with a follow and a spotlight effect, a drawn front panel, a card grid, a diagram and stamps.
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "TAKT-8 Analog Polyphonic Synthesizer",
+  "navLabel": "TAKT-8",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "name": "Home Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "herostage",
+        "kind": "column",
+        "name": "TAKT-8 Hardware Hero Stage",
+        "props": {
+          "track": true
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [56, 24, 56, 24],
+            "bg": { "style": "chassis" },
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" },
+              "sides": ["bottom"]
+            },
+            "spotlight": {
+              "size": 520,
+              "color": { "style": "signal" },
+              "strength": 0.15
+            }
+          },
+          "phone": {
+            "padding": [32, 16, 36, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "herogrid",
+            "kind": "grid",
+            "name": "Hero Hardware Split",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "columns": [
+                  { "fr": 5 },
+                  { "fr": 7 }
+                ],
+                "gap": 36
+              },
+              "tablet": {
+                "columns": [{ "fr": 1 }],
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "herocopy",
+                "kind": "column",
+                "name": "Hero Specification Copy",
+                "style": {
+                  "base": {
+                    "gap": 20,
+                    "align": "start"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "heading",
+                    "kind": "text",
+                    "name": "TAKT-8 Headline",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [
+                        { "text": "TAKT-8 Eight-Voice Analog Synth" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "balance": true
+                      },
+                      "phone": {
+                        "size": 36
+                      }
+                    }
+                  },
+                  {
+                    "id": "herolead",
+                    "kind": "text",
+                    "name": "Hero Lead",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "lead",
+                      "runs": [
+                        { "text": "Eight discrete all-analog voices housed in bead-blasted 6061 aluminum. Sixteen through-zero oscillators, matched 24 dB transistor ladders, and one dedicated control per parameter." }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "maxWidth": { "n": 46, "unit": "ch" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "heroactions",
+                    "kind": "row",
+                    "name": "Hero Actions",
+                    "style": {
+                      "base": {
+                        "gap": 12,
+                        "wrap": true,
+                        "align": "center"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "btnaudition",
+                        "kind": "button",
+                        "name": "Audition in Patch Lab",
+                        "props": {
+                          "label": "Audition in Patch Lab",
+                          "link": { "page": "/patch-lab" }
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fit",
+                            "padding": [12, 22, 12, 22],
+                            "bg": { "style": "signal" },
+                            "color": { "style": "on-signal" },
+                            "font": "up:ibm-plex-mono",
+                            "size": 13,
+                            "weight": 600,
+                            "upper": true,
+                            "letterSpacing": 0.06,
+                            "radius": 4
+                          },
+                          "hover": {
+                            "opacity": 0.9
+                          }
+                        }
+                      },
+                      {
+                        "id": "btnmodules",
+                        "kind": "button",
+                        "name": "Explore Eurorack Modules",
+                        "props": {
+                          "label": "Eurorack Modules",
+                          "link": { "page": "/modules" }
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fit",
+                            "padding": [12, 20, 12, 20],
+                            "bg": { "style": "panel" },
+                            "color": "ink",
+                            "border": {
+                              "width": 1,
+                              "color": { "style": "hairline" }
+                            },
+                            "font": "up:ibm-plex-mono",
+                            "size": 13,
+                            "weight": 500,
+                            "upper": true,
+                            "letterSpacing": 0.06,
+                            "radius": 4
+                          },
+                          "hover": {
+                            "borderColor": { "style": "signal-ink" }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "calreticle",
+                    "kind": "row",
+                    "name": "Calibration Telemetry Strip",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "padding": [12, 14, 12, 14],
+                        "bg": { "style": "panel" },
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        },
+                        "radius": 4,
+                        "gap": 10,
+                        "wrap": true,
+                        "justify": "between",
+                        "follow": {
+                          "x": -8,
+                          "y": -6,
+                          "lag": 0.4
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "tvoices",
+                        "kind": "text",
+                        "name": "Voice Count",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "tech",
+                          "runs": [{ "text": "8V / 16 VCO" }]
+                        }
+                      },
+                      {
+                        "id": "tdrift",
+                        "kind": "text",
+                        "name": "Thermal Drift",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "tech",
+                          "runs": [{ "text": "±0.2 CT @ 21°C" }]
+                        }
+                      },
+                      {
+                        "id": "tbatch",
+                        "kind": "text",
+                        "name": "Batch Code",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "tech",
+                          "runs": [{ "text": "STHLM 04" }]
+                        },
+                        "style": {
+                          "base": {
+                            "color": { "style": "signal-ink" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "panelchassis",
+                "kind": "column",
+                "name": "TAKT-8 Front-Panel Chassis",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "padding": [20, 20, 18, 20],
+                    "bg": { "style": "panel" },
+                    "border": {
+                      "width": 1,
+                      "color": { "style": "hairline" }
+                    },
+                    "radius": 6,
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "panelhead",
+                    "kind": "row",
+                    "name": "Faceplate Silkscreen Header",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "align": "center",
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "paneltitle",
+                        "kind": "text",
+                        "name": "Model Designation",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "tech",
+                          "runs": [{ "text": "MODEL TAKT-8 · FRONT PANEL SCHEMATIC" }]
+                        }
+                      },
+                      {
+                        "id": "panelled",
+                        "kind": "text",
+                        "name": "Calibrated Indicator",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "tech",
+                          "runs": [{ "text": "REV 2.4 · 480 × 270 MM" }]
+                        },
+                        "style": {
+                          "base": {
+                            "color": { "style": "signal-ink" }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "synthface",
+                    "kind": "shape",
+                    "name": "TAKT-8 Front-Panel Hardware Schematic",
+                    "props": {
+                      "label": "TAKT-8 analog synthesizer front-panel schematic with oscilloscope, knobs, faders, and patch bay",
+                      "geometry": { "type": "scene", "view": [600, 340] },
+                      "marks": [
+                        { "rect": [4, 4, 592, 332, 8], "fill": { "style": "chassis" }, "stroke": { "color": { "style": "hairline" }, "width": 1.5 } },
+                        { "circle": [18, 18, 4], "fill": { "style": "well" }, "stroke": { "color": { "style": "hairline" }, "width": 1 }, "repeat": { "count": 2, "step": [564, 0] } },
+                        { "circle": [18, 322, 4], "fill": { "style": "well" }, "stroke": { "color": { "style": "hairline" }, "width": 1 }, "repeat": { "count": 2, "step": [564, 0] } },
+
+                        { "line": [210, 24, 210, 232], "stroke": { "color": { "style": "hairline" }, "width": 1 }, "repeat": { "count": 2, "step": [200, 0] } },
+                        { "line": [24, 242, 576, 242], "stroke": { "color": { "style": "hairline" }, "width": 1 } },
+
+                        { "label": "01 OSCILLATOR", "at": [32, 36], "size": 10, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+                        { "label": "02 LADDER FILTER / SCOPE", "at": [224, 36], "size": 10, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+                        { "label": "03 ENVELOPE & MOD", "at": [424, 36], "size": 10, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+
+                        { "circle": [76, 98, 28], "fill": { "style": "well" }, "stroke": { "color": { "style": "hairline" }, "width": 1.2 }, "repeat": { "count": 2, "step": [80, 0] } },
+                        { "circle": [76, 98, 20], "fill": { "style": "knob" }, "repeat": { "count": 2, "step": [80, 0] } },
+                        { "line": [76, 98, 90, 84], "stroke": { "color": { "style": "signal" }, "width": 3 } },
+                        { "line": [156, 98, 142, 85], "stroke": { "color": { "style": "oled-ink" }, "width": 2.5 } },
+                        { "label": "VCO 1 COARSE", "at": [76, 142], "anchor": "middle", "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+                        { "label": "VCO 2 DETUNE", "at": [156, 142], "anchor": "middle", "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+
+                        { "circle": [76, 188, 18], "fill": { "style": "well" }, "stroke": { "color": { "style": "hairline" }, "width": 1 }, "repeat": { "count": 2, "step": [80, 0] } },
+                        { "circle": [76, 188, 12], "fill": { "style": "knob" }, "repeat": { "count": 2, "step": [80, 0] } },
+                        { "line": [76, 188, 76, 177], "stroke": { "color": { "style": "oled-ink" }, "width": 2 } },
+                        { "line": [156, 188, 165, 181], "stroke": { "color": { "style": "signal" }, "width": 2 } },
+                        { "label": "SUB", "at": [76, 222], "anchor": "middle", "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+                        { "label": "TZFM", "at": [156, 222], "anchor": "middle", "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+
+                        { "rect": [224, 48, 172, 92, 4], "fill": { "style": "oled" }, "stroke": { "color": { "style": "hairline" }, "width": 1 } },
+                        { "line": [224, 68, 396, 68], "stroke": { "color": { "style": "oled-line" }, "width": 1 } },
+                        { "line": [224, 104, 396, 104], "stroke": { "color": { "style": "oled-line" }, "width": 1 } },
+                        { "line": [267, 68, 267, 140], "stroke": { "color": { "style": "oled-line" }, "width": 1 }, "repeat": { "count": 3, "step": [43, 0] } },
+                        { "curve": { "points": [[230, 104], [244, 80], [260, 128], [278, 82], [298, 126], [318, 84], [338, 124], [358, 86], [376, 120], [390, 104]], "tension": 0.45 }, "stroke": { "color": { "style": "phosphor" }, "width": 2.2 } },
+                        { "label": "1950 HZ", "at": [232, 62], "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "oled-ink" } },
+                        { "label": "Q 3.4", "at": [388, 62], "anchor": "end", "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "oled-ink" } },
+
+                        { "circle": [268, 186, 26], "fill": { "style": "signal" } },
+                        { "circle": [268, 186, 20], "fill": { "style": "knob" } },
+                        { "line": [268, 186, 282, 172], "stroke": { "color": { "style": "signal" }, "width": 3 } },
+                        { "label": "CUTOFF", "at": [268, 226], "anchor": "middle", "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+
+                        { "circle": [352, 186, 22], "fill": { "style": "well" }, "stroke": { "color": { "style": "hairline" }, "width": 1.2 } },
+                        { "circle": [352, 186, 15], "fill": { "style": "knob" } },
+                        { "line": [352, 186, 360, 174], "stroke": { "color": { "style": "oled-ink" }, "width": 2.4 } },
+                        { "label": "RESONANCE", "at": [352, 226], "anchor": "middle", "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+
+                        { "rect": [432, 54, 14, 134, 3], "fill": { "style": "well" }, "stroke": { "color": { "style": "hairline" }, "width": 1 }, "repeat": { "count": 4, "step": [36, 0] } },
+                        { "rect": [427, 138, 24, 14, 2], "fill": { "style": "knob" } },
+                        { "rect": [463, 98, 24, 14, 2], "fill": { "style": "knob" } },
+                        { "rect": [499, 82, 24, 14, 2], "fill": { "style": "signal" } },
+                        { "rect": [535, 114, 24, 14, 2], "fill": { "style": "knob" } },
+                        { "label": "A", "at": [439, 206], "anchor": "middle", "size": 10, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+                        { "label": "D", "at": [475, 206], "anchor": "middle", "size": 10, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+                        { "label": "S", "at": [511, 206], "anchor": "middle", "size": 10, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+                        { "label": "R", "at": [547, 206], "anchor": "middle", "size": 10, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+
+                        { "label": "PATCH BAY · ±5V CV / GATE", "at": [32, 260], "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+                        { "circle": [46, 290, 12], "fill": { "style": "panel" }, "stroke": { "color": { "style": "graphite" }, "width": 1.8 }, "repeat": { "count": 8, "step": [66, 0] } },
+                        { "circle": [46, 290, 5], "fill": { "style": "oled" }, "repeat": { "count": 8, "step": [66, 0] } },
+
+                        { "label": "1V/OCT", "at": [46, 316], "anchor": "middle", "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+                        { "label": "GATE", "at": [112, 316], "anchor": "middle", "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+                        { "label": "TZFM", "at": [178, 316], "anchor": "middle", "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+                        { "label": "CUT CV", "at": [244, 316], "anchor": "middle", "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+                        { "label": "LFO OUT", "at": [310, 316], "anchor": "middle", "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+                        { "label": "ENV OUT", "at": [376, 316], "anchor": "middle", "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+                        { "label": "EXT IN", "at": [442, 316], "anchor": "middle", "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+                        { "label": "OUT L/R", "at": [508, 316], "anchor": "middle", "size": 9, "weight": 600, "font": "up:ibm-plex-mono", "fill": { "style": "graphite" } },
+
+                        { "curve": { "points": [[310, 290], [292, 260], [262, 262], [244, 290]], "tension": 0.6 }, "stroke": { "color": { "style": "signal" }, "width": 3.2 } },
+                        { "circle": [310, 290, 4.5], "fill": { "style": "signal" } },
+                        { "circle": [244, 290, 4.5], "fill": { "style": "signal" } },
+                        { "circle": [556, 260, 4], "fill": { "style": "amber" } },
+                        { "circle": [570, 260, 4], "fill": { "style": "phosphor" } }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "aspect": 1.76,
+                        "follow": {
+                          "x": 10,
+                          "y": 7,
+                          "rotate": 1.4,
+                          "lag": 0.35
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "panelfoot",
+                    "kind": "row",
+                    "name": "Faceplate Pointer Legend",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "wrap": true,
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "pfnote1",
+                        "kind": "text",
+                        "name": "Surface Spec",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "tech",
+                          "runs": [{ "text": "6061-T6 ANODIZED FACEPLATE · SILKSCREEN LEGEND" }]
+                        }
+                      },
+                      {
+                        "id": "pfnote2",
+                        "kind": "text",
+                        "name": "Pointer Hint",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "tech",
+                          "runs": [{ "text": "MOVE POINTER TO INSPECT PARALLAX DEPTH" }]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "archsec",
+        "kind": "column",
+        "name": "Voice Architecture Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [64, 24, 64, 24]
+          },
+          "phone": {
+            "padding": [40, 16, 40, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "archwrap",
+            "kind": "column",
+            "name": "Architecture Content",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 28
+              }
+            },
+            "children": [
+              {
+                "id": "archhead",
+                "kind": "grid",
+                "name": "Architecture Heading Row",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "columns": [{ "fr": 5 }, { "fr": 7 }],
+                    "gap": 24
+                  },
+                  "tablet": {
+                    "columns": [{ "fr": 1 }]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "archh2",
+                    "kind": "text",
+                    "name": "Architecture Heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "Four discrete subsystems per voice" }]
+                    },
+                    "style": {
+                      "base": { "balance": true }
+                    }
+                  },
+                  {
+                    "id": "archdesc",
+                    "kind": "text",
+                    "name": "Architecture Intro",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        { "text": "Every voice card inside TAKT-8 is assembled with hand-matched transistor pairs and thin-film resistors, mounted on an isolated analog motherplane separated from digital MIDI scan clocks." }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "archgrid",
+                "kind": "grid",
+                "name": "Voice Subsystem Grid",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "columns": [{ "fr": 1 }, { "fr": 1 }],
+                    "gap": 16
+                  },
+                  "phone": {
+                    "columns": [{ "fr": 1 }]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "archvco",
+                    "kind": "column",
+                    "name": "Dual Thru-Zero VCO Card",
+                    "style": {
+                      "base": {
+                        "padding": [24, 24, 24, 24],
+                        "bg": { "style": "panel" },
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        },
+                        "radius": 4,
+                        "gap": 10
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "vcotag",
+                        "kind": "text",
+                        "name": "VCO Spec Code",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "tech",
+                          "runs": [{ "text": "SUBSYSTEM A · 16 TRIANGLE-CORE OSCILLATORS" }]
+                        },
+                        "style": {
+                          "base": { "color": { "style": "signal-ink" } }
+                        }
+                      },
+                      {
+                        "id": "vcoh3",
+                        "kind": "text",
+                        "name": "VCO Title",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [{ "text": "Dual Thru-Zero VCOs" }]
+                        }
+                      },
+                      {
+                        "id": "vcobody",
+                        "kind": "text",
+                        "name": "VCO Description",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "Temperature-stabilized analog triangle cores track across eight octaves within 0.2 cents. Linear through-zero FM stays musically in tune even at deep audio-rate modulation." }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "archvcf",
+                    "kind": "column",
+                    "name": "Ladder VCF Card",
+                    "style": {
+                      "base": {
+                        "padding": [24, 24, 24, 24],
+                        "bg": { "style": "panel" },
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        },
+                        "radius": 4,
+                        "gap": 10
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "vcftag",
+                        "kind": "text",
+                        "name": "VCF Spec Code",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "tech",
+                          "runs": [{ "text": "SUBSYSTEM B · MATCHED 4-POLE LADDER" }]
+                        },
+                        "style": {
+                          "base": { "color": { "style": "signal-ink" } }
+                        }
+                      },
+                      {
+                        "id": "vcfh3",
+                        "kind": "text",
+                        "name": "VCF Title",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [{ "text": "24 dB Transistor Ladder VCF" }]
+                        }
+                      },
+                      {
+                        "id": "vcfbody",
+                        "kind": "text",
+                        "name": "VCF Description",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "Discrete matched transistors with bass-compensated resonance feedback preserve sub-octave weight while entering clean sine self-oscillation above Q 12." }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "archmod",
+                    "kind": "column",
+                    "name": "Modulation Matrix Card",
+                    "style": {
+                      "base": {
+                        "padding": [24, 24, 24, 24],
+                        "bg": { "style": "panel" },
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        },
+                        "radius": 4,
+                        "gap": 10
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "modtag",
+                        "kind": "text",
+                        "name": "Mod Spec Code",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "tech",
+                          "runs": [{ "text": "SUBSYSTEM C · ANALOG ENVELOPES + CV BAY" }]
+                        },
+                        "style": {
+                          "base": { "color": { "style": "signal-ink" } }
+                        }
+                      },
+                      {
+                        "id": "modh3",
+                        "kind": "text",
+                        "name": "Mod Title",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [{ "text": "Direct-Access Envelopes & Patch Bay" }]
+                        }
+                      },
+                      {
+                        "id": "modbody",
+                        "kind": "text",
+                        "name": "Mod Description",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "Sub-millisecond analog ADSR faders with eight front-panel 3.5 mm ±5 V Eurorack patch points integrate TAKT-8 directly with modular rigs." }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "archchassis",
+                    "kind": "column",
+                    "name": "Machined Enclosure Card",
+                    "style": {
+                      "base": {
+                        "padding": [24, 24, 24, 24],
+                        "bg": { "style": "panel" },
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        },
+                        "radius": 4,
+                        "gap": 10
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "chsttag",
+                        "kind": "text",
+                        "name": "Chassis Spec Code",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "tech",
+                          "runs": [{ "text": "SUBSYSTEM D · CNC 6061-T6 ALUMINUM" }]
+                        },
+                        "style": {
+                          "base": { "color": { "style": "signal-ink" } }
+                        }
+                      },
+                      {
+                        "id": "chsh3",
+                        "kind": "text",
+                        "name": "Chassis Title",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [{ "text": "Field-Serviceable Monoblock Chassis" }]
+                        }
+                      },
+                      {
+                        "id": "chsbody",
+                        "kind": "text",
+                        "name": "Chassis Description",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "Milled from solid Swedish aluminum plate with metal-shaft Bourns potentiometers, threaded panel nuts, and internal schematic silkscreens on every PCB." }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "signalsec",
+        "kind": "column",
+        "name": "Signal Flow Architecture Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [56, 24, 56, 24],
+            "bg": { "style": "panel" },
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" },
+              "sides": ["top", "bottom"]
+            }
+          },
+          "phone": {
+            "padding": [36, 16, 36, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "signalgrid",
+            "kind": "grid",
+            "name": "Signal Path Split",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "columns": [{ "fr": 5 }, { "fr": 7 }],
+                "gap": 32
+              },
+              "tablet": {
+                "columns": [{ "fr": 1 }]
+              }
+            },
+            "children": [
+              {
+                "id": "signalcopy",
+                "kind": "column",
+                "name": "Signal Flow Notes",
+                "style": {
+                  "base": {
+                    "gap": 16,
+                    "align": "start"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "signalh2",
+                    "kind": "text",
+                    "name": "Signal Flow Heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "Pure voltage signal path, zero DSP conversion" }]
+                    },
+                    "style": {
+                      "base": { "balance": true }
+                    }
+                  },
+                  {
+                    "id": "signalbody",
+                    "kind": "text",
+                    "name": "Signal Flow Description",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        { "text": "From oscillator core to transformer-balanced XLR line outputs, the audio chain never touches a converter. Digital scanning handles preset recall and MIDI clock only." }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "btnmanual",
+                    "kind": "button",
+                    "name": "Read Technical Manual",
+                    "props": {
+                      "label": "Read Technical Manual",
+                      "link": { "page": "/manual" }
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [12, 18, 12, 18],
+                        "bg": { "style": "well" },
+                        "color": "ink",
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.06,
+                        "radius": 4
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "signalbox",
+                "kind": "column",
+                "name": "Signal Flow Diagram Panel",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "chassis" },
+                    "border": {
+                      "width": 1,
+                      "color": { "style": "hairline" }
+                    },
+                    "radius": 4,
+                    "gap": 10
+                  }
+                },
+                "children": [
+                  {
+                    "id": "diaglbl",
+                    "kind": "text",
+                    "name": "Diagram Caption",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "tech",
+                      "runs": [{ "text": "PER-VOICE ANALOG SIGNAL TOPOLOGY" }]
+                    }
+                  },
+                  {
+                    "id": "signaldiag",
+                    "kind": "shape",
+                    "name": "Voice Signal Path Diagram",
+                    "props": {
+                      "label": "TAKT-8 voice signal diagram from Dual VCO and Sub Mixer through Ladder VCF and VCA to Balanced Output",
+                      "geometry": {
+                        "type": "diagram",
+                        "dir": "LR",
+                        "nodes": [
+                          { "id": "vco", "label": "VCO 1+2", "fill": "bg" },
+                          { "id": "mix", "label": "SUB MIX", "fill": "bg" },
+                          { "id": "vcf", "label": "24dB VCF", "fill": "accent" },
+                          { "id": "vca", "label": "VCA", "fill": "deep" },
+                          { "id": "out", "label": "BAL OUT", "fill": "bg" }
+                        ],
+                        "edges": [
+                          ["vco", "mix"],
+                          ["mix", "vcf"],
+                          ["vcf", "vca"],
+                          ["vca", "out"]
+                        ]
+                      }
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "height": { "n": 140, "unit": "px" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "calband",
+        "kind": "column",
+        "name": "Calibration Provenance Band",
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [56, 24, 64, 24]
+          },
+          "phone": {
+            "padding": [36, 16, 44, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "calgrid",
+            "kind": "grid",
+            "name": "Calibration Split",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "columns": [{ "fr": 8 }, { "fr": 4 }],
+                "gap": 32
+              },
+              "tablet": {
+                "columns": [{ "fr": 1 }]
+              }
+            },
+            "children": [
+              {
+                "id": "calcopy",
+                "kind": "column",
+                "name": "Stockholm Bench Notes",
+                "style": {
+                  "base": {
+                    "gap": 14,
+                    "align": "start"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "calh2",
+                    "kind": "text",
+                    "name": "Calibration Heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "Seventy-two hour thermal burn-in in Södermalm" }]
+                    },
+                    "style": {
+                      "base": { "balance": true }
+                    }
+                  },
+                  {
+                    "id": "caltext",
+                    "kind": "text",
+                    "name": "Calibration Copy",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        { "text": "Each serialized TAKT-8 unit spends three continuous days on our Stockholm calibration bench. We log individual voice tracking curves, filter cutoff offsets, and noise floor measurements onto the printed inspection card inside every flight case." }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "btnatelier",
+                    "kind": "button",
+                    "name": "Visit Stockholm Atelier",
+                    "props": {
+                      "label": "Stockholm Design Notes",
+                      "link": { "page": "/atelier" }
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "minHeight": { "n": 44, "unit": "px" },
+                        "padding": [12, 18, 12, 18],
+                        "bg": { "style": "panel" },
+                        "color": "ink",
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        },
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.06,
+                        "radius": 4
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "stampbox",
+                "kind": "column",
+                "name": "Inspection Seal Container",
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "justify": "center",
+                    "padding": [16, 16, 16, 16]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "qcstamp",
+                    "kind": "shape",
+                    "name": "Stockholm QC Calibration Stamp",
+                    "props": {
+                      "label": "TAKT Instruments Stockholm Analog Lab Calibration Seal",
+                      "geometry": {
+                        "type": "stamp",
+                        "text": "TAKT INSTRUMENTS · STOCKHOLM · ANALOG LAB ·",
+                        "center": "TAKT-8"
+                      },
+                      "stroke": {
+                        "color": "brand",
+                        "width": 1.6
+                      },
+                      "fill": "ink"
+                    },
+                    "style": {
+                      "base": {
+                        "width": { "n": 180, "unit": "px" },
+                        "height": { "n": 180, "unit": "px" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

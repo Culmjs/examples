@@ -1,0 +1,603 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "register",
+  "title": "Pass Registration & Dietary Preferences",
+  "navLabel": "Register",
+  "slug": "/register",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "regroot",
+    "kind": "column",
+    "name": "Register Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "padding": [44, 24, 64, 24],
+        "gap": 32
+      },
+      "phone": {
+        "padding": [28, 16, 48, 16],
+        "gap": 24
+      }
+    },
+    "children": [
+      {
+        "id": "reghead",
+        "kind": "column",
+        "name": "Registration Header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 10,
+            "padding": [0, 0, 20, 0],
+            "borderBottom": { "width": 1, "color": "line" }
+          }
+        },
+        "children": [
+          {
+            "id": "regeye",
+            "kind": "text",
+            "name": "Registration Eyebrow",
+            "props": {
+              "level": "p",
+              "textStyle": "eyebrow",
+              "runs": [{ "text": "AMSTERDAM PASS DESK · MAY 19–21, 2027 · VISITOR-CONFIRMED WEBMCP" }]
+            }
+          },
+          {
+            "id": "regh1",
+            "kind": "text",
+            "name": "Registration Headline",
+            "required": true,
+            "props": {
+              "level": "h1",
+              "textStyle": "h1",
+              "runs": [{ "text": "Register Your Summit Pass" }]
+            },
+            "style": {
+              "base": { "balance": true },
+              "phone": { "size": 36 }
+            }
+          },
+          {
+            "id": "reglead",
+            "kind": "text",
+            "name": "Registration Lead",
+            "props": {
+              "level": "p",
+              "textStyle": "lead",
+              "runs": [
+                {
+                  "text": "Reserve individual or team conference passes with optional workshop seating. Agent registrations validate every field and pause for explicit visitor confirmation before submitting."
+                }
+              ]
+            },
+            "style": { "base": { "maxWidth": { "n": 760, "unit": "px" } } }
+          }
+        ]
+      },
+      {
+        "id": "reggrid",
+        "kind": "grid",
+        "name": "Registration Forms Grid",
+        "props": {
+          "cols": 2,
+          "tabletCols": 1,
+          "phoneCols": 1
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 28
+          }
+        },
+        "children": [
+          {
+            "id": "regpanel",
+            "kind": "column",
+            "name": "Pass Registration Panel",
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": "line" },
+                "borderTop": { "width": 3, "color": "brand" },
+                "radius": 6,
+                "padding": [24, 24, 24, 24],
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "regformh2",
+                "kind": "text",
+                "name": "Live Form Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [{ "text": "Conference & Workshop Pass" }]
+                }
+              },
+              {
+                "id": "regformnote",
+                "kind": "text",
+                "name": "Live Form Note",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "All passes include three days of technical sessions, proceedings access, and Amsterdam evening reception. Group bookings support 1 to 10 seats."
+                    }
+                  ]
+                },
+                "style": { "base": { "size": 14, "color": "muted" } }
+              },
+              {
+                "id": "regform",
+                "kind": "form",
+                "name": "Summit Pass Registration Form",
+                "state": [
+                  { "name": "registered", "values": "on-off", "initial": "off" }
+                ],
+                "live": {
+                  "source": "registerpass",
+                  "load": "submit",
+                  "send": {
+                    "passTier": { "field": "passTier" },
+                    "workshopTrack": { "field": "workshopTrack" },
+                    "arrivalDate": { "field": "arrivalDate" },
+                    "groupSeats": { "field": "groupSeats" },
+                    "attendeeName": { "field": "attendeeName" },
+                    "email": { "field": "email" }
+                  },
+                  "then": [{ "show": "registered", "is": "on" }]
+                },
+                "tool": {
+                  "name": "registerSummitPass",
+                  "description": "Fill and validate the Systems Summit '27 conference pass registration form, then focus the submit button for final visitor confirmation.",
+                  "confirm": "visitor"
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "direction": "column",
+                    "gap": 14
+                  }
+                },
+                "children": [
+                  {
+                    "id": "fpasstier",
+                    "kind": "field",
+                    "name": "Pass Tier Select",
+                    "props": {
+                      "key": "passTier",
+                      "input": "select",
+                      "required": true,
+                      "label": "Conference Pass Tier",
+                      "placeholder": "Select a Summit pass tier...",
+                      "description": "Required conference pass tier.",
+                      "options": [
+                        { "value": "engineer", "label": "Engineer Pass — EUR 790" },
+                        { "value": "workshop-bundle", "label": "Engineer + Lab Bundle — EUR 1,040" },
+                        { "value": "student", "label": "Academic / PhD Researcher — EUR 320" },
+                        { "value": "patron", "label": "Team Patron Pass — EUR 1,450" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "weight": 600,
+                        "color": "ink",
+                        "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                      },
+                      "invalid": {
+                        "color": { "style": "danger" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fworkshop",
+                    "kind": "field",
+                    "name": "Optional Workshop Select",
+                    "props": {
+                      "key": "workshopTrack",
+                      "input": "select",
+                      "required": false,
+                      "label": "Hands-On Workshop Add-On (Optional)",
+                      "placeholder": "No workshop selected",
+                      "description": "Optional workshop track add-on; pass empty string to clear.",
+                      "options": [
+                        { "value": "raft-sim", "label": "LAB-01: Deterministic Raft & Paxos Simulation (May 19)" },
+                        { "value": "egraph-opt", "label": "LAB-02: Equality Saturation & E-Graph Compilers (May 20)" },
+                        { "value": "uring-kv", "label": "LAB-03: Zero-Copy io_uring NVMe Storage Engine (May 20)" },
+                        { "value": "wasm-jit", "label": "LAB-04: Cranelift & WebAssembly Component JITs (May 21)" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "weight": 600,
+                        "color": "ink",
+                        "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fdateseatrow",
+                    "kind": "grid",
+                    "name": "Arrival Date and Group Seats Row",
+                    "props": { "cols": 2, "tabletCols": 2, "phoneCols": 1 },
+                    "style": { "base": { "width": "fill", "gap": 14 } },
+                    "children": [
+                      {
+                        "id": "farrival",
+                        "kind": "field",
+                        "name": "Arrival Date",
+                        "props": {
+                          "key": "arrivalDate",
+                          "input": "date",
+                          "required": true,
+                          "min": "2027-05-19",
+                          "max": "2027-05-21",
+                          "step": 1,
+                          "label": "Arrival Date (May 19–21)",
+                          "description": "Badge pickup arrival date at Beurs van Berlage."
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "size": 14,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                          },
+                          "invalid": {
+                            "color": { "style": "danger" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fseats",
+                        "kind": "field",
+                        "name": "Group Seats",
+                        "props": {
+                          "key": "groupSeats",
+                          "input": "number",
+                          "required": true,
+                          "min": 1,
+                          "max": 10,
+                          "step": 1,
+                          "label": "Group Seats (1–10)",
+                          "placeholder": "1",
+                          "description": "Number of attendee seats for this registration."
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "size": 14,
+                            "weight": 600,
+                            "color": "ink",
+                            "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                          },
+                          "invalid": {
+                            "color": { "style": "danger" }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "fattendeename",
+                    "kind": "field",
+                    "name": "Lead Attendee Name",
+                    "props": {
+                      "key": "attendeeName",
+                      "name": "name",
+                      "input": "text",
+                      "required": true,
+                      "label": "Lead Attendee Name",
+                      "placeholder": "Dr. Anke Lindeman",
+                      "description": "Full name printed on the Amsterdam conference badge."
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "weight": 600,
+                        "color": "ink",
+                        "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                      },
+                      "invalid": {
+                        "color": { "style": "danger" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fregemail",
+                    "kind": "field",
+                    "name": "Attendee Email",
+                    "props": {
+                      "key": "email",
+                      "name": "email",
+                      "input": "email",
+                      "required": true,
+                      "label": "Work or Academic Email",
+                      "placeholder": "engineer@systems-summit.example",
+                      "description": "Email address for badge QR code and proceedings receipt."
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "weight": 600,
+                        "color": "ink",
+                        "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                      },
+                      "invalid": {
+                        "color": { "style": "danger" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "regsubmit",
+                    "kind": "button",
+                    "name": "Confirm Pass Registration",
+                    "props": {
+                      "label": "Confirm & Submit Registration"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "bg": "brand",
+                        "color": "bg",
+                        "padding": [13, 20, 13, 20],
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "size": 15,
+                        "weight": 600,
+                        "cursor": "pointer"
+                      }
+                    }
+                  },
+                  {
+                    "id": "regok",
+                    "kind": "box",
+                    "name": "Registration Confirmation Banner",
+                    "style": {
+                      "base": {
+                        "hidden": true,
+                        "width": "fill",
+                        "bg": { "style": "emeraldsoft" },
+                        "border": { "width": 1, "color": { "style": "emeraldline" } },
+                        "borderLeft": { "width": 4, "color": { "style": "emerald" } },
+                        "radius": 4,
+                        "padding": [14, 16, 14, 16]
+                      },
+                      "when": [
+                        { "state": "registered", "is": "on", "decl": { "hidden": false } }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "id": "regoktxt",
+                        "kind": "text",
+                        "name": "Confirmed Message",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "Summit pass registration confirmed. Your Amsterdam badge code and invoice receipt have been queued for delivery."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": { "font": "up:jetbrains-mono", "size": 13, "weight": 600, "color": { "style": "emeraldtext" } }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "regerr",
+                    "kind": "box",
+                    "name": "Registration Error Banner",
+                    "style": {
+                      "base": {
+                        "hidden": true,
+                        "width": "fill",
+                        "bg": "bg",
+                        "border": { "width": 1, "color": { "style": "danger" } },
+                        "radius": 4,
+                        "padding": [14, 16, 14, 16]
+                      },
+                      "when": [
+                        { "state": "live", "is": "error", "decl": { "hidden": false } }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "id": "regerrtxt",
+                        "kind": "text",
+                        "name": "Error Message",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "Unable to reach the Amsterdam registration desk. Please retry in a moment."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": { "size": 14, "weight": 600, "color": { "style": "danger" } }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "dietpanel",
+            "kind": "column",
+            "name": "Dietary and Onsite Preferences Panel",
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": "line" },
+                "borderTop": { "width": 3, "color": { "style": "emerald" } },
+                "radius": 6,
+                "padding": [24, 24, 24, 24],
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "dieth2",
+                "kind": "text",
+                "name": "Dietary Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h3",
+                  "runs": [{ "text": "Dietary & Catering Preferences" }]
+                },
+                "style": { "base": { "balance": true } }
+              },
+              {
+                "id": "dietnote",
+                "kind": "text",
+                "name": "Dietary Boundary Explanation",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Submitted directly by visitors via radio and checkbox controls. By design, this static preference form is excluded from WebMCP agent tools."
+                    }
+                  ]
+                },
+                "style": { "base": { "size": 14, "color": "muted" } }
+              },
+              {
+                "id": "dietform",
+                "kind": "form",
+                "name": "Dietary Preferences Static Form",
+                "props": {
+                  "formId": "summit-dietary"
+                },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "direction": "column",
+                    "gap": 16
+                  }
+                },
+                "children": [
+                  {
+                    "id": "fdietradio",
+                    "kind": "field",
+                    "name": "Catering Menu Radio Group",
+                    "props": {
+                      "name": "subject",
+                      "input": "radio",
+                      "label": "Beurs van Berlage Catering Preference",
+                      "options": [
+                        { "value": "standard", "label": "Standard Seasonal Dutch Lunch" },
+                        { "value": "vegetarian", "label": "Vegetarian Menu" },
+                        { "value": "vegan", "label": "Plant-Based / Vegan Menu" },
+                        { "value": "halal-kosher", "label": "Halal / Kosher Sealed Meal" }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "weight": 600,
+                        "color": "ink",
+                        "bg": "bg",
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 4,
+                        "padding": [14, 16, 14, 16],
+                        "input": { "bg": "bg", "color": "brand", "border": "line", "radius": 4 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fproceedings",
+                    "kind": "field",
+                    "name": "Printed Proceedings Checkbox",
+                    "props": {
+                      "name": "message",
+                      "input": "checkbox",
+                      "label": "Reserve bound printed proceedings & quiet-room lanyard"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "weight": 500,
+                        "color": "ink",
+                        "bg": "bg",
+                        "border": { "width": 1, "color": "line" },
+                        "radius": 4,
+                        "padding": [12, 16, 12, 16],
+                        "input": { "bg": "bg", "color": "brand", "border": "line", "radius": 4 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fdietemail",
+                    "kind": "field",
+                    "name": "Dietary Desk Email",
+                    "props": {
+                      "name": "email",
+                      "input": "email",
+                      "required": true,
+                      "label": "Registered Attendee Email",
+                      "placeholder": "engineer@systems-summit.example"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "size": 14,
+                        "weight": 600,
+                        "color": "ink",
+                        "input": { "bg": "bg", "color": "ink", "border": "line", "radius": 4 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "dietsubmit",
+                    "kind": "button",
+                    "name": "Save Dietary Preferences",
+                    "props": {
+                      "label": "Save Catering & Accessibility Preferences"
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "bg": { "style": "surfacealt" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": "line" },
+                        "padding": [12, 18, 12, 18],
+                        "minHeight": { "n": 46, "unit": "px" },
+                        "size": 14,
+                        "weight": 600,
+                        "cursor": "pointer"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

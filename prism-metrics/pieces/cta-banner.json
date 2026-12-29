@@ -1,0 +1,91 @@
+{
+  "id": "ctabanner",
+  "name": "CTA Banner",
+  "settings": [
+    { "key": "eyebrow", "label": "Eyebrow", "type": "text", "part": "ce", "field": "text" },
+    { "key": "heading", "label": "Heading", "type": "text", "part": "ch", "field": "text" },
+    { "key": "body", "label": "Body", "type": "text", "part": "cb", "field": "text" },
+    { "key": "ctalabel", "label": "Button label", "type": "text", "part": "cbtn", "field": "label" },
+    { "key": "ctalink", "label": "Button link", "type": "link", "part": "cbtn", "field": "link" }
+  ],
+  "root": {
+    "id": "ctaroot",
+    "kind": "row",
+    "name": "CTA banner",
+    "style": {
+      "base": {
+        "width": "fill",
+        "padding": 36,
+        "radius": 14,
+        "bg": { "style": "panel" },
+        "border": { "width": 1, "color": { "style": "panel-border" } },
+        "justify": "between",
+        "align": "center",
+        "wrap": true,
+        "gap": 24
+      },
+      "phone": {
+        "padding": [24, 20, 24, 20]
+      }
+    },
+    "children": [
+      {
+        "id": "ctacopy",
+        "kind": "column",
+        "name": "CTA copy",
+        "style": {
+          "base": {
+            "gap": 8,
+            "maxWidth": { "n": 620, "unit": "px" }
+          }
+        },
+        "children": [
+          {
+            "id": "ce",
+            "kind": "text",
+            "name": "CTA eyebrow",
+            "props": { "level": "p", "runs": [{ "text": "READY FOR ZERO-SAMPLING TELEMETRY" }] },
+            "style": { "base": { "font": "sys:mono", "size": 12, "weight": 600, "letterSpacing": 0.08, "color": "#60a5fa" } }
+          },
+          {
+            "id": "ch",
+            "kind": "text",
+            "name": "CTA heading",
+            "props": { "level": "h2", "runs": [{ "text": "Instrument your edge fleet in under three minutes" }] },
+            "style": { "base": { "size": 28, "weight": 700, "lineHeight": 1.2, "color": "#f8fafc", "balance": true } }
+          },
+          {
+            "id": "cb",
+            "kind": "text",
+            "name": "CTA body",
+            "props": { "level": "p", "runs": [{ "text": "Connect standard OpenTelemetry collectors or deploy the 4.2 MB Prism eBPF agent with instant live trace tailing." }] },
+            "style": { "base": { "size": 15, "lineHeight": 1.55, "color": "#cbd5e1" } }
+          }
+        ]
+      },
+      {
+        "id": "cbtn",
+        "kind": "button",
+        "name": "CTA button",
+        "props": {
+          "label": "Compare plans",
+          "link": { "page": "/pricing" },
+          "icon": "arrow-right",
+          "iconAfter": true
+        },
+        "style": {
+          "base": {
+            "padding": [12, 22, 12, 22],
+            "minHeight": { "n": 44, "unit": "px" },
+            "radius": 8,
+            "size": 15,
+            "weight": 600,
+            "bg": { "style": "brand-btn" },
+            "color": "#ffffff"
+          },
+          "hover": { "bg": { "style": "brand-hover" } }
+        }
+      }
+    ]
+  }
+}

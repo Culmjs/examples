@@ -1,0 +1,35 @@
+{
+  "$schema": "../culm.schema.json",
+  "budget": 9000,
+  "size": {
+    "h": 620
+  },
+  "load": "now",
+  "keep": true,
+  "fetch": "self",
+  "sources": [
+    "slots",
+    "pets",
+    "appointments"
+  ],
+  "acts": [
+    {
+      "name": "listFreeTimes",
+      "description": "Read the free visit times at Fernhill for the next six working days. Each has an id to give to chooseTime.",
+      "class": "read"
+    },
+    {
+      "name": "chooseTime",
+      "description": "Select a free time on the page without booking it.",
+      "class": "page",
+      "input": [
+        {
+          "key": "time",
+          "label": "The id of a free time, from listFreeTimes",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "guide": "Books a visit, or moves or cancels one named by ?move=<id>. Hears the bookVisit act through the assist island."
+}

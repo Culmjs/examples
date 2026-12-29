@@ -1,0 +1,290 @@
+// Reusable piece: CaseSummary — arbitral award / admiralty precedent ledger entry with slot
+{
+  "$schema": "../culm.schema.json",
+  "id": "casesummary",
+  "name": "Case Summary",
+  "settings": [
+    { "key": "citation", "label": "Legal Citation", "type": "text", "part": "ccite", "field": "text" },
+    { "key": "title", "label": "Case Caption", "type": "text", "part": "ctitle", "field": "text" },
+    { "key": "tribunal", "label": "Tribunal & Year", "type": "text", "part": "ctrib", "field": "text" },
+    { "key": "sector", "label": "Practice Sector", "type": "text", "part": "csector", "field": "text" },
+    { "key": "holding", "label": "Ratio / Holding", "type": "text", "part": "cholding", "field": "text" },
+    { "key": "counsel", "label": "Instructed Counsel", "type": "text", "part": "ccounsel", "field": "text" },
+    { "key": "outcome", "label": "Disposition", "type": "text", "part": "coutcome", "field": "text" },
+    {
+      "key": "emphasis",
+      "label": "Precedent Emphasis",
+      "type": "choice",
+      "options": ["landmark", "reported", "interim"],
+      "default": "reported"
+    },
+    { "key": "extra", "label": "Additional Ledger Slot", "type": "slot", "part": "cslot" }
+  ],
+  "variants": [
+    {
+      "when": { "emphasis": "landmark" },
+      "patch": {
+        "ccard": {
+          "style": {
+            "base": {
+              "bg": { "style": "paper" },
+              "borderTop": { "width": 2, "color": "brand" }
+            }
+          }
+        },
+        "csector": {
+          "style": {
+            "base": {
+              "color": "brand"
+            }
+          }
+        }
+      }
+    },
+    {
+      "when": { "emphasis": "reported" },
+      "patch": {
+        "ccard": {
+          "style": {
+            "base": {
+              "bg": "bg",
+              "borderTop": { "width": 1, "color": "ink" }
+            }
+          }
+        },
+        "csector": {
+          "style": {
+            "base": {
+              "color": { "style": "brass" }
+            }
+          }
+        }
+      }
+    },
+    {
+      "when": { "emphasis": "interim" },
+      "patch": {
+        "ccard": {
+          "style": {
+            "base": {
+              "bg": "bg",
+              "borderTop": { "width": 1, "color": "line" }
+            }
+          }
+        },
+        "csector": {
+          "style": {
+            "base": {
+              "color": "muted"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "root": {
+    "id": "ccard",
+    "kind": "column",
+    "name": "Case Summary Card",
+    "style": {
+      "base": {
+        "width": "fill",
+        "bg": "bg",
+        "padding": [24, 26, 24, 26],
+        "gap": 12,
+        "border": {
+          "width": 1,
+          "color": "line"
+        },
+        "borderTop": {
+          "width": 1,
+          "color": "ink"
+        },
+        "radius": 2
+      },
+      "phone": {
+        "padding": [18, 18, 18, 18]
+      }
+    },
+    "children": [
+      {
+        "id": "chead",
+        "kind": "row",
+        "name": "Case Header Row",
+        "style": {
+          "base": {
+            "width": "fill",
+            "justify": "between",
+            "align": "baseline",
+            "wrap": true,
+            "gap": 10
+          },
+          "phone": {
+            "direction": "column",
+            "align": "start",
+            "gap": 4
+          }
+        },
+        "children": [
+          {
+            "id": "csector",
+            "kind": "text",
+            "name": "Sector",
+            "props": {
+              "level": "p",
+              "runs": [{ "text": "ADMIRALTY & CHARTERPARTY" }]
+            },
+            "style": {
+              "base": {
+                "label": true,
+                "size": 11,
+                "weight": 600,
+                "upper": true,
+                "letterSpacing": 0.13,
+                "color": { "style": "brass" }
+              }
+            }
+          },
+          {
+            "id": "ccite",
+            "kind": "text",
+            "name": "Citation",
+            "props": {
+              "level": "p",
+              "runs": [{ "text": "[2025] 2 Lloyd's Rep. 418" }]
+            },
+            "style": {
+              "base": {
+                "label": true,
+                "size": 12,
+                "weight": 600,
+                "letterSpacing": 0.04,
+                "color": "ink",
+                "bg": { "style": "vellum" },
+                "padding": [3, 9, 3, 9],
+                "radius": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "ctitle",
+        "kind": "text",
+        "name": "Case Title",
+        "props": {
+          "level": "h3",
+          "textStyle": "h3",
+          "runs": [{ "text": "Landmark Award Caption" }]
+        }
+      },
+      {
+        "id": "ctrib",
+        "kind": "text",
+        "name": "Tribunal",
+        "props": {
+          "level": "p",
+          "runs": [{ "text": "London Maritime Arbitrators Association · Final Award 2025" }]
+        },
+        "style": {
+          "base": {
+            "label": true,
+            "size": 13,
+            "weight": 500,
+            "color": "muted"
+          }
+        }
+      },
+      {
+        "id": "cholding",
+        "kind": "text",
+        "name": "Holding",
+        "props": {
+          "level": "p",
+          "runs": [{ "text": "Summary of the arbitral tribunal's legal determination." }]
+        },
+        "style": {
+          "base": {
+            "size": 16,
+            "lineHeight": 1.62,
+            "color": "ink",
+            "maxWidth": { "n": 70, "unit": "ch" }
+          }
+        }
+      },
+      {
+        "id": "cfoot",
+        "kind": "row",
+        "name": "Counsel and Outcome",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [14, 0, 0, 0],
+            "margin": [4, 0, 0, 0],
+            "borderTop": {
+              "width": 1,
+              "color": "line"
+            },
+            "justify": "between",
+            "align": "baseline",
+            "wrap": true,
+            "gap": 12
+          },
+          "phone": {
+            "direction": "column",
+            "align": "start",
+            "gap": 6
+          }
+        },
+        "children": [
+          {
+            "id": "ccounsel",
+            "kind": "text",
+            "name": "Counsel",
+            "props": {
+              "level": "p",
+              "runs": [{ "text": "Counsel: Vance, Sterling & Lin" }]
+            },
+            "style": {
+              "base": {
+                "label": true,
+                "size": 12,
+                "weight": 600,
+                "color": "ink"
+              }
+            }
+          },
+          {
+            "id": "coutcome",
+            "kind": "text",
+            "name": "Outcome",
+            "props": {
+              "level": "p",
+              "runs": [{ "text": "Award enforced" }]
+            },
+            "style": {
+              "base": {
+                "label": true,
+                "size": 12,
+                "weight": 500,
+                "color": "muted"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "cslot",
+        "kind": "column",
+        "name": "Ledger Slot",
+        "style": {
+          "base": {
+            "width": "fill",
+            "gap": 10
+          }
+        },
+        "children": []
+      }
+    ]
+  }
+}

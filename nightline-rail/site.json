@@ -1,0 +1,90 @@
+// Nightline: six sleeper lines. server.mjs serves the built site and the booking API on one origin.
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "Nightline",
+  "centreMaxWidth": true,
+  "look": { "id": "nightline", "name": "Nightline", "family": "Art Deco", "brand": "#c2371c", "ink": "#0f2a3a", "bg": "#e2f0f0", "darkBg": "#0b2233", "darkInk": "#eef3ea", "darkBrand": "#f7c548", "headingFont": "up:federo", "bodyFont": "up:albert-sans", "corners": 6, "dark": "auto" },
+  "styles": {
+    "colors": [
+      { "id": "panel", "name": "Panel", "value": "#f8fcfa", "darkValue": "#12344a" },
+      { "id": "quiet", "name": "Quiet text", "value": "#3d5a67", "darkValue": "#a9c3c9" },
+      { "id": "rule", "name": "Rule", "value": "#a9c9cc", "darkValue": "#2b566f" },
+      { "id": "sun", "name": "Sun", "value": "#ffcf4a", "darkValue": "#f7c548" },
+      { "id": "coal", "name": "Coal", "value": "#0b2233", "darkValue": "#0b2233" },
+      { "id": "deepsea", "name": "Deep sea", "value": "#174560", "darkValue": "#071926" },
+      { "id": "cream", "name": "Cream", "value": "#f7efd2", "darkValue": "#f7efd2" },
+      { "id": "alarm", "name": "Alarm", "value": "#a62a12", "darkValue": "#ff9d84" },
+      { "id": "alarmbg", "name": "Alarm ground", "value": "#fbdcd3", "darkValue": "#4a2320" }
+    ],
+    "text": [
+      { "id": "display", "name": "Display", "decl": { "font": "up:federo", "size": 84, "weight": 400, "lineHeight": 1 } },
+      { "id": "h1", "name": "H1", "decl": { "font": "up:federo", "size": 60, "weight": 400, "lineHeight": 1.04 } },
+      { "id": "h2", "name": "H2", "decl": { "font": "up:federo", "size": 42, "weight": 400, "lineHeight": 1.1 } },
+      { "id": "h3", "name": "H3", "decl": { "font": "up:federo", "size": 26, "weight": 400, "lineHeight": 1.2 } },
+      { "id": "lead", "name": "Lead", "decl": { "font": "up:albert-sans", "size": 20, "weight": 400, "lineHeight": 1.5 } },
+      { "id": "body", "name": "Body", "decl": { "font": "up:albert-sans", "size": 17, "weight": 400, "lineHeight": 1.55 } },
+      { "id": "small", "name": "Small", "decl": { "font": "up:albert-sans", "size": 15, "weight": 400, "lineHeight": 1.45, "color": { "style": "quiet" } } }
+    ],
+    "space": { "xs": 4, "s": 8, "m": 16, "l": 24, "xl": 40, "2xl": 80 },
+    "textRange": { "min": 13, "max": 96, "displayMax": 240 }
+  },
+  "fonts": ["up:federo", "up:albert-sans"],
+  "languages": [{ "code": "en" }],
+  "pages": ["home.json", "lines.json", "results.json", "cabin.json", "passenger.json", "review.json", "booked.json", "manage.json", "help.json", "sent.json"],
+  // The API is on the site's own origin, so the session cookie travels with each request.
+  "backends": [{ "name": "api", "url": "http://localhost:4770" }],
+  "values": [
+    { "name": "trip", "type": "text", "initial": "Your trains", "keep": "tab" },
+    { "name": "tripnote", "type": "text", "initial": "Seven nights of your last search. Start a new one on the home page.", "keep": "tab" }
+  ],
+  "liveSources": [
+    { "name": "search", "backend": "api", "path": "/api/search", "method": "POST", "cookies": true },
+    { "name": "departures", "backend": "api", "path": "/api/departures", "cookies": true },
+    { "name": "choose", "backend": "api", "path": "/api/choose", "method": "POST", "cookies": true },
+    { "name": "journey", "backend": "api", "path": "/api/journey", "cookies": true },
+    { "name": "berths", "backend": "api", "path": "/api/berths", "cookies": true },
+    { "name": "berth", "backend": "api", "path": "/api/berth", "method": "POST", "cookies": true },
+    { "name": "cabin", "backend": "api", "path": "/api/cabin", "method": "POST", "cookies": true },
+    { "name": "passenger", "backend": "api", "path": "/api/passenger", "method": "POST", "cookies": true },
+    { "name": "confirm", "backend": "api", "path": "/api/confirm", "method": "POST", "cookies": true },
+    { "name": "ticket", "backend": "api", "path": "/api/ticket", "cookies": true },
+    { "name": "find", "backend": "api", "path": "/api/find", "method": "POST", "cookies": true },
+    { "name": "booking", "backend": "api", "path": "/api/booking", "cookies": true },
+    { "name": "change", "backend": "api", "path": "/api/change", "method": "POST", "cookies": true },
+    { "name": "cancel", "backend": "api", "path": "/api/cancel", "method": "POST", "cookies": true },
+    { "name": "timetable", "backend": "api", "path": "/api/timetable" },
+    { "name": "problem", "backend": "api", "path": "/api/problem", "cookies": true }
+  ],
+  "header": {
+    "id": "header", "kind": "column", "name": "Header",
+    "style": { "base": { "padding": [14, 32, 14, 32], "align": "center", "bg": "bg", "borderBottom": { "width": 1, "color": { "style": "rule" } } }, "phone": { "padding": [10, 18, 10, 18] } },
+    "children": [
+      { "id": "hrow", "kind": "row", "name": "Bar", "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "align": "center", "gap": 28 }, "phone": { "gap": 12 } },
+        "children": [
+          { "id": "brand", "kind": "button", "name": "Nightline, home", "slot": { "grow": 1 }, "props": { "label": "Nightline", "link": { "page": "/" } }, "style": { "base": { "font": "up:federo", "size": 28, "weight": 400, "bg": "#00000000", "color": "ink", "padding": [8, 0, 8, 0], "justify": "start", "border": { "width": 0, "color": "ink" } } } },
+          { "id": "hnav", "kind": "menu", "name": "Menu", "props": { "which": "menu", "foldOn": "phone" }, "style": { "base": { "gap": 24, "size": 16, "weight": 600 } } },
+          { "id": "schemebtn", "kind": "button", "name": "Day or night", "props": { "label": "Day / night", "icon": "moon" }, "style": { "base": { "bg": "#00000000", "color": "ink", "border": { "width": 1, "color": { "style": "rule" } }, "size": 15, "weight": 600, "padding": [9, 14, 9, 14] }, "hover": { "bg": { "style": "panel" } } },
+            "on": [{ "on": "click", "do": { "scheme": "toggle" } }],
+            "tool": { "name": "switch_day_night", "description": "Switch the whole site between its light day look and its dark night look." } }
+        ] }
+    ]
+  },
+  "footer": {
+    "id": "footer", "kind": "column", "name": "Footer",
+    "style": { "base": { "padding": [48, 32, 40, 32], "align": "center", "bg": { "style": "coal" }, "color": { "style": "cream" } }, "phone": { "padding": [36, 18, 32, 18] } },
+    "children": [
+      { "id": "frow", "kind": "row", "name": "Bar", "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "justify": "between", "align": "end", "wrap": true, "gap": 32 } },
+        "children": [
+          { "id": "fcol", "kind": "column", "style": { "base": { "gap": 6 } }, "children": [
+            { "id": "fmark", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Lights out at eleven." }] }, "style": { "base": { "font": "up:federo", "size": 30, "color": { "style": "sun" } } } },
+            { "id": "fnote", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Nightline is an invented railway, made to show a site that people and browser agents can both use." }] }, "style": { "base": { "size": 15, "color": { "style": "cream" }, "maxWidth": { "n": 460, "unit": "px" } } } }
+          ] },
+          { "id": "fnav", "kind": "menu", "name": "Menu", "props": { "which": "footer", "links": "inherit" }, "style": { "base": { "gap": 24, "size": 16 } } }
+        ] }
+    ]
+  },
+  "agents": {
+    "tools": true
+  }
+}

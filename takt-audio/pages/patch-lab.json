@@ -1,0 +1,677 @@
+// Patch Lab page — interactive WebAudio TAKT-8 patch audition island.
+// The island keeps its fallback markup and reads /assets/patches.json.
+{
+  "$schema": "../culm.schema.json",
+  "id": "patchlab",
+  "title": "Patch Lab — Interactive TAKT-8 Audition",
+  "navLabel": "Patch Lab",
+  "slug": "/patch-lab",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "labroot",
+    "kind": "column",
+    "name": "Patch Lab Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "padding": [44, 24, 64, 24],
+        "gap": 32
+      },
+      "phone": {
+        "padding": [28, 16, 44, 16],
+        "gap": 24
+      }
+    },
+    "children": [
+      {
+        "id": "labhero",
+        "kind": "grid",
+        "name": "Patch Lab Header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "columns": [{ "fr": 7 }, { "fr": 5 }],
+            "gap": 24
+          },
+          "tablet": {
+            "columns": [{ "fr": 1 }]
+          }
+        },
+        "children": [
+          {
+            "id": "labtitlecol",
+            "kind": "column",
+            "name": "Lab Title Column",
+            "style": {
+              "base": { "gap": 10 }
+            },
+            "children": [
+              {
+                "id": "labh1",
+                "kind": "text",
+                "name": "Patch Lab Heading",
+                "required": true,
+                "props": {
+                  "level": "h1",
+                  "textStyle": "h1",
+                  "runs": [{ "text": "TAKT-8 Interactive Patch Lab" }]
+                },
+                "style": {
+                  "base": {
+                    "size": 44,
+                    "balance": true
+                  },
+                  "phone": { "size": 32 }
+                }
+              },
+              {
+                "id": "lablead",
+                "kind": "text",
+                "name": "Patch Lab Lead",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    { "text": "Audition Factory Bank A directly in your browser. Dual detuned oscillators, resonant low-pass ladder envelope, LFO sweep, and real-time oscilloscope." }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "labhintbox",
+            "kind": "column",
+            "name": "Keyboard Shortcut Reference",
+            "style": {
+              "base": {
+                "padding": [14, 16, 14, 16],
+                "bg": { "style": "panel" },
+                "border": {
+                  "width": 1,
+                  "color": { "style": "hairline" }
+                },
+                "radius": 4,
+                "gap": 6
+              }
+            },
+            "children": [
+              {
+                "id": "labhint1",
+                "kind": "text",
+                "name": "Shortcut Title",
+                "props": {
+                  "level": "p",
+                  "textStyle": "tech",
+                  "runs": [{ "text": "PLAYABLE CONTROLS · MOUSE, TOUCH, OR QWERTY" }]
+                },
+                "style": {
+                  "base": { "color": { "style": "signal-ink" } }
+                }
+              },
+              {
+                "id": "labhint2",
+                "kind": "text",
+                "name": "Shortcut Keys",
+                "props": {
+                  "level": "p",
+                  "textStyle": "mono",
+                  "runs": [{ "text": "Keys A–K play C4–C5 (W E T Y U sharps). Press Z/X to shift octaves, or trigger Audition Arp." }]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "synthisland",
+        "kind": "island",
+        "name": "TAKT-8 WebAudio Synthesizer Console",
+        "props": {
+          "island": "synth-pad",
+          "settings": {
+            "bankUrl": "/assets/patches.json",
+            "initialPatch": "A01"
+          }
+        },
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" }
+          }
+        },
+        "children": [
+          {
+            "id": "synthshell",
+            "kind": "column",
+            "name": "Synthesizer Hardware Enclosure",
+            "style": {
+              "base": {
+                "width": "fill",
+                "padding": [24, 24, 24, 24],
+                "bg": { "style": "panel" },
+                "border": {
+                  "width": 1,
+                  "color": { "style": "hairline" }
+                },
+                "radius": 6,
+                "gap": 18
+              },
+              "phone": {
+                "padding": [16, 14, 16, 14]
+              }
+            },
+            "children": [
+              {
+                "id": "statbar",
+                "kind": "row",
+                "name": "Console Status Strip",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "padding": [10, 14, 10, 14],
+                    "bg": { "style": "oled" },
+                    "radius": 4,
+                    "justify": "between",
+                    "align": "center",
+                    "wrap": true,
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "synthstatus",
+                    "kind": "text",
+                    "name": "Live Status Readout",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "STANDBY · ENABLE SCRIPTS TO AUDITION BANK A IN WEBAUDIO" }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:ibm-plex-mono",
+                        "size": 12,
+                        "weight": 600,
+                        "letterSpacing": 0.06,
+                        "color": { "style": "oled-ink" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "engspec",
+                    "kind": "text",
+                    "name": "Engine Badge",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "TAKT-8 DSP MONITOR · 48 KHZ" }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:ibm-plex-mono",
+                        "size": 11,
+                        "letterSpacing": 0.08,
+                        "color": { "style": "oled-muted" }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "oledtop",
+                "kind": "grid",
+                "name": "Oscilloscope and Telemetry Deck",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "columns": [{ "fr": 6 }, { "fr": 6 }],
+                    "gap": 16
+                  },
+                  "tablet": {
+                    "columns": [{ "fr": 1 }]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "scopewell",
+                    "kind": "box",
+                    "name": "Oscilloscope Screen Well",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "padding": [8, 8, 8, 8],
+                        "bg": { "style": "oled" },
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "oled-line" }
+                        },
+                        "radius": 4
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "scopesvg",
+                        "kind": "shape",
+                        "name": "Fallback Oscilloscope Waveform",
+                        "props": {
+                          "label": "Static oscilloscope fallback preview of TAKT-8 sawtooth wave",
+                          "geometry": { "type": "scene", "view": [480, 148] },
+                          "marks": [
+                            { "rect": [0, 0, 480, 148], "fill": { "style": "oled" } },
+                            { "grid": { "cols": 8, "rows": 4 }, "stroke": { "color": { "style": "oled-line" }, "width": 1 } },
+                            { "wave": { "amp": 38, "freq": 3.5 }, "stroke": { "color": { "style": "phosphor" }, "width": 2.2 } }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "height": { "n": 148, "unit": "px" }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "oledgrid",
+                    "kind": "grid",
+                    "name": "OLED Parameter Readout Grid",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "padding": [12, 12, 12, 12],
+                        "bg": { "style": "oled" },
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "oled-line" }
+                        },
+                        "radius": 4,
+                        "columns": [{ "fr": 1 }, { "fr": 1 }, { "fr": 1 }],
+                        "gap": 8
+                      },
+                      "phone": {
+                        "columns": [{ "fr": 1 }, { "fr": 1 }]
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "cellpatch",
+                        "kind": "column",
+                        "name": "Patch Readout Cell",
+                        "style": {
+                          "base": {
+                            "padding": [8, 10, 8, 10],
+                            "border": { "width": 1, "color": { "style": "oled-line" } },
+                            "radius": 3,
+                            "gap": 2
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "lpatch",
+                            "kind": "text",
+                            "name": "Patch Label",
+                            "props": { "level": "p", "runs": [{ "text": "PATCH" }] },
+                            "style": { "base": { "font": "up:ibm-plex-mono", "size": 11, "color": { "style": "oled-muted" }, "letterSpacing": 0.08 } }
+                          },
+                          {
+                            "id": "rpatch",
+                            "kind": "text",
+                            "name": "Active Patch Value",
+                            "props": { "level": "p", "runs": [{ "text": "A01 STOCKHOLM SAW" }] },
+                            "style": { "base": { "font": "up:ibm-plex-mono", "size": 13, "weight": 600, "color": { "style": "signal" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "cellosc",
+                        "kind": "column",
+                        "name": "Oscillator Readout Cell",
+                        "style": {
+                          "base": {
+                            "padding": [8, 10, 8, 10],
+                            "border": { "width": 1, "color": { "style": "oled-line" } },
+                            "radius": 3,
+                            "gap": 2
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "losc",
+                            "kind": "text",
+                            "name": "Osc Label",
+                            "props": { "level": "p", "runs": [{ "text": "VCO 1 / 2" }] },
+                            "style": { "base": { "font": "up:ibm-plex-mono", "size": 11, "color": { "style": "oled-muted" }, "letterSpacing": 0.08 } }
+                          },
+                          {
+                            "id": "rosc",
+                            "kind": "text",
+                            "name": "Osc Value",
+                            "props": { "level": "p", "runs": [{ "text": "SAW + SAW" }] },
+                            "style": { "base": { "font": "up:ibm-plex-mono", "size": 13, "weight": 600, "color": { "style": "oled-ink" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "cellcut",
+                        "kind": "column",
+                        "name": "Cutoff Readout Cell",
+                        "style": {
+                          "base": {
+                            "padding": [8, 10, 8, 10],
+                            "border": { "width": 1, "color": { "style": "oled-line" } },
+                            "radius": 3,
+                            "gap": 2
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "lcut",
+                            "kind": "text",
+                            "name": "Cutoff Label",
+                            "props": { "level": "p", "runs": [{ "text": "VCF CUTOFF" }] },
+                            "style": { "base": { "font": "up:ibm-plex-mono", "size": 11, "color": { "style": "oled-muted" }, "letterSpacing": 0.08 } }
+                          },
+                          {
+                            "id": "rcut",
+                            "kind": "text",
+                            "name": "Cutoff Value",
+                            "props": { "level": "p", "runs": [{ "text": "1950 HZ" }] },
+                            "style": { "base": { "font": "up:ibm-plex-mono", "size": 13, "weight": 600, "color": { "style": "oled-ink" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "cellres",
+                        "kind": "column",
+                        "name": "Resonance Readout Cell",
+                        "style": {
+                          "base": {
+                            "padding": [8, 10, 8, 10],
+                            "border": { "width": 1, "color": { "style": "oled-line" } },
+                            "radius": 3,
+                            "gap": 2
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "lres",
+                            "kind": "text",
+                            "name": "Res Label",
+                            "props": { "level": "p", "runs": [{ "text": "RESONANCE" }] },
+                            "style": { "base": { "font": "up:ibm-plex-mono", "size": 11, "color": { "style": "oled-muted" }, "letterSpacing": 0.08 } }
+                          },
+                          {
+                            "id": "rres",
+                            "kind": "text",
+                            "name": "Res Value",
+                            "props": { "level": "p", "runs": [{ "text": "Q 3.4" }] },
+                            "style": { "base": { "font": "up:ibm-plex-mono", "size": 13, "weight": 600, "color": { "style": "oled-ink" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "celldet",
+                        "kind": "column",
+                        "name": "Detune Readout Cell",
+                        "style": {
+                          "base": {
+                            "padding": [8, 10, 8, 10],
+                            "border": { "width": 1, "color": { "style": "oled-line" } },
+                            "radius": 3,
+                            "gap": 2
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "ldet",
+                            "kind": "text",
+                            "name": "Detune Label",
+                            "props": { "level": "p", "runs": [{ "text": "DETUNE / V" }] },
+                            "style": { "base": { "font": "up:ibm-plex-mono", "size": 11, "color": { "style": "oled-muted" }, "letterSpacing": 0.08 } }
+                          },
+                          {
+                            "id": "rdet",
+                            "kind": "text",
+                            "name": "Detune Value",
+                            "props": { "level": "p", "runs": [{ "text": "±11 CT · 0/8V" }] },
+                            "style": { "base": { "font": "up:ibm-plex-mono", "size": 13, "weight": 600, "color": { "style": "oled-ink" } } }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "cellnote",
+                        "kind": "column",
+                        "name": "Note Readout Cell",
+                        "style": {
+                          "base": {
+                            "padding": [8, 10, 8, 10],
+                            "border": { "width": 1, "color": { "style": "oled-line" } },
+                            "radius": 3,
+                            "gap": 2
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "lnote",
+                            "kind": "text",
+                            "name": "Note Label",
+                            "props": { "level": "p", "runs": [{ "text": "LAST NOTE" }] },
+                            "style": { "base": { "font": "up:ibm-plex-mono", "size": 11, "color": { "style": "oled-muted" }, "letterSpacing": 0.08 } }
+                          },
+                          {
+                            "id": "rnote",
+                            "kind": "text",
+                            "name": "Note Value",
+                            "props": { "level": "p", "runs": [{ "text": "READY" }] },
+                            "style": { "base": { "font": "up:ibm-plex-mono", "size": 13, "weight": 600, "color": { "style": "phosphor" } } }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "patchbank",
+                "kind": "grid",
+                "name": "Factory Patch Bank Selector",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "columns": [{ "fr": 1 }, { "fr": 1 }, { "fr": 1 }],
+                    "gap": 10
+                  },
+                  "phone": {
+                    "columns": [{ "fr": 1 }, { "fr": 1 }]
+                  }
+                },
+                "children": [
+                  {
+                    "id": "fbpatch1",
+                    "kind": "text",
+                    "name": "Fallback Patch A01",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "A01 · STOCKHOLM SAW" }] },
+                    "style": { "base": { "padding": [10, 12, 10, 12], "bg": { "style": "well" }, "radius": 4 } }
+                  },
+                  {
+                    "id": "fbpatch2",
+                    "kind": "text",
+                    "name": "Fallback Patch A02",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "A02 · NORD BRASS" }] },
+                    "style": { "base": { "padding": [10, 12, 10, 12], "bg": { "style": "well" }, "radius": 4 } }
+                  },
+                  {
+                    "id": "fbpatch3",
+                    "kind": "text",
+                    "name": "Fallback Patch A03",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "A03 · KRONOS ACID" }] },
+                    "style": { "base": { "padding": [10, 12, 10, 12], "bg": { "style": "well" }, "radius": 4 } }
+                  }
+                ]
+              },
+              {
+                "id": "paramdeck",
+                "kind": "column",
+                "name": "Parameter Control Deck",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "padding": [14, 14, 14, 14],
+                    "bg": { "style": "well" },
+                    "radius": 4,
+                    "gap": 8
+                  }
+                },
+                "children": [
+                  {
+                    "id": "fbdeck",
+                    "kind": "text",
+                    "name": "Fallback Control Notice",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "mono",
+                      "runs": [{ "text": "PARAMETER DECK · VCF CUTOFF 1950 HZ · Q 3.4 · DETUNE ±11 CT · ATTACK 18 MS · RELEASE 420 MS" }]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "keybed",
+                "kind": "box",
+                "name": "Hardware Mini-Keybed",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "padding": [14, 14, 14, 14],
+                    "bg": { "style": "well" },
+                    "radius": 4
+                  }
+                },
+                "children": [
+                  {
+                    "id": "fbkeys",
+                    "kind": "text",
+                    "name": "Fallback Keybed Map",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "mono",
+                      "runs": [{ "text": "13-KEY AUDITION KEYBED (C4–C5) · MOUNTS AUTOMATICALLY WITH SCRIPTS ENABLED" }]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "banknotes",
+        "kind": "grid",
+        "name": "Factory Bank Engineering Notes",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1120, "unit": "px" },
+            "columns": [{ "fr": 1 }, { "fr": 1 }],
+            "gap": 20
+          },
+          "phone": {
+            "columns": [{ "fr": 1 }]
+          }
+        },
+        "children": [
+          {
+            "id": "bankcard1",
+            "kind": "column",
+            "name": "SysEx Parity Card",
+            "style": {
+              "base": {
+                "padding": [20, 22, 20, 22],
+                "bg": { "style": "panel" },
+                "border": { "width": 1, "color": { "style": "hairline" } },
+                "radius": 4,
+                "gap": 8
+              }
+            },
+            "children": [
+              {
+                "id": "bch2a",
+                "kind": "text",
+                "name": "Factory Bank Heading",
+                "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Shared parameter JSON with TAKT-8 SysEx" }] }
+              },
+              {
+                "id": "bcp1",
+                "kind": "text",
+                "name": "Factory Bank Copy",
+                "props": {
+                  "level": "p",
+                  "textStyle": "body",
+                  "runs": [{ "text": "The six audition patches load directly from /assets/patches.json using the exact cutoff, resonance Q, detune, and ADSR scaling shipped in TAKT-8 firmware 2.4." }]
+                }
+              }
+            ]
+          },
+          {
+            "id": "bankcard2",
+            "kind": "column",
+            "name": "Signal Calibration Card",
+            "style": {
+              "base": {
+                "padding": [20, 22, 20, 22],
+                "bg": { "style": "panel" },
+                "border": { "width": 1, "color": { "style": "hairline" } },
+                "radius": 4,
+                "gap": 8
+              }
+            },
+            "children": [
+              {
+                "id": "bch2b",
+                "kind": "text",
+                "name": "Hardware Companion Heading",
+                "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Expand with discrete Eurorack voice modules" }] }
+              },
+              {
+                "id": "bcp2",
+                "kind": "text",
+                "name": "Hardware Companion Copy",
+                "props": {
+                  "level": "p",
+                  "textStyle": "body",
+                  "runs": [{ "text": "Every oscillator core and filter circuit modeled here is also available as an individual 3U Eurorack module machined in Stockholm." }]
+                }
+              },
+              {
+                "id": "labtomod",
+                "kind": "button",
+                "name": "Browse Eurorack Modules",
+                "props": {
+                  "label": "Browse Eurorack Modules",
+                  "link": { "page": "/modules" }
+                },
+                "style": {
+                  "base": {
+                    "width": "fit",
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "padding": [12, 18, 12, 18],
+                    "bg": { "style": "signal" },
+                    "color": { "style": "on-signal" },
+                    "font": "up:ibm-plex-mono",
+                    "size": 12,
+                    "weight": 600,
+                    "upper": true,
+                    "letterSpacing": 0.06,
+                    "radius": 4
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

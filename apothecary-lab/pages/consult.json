@@ -1,0 +1,439 @@
+// Pharmacist Consultation — Live Form with select (required & optional), number (min/max), date (min/max), confirm: "visitor" + Non-Tool Checkbox/Radio Preferences
+{
+  "$schema": "../culm.schema.json",
+  "id": "consult",
+  "title": "Pharmacist Consultation",
+  "navLabel": "Consult",
+  "slug": "/consult",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "conroot",
+    "kind": "column",
+    "name": "Consultation Page",
+    "style": { "base": { "width": "fill", "align": "center", "gap": 0 } },
+    "children": [
+      {
+        "id": "conhero",
+        "kind": "column",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [48, 24, 36, 24],
+            "border": { "width": 1, "color": { "style": "line" }, "sides": ["bottom"] }
+          },
+          "phone": { "padding": [28, 16, 24, 16] }
+        },
+        "children": [
+          {
+            "id": "conhead",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 10 } },
+            "children": [
+              { "id": "coneye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Bespoke Compounding Desk · Rue Jacob Pharmacists" }] } },
+              { "id": "conh1", "kind": "text", "required": true, "props": { "level": "h1", "textStyle": "h1", "runs": [{ "text": "Pharmacist Consultation" }] }, "style": { "base": { "balance": true }, "phone": { "size": 36 } } },
+              { "id": "conlead", "kind": "text", "props": { "level": "p", "textStyle": "lead", "runs": [{ "text": "Reserve a 30-minute skin-barrier and active compounding consultation. AI agents can prepare every field via WebMCP while visitor confirmation remains mandatory before submission." }] }, "style": { "base": { "maxWidth": { "n": 740, "unit": "px" } } } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "conband",
+        "kind": "column",
+        "props": { "as": "section" },
+        "state": [{ "name": "booked", "values": "on-off", "initial": "off" }],
+        "style": {
+          "base": {
+            "width": "fill",
+            "align": "center",
+            "padding": [44, 24, 68, 24]
+          },
+          "phone": { "padding": [28, 16, 44, 16] }
+        },
+        "children": [
+          {
+            "id": "coninner",
+            "kind": "column",
+            "style": { "base": { "width": "fill", "maxWidth": { "n": 1160, "unit": "px" }, "gap": 24 } },
+            "children": [
+              {
+                "id": "consecintro",
+                "kind": "column",
+                "style": { "base": { "gap": 4 } },
+                "children": [
+                  { "id": "conseceye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Appointment Intake · Visitor Confirmation Required" }] } },
+                  { "id": "consech2", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "Book Your Compounding Session" }] }, "style": { "base": { "balance": true }, "phone": { "size": 30 } } }
+                ]
+              },
+              {
+                "id": "congrid",
+                "kind": "grid",
+                "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+                "style": { "base": { "width": "fill", "gap": 28 } },
+            "children": [
+              {
+                "id": "consultcard",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "padding": [28, 28, 28, 28],
+                    "radius": 12,
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "gap": 18
+                  },
+                  "phone": { "padding": [20, 16, 20, 16] }
+                },
+                "children": [
+                  { "id": "cfeye", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "LIVE FORM · CONFIRM: \"VISITOR\" · SELECT / NUMBER / DATE" }] }, "style": { "base": { "color": { "style": "amber" }, "weight": 600 } } },
+                  { "id": "cfh2", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Schedule Compounding Review" }] } },
+                  {
+                    "id": "consultform",
+                    "kind": "form",
+                    "name": "Pharmacist Consultation Form",
+                    "live": {
+                      "source": "consult",
+                      "load": "submit",
+                      "send": {
+                        "fullName": { "field": "fullName" },
+                        "email": { "field": "email" },
+                        "concern": { "field": "concern" },
+                        "sensitivity": { "field": "sensitivity" },
+                        "activeCount": { "field": "activeCount" },
+                        "preferredDate": { "field": "preferredDate" },
+                        "notes": { "field": "notes" }
+                      },
+                      "then": [{ "show": "booked", "is": "on" }]
+                    },
+                    "tool": {
+                      "name": "book_pharmacist_consult",
+                      "description": "Prepare a live Vespera Apothecary pharmacist consultation booking with skin concern, active count, and preferred date; waits for visitor confirmation before submitting.",
+                      "confirm": "visitor"
+                    },
+                    "style": { "base": { "width": "fill", "gap": 14 } },
+                    "children": [
+                      {
+                        "id": "fcolname",
+                        "kind": "field",
+                        "props": {
+                          "key": "fullName",
+                          "name": "name",
+                          "label": "Patient Full Name",
+                          "placeholder": "e.g. Camille Laurent",
+                          "description": "Full name of the visitor booking the clinical consultation.",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "color": { "style": "ink" },
+                            "size": 14,
+                            "weight": 500,
+                            "input": {
+                              "bg": { "style": "paper" },
+                              "color": { "style": "ink" },
+                              "border": { "style": "line" },
+                              "radius": 6
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fcolemail",
+                        "kind": "field",
+                        "props": {
+                          "key": "email",
+                          "name": "email",
+                          "input": "email",
+                          "label": "Email Address",
+                          "placeholder": "camille@example.com",
+                          "description": "Valid email address for appointment confirmation and batch notes.",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "color": { "style": "ink" },
+                            "size": 14,
+                            "weight": 500,
+                            "input": {
+                              "bg": { "style": "paper" },
+                              "color": { "style": "ink" },
+                              "border": { "style": "line" },
+                              "radius": 6
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fcolconcern",
+                        "kind": "field",
+                        "props": {
+                          "key": "concern",
+                          "input": "select",
+                          "label": "Primary Dermatological Focus",
+                          "placeholder": "Select primary focus…",
+                          "description": "Primary clinical skin concern for the compounding consultation.",
+                          "required": true,
+                          "options": [
+                            { "value": "hyperpigmentation", "label": "Hyperpigmentation & Melasma" },
+                            { "value": "barrier-repair", "label": "Barrier Recovery & Erythema" },
+                            { "value": "retinoid-onboarding", "label": "Retinaldehyde Onboarding" },
+                            { "value": "acne-congestion", "label": "Acne & Sebum Congestion" },
+                            { "value": "photoaging", "label": "Photoaging & Dermal Firmness" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "color": { "style": "ink" },
+                            "size": 14,
+                            "weight": 500,
+                            "input": {
+                              "bg": { "style": "paper" },
+                              "color": { "style": "ink" },
+                              "border": { "style": "line" },
+                              "radius": 6
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fcolsens",
+                        "kind": "field",
+                        "props": {
+                          "key": "sensitivity",
+                          "input": "select",
+                          "label": "Reactive Sensitivity Tier (Optional)",
+                          "placeholder": "Leave blank if unsure",
+                          "description": "Optional skin reactivity classification; leave empty to clear.",
+                          "required": false,
+                          "options": [
+                            { "value": "resilient", "label": "Resilient — tolerates daily acids" },
+                            { "value": "moderate", "label": "Moderate — occasional redness" },
+                            { "value": "reactive", "label": "Reactive — rosacea or eczema history" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "color": { "style": "ink" },
+                            "size": 14,
+                            "weight": 500,
+                            "input": {
+                              "bg": { "style": "paper" },
+                              "color": { "style": "ink" },
+                              "border": { "style": "line" },
+                              "radius": 6
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fcolcount",
+                        "kind": "field",
+                        "props": {
+                          "key": "activeCount",
+                          "input": "number",
+                          "label": "Current Active Products in Routine (1–8)",
+                          "placeholder": "3",
+                          "description": "Number of active skincare products currently used daily (1 to 8).",
+                          "required": true,
+                          "min": 1,
+                          "max": 8,
+                          "step": 1
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "color": { "style": "ink" },
+                            "size": 14,
+                            "weight": 500,
+                            "input": {
+                              "bg": { "style": "paper" },
+                              "color": { "style": "ink" },
+                              "border": { "style": "line" },
+                              "radius": 6
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fcoldate",
+                        "kind": "field",
+                        "props": {
+                          "key": "preferredDate",
+                          "input": "date",
+                          "label": "Preferred Consultation Date",
+                          "description": "Requested date for the Rue Jacob or video compounding session (YYYY-MM-DD).",
+                          "required": true,
+                          "min": "2026-12-11",
+                          "max": "2027-06-30"
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "color": { "style": "ink" },
+                            "size": 14,
+                            "weight": 500,
+                            "input": {
+                              "bg": { "style": "paper" },
+                              "color": { "style": "ink" },
+                              "border": { "style": "line" },
+                              "radius": 6
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "fcolnotes",
+                        "kind": "field",
+                        "props": {
+                          "key": "notes",
+                          "name": "message",
+                          "label": "Current Prescriptions or Notes (Optional)",
+                          "placeholder": "List tretinoin, isotretinoin history, or known allergies…",
+                          "description": "Optional clinical history or prescription notes for the pharmacist."
+                        },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "color": { "style": "ink" },
+                            "size": 14,
+                            "weight": 500,
+                            "input": {
+                              "bg": { "style": "paper" },
+                              "color": { "style": "ink" },
+                              "border": { "style": "line" },
+                              "radius": 6
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "cfsubmit",
+                        "kind": "button",
+                        "props": { "label": "Confirm & Submit Consultation" },
+                        "style": {
+                          "base": {
+                            "padding": [12, 22, 12, 22],
+                            "minHeight": { "n": 46, "unit": "px" },
+                            "radius": 6,
+                            "bg": "brand",
+                            "color": { "style": "onbrand" },
+                            "font": "up:dm-sans",
+                            "size": 15,
+                            "weight": 600
+                          },
+                          "hover": { "opacity": 0.9 }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cfconfirmbanner",
+                    "kind": "text",
+                    "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "CONSULTATION REGISTERED · DR. C. DELACROIX WILL CONFIRM WITHIN 4 HOURS" }] },
+                    "style": {
+                      "base": {
+                        "hidden": true,
+                        "padding": [12, 14, 12, 14],
+                        "radius": 8,
+                        "bg": { "style": "olivesoft" },
+                        "border": { "width": 1, "color": { "style": "olive" } },
+                        "color": { "style": "olive" },
+                        "weight": 600
+                      },
+                      "when": [{ "state": "booked", "is": "on", "decl": { "hidden": false } }]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "asidecol",
+                "kind": "column",
+                "style": { "base": { "gap": 24 } },
+                "children": [
+                  {
+                    "id": "labcard",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": [24, 24, 24, 24],
+                        "radius": 12,
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      { "id": "labeye", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "PHARMACY HOURS · PARIS 6e" }] }, "style": { "base": { "color": { "style": "olive" }, "weight": 600 } } },
+                      { "id": "labh3", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "14 Rue Jacob Compounding Salon" }] } },
+                      { "id": "labp1", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "Tuesday — Saturday · 10:00 to 19:00 CET. Same-day cold-compounded bottles ready within 4 hours of pharmacist sign-off." }] }, "style": { "base": { "size": 15, "color": { "style": "muted" } } } },
+                      { "id": "labp2", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "LEAD PHARMACIST: DR. CLAIRE DELACROIX, PHARMD" }] }, "style": { "base": { "color": { "style": "ink" } } } }
+                    ]
+                  },
+                  {
+                    "id": "prefcard",
+                    "kind": "column",
+                    "style": {
+                      "base": {
+                        "padding": [24, 24, 24, 24],
+                        "radius": 12,
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "gap": 14
+                      }
+                    },
+                    "children": [
+                      { "id": "prefeye", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "VISITOR-ONLY DISPENSING PREFERENCES (NON-TOOL)" }] }, "style": { "base": { "color": { "style": "muted" }, "weight": 600 } } },
+                      { "id": "prefh3", "kind": "text", "props": { "level": "h3", "textStyle": "h3", "runs": [{ "text": "Packaging & Courier Options" }] } },
+                      {
+                        "id": "prefform",
+                        "kind": "form",
+                        "name": "Dispensing Preferences Form",
+                        "style": { "base": { "width": "fill", "gap": 14 } },
+                        "children": [
+                          {
+                            "id": "prefpickup",
+                            "kind": "field",
+                            "props": {
+                              "name": "subject",
+                              "input": "radio",
+                              "label": "Fulfillment Method",
+                              "options": [
+                                { "value": "salon", "label": "In-Salon Pickup (14 Rue Jacob)" },
+                                { "value": "courier", "label": "Cold-Chain Paris Courier (2–8°C)" }
+                              ]
+                            },
+                            "style": { "base": { "width": "fill", "color": { "style": "ink" }, "size": 14 } }
+                          },
+                          {
+                            "id": "prefglass",
+                            "kind": "field",
+                            "props": {
+                              "name": "message",
+                              "input": "checkbox",
+                              "label": "Include UV amber glass pipette refill return pouch"
+                            },
+                            "style": { "base": { "width": "fill", "color": { "style": "ink" }, "size": 14 } }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

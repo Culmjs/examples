@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QueryLens — Generative Analytics &amp; Schema Surface</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-canvas-theme="light" data-drawer="open">
+  <div class="shell">
+    <!-- Left Dark Slate Analytical Notebook Sidebar -->
+    <aside class="sidebar" aria-label="QueryLens Navigation and SQL Notebook">
+      <div class="brand-header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" class="brand-bg" />
+            <path d="M8 10.5h12M8 14.5h8M8 18.5h10" class="brand-lines" />
+            <circle cx="19.5" cy="17.5" r="3.2" class="brand-dot" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-name">QueryLens</div>
+          <div class="brand-sub">Generative Analytics Surface</div>
+        </div>
+      </div>
+
+      <div class="runtime-pills">
+        <span class="pill pill-sky" id="badge-outline">OUTLINE v2</span>
+        <span class="pill pill-emerald">SERVER MODE</span>
+      </div>
+
+      <section class="side-section">
+        <div class="side-heading">ANALYTICAL NOTEBOOKS</div>
+        <div class="preset-list" id="preset-list" role="list"></div>
+      </section>
+
+      <section class="side-section sql-section">
+        <div class="side-heading-row">
+          <span class="side-heading">SQL NOTEBOOK CELL</span>
+          <span class="sql-engine" id="sql-engine-badge">SNOWFLAKE XL</span>
+        </div>
+        <label class="sr-only" for="sql-editor">SQL Query Editor</label>
+        <textarea id="sql-editor" class="sql-editor" spellcheck="false" rows="9"></textarea>
+        <div class="sql-actions">
+          <button type="button" id="btn-run-stream" class="btn btn-primary">
+            Run Stream
+          </button>
+          <button
+            type="button"
+            id="btn-fault-stream"
+            class="btn btn-outline-amber"
+            title="Sends a section with a line the outline cannot read, so you see it refused as a whole"
+          >
+            Send a Bad Section
+          </button>
+        </div>
+      </section>
+
+      <section class="side-section schema-section">
+        <div class="side-heading">WAREHOUSE CATALOG</div>
+        <div class="schema-tree" id="schema-tree"></div>
+      </section>
+    </aside>
+
+    <!-- Main Analytical Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="active-title" id="topbar-title">Revenue Attribution Rollup</div>
+          <div class="telemetry-strip">
+            <span class="meta-chip" id="meta-rev">rev 0 · v1</span>
+            <span class="meta-chip" id="meta-els">0 / 160 els</span>
+            <span class="meta-chip meta-chip-emerald" id="meta-halo">halo paint-order</span>
+            <span class="meta-chip meta-chip-emerald" id="meta-csp">CSP 0 viol</span>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="segmented" role="group" aria-label="Surface Layout Mode">
+            <button type="button" class="seg-btn" data-layout="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" class="seg-btn" data-layout="tablet" aria-pressed="false">Tablet</button>
+            <button type="button" class="seg-btn" data-layout="phone" aria-pressed="false">Phone</button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Surface Look Theme">
+            <button type="button" class="seg-btn" data-look="light" aria-pressed="true">Light Look</button>
+            <button type="button" class="seg-btn" data-look="dark" aria-pressed="false">Dark Look</button>
+          </div>
+
+          <button type="button" id="btn-toggle-drawer" class="btn btn-ghost" aria-expanded="true">
+            SSE Stream
+          </button>
+        </div>
+      </header>
+
+      <div class="stage">
+        <!-- Mounted @culmjs/surface Viewport -->
+        <main class="canvas-pane" aria-label="Generated Culm Surface Canvas">
+          <div class="surface-frame" id="surface-frame" data-layout="desktop">
+            <div id="surface-host" class="surface-host"></div>
+          </div>
+        </main>
+
+        <!-- Live SSE Outline v2 & Action Diagnostics Panel -->
+        <aside class="stream-drawer" id="stream-drawer" aria-label="Live SSE Outline v2 Stream Inspector">
+          <div class="drawer-head">
+            <div>
+              <div class="drawer-title">Live SSE Outline v2 Stream</div>
+              <div class="drawer-sub" id="stream-summary">Ready · 0 applied · 0 refused</div>
+            </div>
+            <span class="live-dot" id="stream-indicator" data-state="idle">IDLE</span>
+          </div>
+
+          <div class="drawer-tabs" role="tablist">
+            <button type="button" class="tab-btn" role="tab" data-tab="stream" aria-selected="true">Outline Log</button>
+            <button type="button" class="tab-btn" role="tab" data-tab="actions" aria-selected="false">Surface Actions</button>
+          </div>
+
+          <div class="drawer-body" id="panel-stream" data-active="true">
+            <ol class="log-list" id="outline-log"></ol>
+          </div>
+
+          <div class="drawer-body" id="panel-actions" data-active="false">
+            <ul class="action-list" id="action-log"></ul>
+          </div>
+
+          <div class="drawer-foot">
+            <div class="csp-line">
+              <span class="csp-label">style-src 'self'</span>
+              <span class="csp-val" id="shadow-style-count">0 [style] in Shadow DOM</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "budget": 12000,
+  "size": { "h": 480 },
+  "load": "now",
+  "keep": true,
+  "fetch": "self",
+  "settings": [
+    {
+      "key": "defaultCodex",
+      "label": "Default Codex",
+      "type": "select",
+      "default": "horae-1472",
+      "options": [
+        { "value": "horae-1472", "label": "Horae Florentinae (1472)" },
+        { "value": "herbarius-1519", "label": "Codex Herbarius Apenninus (1519)" },
+        { "value": "portolan-1564", "label": "Portolan Atlas of the Northern Seas (1564)" },
+        { "value": "optics-1543", "label": "Treatise on Catoptrics & Lenses (1543)" }
+      ]
+    },
+    {
+      "key": "defaultLighting",
+      "label": "Default Archival Lighting",
+      "type": "select",
+      "default": "daylight",
+      "options": [
+        { "value": "daylight", "label": "5000K Museum Daylight" },
+        { "value": "raking", "label": "15-Degree Raking Light" },
+        { "value": "ultraviolet", "label": "365nm Long-Wave UV" },
+        { "value": "multispectral", "label": "Multispectral False-Color" }
+      ]
+    }
+  ],
+  "acts": [
+    {
+      "name": "select_folio",
+      "description": "Select a rare codex and turn to a numbered folio (1 to 120) on the Reading Room IV archival cradle.",
+      "class": "page",
+      "input": [
+        {
+          "key": "codex",
+          "label": "Rare codex identifier",
+          "type": "select",
+          "options": [
+            { "value": "horae-1472", "label": "Horae Florentinae (1472)" },
+            { "value": "herbarius-1519", "label": "Codex Herbarius Apenninus (1519)" },
+            { "value": "portolan-1564", "label": "Portolan Atlas of the Northern Seas (1564)" },
+            { "value": "optics-1543", "label": "Treatise on Catoptrics & Lenses (1543)" }
+          ]
+        },
+        {
+          "key": "folio",
+          "label": "Folio leaf number (1 to 120)",
+          "type": "number",
+          "min": 1,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "name": "set_lighting_mode",
+      "description": "Change the overhead manuscript cradle illumination lamp (daylight, raking, ultraviolet, or multispectral).",
+      "class": "page",
+      "input": [
+        {
+          "key": "mode",
+          "label": "Archival conservation lamp spectrum",
+          "type": "select",
+          "options": [
+            { "value": "daylight", "label": "5000K Museum Daylight" },
+            { "value": "raking", "label": "15-Degree Raking Light" },
+            { "value": "ultraviolet", "label": "365nm Long-Wave UV" },
+            { "value": "multispectral", "label": "Multispectral False-Color" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inspect_watermark",
+      "description": "Read the active codex foliation metadata, paper watermark classification, pigment analysis, and lighting lux telemetry.",
+      "class": "read"
+    },
+    {
+      "name": "set_vault_seal",
+      "description": "Seal or unseal the Restricted Incunabula Vault subtree by toggling HTML inert on the vault controls container.",
+      "class": "page",
+      "input": [
+        {
+          "key": "sealed",
+          "label": "Whether the Restricted Vault subtree is sealed with inert",
+          "type": "switch"
+        }
+      ]
+    }
+  ]
+}

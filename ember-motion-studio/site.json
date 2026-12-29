@@ -1,0 +1,445 @@
+// The site: its look, its text styles, the order of its pages, and its header and footer.
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "Ember",
+  "centreMaxWidth": true,
+  "customEffects": ["effects/cinder.json"],
+  "look": {
+    "id": "ember",
+    "name": "Ember",
+    "family": "Bold",
+    "brand": "#d2ff1f",
+    "ink": "#f7f0df",
+    "bg": "#0a0806",
+    "headingFont": "up:dela-gothic-one",
+    "bodyFont": "up:familjen-grotesk",
+    "corners": 0,
+    "dark": "dark"
+  },
+  "styles": {
+    "colors": [
+      {
+        "id": "ink",
+        "name": "Ink",
+        "value": "#f7f0df"
+      },
+      {
+        "id": "canvas",
+        "name": "Canvas",
+        "value": "#0a0806"
+      },
+      {
+        "id": "brand",
+        "name": "Brand",
+        "value": "#d2ff1f"
+      },
+      {
+        "id": "muted",
+        "name": "Muted",
+        "value": "#b5ab98"
+      },
+      {
+        "id": "line",
+        "name": "Line",
+        "value": "#3a332a"
+      },
+      {
+        "id": "acid",
+        "name": "Acid",
+        "value": "#d2ff1f"
+      },
+      {
+        "id": "ember",
+        "name": "Ember",
+        "value": "#ff5a1f"
+      },
+      {
+        "id": "pink",
+        "name": "Pink",
+        "value": "#ff4f9a"
+      },
+      {
+        "id": "violet",
+        "name": "Violet",
+        "value": "#5a21e6"
+      },
+      {
+        "id": "dusk",
+        "name": "Dusk",
+        "value": "#26103f"
+      }
+    ],
+    "text": [
+      {
+        "id": "eyebrow",
+        "name": "Eyebrow",
+        "decl": {
+          "font": "sys:sans",
+          "size": 11,
+          "color": "muted",
+          "weight": 600,
+          "upper": true,
+          "letterSpacing": 0.12
+        }
+      },
+      {
+        "id": "body",
+        "name": "Body",
+        "decl": {
+          "font": "sys:sans",
+          "size": 17,
+          "color": "ink",
+          "weight": 400,
+          "lineHeight": 1.6
+        }
+      },
+      {
+        "id": "lead",
+        "name": "Lead",
+        "decl": {
+          "font": "sys:sans",
+          "size": 20,
+          "color": "muted",
+          "weight": 400,
+          "lineHeight": 1.5
+        }
+      },
+      {
+        "id": "h3",
+        "name": "H3",
+        "decl": {
+          "font": "sys:sans",
+          "size": 24,
+          "color": "ink",
+          "weight": 600,
+          "lineHeight": 1.25
+        }
+      },
+      {
+        "id": "h2",
+        "name": "H2",
+        "decl": {
+          "font": "sys:sans",
+          "size": 32,
+          "color": "ink",
+          "weight": 700,
+          "lineHeight": 1.2
+        }
+      },
+      {
+        "id": "h1",
+        "name": "H1",
+        "decl": {
+          "font": "sys:sans",
+          "size": 48,
+          "color": "ink",
+          "weight": 700,
+          "lineHeight": 1.1
+        }
+      }
+    ],
+    "space": {
+      "xs": 4,
+      "s": 8,
+      "m": 16,
+      "l": 24,
+      "xl": 40,
+      "2xl": 64
+    },
+    "shadows": [
+      {
+        "id": "card",
+        "name": "Card",
+        "value": "soft"
+      }
+    ],
+    "textRange": {
+      "min": 11,
+      "max": 96,
+      "displayMax": 240
+    }
+  },
+  "fonts": [
+    "up:dela-gothic-one",
+    "up:familjen-grotesk",
+    "up:martian-mono"
+  ],
+  "languages": [
+    {
+      "code": "en"
+    }
+  ],
+  "pages": [
+    "home.json",
+    "work.json",
+    "the-long-static.json",
+    "contact.json"
+  ],
+  "header": {
+    "id": "header",
+    "kind": "column",
+    "name": "Header",
+    "children": [
+      {
+        "id": "bar",
+        "kind": "row",
+        "style": {
+          "base": {
+            "align": "center",
+            "bg": "bg",
+            "borderBottom": {
+              "color": "line",
+              "width": 1
+            },
+            "gap": 16,
+            "justify": "between",
+            "padding": [
+              6,
+              32,
+              6,
+              32
+            ],
+            "width": "fill",
+            "wrap": false,
+            "height": {
+              "n": 60,
+              "unit": "px"
+            }
+          },
+          "phone": {
+            "padding": [
+              6,
+              16,
+              6,
+              16
+            ]
+          }
+        },
+        "slot": {
+        },
+        "name": "Side by side",
+        "children": [
+          {
+            "id": "brand",
+            "kind": "text",
+            "name": "Site name",
+            "slot": {},
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "link": {
+                    "page": "/"
+                  },
+                  "text": "Ember"
+                }
+              ]
+            },
+            "style": {
+              "base": {
+                "size": 24,
+                "font": "up:dela-gothic-one",
+                "letterSpacing": -0.02,
+                "lineHeight": 1
+              }
+            }
+          },
+          {
+            "id": "hnav",
+            "kind": "menu",
+            "props": {
+              "which": "menu"
+            },
+            "style": {
+              "base": {
+                "color": "ink",
+                "font": "up:martian-mono",
+                "gap": 28,
+                "linkHover": {
+                  "bg": {
+                    "style": "acid"
+                  },
+                  "color": {
+                    "style": "canvas"
+                  }
+                },
+                "size": 12,
+                "upper": true
+              }
+            },
+            "slot": {
+            },
+            "name": "Menu"
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer",
+    "kind": "column",
+    "name": "Footer",
+    "children": [
+      {
+        "id": "foot",
+        "kind": "column",
+        "style": {
+          "base": {
+            "bg": "bg",
+            "gap": 56,
+            "padding": [
+              72,
+              32,
+              28,
+              32
+            ],
+            "width": "fill"
+          },
+          "phone": {
+            "padding": [
+              56,
+              16,
+              24,
+              16
+            ]
+          }
+        },
+        "slot": {
+          "grow": 0,
+          "align": "stretch"
+        },
+        "name": "Stack",
+        "children": [
+          {
+            "id": "rowtitlesforfilm",
+            "kind": "row",
+            "style": {
+              "base": {
+                "align": "start",
+                "gap": 40,
+                "justify": "between",
+                "wrap": true
+              }
+            },
+            "slot": {
+              "grow": 0,
+              "align": "stretch"
+            },
+            "name": "Side by side",
+            "children": [
+              {
+                "id": "texttitlesforfilm",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Titles for film, television and anything else with a first frame."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "lineHeight": 1.2,
+                    "maxWidth": {
+                      "n": 460,
+                      "unit": "px"
+                    },
+                    "size": 28,
+                    "weight": 500
+                  },
+                  "phone": {
+                    "size": 22
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Text"
+              },
+              {
+                "id": "textemberstudioke",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Ember Studio, Keilestraat 9, 3029 BP Rotterdam"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "color": "ink",
+                    "font": "up:martian-mono",
+                    "lineHeight": 1.7,
+                    "size": 12
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Text"
+              },
+              {
+                "id": "texthelloemberexa",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "link": {
+                        "email": "hello@ember.example"
+                      },
+                      "text": "hello@ember.example"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "color": {
+                      "style": "acid"
+                    },
+                    "font": "up:martian-mono",
+                    "lineHeight": 1.7,
+                    "size": 12
+                  }
+                },
+                "slot": {
+                  "grow": 0,
+                  "align": "stretch"
+                },
+                "name": "Text"
+              }
+            ]
+          },
+          {
+            "id": "fnote",
+            "kind": "text",
+            "name": "Note",
+            "slot": {},
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "text": "Ember, 2026. Every frame on this site is drawn in code. No stock, no templates."
+                }
+              ]
+            },
+            "style": {
+              "base": {
+                "size": 12,
+                "color": "muted",
+                "font": "up:martian-mono",
+                "lineHeight": 1.7
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

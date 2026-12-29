@@ -1,0 +1,796 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "press",
+  "title": "Press Kit & Beta Playtest",
+  "navLabel": "Press",
+  "slug": "/press",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "pressroot",
+    "kind": "column",
+    "name": "Press & Wishlist Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "align": "center",
+        "bg": { "style": "canvas" }
+      }
+    },
+    "children": [
+      {
+        "id": "presshero",
+        "kind": "column",
+        "name": "Press & Playtest Header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "surface-deep" },
+            "padding": [76, 24, 68, 24],
+            "align": "center",
+            "border": {
+              "width": 1,
+              "color": { "style": "line-plum" },
+              "sides": ["bottom"]
+            }
+          },
+          "phone": { "padding": [48, 20, 48, 20] }
+        },
+        "children": [
+          {
+            "id": "pressheroin",
+            "kind": "column",
+            "name": "Press Intro",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 18
+              }
+            },
+            "children": [
+              {
+                "id": "presstitle",
+                "kind": "text",
+                "name": "Press Page Title",
+                "props": {
+                  "level": "h1",
+                  "runs": [
+                    { "text": "Closed Playtest & " },
+                    { "text": "Press Dossier", "style": { "italic": true, "color": { "style": "amber" } } }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:cormorant-garamond",
+                    "size": 56,
+                    "weight": 600,
+                    "lineHeight": 1.06,
+                    "color": "ink",
+                    "balance": true
+                  },
+                  "phone": { "size": 38 }
+                }
+              },
+              {
+                "id": "presslead",
+                "kind": "text",
+                "name": "Press Lead",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Apply for the Spring 2027 Closed Beta of Velvet Hollow, subscribe to Nightjar Interactive's studio dispatch, or download print-ready key art and fact sheets for editorial coverage."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "size": 18,
+                    "lineHeight": 1.62,
+                    "color": { "style": "ink-soft" },
+                    "maxWidth": { "n": 64, "unit": "ch" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "formsband",
+        "kind": "column",
+        "name": "Playtest Application & Dispatch Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [76, 24, 76, 24],
+            "align": "center"
+          },
+          "phone": { "padding": [48, 20, 48, 20] }
+        },
+        "children": [
+          {
+            "id": "formsgrid",
+            "kind": "grid",
+            "name": "Forms Two-Column Layout",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "columns": [
+                  { "fr": 1.15 },
+                  { "fr": 0.85 }
+                ],
+                "gap": 36
+              },
+              "tablet": { "columns": [{ "fr": 1 }] },
+              "phone": { "columns": [{ "fr": 1 }] }
+            },
+            "children": [
+              {
+                "id": "playtestcard",
+                "kind": "column",
+                "name": "Closed Beta Playtest Form Card",
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line-gold" } },
+                    "radius": 16,
+                    "padding": [32, 30, 32, 30],
+                    "gap": 20
+                  },
+                  "phone": { "padding": [24, 18, 24, 18] }
+                },
+                "children": [
+                  {
+                    "id": "pttitle",
+                    "kind": "text",
+                    "name": "Playtest Form Heading",
+                    "props": { "level": "h2", "runs": [{ "text": "Closed Beta Playtest" }] },
+                    "style": { "base": { "font": "up:cormorant-garamond", "size": 34, "weight": 600, "color": "ink", "balance": true } }
+                  },
+                  {
+                    "id": "ptdesc",
+                    "kind": "text",
+                    "name": "Playtest Form Intro",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        { "text": "Waves of 500 keys ship monthly for The Bramble Nave and Lanternmere vertical slice." }
+                      ]
+                    },
+                    "style": { "base": { "size": 15, "color": { "style": "ink-soft" } } }
+                  },
+                  {
+                    "id": "playtestform",
+                    "kind": "form",
+                    "name": "Beta Playtest Form",
+                    "props": { "formId": "velvet-beta-playtest" },
+                    "style": { "base": { "width": "fill", "gap": 18 } },
+                    "children": [
+                      {
+                        "id": "ptemail",
+                        "kind": "field",
+                        "name": "Playtester Email",
+                        "props": {
+                          "name": "email",
+                          "input": "email",
+                          "label": "Email Address",
+                          "placeholder": "wanderer@sanctuary.example",
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "color": "ink",
+                            "size": 14,
+                            "weight": 500,
+                            "input": {
+                              "bg": { "style": "surface-deep" },
+                              "color": "ink",
+                              "border": { "style": "line-plum" },
+                              "radius": 10
+                            }
+                          },
+                          "invalid": {
+                            "color": { "style": "amber" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "ptplatform",
+                        "kind": "field",
+                        "name": "Target Platform",
+                        "props": {
+                          "name": "name",
+                          "input": "select",
+                          "label": "Primary Playtest Platform",
+                          "placeholder": "Choose your platform…",
+                          "required": true,
+                          "options": [
+                            { "value": "steam-pc", "label": "PC (Steam — Windows / Linux)" },
+                            { "value": "steam-deck", "label": "Steam Deck OLED / LCD" },
+                            { "value": "macos", "label": "macOS (Apple Silicon)" },
+                            { "value": "switch2", "label": "Nintendo Switch 2 Dev/Preview" },
+                            { "value": "ps5", "label": "PlayStation 5" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "color": "ink",
+                            "size": 14,
+                            "weight": 500,
+                            "input": {
+                              "bg": { "style": "surface-deep" },
+                              "color": "ink",
+                              "border": { "style": "line-plum" },
+                              "radius": 10
+                            }
+                          },
+                          "invalid": {
+                            "color": { "style": "amber" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "pttrack",
+                        "kind": "field",
+                        "name": "Playtest Focus",
+                        "props": {
+                          "name": "subject",
+                          "input": "radio",
+                          "label": "Preferred Feedback Focus",
+                          "required": true,
+                          "options": [
+                            { "value": "combat", "label": "Combat Parry Timing & Boss Encounters" },
+                            { "value": "exploration", "label": "Non-Linear Map Flow & Sequence Breaks" },
+                            { "value": "accessibility", "label": "Visual Contrast, Audio Cues & Accessibility" }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "color": "ink",
+                            "size": 14,
+                            "weight": 500,
+                            "bg": { "style": "surface-deep" },
+                            "border": { "width": 1, "color": { "style": "line-plum" } },
+                            "radius": 12,
+                            "padding": [14, 16, 14, 16],
+                            "input": {
+                              "bg": { "style": "surface-deep" },
+                              "color": { "style": "amber" },
+                              "border": { "style": "line-gold" },
+                              "radius": 8
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "id": "ptdate",
+                        "kind": "field",
+                        "name": "message",
+                        "props": {
+                          "name": "message",
+                          "input": "date",
+                          "label": "Earliest Available Playtest Window",
+                          "min": "2027-02-01",
+                          "max": "2027-08-31",
+                          "step": 7,
+                          "required": true
+                        },
+                        "style": {
+                          "base": {
+                            "color": "ink",
+                            "size": 14,
+                            "weight": 500,
+                            "input": {
+                              "bg": { "style": "surface-deep" },
+                              "color": "ink",
+                              "border": { "style": "line-plum" },
+                              "radius": 10
+                            }
+                          },
+                          "invalid": {
+                            "color": { "style": "amber" }
+                          }
+                        }
+                      },
+                      {
+                        "id": "ptsubmit",
+                        "kind": "button",
+                        "name": "Submit Playtest Request",
+                        "props": { "label": "Request Playtest Key", "icon": "lucide:flame" },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "amber" },
+                            "color": { "style": "ink-dark" },
+                            "size": 15,
+                            "weight": 600,
+                            "padding": [14, 24, 14, 24],
+                            "radius": 999
+                          },
+                          "hover": {
+                            "bg": { "style": "teal" },
+                            "color": { "style": "ink-dark" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "newslettercol",
+                "kind": "column",
+                "name": "Newsletter & Fact Sheet Column",
+                "style": { "base": { "width": "fill", "gap": 24 } },
+                "children": [
+                  {
+                    "id": "dispatchcard",
+                    "kind": "column",
+                    "name": "Newsletter Dispatch Form Card",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-teal" } },
+                        "radius": 16,
+                        "padding": [28, 26, 28, 26],
+                        "gap": 16
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "nltitle",
+                        "kind": "text",
+                        "name": "Newsletter Heading",
+                        "props": { "level": "h2", "runs": [{ "text": "Lantern Dispatch & Embargo Alerts" }] },
+                        "style": { "base": { "font": "up:cormorant-garamond", "size": 30, "weight": 600, "color": "ink", "balance": true } }
+                      },
+                      {
+                        "id": "nlform",
+                        "kind": "form",
+                        "name": "Newsletter & Embargo Form",
+                        "props": { "formId": "velvet-press-dispatch" },
+                        "style": { "base": { "width": "fill", "gap": 14 } },
+                        "children": [
+                          {
+                            "id": "nlemail",
+                            "kind": "field",
+                            "name": "Subscriber Email",
+                            "props": {
+                              "name": "email",
+                              "input": "email",
+                              "label": "Email",
+                              "placeholder": "editor@publication.example",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "color": "ink",
+                                "size": 14,
+                                "weight": 500,
+                                "input": {
+                                  "bg": { "style": "surface-deep" },
+                                  "color": "ink",
+                                  "border": { "style": "line-plum" },
+                                  "radius": 10
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "nloutlet",
+                            "kind": "field",
+                            "name": "Publication or Channel",
+                            "props": {
+                              "name": "subject",
+                              "input": "text",
+                              "label": "Outlet / Channel (optional)",
+                              "placeholder": "Independent or Press Outlet"
+                            },
+                            "style": {
+                              "base": {
+                                "color": "ink",
+                                "size": 14,
+                                "weight": 500,
+                                "input": {
+                                  "bg": { "style": "surface-deep" },
+                                  "color": "ink",
+                                  "border": { "style": "line-plum" },
+                                  "radius": 10
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "nlcheck",
+                            "kind": "field",
+                            "name": "Embargo Consent",
+                            "props": {
+                              "name": "name",
+                              "input": "checkbox",
+                              "label": "Send monthly devlogs and review key alerts under Nightjar embargo.",
+                              "required": true
+                            },
+                            "style": {
+                              "base": {
+                                "color": { "style": "ink-soft" },
+                                "size": 14,
+                                "bg": { "style": "surface-deep" },
+                                "border": { "width": 1, "color": { "style": "line-plum" } },
+                                "radius": 10,
+                                "padding": [12, 14, 12, 14],
+                                "input": {
+                                  "bg": { "style": "surface-deep" },
+                                  "color": { "style": "teal" },
+                                  "border": { "style": "line-teal" },
+                                  "radius": 4
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "nlsubmit",
+                            "kind": "button",
+                            "name": "Subscribe Button",
+                            "props": { "label": "Subscribe to Dispatch", "icon": "lucide:sparkles" },
+                            "style": {
+                              "base": {
+                                "bg": { "style": "teal" },
+                                "color": { "style": "ink-dark" },
+                                "size": 14,
+                                "weight": 600,
+                                "padding": [12, 22, 12, 22],
+                                "radius": 999
+                              },
+                              "hover": {
+                                "bg": { "style": "amber" },
+                                "color": { "style": "ink-dark" }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "factcard",
+                    "kind": "column",
+                    "name": "Press Fact Sheet",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface-deep" },
+                        "border": { "width": 1, "color": { "style": "line-plum" } },
+                        "radius": 16,
+                        "padding": [24, 24, 24, 24],
+                        "gap": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "facthead",
+                        "kind": "text",
+                        "name": "Fact Sheet Heading",
+                        "props": { "level": "h3", "runs": [{ "text": "Fact Sheet" }] },
+                        "style": { "base": { "font": "up:cormorant-garamond", "size": 28, "weight": 600, "color": "ink" } }
+                      },
+                      {
+                        "id": "factbody",
+                        "kind": "text",
+                        "name": "Fact Sheet Details",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            { "text": "Developer: Nightjar Interactive (Edinburgh & Kyoto)" },
+                            { "br": true },
+                            { "text": "Release Window: Autumn 2027" },
+                            { "br": true },
+                            { "text": "Platforms: PC, Steam Deck, Nintendo Switch 2, PS5" },
+                            { "br": true },
+                            { "text": "Price: $24 Digital • $79 Mothbound Archive Edition" },
+                            { "br": true },
+                            { "text": "Press Inquiries: press@nightjar.example" }
+                          ]
+                        },
+                        "style": { "base": { "size": 14, "lineHeight": 1.8, "color": { "style": "ink-soft" } } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kitband",
+        "kind": "column",
+        "name": "Press Kit Exports & Boilerplate",
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "surface-deep" },
+            "padding": [72, 24, 88, 24],
+            "align": "center",
+            "border": {
+              "width": 1,
+              "color": { "style": "line-plum" },
+              "sides": ["top"]
+            }
+          },
+          "phone": { "padding": [48, 20, 60, 20] }
+        },
+        "children": [
+          {
+            "id": "kitwrap",
+            "kind": "column",
+            "name": "Press Kit Container",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1160, "unit": "px" },
+                "gap": 24
+              }
+            },
+            "children": [
+              {
+                "id": "kittitle",
+                "kind": "text",
+                "name": "Press Assets Title",
+                "props": { "level": "h2", "runs": [{ "text": "Press Kit Exports & Key Art" }] },
+                "style": { "base": { "font": "up:cormorant-garamond", "size": 40, "weight": 600, "color": "ink" }, "phone": { "size": 30 } }
+              },
+              {
+                "id": "kitgrid",
+                "kind": "grid",
+                "name": "Asset Export Grid",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "columns": [
+                      { "fr": 1 },
+                      { "fr": 1 },
+                      { "fr": 1 }
+                    ],
+                    "gap": 20
+                  },
+                  "tablet": { "columns": [{ "fr": 1 }] },
+                  "phone": { "columns": [{ "fr": 1 }] }
+                },
+                "children": [
+                  {
+                    "id": "exp1",
+                    "kind": "column",
+                    "name": "Bramble Nave Export",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-plum" } },
+                        "radius": 14,
+                        "padding": [20, 20, 20, 20],
+                        "gap": 14,
+                        "align": "start"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "exp1title",
+                        "kind": "text",
+                        "name": "Plate I Title",
+                        "props": { "level": "h3", "runs": [{ "text": "Key Art — Bramble Nave" }] },
+                        "style": { "base": { "font": "up:cormorant-garamond", "size": 24, "weight": 600, "color": "ink" } }
+                      },
+                      {
+                        "id": "exp1desc",
+                        "kind": "text",
+                        "name": "Plate I Info",
+                        "props": { "level": "p", "runs": [{ "text": "Vector master (16:9), crisp at 4K & print editorial layouts." }] },
+                        "style": { "base": { "size": 14, "color": { "style": "ink-soft" } } }
+                      },
+                      {
+                        "id": "exp1btn",
+                        "kind": "button",
+                        "name": "Download Bramble Nave Art",
+                        "props": {
+                          "label": "Download SVG Plate",
+                          "link": { "file": "scene-bramble-nave.svg" },
+                          "download": true,
+                          "icon": "lucide:download"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "surface-raised" },
+                            "color": { "style": "amber" },
+                            "border": { "width": 1, "color": { "style": "line-gold" } },
+                            "size": 14,
+                            "weight": 600,
+                            "padding": [10, 16, 10, 16],
+                            "radius": 10
+                          },
+                          "hover": { "bg": { "style": "amber" }, "color": { "style": "ink-dark" } }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "exp2",
+                    "kind": "column",
+                    "name": "Lanternmere Export",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-plum" } },
+                        "radius": 14,
+                        "padding": [20, 20, 20, 20],
+                        "gap": 14,
+                        "align": "start"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "exp2title",
+                        "kind": "text",
+                        "name": "Plate II Title",
+                        "props": { "level": "h3", "runs": [{ "text": "Key Art — Lanternmere" }] },
+                        "style": { "base": { "font": "up:cormorant-garamond", "size": 24, "weight": 600, "color": "ink" } }
+                      },
+                      {
+                        "id": "exp2desc",
+                        "kind": "text",
+                        "name": "Plate II Info",
+                        "props": { "level": "p", "runs": [{ "text": "Subterranean cistern key visual for feature previews." }] },
+                        "style": { "base": { "size": 14, "color": { "style": "ink-soft" } } }
+                      },
+                      {
+                        "id": "exp2btn",
+                        "kind": "button",
+                        "name": "Download Lanternmere Art",
+                        "props": {
+                          "label": "Download SVG Plate",
+                          "link": { "file": "scene-lanternmere.svg" },
+                          "download": true,
+                          "icon": "lucide:download"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "surface-raised" },
+                            "color": { "style": "teal" },
+                            "border": { "width": 1, "color": { "style": "line-teal" } },
+                            "size": 14,
+                            "weight": 600,
+                            "padding": [10, 16, 10, 16],
+                            "radius": 10
+                          },
+                          "hover": { "bg": { "style": "teal" }, "color": { "style": "ink-dark" } }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "exp3",
+                    "kind": "column",
+                    "name": "Collector Archive Export",
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface" },
+                        "border": { "width": 1, "color": { "style": "line-plum" } },
+                        "radius": 14,
+                        "padding": [20, 20, 20, 20],
+                        "gap": 14,
+                        "align": "start"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "exp3title",
+                        "kind": "text",
+                        "name": "Archive Box Title",
+                        "props": { "level": "h3", "runs": [{ "text": "Mothbound Archive Pack" }] },
+                        "style": { "base": { "font": "up:cormorant-garamond", "size": 24, "weight": 600, "color": "ink" } }
+                      },
+                      {
+                        "id": "exp3desc",
+                        "kind": "text",
+                        "name": "Archive Box Info",
+                        "props": { "level": "p", "runs": [{ "text": "Physical collector's folio, vinyl & brass pin showcase render." }] },
+                        "style": { "base": { "size": 14, "color": { "style": "ink-soft" } } }
+                      },
+                      {
+                        "id": "exp3btn",
+                        "kind": "button",
+                        "name": "Download Archive Render",
+                        "props": {
+                          "label": "Download SVG Render",
+                          "link": { "file": "scene-collectors-box.svg" },
+                          "download": true,
+                          "icon": "lucide:download"
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "surface-raised" },
+                            "color": { "style": "amber" },
+                            "border": { "width": 1, "color": { "style": "line-gold" } },
+                            "size": 14,
+                            "weight": 600,
+                            "padding": [10, 16, 10, 16],
+                            "radius": 10
+                          },
+                          "hover": { "bg": { "style": "amber" }, "color": { "style": "ink-dark" } }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "boilerbox",
+                "kind": "row",
+                "name": "Press Boilerplate Copy Strip",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "bg": { "style": "surface" },
+                    "border": { "width": 1, "color": { "style": "line-gold" } },
+                    "radius": 14,
+                    "padding": [22, 24, 22, 24],
+                    "justify": "between",
+                    "align": "center",
+                    "wrap": true,
+                    "gap": 18
+                  }
+                },
+                "children": [
+                  {
+                    "id": "boilerplate",
+                    "kind": "text",
+                    "name": "Official Press Synopsis",
+                    "props": {
+                      "level": "p",
+                      "runs": [
+                        {
+                          "text": "Velvet Hollow is a hand-painted Gothic metroidvania by Nightjar Interactive, coming Autumn 2027 to PC, Steam Deck, Nintendo Switch 2, and PlayStation 5."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 15,
+                        "lineHeight": 1.6,
+                        "color": { "style": "ink-soft" },
+                        "maxWidth": { "n": 68, "unit": "ch" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "copyboiler",
+                    "kind": "button",
+                    "name": "Copy Press Synopsis",
+                    "props": {
+                      "label": "Copy Synopsis",
+                      "done": "Synopsis copied",
+                      "icon": "lucide:copy"
+                    },
+                    "on": [{ "on": "click", "do": { "copy": "boilerplate" } }],
+                    "style": {
+                      "base": {
+                        "bg": { "style": "amber" },
+                        "color": { "style": "ink-dark" },
+                        "size": 14,
+                        "weight": 600,
+                        "padding": [11, 20, 11, 20],
+                        "radius": 999
+                      },
+                      "hover": { "bg": { "style": "teal" }, "color": { "style": "ink-dark" } }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,2486 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "account",
+  "title": "Account",
+  "slug": "/account",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "accountroot",
+    "kind": "column",
+    "style": {
+      "base": {
+        "width": "fill"
+      }
+    },
+    "children": [
+      {
+        "id": "ah",
+        "kind": "column",
+        "props": {
+          "as": "section"
+        },
+        "style": {
+          "phone": {
+            "padding": [
+              44,
+              18,
+              44,
+              18
+            ]
+          },
+          "base": {
+            "bg": {
+              "style": "safety"
+            },
+            "padding": [
+              48,
+              32,
+              56,
+              32
+            ],
+            "width": "fill",
+            "align": "center"
+          }
+        },
+        "children": [
+          {
+            "id": "ahin",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": {
+                  "n": 1160,
+                  "unit": "px"
+                },
+                "gap": 20
+              }
+            },
+            "children": [
+              {
+                "id": "ahh",
+                "kind": "text",
+                "props": {
+                  "level": "h1",
+                  "textStyle": "display",
+                  "runs": [
+                    {
+                      "text": "Your deliveries"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "fluidSize": {
+                      "min": 60,
+                      "max": 150,
+                      "vw": 11
+                    }
+                  }
+                }
+              },
+              {
+                "id": "ahp",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "textStyle": "body",
+                  "runs": [
+                    {
+                      "text": "18 Tanner Row, York. Everything on this page changes the next parcel, not the one already on a van."
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "size": 20,
+                    "maxWidth": {
+                      "n": 56,
+                      "unit": "ch"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "aact",
+                "kind": "row",
+                "style": {
+                  "phone": {
+                    "direction": "row"
+                  },
+                  "base": {
+                    "gap": 12,
+                    "wrap": true
+                  }
+                },
+                "children": [
+                  {
+                    "id": "ajump",
+                    "kind": "button",
+                    "on": [
+                      {
+                        "on": "click",
+                        "do": {
+                          "open": "jumpmenu"
+                        }
+                      }
+                    ],
+                    "tool": {
+                      "name": "openJumpMenu",
+                      "description": "Open the menu that jumps to a part of the account page."
+                    },
+                    "props": {
+                      "label": "Jump to",
+                      "icon": "chevron-down",
+                      "iconAfter": true
+                    },
+                    "style": {
+                      "base": {
+                        "height": {
+                          "n": 56,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          0,
+                          26,
+                          0,
+                          26
+                        ],
+                        "size": 20,
+                        "weight": 800,
+                        "font": "up:barlow-condensed",
+                        "upper": true,
+                        "letterSpacing": 0.02,
+                        "gap": 10,
+                        "radius": 0,
+                        "border": {
+                          "width": 4,
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "justify": "center",
+                        "align": "center",
+                        "nowrap": true,
+                        "transition": {
+                          "what": "colour",
+                          "ms": 120,
+                          "ease": "out"
+                        },
+                        "bg": {
+                          "style": "ink"
+                        },
+                        "color": {
+                          "style": "safety"
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "safety"
+                        },
+                        "color": {
+                          "style": "ink"
+                        }
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": {
+                            "style": "ink"
+                          },
+                          "width": 3,
+                          "offset": 3
+                        }
+                      },
+                      "expanded": {
+                        "bg": {
+                          "style": "paper"
+                        },
+                        "color": {
+                          "style": "ink"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "ahold",
+                    "kind": "button",
+                    "on": [
+                      {
+                        "on": "click",
+                        "do": {
+                          "open": "holddlg"
+                        }
+                      }
+                    ],
+                    "tool": {
+                      "name": "openHoldDialog",
+                      "description": "Open the dialog that holds all deliveries between two dates. The tool holdDeliveries is offered while it is open."
+                    },
+                    "props": {
+                      "label": "Hold my parcels"
+                    },
+                    "style": {
+                      "base": {
+                        "height": {
+                          "n": 56,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          0,
+                          26,
+                          0,
+                          26
+                        ],
+                        "size": 20,
+                        "weight": 800,
+                        "font": "up:barlow-condensed",
+                        "upper": true,
+                        "letterSpacing": 0.02,
+                        "gap": 10,
+                        "radius": 0,
+                        "border": {
+                          "width": 4,
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "justify": "center",
+                        "align": "center",
+                        "nowrap": true,
+                        "transition": {
+                          "what": "colour",
+                          "ms": 120,
+                          "ease": "out"
+                        },
+                        "bg": {
+                          "style": "paper"
+                        },
+                        "color": {
+                          "style": "ink"
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "ink"
+                        },
+                        "color": {
+                          "style": "paper"
+                        }
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": {
+                            "style": "ink"
+                          },
+                          "width": 3,
+                          "offset": 3
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "ainv",
+                    "kind": "button",
+                    "props": {
+                      "label": "Download invoices",
+                      "disabled": true,
+                      "tip": "Invoices are for business accounts"
+                    },
+                    "style": {
+                      "base": {
+                        "height": {
+                          "n": 56,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          0,
+                          26,
+                          0,
+                          26
+                        ],
+                        "size": 20,
+                        "weight": 800,
+                        "font": "up:barlow-condensed",
+                        "upper": true,
+                        "letterSpacing": 0.02,
+                        "gap": 10,
+                        "radius": 0,
+                        "border": {
+                          "width": 4,
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "justify": "center",
+                        "align": "center",
+                        "nowrap": true,
+                        "transition": {
+                          "what": "colour",
+                          "ms": 120,
+                          "ease": "out"
+                        },
+                        "bg": {
+                          "style": "paper"
+                        },
+                        "color": {
+                          "style": "ink"
+                        }
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "ink"
+                        },
+                        "color": {
+                          "style": "paper"
+                        }
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": {
+                            "style": "ink"
+                          },
+                          "width": 3,
+                          "offset": 3
+                        }
+                      },
+                      "disabled": {
+                        "bg": {
+                          "style": "safety"
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "borderColor": {
+                          "style": "muted"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "jumpmenu",
+                "kind": "column",
+                "props": {
+                  "layer": "popover-auto",
+                  "keys": "arrows"
+                },
+                "style": {
+                  "open": {
+                    "opacity": 1
+                  },
+                  "base": {
+                    "anchor": {
+                      "side": "bottom",
+                      "align": "start",
+                      "gap": 8,
+                      "width": "min-button"
+                    },
+                    "bg": {
+                      "style": "paper"
+                    },
+                    "border": {
+                      "width": 4,
+                      "color": {
+                        "style": "ink"
+                      }
+                    },
+                    "padding": 0,
+                    "opacity": 0,
+                    "transition": {
+                      "what": "opacity",
+                      "ms": 120,
+                      "ease": "out",
+                      "opening": true
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "jm0",
+                    "kind": "button",
+                    "props": {
+                      "label": "Parcels"
+                    },
+                    "on": [
+                      {
+                        "on": "click",
+                        "do": {
+                          "scrollTo": "aparc"
+                        }
+                      }
+                    ],
+                    "tool": {
+                      "name": "jumpToParcels",
+                      "description": "Scroll to parcels on the account page."
+                    },
+                    "style": {
+                      "base": {
+                        "height": {
+                          "n": 50,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          0,
+                          26,
+                          0,
+                          26
+                        ],
+                        "size": 20,
+                        "weight": 800,
+                        "font": "up:barlow-condensed",
+                        "upper": true,
+                        "letterSpacing": 0.02,
+                        "gap": 10,
+                        "radius": 0,
+                        "border": {
+                          "width": 0,
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "justify": "start",
+                        "align": "center",
+                        "nowrap": true,
+                        "transition": {
+                          "what": "colour",
+                          "ms": 120,
+                          "ease": "out"
+                        },
+                        "bg": {
+                          "style": "paper"
+                        },
+                        "color": {
+                          "style": "ink"
+                        },
+                        "width": "fill"
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "safety"
+                        }
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": {
+                            "style": "ink"
+                          },
+                          "width": 3,
+                          "offset": -4
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "jm1",
+                    "kind": "button",
+                    "props": {
+                      "label": "Preferences"
+                    },
+                    "on": [
+                      {
+                        "on": "click",
+                        "do": {
+                          "scrollTo": "aprefs"
+                        }
+                      }
+                    ],
+                    "tool": {
+                      "name": "jumpToPreferences",
+                      "description": "Scroll to preferences on the account page."
+                    },
+                    "style": {
+                      "base": {
+                        "height": {
+                          "n": 50,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          0,
+                          26,
+                          0,
+                          26
+                        ],
+                        "size": 20,
+                        "weight": 800,
+                        "font": "up:barlow-condensed",
+                        "upper": true,
+                        "letterSpacing": 0.02,
+                        "gap": 10,
+                        "radius": 0,
+                        "border": {
+                          "width": 0,
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "justify": "start",
+                        "align": "center",
+                        "nowrap": true,
+                        "transition": {
+                          "what": "colour",
+                          "ms": 120,
+                          "ease": "out"
+                        },
+                        "bg": {
+                          "style": "paper"
+                        },
+                        "color": {
+                          "style": "ink"
+                        },
+                        "width": "fill"
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "safety"
+                        }
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": {
+                            "style": "ink"
+                          },
+                          "width": 3,
+                          "offset": -4
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "jm2",
+                    "kind": "button",
+                    "props": {
+                      "label": "Permissions"
+                    },
+                    "on": [
+                      {
+                        "on": "click",
+                        "do": {
+                          "scrollTo": "aswitch"
+                        }
+                      }
+                    ],
+                    "tool": {
+                      "name": "jumpToPermissions",
+                      "description": "Scroll to permissions on the account page."
+                    },
+                    "style": {
+                      "base": {
+                        "height": {
+                          "n": 50,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          0,
+                          26,
+                          0,
+                          26
+                        ],
+                        "size": 20,
+                        "weight": 800,
+                        "font": "up:barlow-condensed",
+                        "upper": true,
+                        "letterSpacing": 0.02,
+                        "gap": 10,
+                        "radius": 0,
+                        "border": {
+                          "width": 0,
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "justify": "start",
+                        "align": "center",
+                        "nowrap": true,
+                        "transition": {
+                          "what": "colour",
+                          "ms": 120,
+                          "ease": "out"
+                        },
+                        "bg": {
+                          "style": "paper"
+                        },
+                        "color": {
+                          "style": "ink"
+                        },
+                        "width": "fill"
+                      },
+                      "hover": {
+                        "bg": {
+                          "style": "safety"
+                        }
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": {
+                            "style": "ink"
+                          },
+                          "width": 3,
+                          "offset": -4
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "amain",
+        "kind": "column",
+        "props": {
+          "as": "section"
+        },
+        "style": {
+          "phone": {
+            "padding": [
+              44,
+              18,
+              44,
+              18
+            ]
+          },
+          "base": {
+            "bg": {
+              "style": "paper"
+            },
+            "padding": [
+              72,
+              32,
+              72,
+              32
+            ],
+            "width": "fill",
+            "align": "center"
+          }
+        },
+        "children": [
+          {
+            "id": "amainin",
+            "kind": "column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": {
+                  "n": 1160,
+                  "unit": "px"
+                },
+                "gap": 32
+              }
+            },
+            "children": [
+              {
+                "id": "aparc",
+                "kind": "column",
+                "style": {
+                  "phone": {
+                    "padding": 18
+                  },
+                  "base": {
+                    "gap": 20,
+                    "border": {
+                      "width": 4,
+                      "color": {
+                        "style": "ink"
+                      }
+                    },
+                    "padding": 28,
+                    "bg": {
+                      "style": "paper"
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "aparch",
+                    "kind": "text",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [
+                        {
+                          "text": "On the way to you"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "size": 40
+                      }
+                    }
+                  },
+                  {
+                    "id": "plist",
+                    "kind": "list",
+                    "repeat": {
+                      "source": "parcels",
+                      "max": 10
+                    },
+                    "live": {
+                      "source": "parcels",
+                      "load": "view",
+                      "rows": "rows"
+                    },
+                    "style": {
+                      "base": {
+                        "gap": 0,
+                        "borderTop": {
+                          "width": 4,
+                          "color": {
+                            "style": "ink"
+                          }
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "plistr",
+                        "kind": "row",
+                        "style": {
+                          "phone": {
+                            "direction": "column",
+                            "align": "start",
+                            "gap": 8
+                          },
+                          "base": {
+                            "gap": 20,
+                            "align": "center",
+                            "padding": [
+                              16,
+                              0,
+                              16,
+                              0
+                            ],
+                            "borderBottom": {
+                              "width": 2,
+                              "color": {
+                                "style": "ink"
+                              }
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "plc",
+                            "kind": "column",
+                            "slot": {
+                              "grow": 1,
+                              "basis": {
+                                "n": 0,
+                                "unit": "px"
+                              }
+                            },
+                            "style": {
+                              "base": {
+                                "gap": 2
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "pln",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "h3",
+                                  "runs": [
+                                    {
+                                      "text": "",
+                                      "bind": {
+                                        "from": "item",
+                                        "field": "from"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "id": "pls",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "body",
+                                  "runs": [
+                                    {
+                                      "text": "",
+                                      "bind": {
+                                        "from": "item",
+                                        "field": "number"
+                                      }
+                                    },
+                                    {
+                                      "text": ", "
+                                    },
+                                    {
+                                      "text": "",
+                                      "bind": {
+                                        "from": "item",
+                                        "field": "status"
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "ple",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "body",
+                              "runs": [
+                                {
+                                  "text": "",
+                                  "bind": {
+                                    "from": "item",
+                                    "field": "eta"
+                                  }
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "weight": 600
+                              }
+                            }
+                          },
+                          {
+                            "id": "plb",
+                            "kind": "button",
+                            "props": {
+                              "label": "Track"
+                            },
+                            "style": {
+                              "base": {
+                                "height": {
+                                  "n": 46,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  0,
+                                  16,
+                                  0,
+                                  16
+                                ],
+                                "size": 18,
+                                "weight": 800,
+                                "font": "up:barlow-condensed",
+                                "upper": true,
+                                "letterSpacing": 0.02,
+                                "gap": 10,
+                                "radius": 0,
+                                "border": {
+                                  "width": 3,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "justify": "center",
+                                "align": "center",
+                                "nowrap": true,
+                                "transition": {
+                                  "what": "colour",
+                                  "ms": 120,
+                                  "ease": "out"
+                                },
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "color": {
+                                  "style": "ink"
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "paper"
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              }
+                            },
+                            "bind": {
+                              "link": {
+                                "from": "item",
+                                "field": "url"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "agrid",
+                "kind": "row",
+                "style": {
+                  "tablet": {
+                    "direction": "column",
+                    "align": "stretch"
+                  },
+                  "base": {
+                    "gap": 32,
+                    "align": "start"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "aprefs",
+                    "kind": "column",
+                    "slot": {
+                      "grow": 1,
+                      "basis": {
+                        "n": 0,
+                        "unit": "px"
+                      }
+                    },
+                    "style": {
+                      "phone": {
+                        "padding": 18
+                      },
+                      "base": {
+                        "gap": 20,
+                        "border": {
+                          "width": 4,
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "padding": 28,
+                        "bg": {
+                          "style": "paper"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "aprefsh",
+                        "kind": "text",
+                        "props": {
+                          "level": "h2",
+                          "textStyle": "h2",
+                          "runs": [
+                            {
+                              "text": "Preferences"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 40
+                          }
+                        }
+                      },
+                      {
+                        "id": "nowlist",
+                        "kind": "list",
+                        "repeat": {
+                          "source": "prefs",
+                          "max": 8
+                        },
+                        "live": {
+                          "source": "prefs",
+                          "load": "view",
+                          "rows": "rows",
+                          "send": {
+                            "stamp": {
+                              "value": "stamp"
+                            }
+                          }
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 0,
+                            "borderTop": {
+                              "width": 4,
+                              "color": {
+                                "style": "ink"
+                              }
+                            }
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "nowlistr",
+                            "kind": "row",
+                            "style": {
+                              "phone": {
+                                "direction": "row"
+                              },
+                              "base": {
+                                "gap": 20,
+                                "align": "center",
+                                "padding": [
+                                  10,
+                                  0,
+                                  10,
+                                  0
+                                ],
+                                "borderBottom": {
+                                  "width": 2,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                }
+                              }
+                            },
+                            "children": [
+                              {
+                                "id": "nwk",
+                                "kind": "text",
+                                "slot": {
+                                  "grow": 1,
+                                  "basis": {
+                                    "n": 0,
+                                    "unit": "px"
+                                  }
+                                },
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "body",
+                                  "runs": [
+                                    {
+                                      "text": "",
+                                      "bind": {
+                                        "from": "item",
+                                        "field": "what"
+                                      }
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "color": {
+                                      "style": "muted"
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "id": "nwv",
+                                "kind": "text",
+                                "props": {
+                                  "level": "p",
+                                  "textStyle": "h3",
+                                  "runs": [
+                                    {
+                                      "text": "",
+                                      "bind": {
+                                        "from": "item",
+                                        "field": "now"
+                                      }
+                                    }
+                                  ]
+                                },
+                                "style": {
+                                  "base": {
+                                    "size": 22,
+                                    "textAlign": "end"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "prefform",
+                        "kind": "form",
+                        "state": [
+                          {
+                            "name": "pf",
+                            "values": [
+                              "ask",
+                              "ok",
+                              "no"
+                            ],
+                            "initial": "ask"
+                          }
+                        ],
+                        "tool": {
+                          "name": "updatePreferences",
+                          "description": "Change delivery preferences. Leave a field out to keep it as it is."
+                        },
+                        "live": {
+                          "source": "saveprefs",
+                          "load": "submit",
+                          "send": {
+                            "place": {
+                              "field": "place"
+                            },
+                            "notify": {
+                              "field": "notify"
+                            },
+                            "note": {
+                              "field": "note"
+                            },
+                            "account": {
+                              "field": "account"
+                            }
+                          },
+                          "then": [
+                            {
+                              "store": "stamp",
+                              "field": "stamp"
+                            },
+                            {
+                              "show": "pf",
+                              "is": "ok"
+                            }
+                          ],
+                          "else": [
+                            {
+                              "show": "pf",
+                              "is": "no"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 16
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "pfp",
+                            "kind": "field",
+                            "props": {
+                              "label": "If I am out",
+                              "input": "select",
+                              "icon": "chevron-down",
+                              "options": [
+                                {
+                                  "value": "door",
+                                  "label": "Front door"
+                                },
+                                {
+                                  "value": "safe",
+                                  "label": "Safe place"
+                                },
+                                {
+                                  "value": "shop",
+                                  "label": "ParcelShop"
+                                },
+                                {
+                                  "value": "neighbour",
+                                  "label": "A neighbour"
+                                }
+                              ],
+                              "key": "place",
+                              "placeholder": "Keep as it is"
+                            },
+                            "style": {
+                              "base": {
+                                "gap": 8,
+                                "weight": 600,
+                                "size": 16,
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "border": {
+                                  "width": 3,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "radius": 0,
+                                "height": {
+                                  "n": 56,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  0,
+                                  16,
+                                  0,
+                                  16
+                                ],
+                                "input": {
+                                  "size": 19
+                                },
+                                "appearance": "none",
+                                "mark": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "size": 22
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              },
+                              "invalid": {
+                                "input": {
+                                  "border": {
+                                    "style": "alert"
+                                  }
+                                }
+                              },
+                              "disabled": {
+                                "bg": {
+                                  "style": "dock"
+                                },
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "opacity": 0.75
+                              }
+                            }
+                          },
+                          {
+                            "id": "pfn",
+                            "kind": "field",
+                            "props": {
+                              "label": "Tell me by",
+                              "input": "select",
+                              "icon": "chevron-down",
+                              "options": [
+                                {
+                                  "value": "text",
+                                  "label": "Text message"
+                                },
+                                {
+                                  "value": "email",
+                                  "label": "Email"
+                                },
+                                {
+                                  "value": "none",
+                                  "label": "No messages"
+                                }
+                              ],
+                              "key": "notify",
+                              "placeholder": "Keep as it is"
+                            },
+                            "style": {
+                              "base": {
+                                "gap": 8,
+                                "weight": 600,
+                                "size": 16,
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "border": {
+                                  "width": 3,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "radius": 0,
+                                "height": {
+                                  "n": 56,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  0,
+                                  16,
+                                  0,
+                                  16
+                                ],
+                                "input": {
+                                  "size": 19
+                                },
+                                "appearance": "none",
+                                "mark": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "size": 22
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              },
+                              "invalid": {
+                                "input": {
+                                  "border": {
+                                    "style": "alert"
+                                  }
+                                }
+                              },
+                              "disabled": {
+                                "bg": {
+                                  "style": "dock"
+                                },
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "opacity": 0.75
+                              }
+                            }
+                          },
+                          {
+                            "id": "pft",
+                            "kind": "field",
+                            "props": {
+                              "label": "Note for the driver",
+                              "key": "note",
+                              "placeholder": "Keep as it is"
+                            },
+                            "style": {
+                              "base": {
+                                "gap": 8,
+                                "weight": 600,
+                                "size": 16,
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "border": {
+                                  "width": 3,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "radius": 0,
+                                "height": {
+                                  "n": 56,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  0,
+                                  16,
+                                  0,
+                                  16
+                                ],
+                                "input": {
+                                  "size": 19
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              },
+                              "invalid": {
+                                "input": {
+                                  "border": {
+                                    "style": "alert"
+                                  }
+                                }
+                              },
+                              "disabled": {
+                                "bg": {
+                                  "style": "dock"
+                                },
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "opacity": 0.75
+                              }
+                            }
+                          },
+                          {
+                            "id": "pfa",
+                            "kind": "field",
+                            "props": {
+                              "label": "Account email",
+                              "key": "account",
+                              "input": "email",
+                              "value": "r.hale@example.com",
+                              "disabled": true,
+                              "tip": "Ask support to change this"
+                            },
+                            "style": {
+                              "base": {
+                                "gap": 8,
+                                "weight": 600,
+                                "size": 16,
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "border": {
+                                  "width": 3,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "radius": 0,
+                                "height": {
+                                  "n": 56,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  0,
+                                  16,
+                                  0,
+                                  16
+                                ],
+                                "input": {
+                                  "size": 19
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              },
+                              "invalid": {
+                                "input": {
+                                  "border": {
+                                    "style": "alert"
+                                  }
+                                }
+                              },
+                              "disabled": {
+                                "bg": {
+                                  "style": "dock"
+                                },
+                                "color": {
+                                  "style": "muted"
+                                },
+                                "opacity": 0.75
+                              }
+                            }
+                          },
+                          {
+                            "id": "pfgo",
+                            "kind": "button",
+                            "props": {
+                              "label": "Save preferences"
+                            },
+                            "style": {
+                              "base": {
+                                "height": {
+                                  "n": 56,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  0,
+                                  26,
+                                  0,
+                                  26
+                                ],
+                                "size": 20,
+                                "weight": 800,
+                                "font": "up:barlow-condensed",
+                                "upper": true,
+                                "letterSpacing": 0.02,
+                                "gap": 10,
+                                "radius": 0,
+                                "border": {
+                                  "width": 4,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "justify": "center",
+                                "align": "center",
+                                "nowrap": true,
+                                "transition": {
+                                  "what": "colour",
+                                  "ms": 120,
+                                  "ease": "out"
+                                },
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "safety"
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "safety"
+                                },
+                                "color": {
+                                  "style": "ink"
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "pfok",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "label",
+                              "runs": [
+                                {
+                                  "text": "Saved."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "hidden": true,
+                                "bg": {
+                                  "style": "go"
+                                },
+                                "color": {
+                                  "style": "paper"
+                                },
+                                "padding": [
+                                  10,
+                                  14,
+                                  10,
+                                  14
+                                ]
+                              },
+                              "when": [
+                                {
+                                  "state": "pf",
+                                  "is": "ok",
+                                  "decl": {
+                                    "hidden": false
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "pfno",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "label",
+                              "runs": [
+                                {
+                                  "text": "That did not save. Try again."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "hidden": true,
+                                "bg": {
+                                  "style": "alert"
+                                },
+                                "color": {
+                                  "style": "paper"
+                                },
+                                "padding": [
+                                  10,
+                                  14,
+                                  10,
+                                  14
+                                ]
+                              },
+                              "when": [
+                                {
+                                  "state": "pf",
+                                  "is": "no",
+                                  "decl": {
+                                    "hidden": false
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "aswitch",
+                    "kind": "column",
+                    "slot": {
+                      "grow": 1,
+                      "basis": {
+                        "n": 0,
+                        "unit": "px"
+                      }
+                    },
+                    "style": {
+                      "phone": {
+                        "padding": 18
+                      },
+                      "base": {
+                        "gap": 20,
+                        "border": {
+                          "width": 4,
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "padding": 28,
+                        "bg": {
+                          "style": "paper"
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "aswitchh",
+                        "kind": "text",
+                        "props": {
+                          "level": "h2",
+                          "textStyle": "h2",
+                          "runs": [
+                            {
+                              "text": "Permissions"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "size": 40
+                          }
+                        }
+                      },
+                      {
+                        "id": "aswp",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            {
+                              "text": "These two you set yourself. An assistant cannot change them for you."
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "swform",
+                        "kind": "form",
+                        "state": [
+                          {
+                            "name": "sf",
+                            "values": [
+                              "ask",
+                              "ok"
+                            ],
+                            "initial": "ask"
+                          }
+                        ],
+                        "live": {
+                          "source": "saveprefs",
+                          "load": "submit",
+                          "send": {
+                            "weekends": {
+                              "field": "weekends"
+                            },
+                            "neighbour": {
+                              "field": "neighbour"
+                            }
+                          },
+                          "then": [
+                            {
+                              "store": "stamp",
+                              "field": "stamp"
+                            },
+                            {
+                              "show": "sf",
+                              "is": "ok"
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "gap": 18
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "sww",
+                            "kind": "field",
+                            "props": {
+                              "label": "Deliver at weekends",
+                              "key": "weekends",
+                              "input": "switch",
+                              "checked": true
+                            },
+                            "style": {
+                              "base": {
+                                "gap": 14,
+                                "size": 18,
+                                "weight": 600,
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "border": {
+                                  "width": 3,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "radius": 0,
+                                "input": {
+                                  "width": 60,
+                                  "height": 32
+                                },
+                                "mark": {
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "transition": {
+                                  "what": "all",
+                                  "ms": 140,
+                                  "ease": "out"
+                                }
+                              },
+                              "checked": {
+                                "bg": {
+                                  "style": "safety"
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "swn",
+                            "kind": "field",
+                            "props": {
+                              "label": "A neighbour may sign",
+                              "key": "neighbour",
+                              "input": "switch",
+                              "checked": false
+                            },
+                            "style": {
+                              "base": {
+                                "gap": 14,
+                                "size": 18,
+                                "weight": 600,
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "border": {
+                                  "width": 3,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "radius": 0,
+                                "input": {
+                                  "width": 60,
+                                  "height": 32
+                                },
+                                "mark": {
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "transition": {
+                                  "what": "all",
+                                  "ms": 140,
+                                  "ease": "out"
+                                }
+                              },
+                              "checked": {
+                                "bg": {
+                                  "style": "safety"
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "swgo",
+                            "kind": "button",
+                            "props": {
+                              "label": "Save permissions"
+                            },
+                            "style": {
+                              "base": {
+                                "height": {
+                                  "n": 56,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  0,
+                                  26,
+                                  0,
+                                  26
+                                ],
+                                "size": 20,
+                                "weight": 800,
+                                "font": "up:barlow-condensed",
+                                "upper": true,
+                                "letterSpacing": 0.02,
+                                "gap": 10,
+                                "radius": 0,
+                                "border": {
+                                  "width": 4,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "justify": "center",
+                                "align": "center",
+                                "nowrap": true,
+                                "transition": {
+                                  "what": "colour",
+                                  "ms": 120,
+                                  "ease": "out"
+                                },
+                                "bg": {
+                                  "style": "safety"
+                                },
+                                "color": {
+                                  "style": "ink"
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "safety"
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "id": "swok",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "label",
+                              "runs": [
+                                {
+                                  "text": "Saved."
+                                }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "hidden": true,
+                                "bg": {
+                                  "style": "go"
+                                },
+                                "color": {
+                                  "style": "paper"
+                                },
+                                "padding": [
+                                  10,
+                                  14,
+                                  10,
+                                  14
+                                ]
+                              },
+                              "when": [
+                                {
+                                  "state": "sf",
+                                  "is": "ok",
+                                  "decl": {
+                                    "hidden": false
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "biz",
+                        "kind": "column",
+                        "props": {
+                          "disabled": true
+                        },
+                        "style": {
+                          "disabled": {
+                            "opacity": 0.6
+                          },
+                          "base": {
+                            "gap": 12,
+                            "borderTop": {
+                              "width": 4,
+                              "color": {
+                                "style": "ink"
+                              }
+                            },
+                            "padding": [
+                              20,
+                              0,
+                              0,
+                              0
+                            ]
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "bizh",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "h3",
+                              "runs": [
+                                {
+                                  "text": "Business billing"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "bizp",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "body",
+                              "runs": [
+                                {
+                                  "text": "Monthly invoice and cost centres. Not part of a personal account."
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "id": "bizb",
+                            "kind": "button",
+                            "slot": {
+                              "align": "start"
+                            },
+                            "props": {
+                              "label": "Set a cost centre",
+                              "disabled": true
+                            },
+                            "style": {
+                              "base": {
+                                "height": {
+                                  "n": 56,
+                                  "unit": "px"
+                                },
+                                "padding": [
+                                  0,
+                                  26,
+                                  0,
+                                  26
+                                ],
+                                "size": 20,
+                                "weight": 800,
+                                "font": "up:barlow-condensed",
+                                "upper": true,
+                                "letterSpacing": 0.02,
+                                "gap": 10,
+                                "radius": 0,
+                                "border": {
+                                  "width": 4,
+                                  "color": {
+                                    "style": "ink"
+                                  }
+                                },
+                                "justify": "center",
+                                "align": "center",
+                                "nowrap": true,
+                                "transition": {
+                                  "what": "colour",
+                                  "ms": 120,
+                                  "ease": "out"
+                                },
+                                "bg": {
+                                  "style": "paper"
+                                },
+                                "color": {
+                                  "style": "ink"
+                                }
+                              },
+                              "hover": {
+                                "bg": {
+                                  "style": "ink"
+                                },
+                                "color": {
+                                  "style": "paper"
+                                }
+                              },
+                              "focus": {
+                                "outline": {
+                                  "color": {
+                                    "style": "ink"
+                                  },
+                                  "width": 3,
+                                  "offset": 3
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "holddlg",
+        "kind": "column",
+        "props": {
+          "layer": "dialog",
+          "closedBy": "none"
+        },
+        "style": {
+          "open": {
+            "opacity": 1,
+            "scale": 1
+          },
+          "phone": {
+            "padding": 20
+          },
+          "base": {
+            "width": {
+              "n": 600,
+              "unit": "px"
+            },
+            "bg": {
+              "style": "paper"
+            },
+            "border": {
+              "width": 6,
+              "color": {
+                "style": "ink"
+              }
+            },
+            "padding": 32,
+            "gap": 18,
+            "backdrop": {
+              "style": "ink",
+              "alpha": 0.75
+            },
+            "opacity": 0,
+            "scale": 0.96,
+            "transition": {
+              "what": "all",
+              "ms": 180,
+              "ease": "out",
+              "opening": true
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "hdh",
+            "kind": "text",
+            "props": {
+              "level": "h2",
+              "textStyle": "h2",
+              "runs": [
+                {
+                  "text": "Hold my parcels"
+                }
+              ]
+            }
+          },
+          {
+            "id": "hdp",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "textStyle": "body",
+              "runs": [
+                {
+                  "text": "We keep everything at the York depot and deliver it the day after you are back."
+                }
+              ]
+            }
+          },
+          {
+            "id": "hdform",
+            "kind": "form",
+            "required": false,
+            "tool": {
+              "name": "holdDeliveries",
+              "description": "Hold all deliveries between two dates."
+            },
+            "live": {
+              "source": "hold",
+              "load": "submit",
+              "send": {
+                "from": {
+                  "field": "from"
+                },
+                "to": {
+                  "field": "to"
+                }
+              },
+              "then": [
+                {
+                  "store": "held",
+                  "field": "text"
+                }
+              ]
+            },
+            "style": {
+              "base": {
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "hdr",
+                "kind": "row",
+                "style": {
+                  "phone": {
+                    "direction": "column",
+                    "align": "stretch"
+                  },
+                  "base": {
+                    "gap": 16,
+                    "align": "end"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "hdf",
+                    "kind": "field",
+                    "required": false,
+                    "slot": {
+                      "grow": 1,
+                      "basis": {
+                        "n": 0,
+                        "unit": "px"
+                      }
+                    },
+                    "props": {
+                      "label": "First day away",
+                      "key": "from",
+                      "input": "date",
+                      "min": "2026-12-23",
+                      "max": "2027-06-30",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "gap": 8,
+                        "weight": 600,
+                        "size": 16,
+                        "bg": {
+                          "style": "paper"
+                        },
+                        "border": {
+                          "width": 3,
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "radius": 0,
+                        "height": {
+                          "n": 56,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          0,
+                          16,
+                          0,
+                          16
+                        ],
+                        "input": {
+                          "size": 19
+                        }
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": {
+                            "style": "ink"
+                          },
+                          "width": 3,
+                          "offset": 3
+                        }
+                      },
+                      "invalid": {
+                        "input": {
+                          "border": {
+                            "style": "alert"
+                          }
+                        }
+                      },
+                      "disabled": {
+                        "bg": {
+                          "style": "dock"
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "opacity": 0.75
+                      }
+                    }
+                  },
+                  {
+                    "id": "hdt",
+                    "kind": "field",
+                    "required": false,
+                    "slot": {
+                      "grow": 1,
+                      "basis": {
+                        "n": 0,
+                        "unit": "px"
+                      }
+                    },
+                    "props": {
+                      "label": "Last day away",
+                      "key": "to",
+                      "input": "date",
+                      "min": "2026-12-23",
+                      "max": "2027-06-30",
+                      "required": true
+                    },
+                    "style": {
+                      "base": {
+                        "gap": 8,
+                        "weight": 600,
+                        "size": 16,
+                        "bg": {
+                          "style": "paper"
+                        },
+                        "border": {
+                          "width": 3,
+                          "color": {
+                            "style": "ink"
+                          }
+                        },
+                        "radius": 0,
+                        "height": {
+                          "n": 56,
+                          "unit": "px"
+                        },
+                        "padding": [
+                          0,
+                          16,
+                          0,
+                          16
+                        ],
+                        "input": {
+                          "size": 19
+                        }
+                      },
+                      "focus": {
+                        "outline": {
+                          "color": {
+                            "style": "ink"
+                          },
+                          "width": 3,
+                          "offset": 3
+                        }
+                      },
+                      "invalid": {
+                        "input": {
+                          "border": {
+                            "style": "alert"
+                          }
+                        }
+                      },
+                      "disabled": {
+                        "bg": {
+                          "style": "dock"
+                        },
+                        "color": {
+                          "style": "muted"
+                        },
+                        "opacity": 0.75
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "hdgo",
+                "kind": "button",
+                "props": {
+                  "label": "Hold them",
+                  "opens": "holddlg",
+                  "command": "close",
+                  "type": "submit"
+                },
+                "style": {
+                  "base": {
+                    "height": {
+                      "n": 56,
+                      "unit": "px"
+                    },
+                    "padding": [
+                      0,
+                      26,
+                      0,
+                      26
+                    ],
+                    "size": 20,
+                    "weight": 800,
+                    "font": "up:barlow-condensed",
+                    "upper": true,
+                    "letterSpacing": 0.02,
+                    "gap": 10,
+                    "radius": 0,
+                    "border": {
+                      "width": 4,
+                      "color": {
+                        "style": "ink"
+                      }
+                    },
+                    "justify": "center",
+                    "align": "center",
+                    "nowrap": true,
+                    "transition": {
+                      "what": "colour",
+                      "ms": 120,
+                      "ease": "out"
+                    },
+                    "bg": {
+                      "style": "ink"
+                    },
+                    "color": {
+                      "style": "safety"
+                    }
+                  },
+                  "hover": {
+                    "bg": {
+                      "style": "safety"
+                    },
+                    "color": {
+                      "style": "ink"
+                    }
+                  },
+                  "focus": {
+                    "outline": {
+                      "color": {
+                        "style": "ink"
+                      },
+                      "width": 3,
+                      "offset": 3
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "hdx",
+            "kind": "button",
+            "on": [
+              {
+                "on": "click",
+                "do": {
+                  "close": "holddlg"
+                }
+              }
+            ],
+            "tool": {
+              "name": "closeHoldDialog",
+              "description": "Close this dialog and go back to the account page."
+            },
+            "props": {
+              "label": "Keep delivering"
+            },
+            "style": {
+              "base": {
+                "height": {
+                  "n": 56,
+                  "unit": "px"
+                },
+                "padding": [
+                  0,
+                  26,
+                  0,
+                  26
+                ],
+                "size": 20,
+                "weight": 800,
+                "font": "up:barlow-condensed",
+                "upper": true,
+                "letterSpacing": 0.02,
+                "gap": 10,
+                "radius": 0,
+                "border": {
+                  "width": 4,
+                  "color": {
+                    "style": "ink"
+                  }
+                },
+                "justify": "center",
+                "align": "center",
+                "nowrap": true,
+                "transition": {
+                  "what": "colour",
+                  "ms": 120,
+                  "ease": "out"
+                },
+                "bg": {
+                  "style": "paper"
+                },
+                "color": {
+                  "style": "ink"
+                }
+              },
+              "hover": {
+                "bg": {
+                  "style": "ink"
+                },
+                "color": {
+                  "style": "paper"
+                }
+              },
+              "focus": {
+                "outline": {
+                  "color": {
+                    "style": "ink"
+                  },
+                  "width": 3,
+                  "offset": 3
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

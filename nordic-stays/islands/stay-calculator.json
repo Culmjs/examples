@@ -1,0 +1,75 @@
+{
+  "budget": 3000,
+  "size": { "h": 260 },
+  "load": "now",
+  "keep": true,
+  "fetch": "self",
+  "settings": [
+    { "key": "cabin", "label": "Initial cabin slug", "type": "text" },
+    { "key": "nights", "label": "Initial nights", "type": "number" }
+  ],
+  "acts": [
+    {
+      "name": "calculate_stay",
+      "description": "Calculate a live Nordic stay quote from Fjordline local pricing for a cabin, night count, guest count, sauna package, and currency.",
+      "class": "read",
+      "input": [
+        {
+          "key": "cabin",
+          "label": "Cabin slug (skygge, varde, lyng, bre, mose, nord)",
+          "type": "select",
+          "options": [
+            { "value": "skygge", "label": "Skygge Pavilion" },
+            { "value": "varde", "label": "Varde Lookout" },
+            { "value": "lyng", "label": "Lyng Boathouse" },
+            { "value": "bre", "label": "Bre Studio" },
+            { "value": "mose", "label": "Mose Sanctuary" },
+            { "value": "nord", "label": "Nord Fjordhouse" }
+          ]
+        },
+        { "key": "nights", "label": "Number of nights (1 to 14)", "type": "number", "min": 1, "max": 14 },
+        { "key": "guests", "label": "Number of guests (1 to 6)", "type": "number", "min": 1, "max": 6 },
+        { "key": "sauna", "label": "Include private wood-fired fjord sauna package", "type": "switch" },
+        {
+          "key": "currency",
+          "label": "Display currency (NOK, EUR, USD)",
+          "type": "select",
+          "options": [
+            { "value": "NOK", "label": "NOK" },
+            { "value": "EUR", "label": "EUR" },
+            { "value": "USD", "label": "USD" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "select_cabin",
+      "description": "Select a Fjordline architectural cabin in the stay quote calculator.",
+      "class": "page",
+      "input": [
+        {
+          "key": "cabin",
+          "label": "Cabin slug (skygge, varde, lyng, bre, mose, nord)",
+          "type": "select",
+          "options": [
+            { "value": "skygge", "label": "Skygge Pavilion" },
+            { "value": "varde", "label": "Varde Lookout" },
+            { "value": "lyng", "label": "Lyng Boathouse" },
+            { "value": "bre", "label": "Bre Studio" },
+            { "value": "mose", "label": "Mose Sanctuary" },
+            { "value": "nord", "label": "Nord Fjordhouse" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "toggle_sauna",
+      "description": "Enable or disable the private wood-fired fjord sauna add-on in the stay quote calculator.",
+      "class": "page",
+      "input": [
+        { "key": "enabled", "label": "Whether the wood-fired sauna package is included", "type": "switch" }
+      ]
+    }
+  ],
+  "guide": "Progressive stay quote calculator keeping fallback markup (keep:true), fetching /assets/pricing.json (fetch:self), and exposing WebMCP acts."
+}

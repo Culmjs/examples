@@ -1,0 +1,1072 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "guides",
+  "title": "Knowledge Base & CLI Runbooks — Beacon Cloud",
+  "navLabel": "Guides",
+  "slug": "/guides",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "guidesroot",
+    "kind": "column",
+    "name": "Guides Page Root",
+    "style": {
+      "base": {
+        "padding": [40, 24, 64, 24],
+        "align": "center",
+        "gap": 40
+      },
+      "phone": {
+        "padding": [24, 16, 48, 16],
+        "gap": 28
+      }
+    },
+    "children": [
+      {
+        "id": "guideshero",
+        "kind": "column",
+        "name": "Guides Intro",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 10
+          }
+        },
+        "children": [
+          {
+            "id": "guideskicker",
+            "kind": "text",
+            "name": "Guides Kicker",
+            "props": {
+              "level": "p",
+              "textStyle": "kicker",
+              "runs": [{ "text": "KNOWLEDGE BASE · 14 RUNBOOKS · LLMS.TXT TWIN" }]
+            }
+          },
+          {
+            "id": "guidesh1",
+            "kind": "text",
+            "name": "Guides Heading",
+            "required": true,
+            "props": {
+              "level": "h1",
+              "textStyle": "h1",
+              "runs": [{ "text": "Troubleshooting Guides & CLI Runbooks" }]
+            },
+            "style": {
+              "base": { "balance": true },
+              "phone": { "size": 30 }
+            }
+          },
+          {
+            "id": "guideslead",
+            "kind": "text",
+            "name": "Guides Lead",
+            "props": {
+              "level": "p",
+              "textStyle": "lead",
+              "runs": [
+                {
+                  "text": "Filter 14 operational runbooks by cloud domain, step through pinned incident playbooks, or copy verified Beacon CLI diagnostics directly to your terminal."
+                }
+              ]
+            },
+            "style": {
+              "base": { "maxWidth": { "n": 760, "unit": "px" } }
+            }
+          }
+        ]
+      },
+      {
+        "id": "playbooksec",
+        "kind": "column",
+        "name": "Pinned Incident Playbooks Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 16,
+            "padding": [22, 24, 22, 24],
+            "bg": { "style": "surface" },
+            "radius": 12,
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" }
+            }
+          },
+          "phone": {
+            "padding": [18, 16, 18, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "playbooktop",
+            "kind": "row",
+            "name": "Playbook Carousel Header",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "playbooktitles",
+                "kind": "column",
+                "name": "Playbook Titles",
+                "style": { "base": { "gap": 4 } },
+                "children": [
+                  {
+                    "id": "pbkicker",
+                    "kind": "text",
+                    "name": "Playbooks Kicker",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrow",
+                      "runs": [{ "text": "PINNED INCIDENT PLAYBOOKS" }]
+                    }
+                  },
+                  {
+                    "id": "pbh2",
+                    "kind": "text",
+                    "name": "Playbooks Heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "Rapid Response Deck" }]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "pbcontrols",
+                "kind": "row",
+                "name": "Playbook Turn Controls",
+                "style": {
+                  "base": { "gap": 8, "align": "center" }
+                },
+                "children": [
+                  {
+                    "id": "prevplaybookbtn",
+                    "kind": "button",
+                    "name": "Previous Playbook",
+                    "props": { "label": "Prev Playbook" },
+                    "on": [
+                      {
+                        "on": "click",
+                        "do": { "turn": "playbookstrip", "by": -1 }
+                      }
+                    ],
+                    "tool": {
+                      "name": "prev_playbook",
+                      "description": "Rotate the pinned incident playbooks carousel backward by one playbook."
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "bg",
+                        "color": "ink",
+                        "padding": [11, 14, 11, 14],
+                        "radius": 8,
+                        "size": 13,
+                        "weight": 600,
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "nextplaybookbtn",
+                    "kind": "button",
+                    "name": "Next Playbook",
+                    "props": { "label": "Next Playbook" },
+                    "on": [
+                      {
+                        "on": "click",
+                        "do": { "turn": "playbookstrip", "by": 1 }
+                      }
+                    ],
+                    "tool": {
+                      "name": "next_playbook",
+                      "description": "Rotate the pinned incident playbooks carousel forward by one playbook."
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "padding": [12, 14, 12, 14],
+                        "radius": 8,
+                        "size": 13,
+                        "weight": 600
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "playbookstrip",
+            "kind": "list",
+            "name": "Pinned Playbooks List",
+            "props": {
+              "marker": "none",
+              "chunk": 2,
+              "showFirst": true
+            },
+            "repeat": {
+              "source": "playbooks"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "direction": "row",
+                "wrap": true,
+                "gap": 14
+              }
+            },
+            "children": [
+              {
+                "id": "pbcard",
+                "kind": "column",
+                "name": "Playbook Card",
+                "slot": {
+                  "grow": 1,
+                  "basis": { "n": 420, "unit": "px" }
+                },
+                "style": {
+                  "base": {
+                    "padding": [18, 18, 18, 18],
+                    "bg": "bg",
+                    "radius": 10,
+                    "gap": 8,
+                    "border": {
+                      "width": 1,
+                      "color": { "style": "hairline" }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "pbmeta",
+                    "kind": "row",
+                    "name": "Playbook Header Meta",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "align": "center",
+                        "gap": 8
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "pbcode",
+                        "kind": "text",
+                        "name": "Playbook Code",
+                        "props": {
+                          "level": "span",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "code" }
+                            },
+                            { "text": " · " },
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "scope" }
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "sys:mono",
+                            "size": 12,
+                            "weight": 600,
+                            "color": "brand"
+                          }
+                        }
+                      },
+                      {
+                        "id": "pbeta",
+                        "kind": "text",
+                        "name": "Playbook ETA",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "eta" }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "pbtitle",
+                    "kind": "text",
+                    "name": "Playbook Title",
+                    "props": {
+                      "level": "h3",
+                      "textStyle": "h3",
+                      "runs": [
+                        {
+                          "text": "",
+                          "bind": { "from": "item", "field": "title" }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "pbsummary",
+                    "kind": "text",
+                    "name": "Playbook Summary",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "",
+                          "bind": { "from": "item", "field": "summary" }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "pbcmd",
+                    "kind": "text",
+                    "name": "Playbook Command",
+                    "props": {
+                      "level": "code",
+                      "textStyle": "codeblock",
+                      "runs": [
+                        {
+                          "text": "",
+                          "bind": { "from": "item", "field": "command" }
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "padding": [10, 12, 10, 12],
+                        "bg": { "style": "code-bg" },
+                        "radius": 6,
+                        "overflow": "scroll-x"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kbsec",
+        "kind": "column",
+        "name": "Filterable Knowledge Base Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 18
+          }
+        },
+        "children": [
+          {
+            "id": "kbbar",
+            "kind": "row",
+            "name": "KB Filter Toolbar",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "kbh2",
+                "kind": "text",
+                "name": "All Articles Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h2",
+                  "runs": [{ "text": "Knowledge Base Runbooks" }]
+                },
+                "style": {
+                  "base": { "balance": true }
+                }
+              },
+              {
+                "id": "kbfilters",
+                "kind": "row",
+                "name": "Domain Filter Buttons",
+                "style": {
+                  "base": {
+                    "gap": 8,
+                    "wrap": true,
+                    "align": "center"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "fltall",
+                    "kind": "button",
+                    "name": "Filter All Guides",
+                    "props": { "label": "All (14)" },
+                    "on": [{ "on": "click", "do": { "filter": "guidelist" } }],
+                    "tool": {
+                      "name": "filter_guides_all",
+                      "description": "Show all 14 Knowledge Base articles across every domain."
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface-alt" },
+                        "color": { "style": "subtle" },
+                        "padding": [8, 13, 8, 13],
+                        "radius": 8,
+                        "size": 13,
+                        "weight": 600,
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        }
+                      },
+                      "phone": {
+                        "minHeight": { "n": 44, "unit": "px" }
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fltnet",
+                    "kind": "button",
+                    "name": "Filter Networking Guides",
+                    "props": { "label": "Networking (4)", "tag": "networking" },
+                    "on": [{ "on": "click", "do": { "filter": "guidelist" } }],
+                    "tool": {
+                      "name": "filter_guides_networking",
+                      "description": "Filter Knowledge Base articles to Networking and Edge Gateway guides."
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface-alt" },
+                        "color": { "style": "subtle" },
+                        "padding": [8, 13, 8, 13],
+                        "radius": 8,
+                        "size": 13,
+                        "weight": 600,
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        }
+                      },
+                      "phone": {
+                        "minHeight": { "n": 44, "unit": "px" }
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fltdb",
+                    "kind": "button",
+                    "name": "Filter Database Guides",
+                    "props": { "label": "Database (4)", "tag": "database" },
+                    "on": [{ "on": "click", "do": { "filter": "guidelist" } }],
+                    "tool": {
+                      "name": "filter_guides_database",
+                      "description": "Filter Knowledge Base articles to Managed Postgres and Database guides."
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface-alt" },
+                        "color": { "style": "subtle" },
+                        "padding": [8, 13, 8, 13],
+                        "radius": 8,
+                        "size": 13,
+                        "weight": 600,
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        }
+                      },
+                      "phone": {
+                        "minHeight": { "n": 44, "unit": "px" }
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fltauth",
+                    "kind": "button",
+                    "name": "Filter Auth Guides",
+                    "props": { "label": "Auth & IAM (3)", "tag": "auth" },
+                    "on": [{ "on": "click", "do": { "filter": "guidelist" } }],
+                    "tool": {
+                      "name": "filter_guides_auth",
+                      "description": "Filter Knowledge Base articles to Auth, OIDC, and IAM security guides."
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface-alt" },
+                        "color": { "style": "subtle" },
+                        "padding": [8, 13, 8, 13],
+                        "radius": 8,
+                        "size": 13,
+                        "weight": 600,
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        }
+                      },
+                      "phone": {
+                        "minHeight": { "n": 44, "unit": "px" }
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "fltworkers",
+                    "kind": "button",
+                    "name": "Filter Workers Guides",
+                    "props": { "label": "Workers (3)", "tag": "workers" },
+                    "on": [{ "on": "click", "do": { "filter": "guidelist" } }],
+                    "tool": {
+                      "name": "filter_guides_workers",
+                      "description": "Filter Knowledge Base articles to Worker Isolate Runtime and Queue guides."
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface-alt" },
+                        "color": { "style": "subtle" },
+                        "padding": [8, 13, 8, 13],
+                        "radius": 8,
+                        "size": 13,
+                        "weight": 600,
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        }
+                      },
+                      "phone": {
+                        "minHeight": { "n": 44, "unit": "px" }
+                      },
+                      "current": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guidelist",
+            "kind": "list",
+            "name": "Knowledge Base Article List",
+            "props": {
+              "marker": "none",
+              "chunk": 6,
+              "showFirst": true
+            },
+            "repeat": {
+              "source": "guides"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "direction": "row",
+                "wrap": true,
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "guidecard",
+                "kind": "column",
+                "name": "Knowledge Base Article Card",
+                "bind": {
+                  "tag": { "from": "item", "field": "category" }
+                },
+                "slot": {
+                  "grow": 1,
+                  "basis": { "n": 460, "unit": "px" }
+                },
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": "bg",
+                    "radius": 10,
+                    "gap": 10,
+                    "border": {
+                      "width": 1,
+                      "color": { "style": "hairline" }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "guidetop",
+                    "kind": "row",
+                    "name": "Guide Badges",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "align": "center",
+                        "gap": 8,
+                        "wrap": true
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "guidecat",
+                        "kind": "text",
+                        "name": "Guide Category Pill",
+                        "props": {
+                          "level": "span",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "code" }
+                            },
+                            { "text": " · " },
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "categoryLabel" }
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "sys:mono",
+                            "size": 11,
+                            "weight": 600,
+                            "color": "brand",
+                            "bg": { "style": "brand-soft" },
+                            "padding": [3, 8, 3, 8],
+                            "radius": 6
+                          }
+                        }
+                      },
+                      {
+                        "id": "guidemeta",
+                        "kind": "text",
+                        "name": "Guide Severity and Time",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "severity" }
+                            },
+                            { "text": " · " },
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "readTime" }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "guidetitle",
+                    "kind": "text",
+                    "name": "Guide Title",
+                    "props": {
+                      "level": "h3",
+                      "textStyle": "h3",
+                      "runs": [
+                        {
+                          "text": "",
+                          "bind": { "from": "item", "field": "title" }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "guidesum",
+                    "kind": "text",
+                    "name": "Guide Summary",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "",
+                          "bind": { "from": "item", "field": "summary" }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "guidecmd",
+                    "kind": "text",
+                    "name": "Guide CLI Command",
+                    "props": {
+                      "level": "code",
+                      "textStyle": "codeblock",
+                      "runs": [
+                        {
+                          "text": "",
+                          "bind": { "from": "item", "field": "command" }
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "padding": [10, 12, 10, 12],
+                        "bg": { "style": "code-bg" },
+                        "radius": 6,
+                        "overflow": "scroll-x"
+                      }
+                    }
+                  },
+                  {
+                    "id": "guideupd",
+                    "kind": "text",
+                    "name": "Guide Updated Date",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "meta",
+                      "runs": [
+                        { "text": "Verified " },
+                        {
+                          "text": "",
+                          "bind": { "from": "item", "field": "updated" }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "kbmorerow",
+            "kind": "row",
+            "name": "Load More Row",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "center",
+                "padding": [8, 0, 0, 0]
+              }
+            },
+            "children": [
+              {
+                "id": "moreguidesbtn",
+                "kind": "button",
+                "name": "Load More Guides",
+                "props": {
+                  "label": "Load more guides",
+                  "busy": "Loading next chunk...",
+                  "done": "All matching guides shown"
+                },
+                "on": [
+                  {
+                    "on": "click",
+                    "do": { "more": "guidelist" }
+                  }
+                ],
+                "tool": {
+                  "name": "load_more_guides",
+                  "description": "Reveal the next 6 Knowledge Base articles in the guides list."
+                },
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": "brand",
+                    "padding": [10, 22, 10, 22],
+                    "radius": 8,
+                    "size": 14,
+                    "weight": 600,
+                    "border": {
+                      "width": 1,
+                      "color": "brand"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "clirefsec",
+        "kind": "column",
+        "name": "Beacon CLI Quick Reference",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 18
+          }
+        },
+        "children": [
+          {
+            "id": "clirefhead",
+            "kind": "column",
+            "name": "CLI Reference Header",
+            "style": { "base": { "gap": 4 } },
+            "children": [
+              {
+                "id": "clirefkicker",
+                "kind": "text",
+                "name": "CLI Kicker",
+                "props": {
+                  "level": "p",
+                  "textStyle": "kicker",
+                  "runs": [{ "text": "BEACON CLI · COPYABLE DIAGNOSTIC BUNDLES" }]
+                }
+              },
+              {
+                "id": "clirefh2",
+                "kind": "text",
+                "name": "CLI Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h2",
+                  "runs": [{ "text": "Diagnostic CLI Bundles" }]
+                },
+                "style": {
+                  "base": { "balance": true }
+                }
+              }
+            ]
+          },
+          {
+            "id": "clirefgrid",
+            "kind": "grid",
+            "name": "CLI Blocks Grid",
+            "style": {
+              "base": {
+                "width": "fill",
+                "columns": [{ "fr": 1 }, { "fr": 1 }],
+                "gap": 16
+              },
+              "phone": {
+                "columns": [{ "fr": 1 }]
+              }
+            },
+            "children": [
+              {
+                "id": "clicard1",
+                "kind": "column",
+                "name": "Full Incident Bundle Card",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "surface" },
+                    "radius": 10,
+                    "gap": 12,
+                    "border": {
+                      "width": 1,
+                      "color": { "style": "hairline" }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "cli1top",
+                    "kind": "row",
+                    "name": "CLI 1 Header",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "align": "center",
+                        "gap": 8
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "cli1title",
+                        "kind": "text",
+                        "name": "CLI 1 Title",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [{ "text": "Capture Regional Trace & TLS Bundle" }]
+                        }
+                      },
+                      {
+                        "id": "copycli1btn",
+                        "kind": "button",
+                        "name": "Copy Trace Bundle Command",
+                        "props": {
+                          "label": "Copy CLI",
+                          "done": "Copied!"
+                        },
+                        "on": [{ "on": "click", "do": { "copy": "clidiag" } }],
+                        "style": {
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "padding": [8, 12, 8, 12],
+                            "radius": 6,
+                            "size": 12,
+                            "weight": 600,
+                            "border": {
+                              "width": 1,
+                              "color": { "style": "hairline" }
+                            }
+                          },
+                          "phone": {
+                            "minHeight": { "n": 44, "unit": "px" }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "clidiag",
+                    "kind": "text",
+                    "name": "Regional Trace Bundle Script",
+                    "props": {
+                      "level": "code",
+                      "textStyle": "codeblock",
+                      "runs": [
+                        {
+                          "text": "# Export live 5xx traces and TLS handshake logs\nbeacon login --sso --org prod-core\nbeacon trace export \\\n  --region eu-west-1 \\\n  --min-latency 250ms \\\n  --status 5xx \\\n  --out ./beacon-diag-bundle.json"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "padding": [14, 16, 14, 16],
+                        "bg": { "style": "code-bg" },
+                        "radius": 8,
+                        "overflow": "scroll-x"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "clicard2",
+                "kind": "column",
+                "name": "Postgres Pool Triage Card",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "surface" },
+                    "radius": 10,
+                    "gap": 12,
+                    "border": {
+                      "width": 1,
+                      "color": { "style": "hairline" }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "cli2top",
+                    "kind": "row",
+                    "name": "CLI 2 Header",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "align": "center",
+                        "gap": 8
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "cli2title",
+                        "kind": "text",
+                        "name": "CLI 2 Title",
+                        "props": {
+                          "level": "h3",
+                          "textStyle": "h3",
+                          "runs": [{ "text": "Inspect Postgres Pooler & Lock Tree" }]
+                        }
+                      },
+                      {
+                        "id": "copycli2btn",
+                        "kind": "button",
+                        "name": "Copy Postgres Triage Command",
+                        "props": {
+                          "label": "Copy CLI",
+                          "done": "Copied!"
+                        },
+                        "on": [{ "on": "click", "do": { "copy": "clipg" } }],
+                        "style": {
+                          "base": {
+                            "bg": "bg",
+                            "color": "ink",
+                            "padding": [8, 12, 8, 12],
+                            "radius": 6,
+                            "size": 12,
+                            "weight": 600,
+                            "border": {
+                              "width": 1,
+                              "color": { "style": "hairline" }
+                            }
+                          },
+                          "phone": {
+                            "minHeight": { "n": 44, "unit": "px" }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "clipg",
+                    "kind": "text",
+                    "name": "Postgres Pool Triage Script",
+                    "props": {
+                      "level": "code",
+                      "textStyle": "codeblock",
+                      "runs": [
+                        {
+                          "text": "# Inspect PgBouncer waiters & blocking PIDs (use ```json output)\nbeacon db pool-stats --cluster pg-prod-eu1 --format json\nbeacon db locks --cluster pg-prod-eu1 \\\n  --min-age 5s \\\n  --terminate-idle-tx=false"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "padding": [14, 16, 14, 16],
+                        "bg": { "style": "code-bg" },
+                        "radius": 8,
+                        "overflow": "scroll-x"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

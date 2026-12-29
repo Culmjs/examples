@@ -1,0 +1,566 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "calculator",
+  "title": "Mortgage & Washington Tax Estimator",
+  "navLabel": "Calculator",
+  "slug": "/calculator",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "calcroot",
+    "kind": "column",
+    "name": "Calculator Page",
+    "style": {
+      "base": {
+        "align": "center",
+        "padding": [48, 24, 68, 24],
+        "gap": 32
+      },
+      "phone": {
+        "padding": [32, 16, 48, 16]
+      }
+    },
+    "children": [
+      {
+        "id": "calchdr",
+        "kind": "column",
+        "name": "Calculator Header",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 10,
+            "padding": [0, 0, 22, 0],
+            "borderBottom": { "width": 1, "color": { "style": "line" } }
+          }
+        },
+        "children": [
+          {
+            "id": "calceye",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "textStyle": "eyebrow",
+              "runs": [{ "text": "Private Banking Advisory · King, Kitsap & San Juan Counties" }]
+            }
+          },
+          {
+            "id": "calch1",
+            "kind": "text",
+            "required": true,
+            "props": {
+              "level": "h1",
+              "textStyle": "h1",
+              "runs": [{ "text": "Mortgage & Shoreline Carrying Estimator" }]
+            },
+            "style": {
+              "base": { "balance": true },
+              "phone": { "size": 36 }
+            }
+          },
+          {
+            "id": "calclead",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "textStyle": "lead",
+              "runs": [
+                {
+                  "text": "Model jumbo fixed and SOFR ARM payments alongside Washington county property taxes and shoreline dock riders. Both calculator actions are registered as validated WebMCP island acts."
+                }
+              ]
+            },
+            "style": { "base": { "maxWidth": { "n": 800, "unit": "px" } } }
+          }
+        ]
+      },
+      {
+        "id": "calcgrid",
+        "kind": "row",
+        "name": "Estimator Workspace",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "gap": 24,
+            "wrap": true,
+            "align": "start"
+          }
+        },
+        "children": [
+          {
+            "id": "calcpanel",
+            "kind": "column",
+            "name": "Interactive Mortgage Island Panel",
+            "slot": { "grow": 2, "basis": { "n": 620, "unit": "px" } },
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": { "style": "line" } },
+                "borderTop": { "width": 3, "color": "brand" },
+                "radius": 6,
+                "padding": [24, 24, 24, 24],
+                "gap": 18
+              },
+              "phone": { "padding": [18, 16, 18, 16] }
+            },
+            "children": [
+              {
+                "id": "mortisland",
+                "kind": "island",
+                "name": "Interactive Mortgage Estimator",
+                "props": {
+                  "island": "mortgage-calculator",
+                  "settings": {}
+                },
+                "acts": ["calculate_mortgage", "compare_loan_programs"],
+                "style": { "base": { "width": "fill" } },
+                "children": [
+                  {
+                    "id": "calcbody",
+                    "kind": "column",
+                    "style": { "base": { "width": "fill", "gap": 18 } },
+                    "children": [
+                      {
+                        "id": "calchero",
+                        "kind": "row",
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "bg": { "style": "blueprint" },
+                            "radius": 6,
+                            "padding": [22, 24, 22, 24],
+                            "justify": "between",
+                            "align": "center",
+                            "wrap": true,
+                            "gap": 16
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "calcleft",
+                            "kind": "column",
+                            "style": { "base": { "gap": 4 } },
+                            "children": [
+                              {
+                                "id": "calctierlbl",
+                                "kind": "text",
+                                "props": { "level": "p", "runs": [{ "text": "ESTIMATED MONTHLY CARRY" }] },
+                                "style": { "base": { "font": "up:ibm-plex-mono", "size": 11, "color": { "style": "mist" }, "letterSpacing": 0.12 } }
+                              },
+                              {
+                                "id": "calcmonthly",
+                                "kind": "text",
+                                "props": { "level": "p", "runs": [{ "text": "$24,187 / mo" }] },
+                                "style": { "base": { "font": "up:newsreader", "size": 42, "weight": 600, "color": { "style": "limestone" }, "lineHeight": 1.08 } }
+                              },
+                              {
+                                "id": "calcrate",
+                                "kind": "text",
+                                "props": { "level": "p", "runs": [{ "text": "6.125% APR · 30-Year Jumbo Fixed" }] },
+                                "style": { "base": { "font": "up:ibm-plex-mono", "size": 12, "color": { "style": "mist" } } }
+                              }
+                            ]
+                          },
+                          {
+                            "id": "calctier",
+                            "kind": "text",
+                            "props": { "level": "p", "runs": [{ "text": "Super-Jumbo Portfolio Desk" }] },
+                            "style": {
+                              "base": {
+                                "font": "up:ibm-plex-mono",
+                                "size": 11,
+                                "weight": 600,
+                                "bg": { "style": "pinedeep" },
+                                "color": { "style": "limestone" },
+                                "border": { "width": 1, "color": { "style": "pine" } },
+                                "padding": [6, 12, 6, 12],
+                                "radius": 4
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "calcstats",
+                        "kind": "grid",
+                        "props": { "cols": 3, "tabletCols": 3, "phoneCols": 1 },
+                        "style": { "base": { "width": "fill", "gap": 12 } },
+                        "children": [
+                          {
+                            "id": "cpibox",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "bg": "bg",
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "radius": 4,
+                                "padding": [14, 16, 14, 16],
+                                "gap": 4
+                              }
+                            },
+                            "children": [
+                              { "id": "cpilbl", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "PRINCIPAL & INTEREST" }] } },
+                              { "id": "calcpi", "kind": "text", "props": { "level": "p", "runs": [{ "text": "$19,498" }] }, "style": { "base": { "font": "up:newsreader", "size": 24, "weight": 600, "color": "ink" } } }
+                            ]
+                          },
+                          {
+                            "id": "ctaxbox",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "bg": "bg",
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "radius": 4,
+                                "padding": [14, 16, 14, 16],
+                                "gap": 4
+                              }
+                            },
+                            "children": [
+                              { "id": "ctaxlbl", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "WA PROPERTY TAX" }] } },
+                              { "id": "calctax", "kind": "text", "props": { "level": "p", "runs": [{ "text": "$3,353" }] }, "style": { "base": { "font": "up:newsreader", "size": 24, "weight": 600, "color": "ink" } } }
+                            ]
+                          },
+                          {
+                            "id": "cinsbox",
+                            "kind": "column",
+                            "style": {
+                              "base": {
+                                "bg": "bg",
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "radius": 4,
+                                "padding": [14, 16, 14, 16],
+                                "gap": 4
+                              }
+                            },
+                            "children": [
+                              { "id": "cinslbl", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "HAZARD & SHORELINE" }] } },
+                              { "id": "calcins", "kind": "text", "props": { "level": "p", "runs": [{ "text": "$1,336" }] }, "style": { "base": { "font": "up:newsreader", "size": 24, "weight": 600, "color": "ink" } } }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "calcloanrow",
+                        "kind": "row",
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "justify": "between",
+                            "wrap": true,
+                            "gap": 16,
+                            "padding": [12, 16, 12, 16],
+                            "bg": "bg",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "radius": 4
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "cdownwrap",
+                            "kind": "row",
+                            "style": { "base": { "gap": 8, "align": "center" } },
+                            "children": [
+                              { "id": "cdownlbl", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "DOWN PAYMENT:" }] } },
+                              { "id": "calcdownamt", "kind": "text", "props": { "level": "p", "runs": [{ "text": "$1,070,000 (25%)" }] }, "style": { "base": { "font": "up:ibm-plex-mono", "size": 13, "weight": 600, "color": "ink" } } }
+                            ]
+                          },
+                          {
+                            "id": "cloanwrap",
+                            "kind": "row",
+                            "style": { "base": { "gap": 8, "align": "center" } },
+                            "children": [
+                              { "id": "cloanlbl", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "LOAN PRINCIPAL:" }] } },
+                              { "id": "calcloanamt", "kind": "text", "props": { "level": "p", "runs": [{ "text": "$3,210,000" }] }, "style": { "base": { "font": "up:ibm-plex-mono", "size": 13, "weight": 600, "color": "brand" } } }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "calccontrols",
+                        "kind": "column",
+                        "name": "Interactive Controls Mount Slot",
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "bg": "bg",
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "radius": 4,
+                            "padding": [18, 18, 18, 18],
+                            "gap": 8
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "calcfallback",
+                            "kind": "text",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "mono",
+                              "runs": [{ "text": "Baseline scenario: $4,280,000 Wing Point Bluff · 25% down · King County 0.94% tax · Interactive sliders load automatically." }]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "calcamort",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "5-Year Equity Built: $221,490 · 5-Year Interest: $948,390 · King County (Seattle · 0.94%)" }]
+                        },
+                        "style": { "base": { "color": { "style": "coppertext" }, "weight": 600 } }
+                      },
+                      {
+                        "id": "calcsource",
+                        "kind": "text",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "mono",
+                          "runs": [{ "text": "Harborline Private Banking Rate Sheet · Rate Sheet 2026-06-01" }]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "preapppanel",
+            "kind": "column",
+            "name": "Pre-Approval Readiness Sidebar",
+            "slot": { "grow": 1, "basis": { "n": 300, "unit": "px" } },
+            "style": {
+              "base": {
+                "width": "fill",
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": { "style": "line" } },
+                "borderTop": { "width": 3, "color": { "style": "copper" } },
+                "radius": 6,
+                "padding": [24, 24, 24, 24],
+                "gap": 16
+              }
+            },
+            "children": [
+              { "id": "preeye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Private Banking Desk" }] } },
+              { "id": "preh2", "kind": "text", "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Jumbo Pre-Approval Check" }] } },
+              {
+                "id": "predesc",
+                "kind": "text",
+                "props": {
+                  "level": "p",
+                  "runs": [
+                    {
+                      "text": "Waterfront and architectural commissions over $2.5M require verified liquidity and shoreline appraisal review prior to private showing offers."
+                    }
+                  ]
+                },
+                "style": { "base": { "size": 14, "color": { "style": "muted" } } }
+              },
+              {
+                "id": "prebullets",
+                "kind": "column",
+                "style": {
+                  "base": {
+                    "gap": 8,
+                    "padding": [12, 0, 12, 0],
+                    "borderTop": { "width": 1, "color": { "style": "line" } },
+                    "borderBottom": { "width": 1, "color": { "style": "line" } }
+                  }
+                },
+                "children": [
+                  { "id": "pb1", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "01 · 12 months liquid post-closing reserves" }] } },
+                  { "id": "pb2", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "02 · King / Kitsap geotechnical & dock survey" }] } },
+                  { "id": "pb3", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "03 · WA State tiered REET closing worksheet" }] } }
+                ]
+              },
+              {
+                "id": "openprebtn",
+                "kind": "button",
+                "name": "Open Pre-Approval Modal",
+                "slot": { "align": "start" },
+                "props": { "label": "Open Pre-Approval Checklist" },
+                "on": [{ "on": "click", "do": { "open": "preapprovaldlg" } }],
+                "tool": {
+                  "name": "open_preapproval_modal",
+                  "description": "Open the modal Private Banking Pre-Approval Checklist dialog to review required jumbo mortgage documentation."
+                },
+                "style": {
+                  "base": {
+                    "bg": "brand",
+                    "color": "bg",
+                    "radius": 4,
+                    "padding": [12, 18, 12, 18],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 14,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  },
+                  "hover": { "bg": { "style": "copper" }, "color": { "style": "limestone" } }
+                }
+              },
+              {
+                "id": "pretourcta",
+                "kind": "button",
+                "name": "Proceed to Private Tour",
+                "slot": { "align": "start" },
+                "props": { "label": "Schedule Private Tour →", "link": { "page": "/tour" } },
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": "ink",
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 4,
+                    "padding": [11, 16, 11, 16],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 13,
+                    "weight": 600
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "preapprovaldlg",
+        "kind": "column",
+        "name": "Pre-Approval Readiness Modal",
+        "props": { "layer": "dialog", "labelledBy": "predlgtitle" },
+        "state": [
+          { "name": "preapprovalready", "values": "on-off", "initial": "off" }
+        ],
+        "style": {
+          "base": {
+            "width": { "n": 540, "unit": "px" },
+            "maxWidth": { "n": 92, "unit": "vw" },
+            "bg": "bg",
+            "border": { "width": 1, "color": "brand" },
+            "borderTop": { "width": 4, "color": { "style": "copper" } },
+            "radius": 6,
+            "padding": [28, 28, 28, 28],
+            "gap": 16,
+            "shadow": "strong"
+          }
+        },
+        "children": [
+          { "id": "predlgeye", "kind": "text", "props": { "level": "p", "textStyle": "eyebrow", "runs": [{ "text": "Harborline Private Banking · Modal Verification" }] } },
+          {
+            "id": "predlgtitle",
+            "kind": "text",
+            "props": { "level": "h2", "textStyle": "h3", "runs": [{ "text": "Jumbo Pre-Approval Readiness Checklist" }] }
+          },
+          {
+            "id": "predlgcopy",
+            "kind": "text",
+            "props": {
+              "level": "p",
+              "runs": [
+                {
+                  "text": "Confirm that your private banker has prepared your liquidity letter, two-year federal returns, and shoreline appraisal timeline before submitting a waterfront offer."
+                }
+              ]
+            },
+            "style": { "base": { "size": 14, "color": { "style": "muted" } } }
+          },
+          {
+            "id": "predlglist",
+            "kind": "column",
+            "style": {
+              "base": {
+                "bg": { "style": "surface" },
+                "border": { "width": 1, "color": { "style": "line" } },
+                "radius": 4,
+                "padding": [14, 16, 14, 16],
+                "gap": 8
+              }
+            },
+            "children": [
+              { "id": "dl1", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "• Proof of 20%–35% down payment + 12 months PITI reserves" }] } },
+              { "id": "dl2", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "• Architectural comparables & King/Kitsap shoreline permit addendum" }] } },
+              { "id": "dl3", "kind": "text", "props": { "level": "p", "textStyle": "mono", "runs": [{ "text": "• Earnest money escrow letter (3% typical for waterfront estates)" }] } }
+            ]
+          },
+          {
+            "id": "prebadge",
+            "kind": "text",
+            "props": { "level": "p", "runs": [{ "text": "PRE-APPROVAL DOSSIER CONFIRMED — READY FOR PRIVATE OFFER" }] },
+            "style": {
+              "base": {
+                "hidden": true,
+                "font": "up:ibm-plex-mono",
+                "size": 12,
+                "weight": 600,
+                "bg": { "style": "pinemuted" },
+                "color": { "style": "pine" },
+                "border": { "width": 1, "color": "brand" },
+                "padding": [10, 14, 10, 14],
+                "radius": 4
+              },
+              "when": [{ "state": "preapprovalready", "is": "on", "decl": { "hidden": false } }]
+            }
+          },
+          {
+            "id": "predlgactions",
+            "kind": "row",
+            "style": { "base": { "gap": 10, "wrap": true, "padding": [4, 0, 0, 0] } },
+            "children": [
+              {
+                "id": "confirmprebtn",
+                "kind": "button",
+                "name": "Confirm Pre-Approval Documents",
+                "props": { "label": "Confirm Documents Ready" },
+                "on": [{ "on": "click", "do": { "toggle": "preapprovalready" } }],
+                "tool": {
+                  "name": "confirm_preapproval_docs",
+                  "description": "Toggle confirmation inside the modal dialog that jumbo pre-approval documentation is ready."
+                },
+                "style": {
+                  "base": {
+                    "bg": "brand",
+                    "color": "bg",
+                    "radius": 4,
+                    "padding": [11, 18, 11, 18],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 14,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  }
+                }
+              },
+              {
+                "id": "closeprebtn",
+                "kind": "button",
+                "name": "Close Pre-Approval Modal",
+                "props": { "label": "Close Checklist" },
+                "on": [{ "on": "click", "do": { "close": "preapprovaldlg" } }],
+                "tool": {
+                  "name": "close_preapproval_modal",
+                  "description": "Close the Private Banking Pre-Approval modal dialog and return to the mortgage calculator."
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": { "style": "line" } },
+                    "radius": 4,
+                    "padding": [11, 16, 11, 16],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 14,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

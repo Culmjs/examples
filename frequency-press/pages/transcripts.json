@@ -1,0 +1,888 @@
+// Frequency Press — Annotated Transcript (scroll progress, copy quote/timestamp, fenced <pre> with triple/quad backticks, large FOIA table, adjacent links)
+{
+  "$schema": "../culm.schema.json",
+  "id": "transcripts",
+  "title": "Annotated Transcript: S04E01 The Silent Reservoir",
+  "navLabel": "Transcripts",
+  "slug": "/transcripts",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "txroot",
+    "kind": "column",
+    "name": "Transcripts Page",
+    "style": {
+      "base": {
+        "width": "fill",
+        "gap": 0
+      }
+    },
+    "children": [
+      {
+        "id": "progtrack",
+        "kind": "box",
+        "name": "Reading Progress Track",
+        "style": {
+          "base": {
+            "width": "fill",
+            "height": { "n": 5, "unit": "px" },
+            "bg": { "style": "paperalt" },
+            "sticky": "top",
+            "inset": { "top": { "n": 0, "unit": "px" } },
+            "z": 35
+          }
+        },
+        "children": [
+          {
+            "id": "pgprog",
+            "kind": "box",
+            "name": "Page Scroll Progress Bar",
+            "on": [
+              { "on": "scroll", "do": { "progress": "page" } }
+            ],
+            "style": {
+              "base": {
+                "width": { "n": 0, "unit": "%" },
+                "height": { "n": 5, "unit": "px" },
+                "bg": "accent"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "txhero",
+        "kind": "column",
+        "name": "Transcript Header Band",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "bg": { "style": "studio" },
+            "color": { "style": "studioink" },
+            "padding": [52, 24, 52, 24],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [32, 16, 36, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "txherogrid",
+            "kind": "grid",
+            "name": "Transcript Masthead Split",
+            "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 36
+              }
+            },
+            "children": [
+              {
+                "id": "txherocopy",
+                "kind": "column",
+                "name": "Transcript Title Stack",
+                "style": { "base": { "gap": 14, "justify": "center" } },
+                "children": [
+                  {
+                    "id": "txeye",
+                    "kind": "text",
+                    "name": "Transcript Eyebrow",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrowstudio",
+                      "runs": [{ "text": "ANNOTATED TRANSCRIPT · S04E01 · 48 MIN · PUBLIC RECORD" }]
+                    }
+                  },
+                  {
+                    "id": "txh1",
+                    "kind": "text",
+                    "name": "Transcript Title",
+                    "required": true,
+                    "props": {
+                      "level": "h1",
+                      "textStyle": "h1",
+                      "runs": [{ "text": "DRAWDOWN AT MILE MARKER 14" }]
+                    },
+                    "style": {
+                      "base": {
+                        "color": { "style": "studioink" },
+                        "balance": true
+                      },
+                      "phone": {
+                        "size": 42
+                      }
+                    }
+                  },
+                  {
+                    "id": "txadjlinks",
+                    "kind": "row",
+                    "name": "Adjacent Docket Links",
+                    "style": {
+                      "base": {
+                        "gap": 10,
+                        "wrap": true,
+                        "align": "center"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "txdlink1",
+                        "kind": "button",
+                        "name": "Docket Link Archive",
+                        "props": {
+                          "label": "Episode Archive",
+                          "link": { "page": "/episodes" }
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "studiocard" },
+                            "color": { "style": "marigold" },
+                            "border": { "width": 1, "color": { "style": "studioline" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 12, 10, 12],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          }
+                        }
+                      },
+                      {
+                        "id": "txdlink2",
+                        "kind": "button",
+                        "name": "Docket Link Climate",
+                        "props": {
+                          "label": "Climate Desk",
+                          "link": { "url": "/episodes/#tag=climate" }
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "studiocard" },
+                            "color": { "style": "studioink" },
+                            "border": { "width": 1, "color": { "style": "studioline" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 12, 10, 12],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          }
+                        }
+                      },
+                      {
+                        "id": "txdlink3",
+                        "kind": "button",
+                        "name": "Docket Link Pitch",
+                        "props": {
+                          "label": "Submit Correction",
+                          "link": { "page": "/pitch" }
+                        },
+                        "style": {
+                          "base": {
+                            "bg": { "style": "studiocard" },
+                            "color": { "style": "marigold" },
+                            "border": { "width": 1, "color": { "style": "studioline" } },
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [10, 12, 10, 12],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "txheroacts",
+                    "kind": "row",
+                    "name": "Transcript Copy Actions",
+                    "style": { "base": { "gap": 12, "wrap": true } },
+                    "children": [
+                      {
+                        "id": "txcopyaddr",
+                        "kind": "button",
+                        "name": "Copy Transcript URL",
+                        "props": {
+                          "label": "Copy Transcript Permalink",
+                          "icon": "copy",
+                          "done": "Permalink copied"
+                        },
+                        "on": [
+                          { "on": "click", "do": { "copy": "address" } }
+                        ],
+                        "style": {
+                          "base": {
+                            "bg": "accent",
+                            "color": "on-accent",
+                            "font": "up:ibm-plex-mono",
+                            "size": 12,
+                            "weight": 600,
+                            "padding": [12, 18, 12, 18],
+                            "minHeight": { "n": 44, "unit": "px" },
+                            "radius": 4
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "txwavebox",
+                "kind": "column",
+                "name": "Chapter Waveform Plate",
+                "style": {
+                  "base": {
+                    "bg": { "style": "studiocard" },
+                    "border": { "width": 1, "color": { "style": "studioline" } },
+                    "radius": 6,
+                    "padding": [20, 20, 20, 20],
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "txwavelbl",
+                    "kind": "text",
+                    "name": "Chapter Cue Label",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "eyebrowstudio",
+                      "runs": [{ "text": "BROADCAST CHAPTER MARKERS · 00:00 — 48:00" }]
+                    }
+                  },
+                  {
+                    "id": "txwavesvg",
+                    "kind": "shape",
+                    "name": "Annotated Episode Timeline Plate",
+                    "props": {
+                      "label": "Annotated chapter timeline waveform for S04E01 showing four documentary acts",
+                      "geometry": { "type": "scene", "view": [480, 160] },
+                      "marks": [
+                        { "rect": [0, 0, 480, 160, 4], "fill": { "style": "studio" } },
+                        { "grid": { "cols": 8, "rows": 4 }, "stroke": { "color": { "style": "studioline" }, "width": 1 }, "opacity": 0.5 },
+                        { "wave": { "y": 82, "amp": 30, "freq": 6.5 }, "stroke": { "color": { "style": "marigold" }, "width": 2.2 } },
+                        { "wave": { "y": 82, "amp": 16, "freq": 13, "phase": 1.1 }, "stroke": { "color": { "style": "studioink" }, "width": 1.2 }, "opacity": 0.65 },
+                        { "line": [120, 16, 120, 134], "stroke": { "color": { "style": "marigold" }, "width": 1.5, "dash": [4, 3] } },
+                        { "line": [268, 16, 268, 134], "stroke": { "color": { "style": "marigold" }, "width": 1.5, "dash": [4, 3] } },
+                        { "line": [380, 16, 380, 134], "stroke": { "color": { "style": "marigold" }, "width": 1.5, "dash": [4, 3] } },
+                        { "label": "00:00 COLD OPEN", "at": [14, 24], "size": 10, "font": "up:ibm-plex-mono", "fill": { "style": "studioink" } },
+                        { "label": "12:14 GAUGE LOG", "at": [126, 24], "size": 10, "font": "up:ibm-plex-mono", "fill": { "style": "marigold" } },
+                        { "label": "28:40 HEARING", "at": [274, 24], "size": 10, "font": "up:ibm-plex-mono", "fill": { "style": "studioink" } },
+                        { "label": "41:05 REBUTTAL", "at": [386, 24], "size": 10, "font": "up:ibm-plex-mono", "fill": { "style": "marigold" } },
+                        { "label": "TRANSCRIPT PROGRESS BELOW", "at": [14, 148], "size": 10, "font": "up:ibm-plex-mono", "fill": { "style": "studiomuted" } }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "txprogwrap",
+                    "kind": "box",
+                    "name": "Transcript Section Progress Track",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "height": { "n": 4, "unit": "px" },
+                        "bg": { "style": "studioline" },
+                        "radius": 2
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "txprog",
+                        "kind": "box",
+                        "name": "Transcript Body Progress Bar",
+                        "on": [
+                          { "on": "scroll", "do": { "progress": "txbody" } }
+                        ],
+                        "style": {
+                          "base": {
+                            "width": { "n": 0, "unit": "%" },
+                            "height": { "n": 4, "unit": "px" },
+                            "bg": { "style": "marigold" },
+                            "radius": 2
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "txbodysec",
+        "kind": "column",
+        "name": "Annotated Transcript Body Section",
+        "props": { "as": "section" },
+        "style": {
+          "base": {
+            "width": "fill",
+            "padding": [56, 24, 56, 24],
+            "align": "center"
+          },
+          "phone": {
+            "padding": [32, 16, 36, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "txbody",
+            "kind": "column",
+            "name": "Transcript Dossier Body",
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 1120, "unit": "px" },
+                "gap": 32
+              }
+            },
+            "children": [
+              {
+                "id": "txact1h2",
+                "kind": "text",
+                "name": "Act One Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h2",
+                  "runs": [{ "text": "Act I — 00:00:00 to 14:22:00: The Missing Gauge Readings" }]
+                }
+              },
+              {
+                "id": "txgrid1",
+                "kind": "grid",
+                "name": "Dialogue & Quote Grid",
+                "props": { "cols": 2, "tabletCols": 1, "phoneCols": 1 },
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "gap": 28
+                  }
+                },
+                "children": [
+                  {
+                    "id": "txdialcol",
+                    "kind": "column",
+                    "name": "Transcript Dialogue Column",
+                    "style": { "base": { "gap": 18 } },
+                    "children": [
+                      {
+                        "id": "txcue1",
+                        "kind": "text",
+                        "name": "Speaker Cue 1",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "eyebrow",
+                          "runs": [{ "text": "00:01:12 · MAREN LINDHOLM (HOST)" }]
+                        }
+                      },
+                      {
+                        "id": "txpara1",
+                        "kind": "text",
+                        "name": "Dialogue Turn 1",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "[AMBIENT: 60-HERTZ SUBMERSIBLE PUMP HUM, GRAVEL CRUNCHING AT DAWN]" },
+                            { "br": true },
+                            { "text": "At five in the morning along Mile Marker 14, the canal gate reads closed on the state dashboard. Stand twenty feet north of the culvert, though, and you can feel the steel casing vibrating beneath your boots." }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "txcue2",
+                        "kind": "text",
+                        "name": "Speaker Cue 2",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "eyebrow",
+                          "runs": [{ "text": "00:12:14 · DR. ELENA VANCE (HYDROLOGIST)" }]
+                        }
+                      },
+                      {
+                        "id": "txpara2",
+                        "kind": "text",
+                        "name": "Dialogue Turn 2",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "body",
+                          "runs": [
+                            { "text": "When seventeen telemetry stations drop offline inside a forty-minute window, that is not lightning and that is not a battery cycle. Every single logger on that feeder line had its cellular modem polled by an administrative override key." }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "txquotecol",
+                    "kind": "column",
+                    "name": "Verifiable Pull-Quotes Column",
+                    "style": { "base": { "gap": 16 } },
+                    "children": [
+                      {
+                        "id": "qcard1",
+                        "kind": "column",
+                        "name": "Pull Quote Card 1",
+                        "style": {
+                          "base": {
+                            "bg": { "style": "paper" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "radius": 6,
+                            "padding": [22, 22, 22, 22],
+                            "gap": 14
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "q1tag",
+                            "kind": "text",
+                            "name": "Quote 1 Timestamp Label",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "eyebrow",
+                              "runs": [{ "text": "VERIFIED QUOTE · TIMECODE 00:12:14" }]
+                            }
+                          },
+                          {
+                            "id": "quote1",
+                            "kind": "text",
+                            "name": "Copyable Verbatim Quote 1",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "quote",
+                              "runs": [
+                                { "text": "\"Every single logger on that feeder line had its cellular modem polled by an administrative override key.\"" },
+                                { "br": true },
+                                { "text": "— Dr. Elena Vance, Frequency Press S04E01 (00:12:14)" }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "italic": true
+                              }
+                            }
+                          },
+                          {
+                            "id": "copyq1",
+                            "kind": "button",
+                            "name": "Copy Verbatim Quote",
+                            "slot": { "align": "start" },
+                            "props": {
+                              "label": "Copy quote & citation",
+                              "icon": "copy",
+                              "done": "Quote copied"
+                            },
+                            "on": [
+                              { "on": "click", "do": { "copy": "quote1" } }
+                            ],
+                            "style": {
+                              "base": {
+                                "bg": "brand",
+                                "color": { "style": "onbrand" },
+                                "font": "up:ibm-plex-mono",
+                                "size": 12,
+                                "weight": 600,
+                                "padding": [10, 14, 10, 14],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 4
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "qcard2",
+                        "kind": "column",
+                        "name": "Pull Quote Card 2",
+                        "style": {
+                          "base": {
+                            "bg": { "style": "paper" },
+                            "border": { "width": 1, "color": { "style": "line" } },
+                            "radius": 6,
+                            "padding": [22, 22, 22, 22],
+                            "gap": 14
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "q2tag",
+                            "kind": "text",
+                            "name": "Quote 2 Timestamp Label",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "eyebrow",
+                              "runs": [{ "text": "SWORN HEARING EXCERPT · TIMECODE 00:28:40" }]
+                            }
+                          },
+                          {
+                            "id": "quote2",
+                            "kind": "text",
+                            "name": "Copyable Hearing Timestamp",
+                            "props": {
+                              "level": "p",
+                              "textStyle": "quote",
+                              "runs": [
+                                { "text": "\"The district never authorized a drawdown below 1,140 cubic feet per second. If those pumps ran on October 11, they ran without a permit.\"" },
+                                { "br": true },
+                                { "text": "— Basin Hearing Room 4B, Exhibit EX-09 (00:28:40)" }
+                              ]
+                            },
+                            "style": {
+                              "base": {
+                                "italic": true
+                              }
+                            }
+                          },
+                          {
+                            "id": "copyq2",
+                            "kind": "button",
+                            "name": "Copy Hearing Timestamp",
+                            "slot": { "align": "start" },
+                            "props": {
+                              "label": "Copy timestamp excerpt",
+                              "icon": "copy",
+                              "done": "Timestamp copied"
+                            },
+                            "on": [
+                              { "on": "click", "do": { "copy": "quote2" } }
+                            ],
+                            "style": {
+                              "base": {
+                                "bg": "bg",
+                                "color": "ink",
+                                "border": { "width": 1, "color": { "style": "line" } },
+                                "font": "up:ibm-plex-mono",
+                                "size": 12,
+                                "weight": 600,
+                                "padding": [10, 14, 10, 14],
+                                "minHeight": { "n": 44, "unit": "px" },
+                                "radius": 4
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "txfoiasec",
+                "kind": "column",
+                "name": "FOIA Technical Logs",
+                "style": { "base": { "gap": 16 } },
+                "children": [
+                  {
+                    "id": "txfoiah2",
+                    "kind": "text",
+                    "name": "FOIA Logs Heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "FOIA Telemetry Extraction & Custody Timeline" }]
+                    }
+                  },
+                  {
+                    "id": "txfoiadesc",
+                    "kind": "text",
+                    "name": "FOIA Logs Intro",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [{ "text": "Verbatim telemetry parser dump and embedded FOIA markdown packet returned under Oregon Public Records Request OR-2026-0411 (including original triple-backtick and quadruple-backtick notation)." }]
+                    },
+                    "style": {
+                      "base": {
+                        "maxWidth": { "n": 680, "unit": "px" }
+                      }
+                    }
+                  },
+                  {
+                    "id": "foiapre1",
+                    "kind": "text",
+                    "name": "FOIA Triple-Backtick Telemetry Block",
+                    "props": {
+                      "level": "code",
+                      "runs": [
+                        {
+                          "text": "# FOIA PACKET OR-2026-0411 · TELEMETRY OVERRIDE TIMELINE\n2026-10-11T04:12:03Z  STATION=KLM-14  CMD=MODEM_SLEEP  ACTOR=ADMIN_KEY_09  STATUS=OK\n2026-10-11T04:13:19Z  STATION=KLM-15  CMD=MODEM_SLEEP  ACTOR=ADMIN_KEY_09  STATUS=OK\n2026-10-11T04:15:44Z  STATION=KLM-17  CMD=MODEM_SLEEP  ACTOR=ADMIN_KEY_09  STATUS=OK\n\nEmbedded inspector note (verbatim markdown excerpt with triple backticks):\n```csv\nstation_id,baseline_cfs,observed_cfs,delta_pct\nKLM-14,1142.0,618.4,-45.8\nKLM-15,980.5,512.1,-47.8\nKLM-17,844.2,409.6,-51.5\n```\nSHA-256: 9f4c2e8a1b7d0e6c5a3f11284e0d9b7c6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "paperalt" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "font": "up:ibm-plex-mono",
+                        "size": 13,
+                        "lineHeight": 1.6
+                      }
+                    }
+                  },
+                  {
+                    "id": "foiapre2",
+                    "kind": "text",
+                    "name": "Custody Quad-Backtick Verification Block",
+                    "props": {
+                      "level": "code",
+                      "runs": [
+                        {
+                          "text": "CHAIN-OF-CUSTODY TAPE MANIFEST · REEL KLAMATH-S04E01\n  Tape Speed:  15 IPS (Nagra IV-S, serial #740119)\n  ADC Capture: 96,000 Hz / 24-bit PCM WAV\n  Nested Fence Verification Sample:\n````md\n## Exhibit Wrapper\n```json\n{ \"docket\": \"OR-2026-0411\", \"verified\": true, \"redactions\": 2 }\n```\n````\n  Verified-By: Frequency Press Engineering Desk · 2026-11-16T18:40:00Z"
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "paperalt" },
+                        "color": "ink",
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 4,
+                        "font": "up:ibm-plex-mono",
+                        "size": 13,
+                        "lineHeight": 1.6
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "txtablesec",
+                "kind": "column",
+                "name": "Primary Source Ledger Table Section",
+                "style": { "base": { "gap": 16 } },
+                "children": [
+                  {
+                    "id": "txtableh2",
+                    "kind": "text",
+                    "name": "Source Table Heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "Primary FOIA & Courtroom Source Index" }]
+                    }
+                  },
+                  {
+                    "id": "txtablewrap",
+                    "kind": "box",
+                    "name": "Scrollable Table Container",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "overflow": "scroll-x",
+                        "bg": { "style": "paper" },
+                        "border": { "width": 1, "color": { "style": "line" } },
+                        "radius": 6
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "foiatable",
+                        "kind": "table",
+                        "name": "FOIA Source Verification Table",
+                        "props": { "header": true },
+                        "style": {
+                          "base": {
+                            "width": "fill",
+                            "minWidth": { "n": 760, "unit": "px" },
+                            "font": "up:ibm-plex-sans",
+                            "size": 14
+                          }
+                        },
+                        "children": [
+                          {
+                            "id": "tr0",
+                            "kind": "table-row",
+                            "name": "Table Header Row",
+                            "style": {
+                              "base": {
+                                "bg": { "style": "paperalt" },
+                                "borderBottom": { "width": 1, "color": { "style": "line" } }
+                              }
+                            },
+                            "children": [
+                              { "id": "th1", "kind": "table-cell", "name": "H1", "style": { "base": { "padding": [12, 14, 12, 14], "textAlign": "start", "font": "up:ibm-plex-mono", "size": 12, "weight": 600 } }, "children": [{ "id": "tht1", "kind": "text", "name": "Exhibit Col", "props": { "level": "p", "runs": [{ "text": "EXHIBIT" }] } }] },
+                              { "id": "th2", "kind": "table-cell", "name": "H2", "style": { "base": { "padding": [12, 14, 12, 14], "textAlign": "start", "font": "up:ibm-plex-mono", "size": 12, "weight": 600 } }, "children": [{ "id": "tht2", "kind": "text", "name": "Agency Col", "props": { "level": "p", "runs": [{ "text": "AGENCY / CUSTODIAN" }] } }] },
+                              { "id": "th3", "kind": "table-cell", "name": "H3", "style": { "base": { "padding": [12, 14, 12, 14], "textAlign": "start", "font": "up:ibm-plex-mono", "size": 12, "weight": 600 } }, "children": [{ "id": "tht3", "kind": "text", "name": "Date Col", "props": { "level": "p", "runs": [{ "text": "FILED" }] } }] },
+                              { "id": "th4", "kind": "table-cell", "name": "H4", "style": { "base": { "padding": [12, 14, 12, 14], "textAlign": "start", "font": "up:ibm-plex-mono", "size": 12, "weight": 600 } }, "children": [{ "id": "tht4", "kind": "text", "name": "Status Col", "props": { "level": "p", "runs": [{ "text": "RELEASE" }] } }] },
+                              { "id": "th5", "kind": "table-cell", "name": "H5", "style": { "base": { "padding": [12, 14, 12, 14], "textAlign": "start", "font": "up:ibm-plex-mono", "size": 12, "weight": 600 } }, "children": [{ "id": "tht5", "kind": "text", "name": "Record Col", "props": { "level": "p", "runs": [{ "text": "DOCUMENT DESCRIPTION" }] } }] }
+                            ]
+                          },
+                          {
+                            "id": "tr1",
+                            "kind": "table-row",
+                            "name": "Row 1",
+                            "style": { "base": { "borderBottom": { "width": 1, "color": { "style": "line" } } } },
+                            "children": [
+                              { "id": "td1a", "kind": "table-cell", "name": "C1A", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t1a", "kind": "text", "name": "T1A", "props": { "level": "p", "runs": [{ "text": "EX-01" }] } }] },
+                              { "id": "td1b", "kind": "table-cell", "name": "C1B", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t1b", "kind": "text", "name": "T1B", "props": { "level": "p", "runs": [{ "text": "OR Water Resources Dept." }] } }] },
+                              { "id": "td1c", "kind": "table-cell", "name": "C1C", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t1c", "kind": "text", "name": "T1C", "props": { "level": "p", "runs": [{ "text": "2026-10-14" }] } }] },
+                              { "id": "td1d", "kind": "table-cell", "name": "C1D", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t1d", "kind": "text", "name": "T1D", "props": { "level": "p", "runs": [{ "text": "Unredacted" }] } }] },
+                              { "id": "td1e", "kind": "table-cell", "name": "C1E", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t1e", "kind": "text", "name": "T1E", "props": { "level": "p", "runs": [{ "text": "Hourly flow logs for Gauges KLM-14 through KLM-17 (Oct 1–20)" }] } }] }
+                            ]
+                          },
+                          {
+                            "id": "tr2",
+                            "kind": "table-row",
+                            "name": "Row 2",
+                            "style": { "base": { "borderBottom": { "width": 1, "color": { "style": "line" } } } },
+                            "children": [
+                              { "id": "td2a", "kind": "table-cell", "name": "C2A", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t2a", "kind": "text", "name": "T2A", "props": { "level": "p", "runs": [{ "text": "EX-02" }] } }] },
+                              { "id": "td2b", "kind": "table-cell", "name": "C2B", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t2b", "kind": "text", "name": "T2B", "props": { "level": "p", "runs": [{ "text": "Bureau of Reclamation" }] } }] },
+                              { "id": "td2c", "kind": "table-cell", "name": "C2C", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t2c", "kind": "text", "name": "T2C", "props": { "level": "p", "runs": [{ "text": "2026-10-16" }] } }] },
+                              { "id": "td2d", "kind": "table-cell", "name": "C2D", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t2d", "kind": "text", "name": "T2D", "props": { "level": "p", "runs": [{ "text": "Partial (Ex. 6)" }] } }] },
+                              { "id": "td2e", "kind": "table-cell", "name": "C2E", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t2e", "kind": "text", "name": "T2E", "props": { "level": "p", "runs": [{ "text": "Modem override authentication audit trail for ADMIN_KEY_09" }] } }] }
+                            ]
+                          },
+                          {
+                            "id": "tr3",
+                            "kind": "table-row",
+                            "name": "Row 3",
+                            "style": { "base": { "borderBottom": { "width": 1, "color": { "style": "line" } } } },
+                            "children": [
+                              { "id": "td3a", "kind": "table-cell", "name": "C3A", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t3a", "kind": "text", "name": "T3A", "props": { "level": "p", "runs": [{ "text": "EX-03" }] } }] },
+                              { "id": "td3b", "kind": "table-cell", "name": "C3B", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t3b", "kind": "text", "name": "T3B", "props": { "level": "p", "runs": [{ "text": "Nevada Secretary of State" }] } }] },
+                              { "id": "td3c", "kind": "table-cell", "name": "C3C", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t3c", "kind": "text", "name": "T3C", "props": { "level": "p", "runs": [{ "text": "2026-10-18" }] } }] },
+                              { "id": "td3d", "kind": "table-cell", "name": "C3D", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t3d", "kind": "text", "name": "T3D", "props": { "level": "p", "runs": [{ "text": "Public Filing" }] } }] },
+                              { "id": "td3e", "kind": "table-cell", "name": "C3E", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t3e", "kind": "text", "name": "T3E", "props": { "level": "p", "runs": [{ "text": "Articles of Organization for Basin Crest Water Holdings LLC" }] } }] }
+                            ]
+                          },
+                          {
+                            "id": "tr4",
+                            "kind": "table-row",
+                            "name": "Row 4",
+                            "style": { "base": { "borderBottom": { "width": 1, "color": { "style": "line" } } } },
+                            "children": [
+                              { "id": "td4a", "kind": "table-cell", "name": "C4A", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t4a", "kind": "text", "name": "T4A", "props": { "level": "p", "runs": [{ "text": "EX-04" }] } }] },
+                              { "id": "td4b", "kind": "table-cell", "name": "C4B", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t4b", "kind": "text", "name": "T4B", "props": { "level": "p", "runs": [{ "text": "Klamath County Clerk" }] } }] },
+                              { "id": "td4c", "kind": "table-cell", "name": "C4C", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t4c", "kind": "text", "name": "T4C", "props": { "level": "p", "runs": [{ "text": "2026-10-21" }] } }] },
+                              { "id": "td4d", "kind": "table-cell", "name": "C4D", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t4d", "kind": "text", "name": "T4D", "props": { "level": "p", "runs": [{ "text": "Unredacted" }] } }] },
+                              { "id": "td4e", "kind": "table-cell", "name": "C4E", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t4e", "kind": "text", "name": "T4E", "props": { "level": "p", "runs": [{ "text": "Senior water-rights transfer deeds #2026-11904 through #2026-11921" }] } }] }
+                            ]
+                          },
+                          {
+                            "id": "tr5",
+                            "kind": "table-row",
+                            "name": "Row 5",
+                            "style": { "base": { "borderBottom": { "width": 1, "color": { "style": "line" } } } },
+                            "children": [
+                              { "id": "td5a", "kind": "table-cell", "name": "C5A", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t5a", "kind": "text", "name": "T5A", "props": { "level": "p", "runs": [{ "text": "EX-05" }] } }] },
+                              { "id": "td5b", "kind": "table-cell", "name": "C5B", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t5b", "kind": "text", "name": "T5B", "props": { "level": "p", "runs": [{ "text": "Pacific Power Utility" }] } }] },
+                              { "id": "td5c", "kind": "table-cell", "name": "C5C", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t5c", "kind": "text", "name": "T5C", "props": { "level": "p", "runs": [{ "text": "2026-10-23" }] } }] },
+                              { "id": "td5d", "kind": "table-cell", "name": "C5D", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t5d", "kind": "text", "name": "T5D", "props": { "level": "p", "runs": [{ "text": "Verified Leak" }] } }] },
+                              { "id": "td5e", "kind": "table-cell", "name": "C5E", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t5e", "kind": "text", "name": "T5E", "props": { "level": "p", "runs": [{ "text": "Substation 7 nighttime load spikes matching 450 HP borehole pumps" }] } }] }
+                            ]
+                          },
+                          {
+                            "id": "tr6",
+                            "kind": "table-row",
+                            "name": "Row 6",
+                            "style": { "base": { "borderBottom": { "width": 1, "color": { "style": "line" } } } },
+                            "children": [
+                              { "id": "td6a", "kind": "table-cell", "name": "C6A", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t6a", "kind": "text", "name": "T6A", "props": { "level": "p", "runs": [{ "text": "EX-06" }] } }] },
+                              { "id": "td6b", "kind": "table-cell", "name": "C6B", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t6b", "kind": "text", "name": "T6B", "props": { "level": "p", "runs": [{ "text": "USGS Oregon Water Center" }] } }] },
+                              { "id": "td6c", "kind": "table-cell", "name": "C6C", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t6c", "kind": "text", "name": "T6C", "props": { "level": "p", "runs": [{ "text": "2026-10-25" }] } }] },
+                              { "id": "td6d", "kind": "table-cell", "name": "C6D", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t6d", "kind": "text", "name": "T6D", "props": { "level": "p", "runs": [{ "text": "Public Data" }] } }] },
+                              { "id": "td6e", "kind": "table-cell", "name": "C6E", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t6e", "kind": "text", "name": "T6E", "props": { "level": "p", "runs": [{ "text": "Independent piezo well elevation curve (Basin Bench #22)" }] } }] }
+                            ]
+                          },
+                          {
+                            "id": "tr7",
+                            "kind": "table-row",
+                            "name": "Row 7",
+                            "style": { "base": { "borderBottom": { "width": 1, "color": { "style": "line" } } } },
+                            "children": [
+                              { "id": "td7a", "kind": "table-cell", "name": "C7A", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t7a", "kind": "text", "name": "T7A", "props": { "level": "p", "runs": [{ "text": "EX-07" }] } }] },
+                              { "id": "td7b", "kind": "table-cell", "name": "C7B", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t7b", "kind": "text", "name": "T7B", "props": { "level": "p", "runs": [{ "text": "Oregon State Water Board" }] } }] },
+                              { "id": "td7c", "kind": "table-cell", "name": "C7C", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t7c", "kind": "text", "name": "T7C", "props": { "level": "p", "runs": [{ "text": "2026-10-28" }] } }] },
+                              { "id": "td7d", "kind": "table-cell", "name": "C7D", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t7d", "kind": "text", "name": "T7D", "props": { "level": "p", "runs": [{ "text": "Unredacted" }] } }] },
+                              { "id": "td7e", "kind": "table-cell", "name": "C7E", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t7e", "kind": "text", "name": "T7E", "props": { "level": "p", "runs": [{ "text": "Verbatim transcript of Hearing Room 4B emergency session" }] } }] }
+                            ]
+                          },
+                          {
+                            "id": "tr8",
+                            "kind": "table-row",
+                            "name": "Row 8",
+                            "style": { "base": { "borderBottom": { "width": 1, "color": { "style": "line" } } } },
+                            "children": [
+                              { "id": "td8a", "kind": "table-cell", "name": "C8A", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t8a", "kind": "text", "name": "T8A", "props": { "level": "p", "runs": [{ "text": "EX-08" }] } }] },
+                              { "id": "td8b", "kind": "table-cell", "name": "C8B", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t8b", "kind": "text", "name": "T8B", "props": { "level": "p", "runs": [{ "text": "NOAA Satellite Archive" }] } }] },
+                              { "id": "td8c", "kind": "table-cell", "name": "C8C", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t8c", "kind": "text", "name": "T8C", "props": { "level": "p", "runs": [{ "text": "2026-10-30" }] } }] },
+                              { "id": "td8d", "kind": "table-cell", "name": "C8D", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t8d", "kind": "text", "name": "T8D", "props": { "level": "p", "runs": [{ "text": "Public Data" }] } }] },
+                              { "id": "td8e", "kind": "table-cell", "name": "C8E", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t8e", "kind": "text", "name": "T8E", "props": { "level": "p", "runs": [{ "text": "Thermal infrared pass confirming irrigated acreage on fallow parcels" }] } }] }
+                            ]
+                          },
+                          {
+                            "id": "tr9",
+                            "kind": "table-row",
+                            "name": "Row 9",
+                            "style": { "base": { "borderBottom": { "width": 1, "color": { "style": "line" } } } },
+                            "children": [
+                              { "id": "td9a", "kind": "table-cell", "name": "C9A", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t9a", "kind": "text", "name": "T9A", "props": { "level": "p", "runs": [{ "text": "EX-09" }] } }] },
+                              { "id": "td9b", "kind": "table-cell", "name": "C9B", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t9b", "kind": "text", "name": "T9B", "props": { "level": "p", "runs": [{ "text": "Circuit Court Dist. 13" }] } }] },
+                              { "id": "td9c", "kind": "table-cell", "name": "C9C", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t9c", "kind": "text", "name": "T9C", "props": { "level": "p", "runs": [{ "text": "2026-11-02" }] } }] },
+                              { "id": "td9d", "kind": "table-cell", "name": "C9D", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t9d", "kind": "text", "name": "T9D", "props": { "level": "p", "runs": [{ "text": "Court Order" }] } }] },
+                              { "id": "td9e", "kind": "table-cell", "name": "C9E", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t9e", "kind": "text", "name": "T9E", "props": { "level": "p", "runs": [{ "text": "Temporary restraining order halting unpermitted Mile Marker 14 pumping" }] } }] }
+                            ]
+                          },
+                          {
+                            "id": "tr10",
+                            "kind": "table-row",
+                            "name": "Row 10",
+                            "style": { "base": { "borderBottom": { "width": 1, "color": { "style": "line" } } } },
+                            "children": [
+                              { "id": "td10a", "kind": "table-cell", "name": "C10A", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t10a", "kind": "text", "name": "T10A", "props": { "level": "p", "runs": [{ "text": "EX-10" }] } }] },
+                              { "id": "td10b", "kind": "table-cell", "name": "C10B", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t10b", "kind": "text", "name": "T10B", "props": { "level": "p", "runs": [{ "text": "USDA NRCS SNOTEL" }] } }] },
+                              { "id": "td10c", "kind": "table-cell", "name": "C10C", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t10c", "kind": "text", "name": "T10C", "props": { "level": "p", "runs": [{ "text": "2026-11-05" }] } }] },
+                              { "id": "td10d", "kind": "table-cell", "name": "C10D", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t10d", "kind": "text", "name": "T10D", "props": { "level": "p", "runs": [{ "text": "Public Data" }] } }] },
+                              { "id": "td10e", "kind": "table-cell", "name": "C10E", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t10e", "kind": "text", "name": "T10E", "props": { "level": "p", "runs": [{ "text": "Ten-year Cascade snow-water equivalent baseline comparison" }] } }] }
+                            ]
+                          },
+                          {
+                            "id": "tr11",
+                            "kind": "table-row",
+                            "name": "Row 11",
+                            "style": { "base": { "borderBottom": { "width": 1, "color": { "style": "line" } } } },
+                            "children": [
+                              { "id": "td11a", "kind": "table-cell", "name": "C11A", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t11a", "kind": "text", "name": "T11A", "props": { "level": "p", "runs": [{ "text": "EX-11" }] } }] },
+                              { "id": "td11b", "kind": "table-cell", "name": "C11B", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t11b", "kind": "text", "name": "T11B", "props": { "level": "p", "runs": [{ "text": "OR Dept. of Justice" }] } }] },
+                              { "id": "td11c", "kind": "table-cell", "name": "C11C", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t11c", "kind": "text", "name": "T11C", "props": { "level": "p", "runs": [{ "text": "2026-11-10" }] } }] },
+                              { "id": "td11d", "kind": "table-cell", "name": "C11D", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t11d", "kind": "text", "name": "T11D", "props": { "level": "p", "runs": [{ "text": "Redacted (2p)" }] } }] },
+                              { "id": "td11e", "kind": "table-cell", "name": "C11E", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t11e", "kind": "text", "name": "T11E", "props": { "level": "p", "runs": [{ "text": "Civil investigative demand letter issued to Basin Crest Water Holdings" }] } }] }
+                            ]
+                          },
+                          {
+                            "id": "tr12",
+                            "kind": "table-row",
+                            "name": "Row 12",
+                            "children": [
+                              { "id": "td12a", "kind": "table-cell", "name": "C12A", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t12a", "kind": "text", "name": "T12A", "props": { "level": "p", "runs": [{ "text": "EX-12" }] } }] },
+                              { "id": "td12b", "kind": "table-cell", "name": "C12B", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t12b", "kind": "text", "name": "T12B", "props": { "level": "p", "runs": [{ "text": "Frequency Press Lab" }] } }] },
+                              { "id": "td12c", "kind": "table-cell", "name": "C12C", "style": { "base": { "padding": [12, 14, 12, 14], "font": "up:ibm-plex-mono", "size": 13 } }, "children": [{ "id": "t12c", "kind": "text", "name": "T12C", "props": { "level": "p", "runs": [{ "text": "2026-11-16" }] } }] },
+                              { "id": "td12d", "kind": "table-cell", "name": "C12D", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t12d", "kind": "text", "name": "T12D", "props": { "level": "p", "runs": [{ "text": "Open Archive" }] } }] },
+                              { "id": "td12e", "kind": "table-cell", "name": "C12E", "style": { "base": { "padding": [12, 14, 12, 14] } }, "children": [{ "id": "t12e", "kind": "text", "name": "T12E", "props": { "level": "p", "runs": [{ "text": "Acoustic spectral comparison matching Nagra IV-S field recording to pump harmonics" }] } }] }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

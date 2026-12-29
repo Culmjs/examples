@@ -1,0 +1,105 @@
+// Saltmarsh: dark first (bottle green, brass, candle cream), with a daylight toggle in the header.
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "Saltmarsh",
+  "centreMaxWidth": true,
+  "look": {
+    "id": "saltmarsh", "name": "Saltmarsh", "family": "Luxury",
+    "brand": "#76551a", "ink": "#14291f", "bg": "#f4ecda",
+    "darkBg": "#0c1c16", "darkInk": "#f1e6cd", "darkBrand": "#cfa95f",
+    "headingFont": "up:cormorant", "bodyFont": "up:eb-garamond",
+    "corners": 2, "dark": "dark"
+  },
+  "styles": {
+    "colors": [
+      { "id": "ink", "name": "Bottle green / candle", "value": "#14291f", "darkValue": "#f1e6cd" },
+      { "id": "canvas", "name": "Page", "value": "#f4ecda", "darkValue": "#0c1c16" },
+      { "id": "brass", "name": "Brass", "value": "#76551a", "darkValue": "#cfa95f" },
+      { "id": "panel", "name": "Panel", "value": "#eadfc6", "darkValue": "#12281f" },
+      { "id": "well", "name": "Field", "value": "#fbf6ea", "darkValue": "#081510" },
+      { "id": "rule", "name": "Rule", "value": "#c9b98f", "darkValue": "#3a5245" },
+      { "id": "muted", "name": "Muted", "value": "#4a5a4d", "darkValue": "#b9b299" },
+      { "id": "faint", "name": "Placeholder", "value": "#66705f", "darkValue": "#8f957f" },
+      { "id": "candle", "name": "Candle cream", "value": "#fbf3de", "darkValue": "#f8efd9" },
+      { "id": "alarm", "name": "Alarm", "value": "#8c2f1b", "darkValue": "#e99f84" },
+      { "id": "sky", "name": "Sky low", "value": "#ecd3a0", "darkValue": "#2a4437" },
+      { "id": "skyhi", "name": "Sky high", "value": "#f4ecda", "darkValue": "#0c1c16" },
+      { "id": "marsh", "name": "Marsh", "value": "#8a9a72", "darkValue": "#12281f" },
+      { "id": "marshlow", "name": "Near marsh", "value": "#5a6f50", "darkValue": "#07130e" },
+      { "id": "water", "name": "Creek", "value": "#e3dcc0", "darkValue": "#294b3f" },
+      { "id": "glow", "name": "Lamp", "value": "#d99a2b", "darkValue": "#f0c069" }
+    ],
+    "text": [
+      { "id": "h1", "name": "H1", "decl": { "font": "up:cormorant", "size": 92, "weight": 300, "lineHeight": 0.98, "letterSpacing": -0.02, "color": "ink" } },
+      { "id": "h2", "name": "H2", "decl": { "font": "up:cormorant", "size": 56, "weight": 300, "lineHeight": 1.04, "letterSpacing": -0.01, "color": "ink" } },
+      { "id": "h3", "name": "H3", "decl": { "font": "up:cormorant", "size": 34, "weight": 400, "lineHeight": 1.1, "color": "ink" } },
+      { "id": "lead", "name": "Lead", "decl": { "font": "up:eb-garamond", "size": 24, "weight": 400, "lineHeight": 1.42, "color": "ink" } },
+      { "id": "body", "name": "Body", "decl": { "font": "up:eb-garamond", "size": 19, "weight": 400, "lineHeight": 1.5, "color": "ink" } },
+      { "id": "note", "name": "Note", "decl": { "font": "up:eb-garamond", "size": 17, "weight": 400, "lineHeight": 1.45, "color": { "style": "muted" } } },
+      { "id": "caps", "name": "Small caps", "decl": { "font": "up:eb-garamond", "size": 19, "weight": 500, "lineHeight": 1.3, "letterSpacing": 0.07, "color": "brand" } }
+    ],
+    "textRange": { "min": 16, "max": 120 }
+  },
+  "backends": [{ "name": "desk", "url": "http://localhost:6170" }],
+  "values": [
+    { "name": "ref", "type": "text", "initial": "", "keep": "tab" },
+    { "name": "why", "type": "text", "initial": "That sitting is full.", "keep": "view" }
+  ],
+  "liveSources": [
+    { "name": "availability", "backend": "desk", "path": "/api/availability" },
+    { "name": "book", "backend": "desk", "path": "/api/book", "method": "POST" },
+    { "name": "booking", "backend": "desk", "path": "/api/booking" }
+  ],
+  "fonts": ["up:cormorant", "up:eb-garamond"],
+  "languages": [{ "code": "en" }],
+  "pages": ["home.json", "menus.json", "reserve.json", "private-dining.json", "gift-cards.json", "thanks.json"],
+  "header": {
+    "id": "top", "kind": "column",
+    "style": { "base": { "width": "fill", "align": "center", "padding": [14, 32, 14, 32], "bg": "bg", "borderBottom": { "width": 1, "color": { "style": "rule" } } }, "phone": { "padding": [10, 20, 10, 20] } },
+    "children": [{
+      "id": "topbar", "kind": "row",
+      "style": { "base": { "width": "fill", "maxWidth": { "n": 1180, "unit": "px" }, "align": "center", "justify": "between", "gap": 24, "wrap": true } },
+      "children": [
+        { "id": "brand", "kind": "text", "props": { "level": "p", "runs": [{ "text": "Saltmarsh", "link": { "page": "/" } }] }, "style": { "base": { "font": "up:cormorant", "size": 34, "weight": 400, "smallCaps": true, "letterSpacing": 0.06, "color": "ink", "lineHeight": 1.2 }, "phone": { "size": 30 } } },
+        { "id": "nav", "kind": "menu", "props": { "which": "menu", "links": "inherit", "foldOn": "phone", "toggle": "outline" }, "style": { "base": { "font": "up:eb-garamond", "size": 20, "smallCaps": true, "letterSpacing": 0.05, "gap": 28, "color": "ink" }, "current": { "color": "brand" } } },
+        { "id": "schemes", "kind": "row", "style": { "base": { "gap": 0 } }, "children": [
+          { "id": "candle", "kind": "button", "props": { "label": "Candle" }, "on": [{ "on": "click", "do": { "scheme": "dark" } }],
+            "tool": { "name": "useCandlelight", "description": "Switch the site to its dark, candle-lit colours. Remembered on this device." },
+            "style": { "base": { "bg": "#00000000", "color": { "style": "muted" }, "font": "up:eb-garamond", "size": 18, "smallCaps": true, "letterSpacing": 0.04, "padding": [9, 14, 11, 14], "radius": [2, 0, 0, 2], "border": { "width": 1, "color": { "style": "rule" } } }, "hover": { "color": "brand" }, "current": { "bg": { "style": "brass", "alpha": 0.16 }, "color": "brand" } } },
+          { "id": "daylight", "kind": "button", "props": { "label": "Daylight" }, "on": [{ "on": "click", "do": { "scheme": "light" } }],
+            "tool": { "name": "useDaylight", "description": "Switch the site to its light, daytime colours. Remembered on this device." },
+            "style": { "base": { "bg": "#00000000", "color": { "style": "muted" }, "font": "up:eb-garamond", "size": 18, "smallCaps": true, "letterSpacing": 0.04, "padding": [9, 14, 11, 14], "radius": [0, 2, 2, 0], "border": { "width": 1, "color": { "style": "rule" }, "sides": ["top", "right", "bottom"] } }, "hover": { "color": "brand" }, "current": { "bg": { "style": "brass", "alpha": 0.16 }, "color": "brand" } } }
+        ] }
+      ]
+    }]
+  },
+  "footer": {
+    "id": "foot", "kind": "column",
+    "style": { "base": { "width": "fill", "align": "center", "padding": [72, 32, 48, 32], "borderTop": { "width": 1, "color": { "style": "rule" } } }, "phone": { "padding": [48, 20, 40, 20] } },
+    "children": [{
+      "id": "footgrid", "kind": "grid",
+      "style": { "base": { "width": "fill", "maxWidth": { "n": 1180, "unit": "px" }, "columns": [{ "fr": 1.4 }, { "fr": 1 }, { "fr": 1 }], "gap": 48 }, "phone": { "columns": [{ "fr": 1 }], "gap": 32 } },
+      "children": [
+        { "kind": "column", "style": { "base": { "gap": 10 } }, "children": [
+          { "kind": "text", "props": { "level": "p", "textStyle": "h3", "runs": [{ "text": "Three houses on one creek." }] } },
+          { "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "Closed on Mondays, and from 24 to 26 December. The causeway to Marram Point floods on spring tides: we ring you if yours is one of them." }] }, "style": { "base": { "maxWidth": { "n": 440, "unit": "px" } } } }
+        ] },
+        { "kind": "column", "style": { "base": { "gap": 8 } }, "children": [
+          { "use": "pieces/caps.json", "words": "Find us" },
+          { "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "The Lamp Room, Saltby Quay" }] } },
+          { "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "Samphire & Rye, Overy Creek" }] } },
+          { "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "The Eel House, Marram Point" }] } }
+        ] },
+        { "kind": "column", "style": { "base": { "gap": 8 } }, "children": [
+          { "use": "pieces/caps.json", "words": "Speak to a person" },
+          { "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "01632 960 148, from ten until the last plate" }] } },
+          { "kind": "text", "props": { "level": "p", "textStyle": "note", "runs": [{ "text": "desk@saltmarsh.example", "link": { "email": "desk@saltmarsh.example" } }] } }
+        ] }
+      ]
+    }]
+  },
+  "agents": {
+    "tools": true
+  }
+}

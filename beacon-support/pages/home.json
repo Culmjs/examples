@@ -1,0 +1,1622 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "home",
+  "title": "Beacon Cloud — Support Desk & Incident Portal",
+  "navLabel": "Status",
+  "slug": "/",
+  "on": true,
+  "inMenu": true,
+  "inFooter": true,
+  "icon": "",
+  "root": {
+    "id": "homeroot",
+    "kind": "column",
+    "name": "Status Page Root",
+    "style": {
+      "base": {
+        "padding": [40, 24, 64, 24],
+        "align": "center",
+        "gap": 40
+      },
+      "phone": {
+        "padding": [24, 16, 48, 16],
+        "gap": 28
+      }
+    },
+    "children": [
+      {
+        "id": "hero",
+        "kind": "grid",
+        "name": "Hero Overview",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "columns": [{ "fr": 7 }, { "fr": 5 }],
+            "gap": 28,
+            "padding": [32, 32, 32, 32],
+            "bg": { "style": "surface" },
+            "radius": 12,
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" }
+            }
+          },
+          "tablet": {
+            "columns": [{ "fr": 1 }]
+          },
+          "phone": {
+            "columns": [{ "fr": 1 }],
+            "padding": [20, 16, 20, 16],
+            "gap": 20
+          }
+        },
+        "children": [
+          {
+            "id": "heroleft",
+            "kind": "column",
+            "name": "Hero Copy Column",
+            "style": {
+              "base": {
+                "width": "fill",
+                "gap": 18
+              }
+            },
+            "children": [
+              {
+                "id": "statusbadge",
+                "kind": "row",
+                "name": "Global Operational Pill",
+                "style": {
+                  "base": {
+                    "align": "center",
+                    "gap": 10,
+                    "width": "fit",
+                    "padding": [6, 12, 6, 12],
+                    "bg": { "style": "teal-bg" },
+                    "radius": 999,
+                    "border": {
+                      "width": 1,
+                      "color": { "style": "teal-dot" }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "statusdot",
+                    "kind": "box",
+                    "name": "Live Pulse Dot",
+                    "style": {
+                      "base": {
+                        "width": { "n": 8, "unit": "px" },
+                        "height": { "n": 8, "unit": "px" },
+                        "radius": 999,
+                        "bg": { "style": "teal-dot" },
+                        "color": { "style": "teal-dot" },
+                        "pulse": { "kind": "ping", "ms": 2200 }
+                      }
+                    }
+                  },
+                  {
+                    "id": "statusbadgetext",
+                    "kind": "text",
+                    "name": "Global Status Label",
+                    "props": {
+                      "level": "span",
+                      "textStyle": "eyebrow",
+                      "runs": [
+                        {
+                          "text": "ALL CORE REGIONS OPERATIONAL · 99.994% 30D"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "heroheading",
+                "kind": "text",
+                "name": "Portal Title",
+                "required": true,
+                "props": {
+                  "level": "h1",
+                  "textStyle": "h1",
+                  "runs": [
+                    {
+                      "text": "Beacon Cloud Support Desk & Incident Portal"
+                    }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "balance": true
+                  },
+                  "phone": {
+                    "size": 30
+                  }
+                }
+              },
+              {
+                "id": "herolead",
+                "kind": "text",
+                "name": "Portal Summary",
+                "props": {
+                  "level": "p",
+                  "textStyle": "lead",
+                  "runs": [
+                    {
+                      "text": "Query live regional control-plane telemetry, filter 14 runnable CLI runbooks, inspect latency waterfalls, and file priority engineering tickets — built for SREs and WebMCP agents."
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "heroactions",
+                "kind": "row",
+                "name": "Primary Action Row",
+                "style": {
+                  "base": {
+                    "gap": 12,
+                    "wrap": true,
+                    "align": "center"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "ctainspect",
+                    "kind": "button",
+                    "name": "Inspect Live Traces CTA",
+                    "props": {
+                      "label": "Open Trace Inspector",
+                      "link": { "page": "/inspect" }
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "padding": [12, 18, 12, 18],
+                        "radius": 8,
+                        "size": 14,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "id": "ctaticket",
+                    "kind": "button",
+                    "name": "Submit Incident Ticket CTA",
+                    "props": {
+                      "label": "Submit Incident Ticket",
+                      "link": { "page": "/tickets" }
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "bg",
+                        "color": "ink",
+                        "padding": [11, 18, 11, 18],
+                        "radius": 8,
+                        "size": 14,
+                        "weight": 600,
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "ctaguides",
+                    "kind": "button",
+                    "name": "Browse Runbooks CTA",
+                    "props": {
+                      "label": "Browse 14 Runbooks",
+                      "link": { "page": "/guides" }
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "brand-soft" },
+                        "color": "brand",
+                        "padding": [12, 16, 12, 16],
+                        "radius": 8,
+                        "size": 14,
+                        "weight": 600
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "heroright",
+            "kind": "column",
+            "name": "Telemetry Summary Panel",
+            "style": {
+              "base": {
+                "width": "fill",
+                "padding": [20, 20, 20, 20],
+                "bg": "bg",
+                "radius": 10,
+                "gap": 14,
+                "border": {
+                  "width": 1,
+                  "color": { "style": "hairline" }
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "snaphead",
+                "kind": "row",
+                "name": "Snapshot Header",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "justify": "between",
+                    "align": "center"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "snaptitle",
+                    "kind": "text",
+                    "name": "Snapshot Label",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "kicker",
+                      "runs": [{ "text": "CONTROL PLANE SNAPSHOT" }]
+                    }
+                  },
+                  {
+                    "id": "snapver",
+                    "kind": "text",
+                    "name": "WebMCP Badge",
+                    "props": {
+                      "level": "span",
+                      "textStyle": "meta",
+                      "runs": [{ "text": "WebMCP v1" }]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "snapgrid",
+                "kind": "grid",
+                "name": "Hero KPI Grid",
+                "style": {
+                  "base": {
+                    "width": "fill",
+                    "columns": [{ "fr": 1 }, { "fr": 1 }],
+                    "gap": 12
+                  }
+                },
+                "children": [
+                  {
+                    "id": "snap1",
+                    "kind": "column",
+                    "name": "Uptime KPI",
+                    "style": {
+                      "base": {
+                        "padding": [12, 12, 12, 12],
+                        "bg": { "style": "surface" },
+                        "radius": 8,
+                        "gap": 4
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "snap1l",
+                        "kind": "text",
+                        "name": "Uptime Label",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [{ "text": "30D UPTIME" }]
+                        }
+                      },
+                      {
+                        "id": "snap1v",
+                        "kind": "text",
+                        "name": "Uptime Value",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "stat",
+                          "runs": [{ "text": "99.99%" }]
+                        },
+                        "style": {
+                          "base": { "color": { "style": "teal-ink" } }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "snap2",
+                    "kind": "column",
+                    "name": "Edge Latency KPI",
+                    "style": {
+                      "base": {
+                        "padding": [12, 12, 12, 12],
+                        "bg": { "style": "surface" },
+                        "radius": 8,
+                        "gap": 4
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "snap2l",
+                        "kind": "text",
+                        "name": "Edge Latency Label",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [{ "text": "GLOBAL P95" }]
+                        }
+                      },
+                      {
+                        "id": "snap2v",
+                        "kind": "text",
+                        "name": "Edge Latency Value",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "stat",
+                          "runs": [{ "text": "24 ms" }]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "snap3",
+                    "kind": "column",
+                    "name": "PoPs KPI",
+                    "style": {
+                      "base": {
+                        "padding": [12, 12, 12, 12],
+                        "bg": { "style": "surface" },
+                        "radius": 8,
+                        "gap": 4
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "snap3l",
+                        "kind": "text",
+                        "name": "Regions Label",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [{ "text": "EDGE POPS" }]
+                        }
+                      },
+                      {
+                        "id": "snap3v",
+                        "kind": "text",
+                        "name": "Regions Value",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "stat",
+                          "runs": [{ "text": "42 PoPs" }]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "snap4",
+                    "kind": "column",
+                    "name": "WebMCP Tools KPI",
+                    "style": {
+                      "base": {
+                        "padding": [12, 12, 12, 12],
+                        "bg": { "style": "brand-soft" },
+                        "radius": 8,
+                        "gap": 4
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "snap4l",
+                        "kind": "text",
+                        "name": "WebMCP Label",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [{ "text": "AGENT TOOLS" }]
+                        }
+                      },
+                      {
+                        "id": "snap4v",
+                        "kind": "text",
+                        "name": "WebMCP Count",
+                        "props": {
+                          "level": "p",
+                          "textStyle": "stat",
+                          "runs": [{ "text": "19 Live" }]
+                        },
+                        "style": {
+                          "base": { "color": "brand" }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "snapfoot",
+                "kind": "text",
+                "name": "Active Advisory Summary",
+                "props": {
+                  "level": "p",
+                  "textStyle": "meta",
+                  "runs": [
+                    { "text": "Advisory: eu-west-1 Postgres pooler monitoring (trc_9f4a21)" }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "livestatussec",
+        "kind": "column",
+        "name": "Live Regional Status Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 18,
+            "padding": [24, 24, 24, 24],
+            "bg": "bg",
+            "radius": 12,
+            "border": {
+              "width": 1,
+              "color": { "style": "hairline" }
+            }
+          },
+          "phone": {
+            "padding": [18, 16, 18, 16]
+          }
+        },
+        "children": [
+          {
+            "id": "livestatusbar",
+            "kind": "row",
+            "name": "Live Status Header Bar",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 14
+              }
+            },
+            "children": [
+              {
+                "id": "livestatustitles",
+                "kind": "column",
+                "name": "Live Status Titles",
+                "style": {
+                  "base": { "gap": 4 }
+                },
+                "children": [
+                  {
+                    "id": "livestatuskicker",
+                    "kind": "text",
+                    "name": "Live Telemetry Kicker",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "kicker",
+                      "runs": [{ "text": "LIVE TELEMETRY · GET /API/STATUS" }]
+                    }
+                  },
+                  {
+                    "id": "livestatush2",
+                    "kind": "text",
+                    "name": "Live Telemetry Heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "Regional Control-Plane Probe" }]
+                    }
+                  },
+                  {
+                    "id": "livestatusdesc",
+                    "kind": "text",
+                    "name": "Live Telemetry Note",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "Run an on-demand status sweep across all four Beacon Cloud regions. Exposed to WebMCP agents as check_region_status (returns: text)."
+                        }
+                      ]
+                    },
+                    "style": {
+                      "base": {
+                        "maxWidth": { "n": 660, "unit": "px" }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "checkstatusbtn",
+                "kind": "button",
+                "name": "Check Live Region Status",
+                "props": {
+                  "label": "Check Live Region Status"
+                },
+                "on": [
+                  {
+                    "on": "click",
+                    "do": { "load": "regionstatuslist" }
+                  }
+                ],
+                "style": {
+                  "base": {
+                    "bg": "brand",
+                    "color": { "style": "on-brand" },
+                    "padding": [12, 18, 12, 18],
+                    "radius": 8,
+                    "size": 14,
+                    "weight": 600
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "regionstatuslist",
+            "kind": "list",
+            "name": "Live Regional Status List",
+            "props": {
+              "marker": "none"
+            },
+            "repeat": {
+              "source": "regionstatus"
+            },
+            "live": {
+              "source": "statusApi",
+              "load": "trigger",
+              "rows": "regions"
+            },
+            "tool": {
+              "name": "check_region_status",
+              "description": "Query live regional control-plane health, P95 latency, error rate, and active incident count across Beacon Cloud regions and return visible text.",
+              "returns": "text"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "direction": "row",
+                "wrap": true,
+                "gap": 14
+              }
+            },
+            "children": [
+              {
+                "id": "regioncard",
+                "kind": "column",
+                "name": "Region Status Card",
+                "slot": {
+                  "grow": 1,
+                  "basis": { "n": 240, "unit": "px" }
+                },
+                "style": {
+                  "base": {
+                    "padding": [16, 16, 16, 16],
+                    "bg": { "style": "surface" },
+                    "radius": 10,
+                    "gap": 8,
+                    "border": {
+                      "width": 1,
+                      "color": { "style": "hairline" }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "regtop",
+                    "kind": "row",
+                    "name": "Region Code and Status",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "align": "center",
+                        "gap": 8
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "regcode",
+                        "kind": "text",
+                        "name": "Region Code",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "region" }
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "sys:mono",
+                            "size": 14,
+                            "weight": 700,
+                            "color": "ink"
+                          }
+                        }
+                      },
+                      {
+                        "id": "regstate",
+                        "kind": "text",
+                        "name": "Region Status Pill",
+                        "props": {
+                          "level": "span",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "status" }
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "sys:mono",
+                            "size": 11,
+                            "weight": 600,
+                            "color": { "style": "teal-ink" },
+                            "bg": { "style": "teal-bg" },
+                            "padding": [3, 8, 3, 8],
+                            "radius": 6
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "regloc",
+                    "kind": "text",
+                    "name": "Region Location",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "",
+                          "bind": { "from": "item", "field": "location" }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "regmetrics",
+                    "kind": "row",
+                    "name": "Region Metrics Row",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "gap": 10,
+                        "wrap": true
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "regp95",
+                        "kind": "text",
+                        "name": "Region P95",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [
+                            { "text": "P95 " },
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "p95" }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "regerr",
+                        "kind": "text",
+                        "name": "Region Error Rate",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [
+                            { "text": "5xx " },
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "errorRate" }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "reginc",
+                    "kind": "text",
+                    "name": "Region Incidents",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "meta",
+                      "runs": [
+                        {
+                          "text": "",
+                          "bind": { "from": "item", "field": "incidents" }
+                        },
+                        { "text": " · " },
+                        {
+                          "text": "",
+                          "bind": { "from": "item", "field": "checkedAt" }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "servicesec",
+        "kind": "column",
+        "name": "Service Health Grid Section",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 18
+          }
+        },
+        "children": [
+          {
+            "id": "servicehead",
+            "kind": "row",
+            "name": "Service Grid Header",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "end",
+                "wrap": true,
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "serviceheadleft",
+                "kind": "column",
+                "name": "Service Grid Title",
+                "style": { "base": { "gap": 4 } },
+                "children": [
+                  {
+                    "id": "servicekicker",
+                    "kind": "text",
+                    "name": "Service Matrix Kicker",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "kicker",
+                      "runs": [{ "text": "CORE CONTROL PLANE & DATA SERVICES" }]
+                    }
+                  },
+                  {
+                    "id": "serviceh2",
+                    "kind": "text",
+                    "name": "Service Health Heading",
+                    "props": {
+                      "level": "h2",
+                      "textStyle": "h2",
+                      "runs": [{ "text": "Service Health Matrix" }]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "servicesla",
+                "kind": "text",
+                "name": "Service SLA Note",
+                "props": {
+                  "level": "p",
+                  "textStyle": "meta",
+                  "runs": [{ "text": "Rolling 30-day availability · 60s probe cadence" }]
+                }
+              }
+            ]
+          },
+          {
+            "id": "servicegrid",
+            "kind": "list",
+            "name": "Service Health Cards",
+            "props": {
+              "marker": "none"
+            },
+            "repeat": {
+              "source": "services"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "direction": "row",
+                "wrap": true,
+                "gap": 16
+              }
+            },
+            "children": [
+              {
+                "id": "svccard",
+                "kind": "column",
+                "name": "Service Card",
+                "slot": {
+                  "grow": 1,
+                  "basis": { "n": 320, "unit": "px" }
+                },
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": "bg",
+                    "radius": 10,
+                    "gap": 10,
+                    "border": {
+                      "width": 1,
+                      "color": { "style": "hairline" }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "svctop",
+                    "kind": "row",
+                    "name": "Service Code and Badge",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "align": "center",
+                        "gap": 8
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "svccode",
+                        "kind": "text",
+                        "name": "Service ID",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "code" }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "svcstatus",
+                        "kind": "text",
+                        "name": "Service Status",
+                        "props": {
+                          "level": "span",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "status" }
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "sys:mono",
+                            "size": 11,
+                            "weight": 600,
+                            "color": { "style": "teal-ink" },
+                            "bg": { "style": "teal-bg" },
+                            "padding": [3, 8, 3, 8],
+                            "radius": 6
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "svcname",
+                    "kind": "text",
+                    "name": "Service Name",
+                    "props": {
+                      "level": "h3",
+                      "textStyle": "h3",
+                      "runs": [
+                        {
+                          "text": "",
+                          "bind": { "from": "item", "field": "name" }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "svcnote",
+                    "kind": "text",
+                    "name": "Service Note",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "",
+                          "bind": { "from": "item", "field": "note" }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "svcfoot",
+                    "kind": "row",
+                    "name": "Service Metrics",
+                    "style": {
+                      "base": {
+                        "width": "fill",
+                        "justify": "between",
+                        "gap": 8,
+                        "padding": [10, 0, 0, 0],
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" },
+                          "sides": ["top"]
+                        }
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "svcuptime",
+                        "kind": "text",
+                        "name": "Uptime Metric",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "uptime" }
+                            },
+                            { "text": " uptime" }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "svcp95",
+                        "kind": "text",
+                        "name": "P95 Latency Metric",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [
+                            { "text": "P95 " },
+                            {
+                              "text": "",
+                              "bind": { "from": "item", "field": "p95" }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "launchersec",
+        "kind": "column",
+        "name": "Quick Diagnostic Launcher",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 18
+          }
+        },
+        "children": [
+          {
+            "id": "launchkicker",
+            "kind": "text",
+            "name": "Diagnostic Launcher Kicker",
+            "props": {
+              "level": "p",
+              "textStyle": "kicker",
+              "runs": [{ "text": "QUICK DIAGNOSTIC LAUNCHER" }]
+            }
+          },
+          {
+            "id": "launchgrid",
+            "kind": "grid",
+            "name": "Diagnostic Launcher Cards",
+            "style": {
+              "base": {
+                "width": "fill",
+                "columns": [{ "fr": 1 }, { "fr": 1 }, { "fr": 1 }],
+                "gap": 16
+              },
+              "tablet": {
+                "columns": [{ "fr": 1 }, { "fr": 1 }]
+              },
+              "phone": {
+                "columns": [{ "fr": 1 }]
+              }
+            },
+            "children": [
+              {
+                "id": "launchcard1",
+                "kind": "column",
+                "name": "Trace Inspector Card",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "surface" },
+                    "radius": 10,
+                    "gap": 10,
+                    "border": {
+                      "width": 1,
+                      "color": { "style": "hairline" }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "lc1h",
+                    "kind": "text",
+                    "name": "Trace Inspector Title",
+                    "props": {
+                      "level": "h3",
+                      "textStyle": "h3",
+                      "runs": [{ "text": "Latency & Error Trace Analyzer" }]
+                    }
+                  },
+                  {
+                    "id": "lc1p",
+                    "kind": "text",
+                    "name": "Trace Inspector Copy",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "Filter live /api/incidents spans by region, latency threshold, and 5xx state via our kept diagnostic island."
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "lc1btn",
+                    "kind": "button",
+                    "name": "Launch Inspector",
+                    "props": {
+                      "label": "Launch Trace Inspector",
+                      "link": { "page": "/inspect" }
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "bg": "bg",
+                        "color": "brand",
+                        "padding": [11, 14, 11, 14],
+                        "radius": 6,
+                        "size": 13,
+                        "weight": 600,
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "launchcard2",
+                "kind": "column",
+                "name": "Knowledge Base Card",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "surface" },
+                    "radius": 10,
+                    "gap": 10,
+                    "border": {
+                      "width": 1,
+                      "color": { "style": "hairline" }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "lc2h",
+                    "kind": "text",
+                    "name": "Runbooks Title",
+                    "props": {
+                      "level": "h3",
+                      "textStyle": "h3",
+                      "runs": [{ "text": "CLI Runbooks & Knowledge Base" }]
+                    }
+                  },
+                  {
+                    "id": "lc2p",
+                    "kind": "text",
+                    "name": "Runbooks Copy",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "14 tagged troubleshooting guides across Networking, Database, Auth & Workers with copyable Beacon CLI snippets."
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "lc2btn",
+                    "kind": "button",
+                    "name": "Open Runbooks",
+                    "props": {
+                      "label": "Open Knowledge Base",
+                      "link": { "page": "/guides" }
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "bg": "bg",
+                        "color": "brand",
+                        "padding": [11, 14, 11, 14],
+                        "radius": 6,
+                        "size": 13,
+                        "weight": 600,
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "launchcard3",
+                "kind": "column",
+                "name": "Ticket Desk Card",
+                "style": {
+                  "base": {
+                    "padding": [20, 20, 20, 20],
+                    "bg": { "style": "surface" },
+                    "radius": 10,
+                    "gap": 10,
+                    "border": {
+                      "width": 1,
+                      "color": { "style": "hairline" }
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "lc3h",
+                    "kind": "text",
+                    "name": "Ticket Desk Title",
+                    "props": {
+                      "level": "h3",
+                      "textStyle": "h3",
+                      "runs": [{ "text": "Priority Incident Ticket Desk" }]
+                    }
+                  },
+                  {
+                    "id": "lc3p",
+                    "kind": "text",
+                    "name": "Ticket Desk Copy",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "File a SEV-1 through SEV-4 support ticket with validated account ID, region, severity, and visitor confirmation."
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "lc3btn",
+                    "kind": "button",
+                    "name": "Open Ticket Desk",
+                    "props": {
+                      "label": "File Incident Ticket",
+                      "link": { "page": "/tickets" }
+                    },
+                    "style": {
+                      "base": {
+                        "width": "fit",
+                        "bg": "bg",
+                        "color": "brand",
+                        "padding": [11, 14, 11, 14],
+                        "radius": 6,
+                        "size": 13,
+                        "weight": 600,
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "escalatebox",
+        "kind": "column",
+        "name": "Escalation Drawer Container",
+        "state": [
+          {
+            "name": "oncall",
+            "values": "on-off",
+            "initial": "off"
+          }
+        ],
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1140, "unit": "px" },
+            "gap": 12
+          }
+        },
+        "children": [
+          {
+            "id": "escalatebar",
+            "kind": "row",
+            "name": "Escalation Actions Header",
+            "style": {
+              "base": {
+                "width": "fill",
+                "justify": "between",
+                "align": "center",
+                "wrap": true,
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "escalatekicker",
+                "kind": "text",
+                "name": "Escalation Section Kicker",
+                "props": {
+                  "level": "p",
+                  "textStyle": "kicker",
+                  "runs": [{ "text": "ON-CALL ESCALATION & MODAL ISOLATION" }]
+                }
+              },
+              {
+                "id": "openmodalbtn",
+                "kind": "button",
+                "name": "Open SLA Escalation Modal",
+                "props": {
+                  "label": "Open SLA Escalation Modal"
+                },
+                "on": [
+                  {
+                    "on": "click",
+                    "do": { "open": "escalationmodal" }
+                  }
+                ],
+                "tool": {
+                  "name": "open_sla_modal",
+                  "description": "Open the SEV-1 SLA escalation modal dialog to isolate escalation controls."
+                },
+                "style": {
+                  "base": {
+                    "bg": "bg",
+                    "color": "brand",
+                    "padding": [11, 16, 11, 16],
+                    "radius": 8,
+                    "size": 13,
+                    "weight": 600,
+                    "border": {
+                      "width": 1,
+                      "color": "brand"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "escalationmodal",
+            "kind": "column",
+            "name": "SLA Escalation Modal Dialog",
+            "props": {
+              "layer": "dialog"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "maxWidth": { "n": 520, "unit": "px" },
+                "padding": [24, 24, 24, 24],
+                "bg": "bg",
+                "radius": 12,
+                "gap": 14,
+                "border": {
+                  "width": 1,
+                  "color": { "style": "hairline" }
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "modaltitle",
+                "kind": "text",
+                "name": "Modal Heading",
+                "props": {
+                  "level": "h2",
+                  "textStyle": "h2",
+                  "runs": [{ "text": "SEV-1 SLA Escalation Bridge" }]
+                }
+              },
+              {
+                "id": "modaldesc",
+                "kind": "text",
+                "name": "Modal Description",
+                "props": {
+                  "level": "p",
+                  "textStyle": "body",
+                  "runs": [
+                    {
+                      "text": "While this modal dialog is open, WebMCP isolates background page tools and exposes only modal-scoped escalation controls."
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "modalactions",
+                "kind": "row",
+                "name": "Modal Action Buttons",
+                "style": {
+                  "base": {
+                    "gap": 10,
+                    "wrap": true,
+                    "align": "center"
+                  }
+                },
+                "children": [
+                  {
+                    "id": "modalbridgebtn",
+                    "kind": "button",
+                    "name": "Toggle Bridge Inside Modal",
+                    "props": {
+                      "label": "Toggle P1 Bridge"
+                    },
+                    "on": [
+                      {
+                        "on": "click",
+                        "do": { "toggle": "oncall" }
+                      }
+                    ],
+                    "tool": {
+                      "name": "arm_modal_bridge",
+                      "description": "Toggle the P1 SRE on-call bridge state from inside the SLA escalation modal dialog."
+                    },
+                    "style": {
+                      "base": {
+                        "bg": "brand",
+                        "color": { "style": "on-brand" },
+                        "padding": [11, 16, 11, 16],
+                        "radius": 8,
+                        "size": 13,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "id": "closemodalbtn",
+                    "kind": "button",
+                    "name": "Close Escalation Modal",
+                    "props": {
+                      "label": "Close Modal"
+                    },
+                    "on": [
+                      {
+                        "on": "click",
+                        "do": { "close": "escalationmodal" }
+                      }
+                    ],
+                    "tool": {
+                      "name": "close_sla_modal",
+                      "description": "Close the SEV-1 SLA escalation modal dialog and restore page tools."
+                    },
+                    "style": {
+                      "base": {
+                        "bg": { "style": "surface-alt" },
+                        "color": "ink",
+                        "padding": [11, 16, 11, 16],
+                        "radius": 8,
+                        "size": 13,
+                        "weight": 600,
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "hairline" }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "escalationdrawer",
+            "kind": "details",
+            "name": "On-Call Escalation Drawer",
+            "props": {
+              "summary": "On-Call P1 Escalation Drawer & Live SRE Bridge",
+              "marker": "chevron-end"
+            },
+            "style": {
+              "base": {
+                "width": "fill",
+                "padding": [18, 22, 18, 22],
+                "bg": { "style": "surface" },
+                "radius": 10,
+                "border": {
+                  "width": 1,
+                  "color": { "style": "hairline" }
+                },
+                "color": "ink",
+                "weight": 600,
+                "size": 15
+              }
+            },
+            "children": [
+              {
+                "id": "escalateinner",
+                "kind": "column",
+                "name": "Escalation Controls",
+                "style": {
+                  "base": {
+                    "padding": [16, 0, 4, 0],
+                    "gap": 14
+                  }
+                },
+                "children": [
+                  {
+                    "id": "escalatedesc",
+                    "kind": "text",
+                    "name": "Escalation Policy Copy",
+                    "props": {
+                      "level": "p",
+                      "textStyle": "body",
+                      "runs": [
+                        {
+                          "text": "Opening this drawer dynamically registers the toggle_oncall_paging WebMCP tool without requiring a viewport resize. Use it during confirmed SEV-1 outages to arm the live SRE war-room banner."
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "escalaterow",
+                    "kind": "row",
+                    "name": "Escalation Button Row",
+                    "style": {
+                      "base": {
+                        "gap": 12,
+                        "align": "center",
+                        "wrap": true
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "oncallbtn",
+                        "kind": "button",
+                        "name": "Toggle On-Call Paging",
+                        "props": {
+                          "label": "Toggle P1 On-Call Bridge"
+                        },
+                        "on": [
+                          {
+                            "on": "click",
+                            "do": { "toggle": "oncall" }
+                          }
+                        ],
+                        "tool": {
+                          "name": "toggle_oncall_paging",
+                          "description": "Toggle the P1 SRE on-call escalation bridge banner inside the escalation drawer."
+                        },
+                        "style": {
+                          "base": {
+                            "bg": "brand",
+                            "color": { "style": "on-brand" },
+                            "padding": [9, 16, 9, 16],
+                            "radius": 8,
+                            "size": 13,
+                            "weight": 600
+                          }
+                        }
+                      },
+                      {
+                        "id": "oncallnote",
+                        "kind": "text",
+                        "name": "Escalation Hotline Meta",
+                        "props": {
+                          "level": "span",
+                          "textStyle": "meta",
+                          "runs": [
+                            { "text": "Bridge ID: warroom-eu-us-01 · Target response <= 15m" }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "oncallbanner",
+                    "kind": "box",
+                    "name": "Active Escalation Banner",
+                    "style": {
+                      "base": {
+                        "hidden": true,
+                        "padding": [12, 16, 12, 16],
+                        "bg": { "style": "danger-bg" },
+                        "radius": 8,
+                        "border": {
+                          "width": 1,
+                          "color": { "style": "danger-ink" }
+                        }
+                      },
+                      "when": [
+                        {
+                          "state": "oncall",
+                          "is": "on",
+                          "decl": {
+                            "hidden": false
+                          }
+                        }
+                      ]
+                    },
+                    "children": [
+                      {
+                        "id": "oncallbannertxt",
+                        "kind": "text",
+                        "name": "Active Escalation Text",
+                        "props": {
+                          "level": "p",
+                          "runs": [
+                            {
+                              "text": "P1 ESCALATION ARMED — Primary & Secondary Beacon SRE leads notified on warroom-eu-us-01."
+                            }
+                          ]
+                        },
+                        "style": {
+                          "base": {
+                            "font": "sys:mono",
+                            "size": 13,
+                            "weight": 600,
+                            "color": { "style": "danger-ink" }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

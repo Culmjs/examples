@@ -1,0 +1,77 @@
+{
+  "$schema": "../culm.schema.json",
+  "id": "home", "title": "کُرّاسه، فصلنامهٔ ادبیات و فرهنگ", "navLabel": "خانه", "slug": "/fa", "on": true, "inMenu": true, "inFooter": true,
+  "root": {
+    "id": "homeroot", "kind": "column",
+    "children": [
+      { "id": "mast", "kind": "column", "style": { "base": { "padding": [28, 40, 0, 40] }, "phone": { "padding": [16, 20, 0, 20] } }, "children": [
+        { "id": "mastrow", "kind": "row", "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "gap": 40, "align": "end", "justify": "between", "padding": [0, 0, 34, 0] }, "phone": { "direction": "column", "align": "start", "gap": 8, "padding": [0, 0, 24, 0] } }, "children": [
+          {
+            "id": "masthead", "kind": "text", "props": { "level": "h1", "runs": [{ "text": "کُرّاسه" }] },
+            "style": { "base": { "font": "up:markazi-text", "size": 240, "fluidSize": { "min": 128, "max": 240, "vw": 21 }, "lineHeight": 1.2, "weight": 400 } },
+            // letters cannot move on their own in a joined script, so the name moves as one word
+            "motion": { "trigger": "load", "steps": [{ "target": "words", "from": { "opacity": 0, "yPx": 46 }, "to": { "opacity": 1, "yPx": 0 }, "durationMs": 900, "staggerMs": 70, "ease": "expo-out" }] }
+          },
+          { "id": "mastside", "kind": "column", "style": { "base": { "gap": 10, "maxWidth": { "n": 400, "unit": "px" }, "padding": [0, 0, 34, 0] }, "phone": { "padding": 0 } }, "children": [
+            { "id": "mastwhat", "kind": "text", "props": { "level": "p", "textStyle": "deck", "runs": [{ "text": "فصلنامهٔ ادبیات و فرهنگ، به فارسی و " }, { "text": "English", "link": { "url": "/" }, "style": { "font": "up:libre-caslon-text", "size": 19 } }] } },
+            { "id": "mastnow", "kind": "text", "props": { "level": "p", "runs": [{ "text": "شمارهٔ ۱۴، زمستان ۱۴۰۵: حاشیه" }] }, "style": { "base": { "size": 18 } } }
+          ] }
+        ] }
+      ] },
+      { "id": "leadsec", "kind": "column", "style": { "base": { "padding": [0, 40, 88, 40] }, "phone": { "padding": [0, 20, 56, 20] } }, "children": [
+        { "id": "lead", "kind": "row", "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "gap": 44, "align": "end" }, "tablet": { "direction": "column", "align": "start", "gap": 28 }, "phone": { "direction": "column", "gap": 24 } }, "children": [
+          { "id": "leadpic", "kind": "image", "slot": { "grow": 7, "basis": { "n": 0, "unit": "px" } }, "props": { "assetId": "plate-spread.svg", "alt": "دو صفحهٔ باز از یک نسخهٔ خطی: متن در میان جدول و یادداشت‌ها کج در حاشیه", "width": 1200, "height": 900, "link": { "page": "/fa/hashieh" } } },
+          { "id": "leadcol", "kind": "column", "slot": { "grow": 5, "basis": { "n": 0, "unit": "px" } }, "style": { "base": { "gap": 16 } }, "children": [
+            { "id": "leadtitle", "kind": "text", "props": { "level": "h2", "runs": [{ "text": "حاشیه چه می‌داند", "link": { "page": "/fa/hashieh" }, "style": { "color": "ink", "underline": false } }] }, "style": { "base": { "font": "up:markazi-text", "size": 84, "fluidSize": { "min": 54, "max": 84 }, "lineHeight": 1.1, "weight": 400 } } },
+            { "id": "leaddeck", "kind": "text", "props": { "level": "p", "textStyle": "deck", "runs": [{ "text": "هزار سال است که راستگوترین بخش کتاب همان بخشی است که کسی چاپش نکرده. لیلا مرادی یادداشت‌هایی را می‌خواند که خوانندگان برای هم گذاشته‌اند." }] } },
+            { "id": "leadgo", "kind": "text", "props": { "level": "p", "runs": [{ "text": "خواندن جستار", "link": { "page": "/fa/hashieh" } }, { "text": "، ۹ دقیقه، یا " }, { "text": "به انگلیسی", "link": { "url": "/articles/what-the-margin-knows" } }] }, "style": { "base": { "size": 17 } } }
+          ] }
+        ] }
+      ] },
+      { "id": "contents", "kind": "column", "style": { "base": { "padding": [0, 40, 96, 40], "gap": 28 }, "phone": { "padding": [0, 20, 64, 20], "gap": 18 } }, "children": [
+        { "id": "conthead", "kind": "text", "slot": { "align": "center" }, "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "در این شماره" }] }, "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "font": "up:markazi-text" } } },
+        { "id": "contgrid", "kind": "grid", "props": { "cols": 3, "tabletCols": 2, "phoneCols": 1 }, "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "gap": 48 }, "phone": { "gap": 0 } }, "children": [
+          { "use": "../pieces/entry.json", "id": "c1", "page": "۶", "title": "حاشیه چه می‌داند", "by": "لیلا مرادی", "about": "یادداشت‌های کنار صفحه، از دانشوران اصفهان تا نسخه‌ای کتابخانه‌ای از «میدل‌مارچ» که شمارهٔ تلفن کسی در آن است." },
+          { "use": "../pieces/entry.json", "id": "c2", "page": "۲۲", "title": "شبِ بازار", "by": "نسرین کاوه", "about": "کتابفروشی در شیراز زودتر از همیشه مغازه را می‌بندد و نمی‌گوید چرا. داستانی با ترجمهٔ روبه‌رو." },
+          { "use": "../pieces/entry.json", "id": "c3", "page": "۳۶", "title": "Eleven Letters", "by": "توماس اکلوند، ترجمهٔ مینا رستگار", "about": "رمان‌نویسی و تنها کسی که همهٔ پیش‌نویس‌هایش را خواند. سی سال ویرگول‌هایش را درست کرد." },
+          { "use": "../pieces/entry.json", "id": "c4", "page": "۴۸", "title": "سه شعر", "by": "بابک سهرابی", "about": "دربارهٔ نردبان، دربارهٔ برفی که هنوز به زمین نرسیده، و دربارهٔ خط پدر." },
+          { "use": "../pieces/entry.json", "id": "c5", "page": "۵۴", "title": "دکان صحافی", "by": "صدف ایمانی", "about": "یک روز کنار آخرین صحاف محله. سریش، نخ، سوزن و رادیویی که خاموش نمی‌شود." },
+          { "use": "../pieces/entry.json", "id": "c6", "page": "۶۶", "title": "ریزنوشت", "by": "سردبیران", "about": "نقدهایی در کمتر از دویست کلمه: نُه کتاب، یک کنسرت و یک نانوایی بسیار خوب." }
+        ] }
+      ] },
+      { "id": "quotesec", "kind": "column", "style": { "base": { "bg": { "style": "oxblood" }, "color": { "style": "onox" }, "padding": [96, 40, 96, 40] }, "phone": { "padding": [56, 20, 56, 20] } }, "children": [
+        { "id": "quotebox", "kind": "column", "style": { "base": { "width": "fill", "maxWidth": { "n": 1000, "unit": "px" }, "gap": 18 } }, "children": [
+          { "id": "quote", "kind": "text", "props": { "level": "p", "runs": [{ "text": "«چاپخانه خالی‌اش می‌گذارد. خواننده هرگز نگذاشته است.»" }] },
+            "style": { "base": { "font": "up:markazi-text", "size": 92, "fluidSize": { "min": 46, "max": 92 }, "lineHeight": 1.25, "textFill": { "from": { "style": "blush" }, "to": { "style": "onox" }, "angle": 100 } } },
+            "motion": { "trigger": "enter-view", "steps": [{ "target": "words", "from": { "opacity": 0, "yPx": 18 }, "to": { "opacity": 1, "yPx": 0 }, "durationMs": 700, "staggerMs": 60, "ease": "expo-out" }] } },
+          { "id": "quoteby", "kind": "text", "props": { "level": "p", "runs": [{ "text": "لیلا مرادی، صفحهٔ ۹" }] }, "style": { "base": { "size": 18, "color": { "style": "blush" } } } }
+        ] }
+      ] },
+      { "id": "backsec", "kind": "column", "style": { "base": { "padding": [88, 40, 104, 40], "gap": 28 }, "phone": { "padding": [56, 20, 64, 20], "gap": 20 } }, "children": [
+        { "id": "backhead", "kind": "row", "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "justify": "between", "align": "baseline", "gap": 20 }, "phone": { "direction": "row" } }, "children": [
+          { "id": "backh", "kind": "text", "props": { "level": "h2", "textStyle": "h2", "runs": [{ "text": "شماره‌های پیشین" }] }, "style": { "base": { "font": "up:markazi-text" } } },
+          { "id": "backall", "kind": "text", "props": { "level": "p", "runs": [{ "text": "همهٔ شماره‌ها", "link": { "url": "/archive" } }] }, "style": { "base": { "size": 17, "nowrap": true } } }
+        ] },
+        { "id": "backgrid", "kind": "grid", "props": { "cols": 4, "tabletCols": 4, "phoneCols": 2 }, "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "gap": 32 }, "phone": { "gap": 18 } }, "children": [
+          { "use": "../pieces/cover.json", "id": "b14", "image": "cover-14.webp", "alt": "جلد شمارهٔ ۱۴", "title": "حاشیه", "when": "شمارهٔ ۱۴، زمستان ۱۴۰۵" },
+          { "use": "../pieces/cover.json", "id": "b13", "image": "cover-13.webp", "alt": "جلد شمارهٔ ۱۳", "title": "نمک", "when": "شمارهٔ ۱۳، پاییز ۱۴۰۵" },
+          { "use": "../pieces/cover.json", "id": "b12", "image": "cover-12.webp", "alt": "جلد شمارهٔ ۱۲", "title": "اتاق‌ها", "when": "شمارهٔ ۱۲، تابستان ۱۴۰۵" },
+          { "use": "../pieces/cover.json", "id": "b11", "image": "cover-11.webp", "alt": "جلد شمارهٔ ۱۱", "title": "هوا", "when": "شمارهٔ ۱۱، بهار ۱۴۰۵" }
+        ] }
+      ] },
+      { "id": "subsec", "kind": "column", "style": { "base": { "bg": { "style": "panel" }, "padding": [72, 40, 80, 40] }, "phone": { "padding": [44, 20, 52, 20] } }, "children": [
+        { "id": "subrow", "kind": "row", "style": { "base": { "width": "fill", "maxWidth": { "n": 1240, "unit": "px" }, "gap": 72, "align": "start" }, "phone": { "direction": "column", "align": "stretch", "gap": 28 } }, "children": [
+          { "id": "subcol", "kind": "column", "slot": { "grow": 1, "basis": { "n": 0, "unit": "px" } }, "style": { "base": { "gap": 14 } }, "children": [
+            { "id": "subline", "kind": "text", "props": { "level": "h2", "runs": [{ "text": "نود و شش صفحه، سالی چهار بار" }] }, "style": { "base": { "font": "up:markazi-text", "size": 60, "fluidSize": { "min": 42, "max": 60 }, "lineHeight": 1.2, "weight": 400, "balance": true } } },
+            { "id": "subnote", "kind": "text", "props": { "level": "p", "textStyle": "body", "runs": [{ "text": "نشانی‌تان را بگذارید تا پیوند پرداخت را بفرستیم. اشتراک سالانه ۴۸ پوند است و با پست می‌رسد." }] } }
+          ] },
+          { "id": "subform", "kind": "form", "slot": { "grow": 1, "basis": { "n": 0, "unit": "px" } }, "style": { "base": { "gap": 18 } }, "children": [
+            { "id": "faname", "kind": "field", "props": { "name": "name", "label": "نام", "required": true }, "style": { "base": { "bg": "bg", "border": { "width": 1, "color": { "style": "quiet" } }, "size": 17 } } },
+            { "id": "faemail", "kind": "field", "props": { "name": "email", "input": "email", "label": "نشانی ایمیل", "required": true }, "style": { "base": { "bg": "bg", "border": { "width": 1, "color": { "style": "quiet" } }, "size": 17 } } },
+            { "id": "fago", "kind": "button", "slot": { "align": "start" }, "props": { "label": "مشترک می‌شوم" }, "style": { "base": { "bg": "brand", "color": "bg", "size": 18, "weight": 400, "padding": [13, 30, 13, 30] }, "hover": { "bg": "ink" } } }
+          ] }
+        ] }
+      ] }
+    ]
+  }
+}

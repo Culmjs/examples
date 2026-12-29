@@ -1,0 +1,455 @@
+{
+  "$schema": "./culm.schema.json",
+  "schemaVersion": 2,
+  "name": "Harbor Symphony Hall",
+  "centreMaxWidth": true,
+  "look": {
+    "id": "symphony",
+    "name": "Harbor Symphony",
+    "family": "Editorial",
+    "brand": "#6b1d2f",
+    "ink": "#141213",
+    "bg": "#fbf9f5",
+    "accent": "#b68d40",
+    "darkBg": "#141013",
+    "darkInk": "#f5f0e6",
+    "darkBrand": "#e495a6",
+    "headingFont": "up:cormorant-garamond",
+    "bodyFont": "up:dm-sans",
+    "labelFont": "up:dm-sans",
+    "corners": 4,
+    "dark": "auto",
+    "headingWeight": 600,
+    "headingTracking": -0.02,
+    "labelCase": "caps",
+    "custom": true
+  },
+  "styles": {
+    "colors": [
+      { "id": "surface", "name": "Alabaster Surface", "value": "#f4efe6", "darkValue": "#1e181c" },
+      { "id": "surfacealt", "name": "Warm Stone", "value": "#ece4d6", "darkValue": "#282026" },
+      { "id": "brass", "name": "Antique Brass", "value": "#b68d40", "darkValue": "#d9b266" },
+      { "id": "brasstext", "name": "Readable Brass", "value": "#785819", "darkValue": "#e4c37a" },
+      { "id": "oxblood", "name": "Auditorium Oxblood", "value": "#6b1d2f", "darkValue": "#3b101b" },
+      { "id": "velvet", "name": "Stage Ebony", "value": "#211317", "darkValue": "#0c090b" },
+      { "id": "ivory", "name": "Stage Ivory", "value": "#fbf9f5", "darkValue": "#f5f0e6" },
+      { "id": "champagne", "name": "Stage Champagne", "value": "#ebd9b4", "darkValue": "#ebd9b4" },
+      { "id": "tierbg", "name": "Auditorium Tier", "value": "#261c20", "darkValue": "#1b1417" },
+      { "id": "emerald", "name": "Available Emerald", "value": "#1b5e43", "darkValue": "#7ae0b3" }
+    ],
+    "text": [
+      {
+        "id": "eyebrow",
+        "name": "Eyebrow",
+        "decl": {
+          "font": "up:dm-sans",
+          "size": 12,
+          "color": { "style": "brasstext" },
+          "weight": 600,
+          "upper": true,
+          "letterSpacing": 0.14
+        }
+      },
+      {
+        "id": "body",
+        "name": "Body",
+        "decl": {
+          "font": "up:dm-sans",
+          "size": 16,
+          "color": "ink",
+          "weight": 400,
+          "lineHeight": 1.6
+        }
+      },
+      {
+        "id": "lead",
+        "name": "Lead",
+        "decl": {
+          "font": "up:dm-sans",
+          "size": 18,
+          "color": "muted",
+          "weight": 400,
+          "lineHeight": 1.55
+        }
+      },
+      {
+        "id": "h3",
+        "name": "H3",
+        "decl": {
+          "font": "up:cormorant-garamond",
+          "size": 26,
+          "color": "ink",
+          "weight": 600,
+          "lineHeight": 1.2
+        }
+      },
+      {
+        "id": "h2",
+        "name": "H2",
+        "decl": {
+          "font": "up:cormorant-garamond",
+          "size": 38,
+          "color": "ink",
+          "weight": 600,
+          "lineHeight": 1.15
+        }
+      },
+      {
+        "id": "h1",
+        "name": "H1",
+        "decl": {
+          "font": "up:cormorant-garamond",
+          "size": 58,
+          "color": "ink",
+          "weight": 600,
+          "lineHeight": 1.06
+        }
+      }
+    ],
+    "space": {
+      "xs": 4,
+      "s": 8,
+      "m": 16,
+      "l": 24,
+      "xl": 40,
+      "2xl": 64
+    },
+    "shadows": [
+      { "id": "card", "name": "Card", "value": "soft" }
+    ],
+    "textRange": {
+      "min": 11,
+      "max": 96,
+      "displayMax": 240
+    }
+  },
+  "fonts": [
+    "up:cormorant-garamond",
+    "up:dm-sans"
+  ],
+  "languages": [
+    { "code": "en" }
+  ],
+  "pages": [
+    "home.json",
+    "concerts.json",
+    "tickets.json",
+    "visit.json"
+  ],
+  "backends": [
+    {
+      "name": "boxoffice",
+      "url": "http://localhost:4173"
+    }
+  ],
+  "liveSources": [
+    {
+      "name": "hallStatus",
+      "backend": "boxoffice",
+      "path": "/api/hall-status",
+      "method": "GET"
+    },
+    {
+      "name": "reserve",
+      "backend": "boxoffice",
+      "path": "/api/reserve",
+      "method": "POST"
+    }
+  ],
+  "header": {
+    "id": "header",
+    "kind": "column",
+    "name": "Header",
+    "style": {
+      "base": {
+        "bg": "bg",
+        "padding": [14, 24, 14, 24],
+        "align": "center",
+        "borderBottom": { "width": 1, "color": "line" }
+      }
+    },
+    "children": [
+      {
+        "id": "hrow",
+        "kind": "row",
+        "name": "Header Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "align": "center",
+            "justify": "between",
+            "wrap": true,
+            "gap": 16
+          }
+        },
+        "children": [
+          {
+            "id": "hbrandwrap",
+            "kind": "row",
+            "name": "Brand Lockup",
+            "style": {
+              "base": {
+                "align": "center",
+                "gap": 12
+              }
+            },
+            "children": [
+              {
+                "id": "hmark",
+                "kind": "shape",
+                "name": "Acoustic Shell Emblem",
+                "props": {
+                  "geometry": { "type": "scene", "view": [40, 40] },
+                  "label": "Harbor Symphony Hall acoustic shell crest",
+                  "marks": [
+                    { "rect": [0, 0, 40, 40, 6], "fill": { "style": "oxblood" } },
+                    { "path": "M 7 30 C 7 15 13 9 20 9 C 27 9 33 15 33 30", "fill": "none", "stroke": { "color": { "style": "brass" }, "width": 2.2 } },
+                    { "path": "M 12 30 C 12 19 15.5 14 20 14 C 24.5 14 28 19 28 30", "fill": "none", "stroke": { "color": { "style": "ivory" }, "width": 1.6 } },
+                    { "line": [6, 32, 34, 32], "stroke": { "color": { "style": "brass" }, "width": 2 } }
+                  ]
+                },
+                "style": {
+                  "base": {
+                    "width": { "n": 36, "unit": "px" },
+                    "height": { "n": 36, "unit": "px" }
+                  }
+                }
+              },
+              {
+                "id": "hbrandcol",
+                "kind": "column",
+                "name": "Brand Title",
+                "style": { "base": { "gap": 2 } },
+                "children": [
+                  {
+                    "id": "brand",
+                    "kind": "text",
+                    "name": "Site Name",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "Harbor Symphony Hall", "link": { "page": "/" } }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:cormorant-garamond",
+                        "size": 22,
+                        "weight": 700,
+                        "color": "ink",
+                        "lineHeight": 1.05
+                      }
+                    }
+                  },
+                  {
+                    "id": "brandsub",
+                    "kind": "text",
+                    "name": "Brand Subtitle",
+                    "props": {
+                      "level": "p",
+                      "runs": [{ "text": "2026–27 Season · Boston" }]
+                    },
+                    "style": {
+                      "base": {
+                        "font": "up:dm-sans",
+                        "size": 11,
+                        "weight": 600,
+                        "upper": true,
+                        "letterSpacing": 0.14,
+                        "color": { "style": "brasstext" },
+                        "lineHeight": 1.1
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "hnavgroup",
+            "kind": "row",
+            "name": "Navigation and Controls",
+            "style": {
+              "base": {
+                "align": "center",
+                "gap": 20,
+                "wrap": true
+              }
+            },
+            "children": [
+              {
+                "id": "hnav",
+                "kind": "menu",
+                "name": "Primary Menu",
+                "props": {
+                  "which": "menu",
+                  "foldOn": "phone",
+                  "currentMark": "dot"
+                },
+                "style": {
+                  "base": {
+                    "gap": 20,
+                    "font": "up:dm-sans",
+                    "size": 14,
+                    "weight": 500,
+                    "color": "ink",
+                    "linkHover": { "color": "brand", "underline": true }
+                  },
+                  "current": {
+                    "color": "brand",
+                    "weight": 700
+                  }
+                }
+              },
+              {
+                "id": "schemebtn",
+                "kind": "button",
+                "name": "Evening Theme Toggle",
+                "props": {
+                  "label": "Evening Theme"
+                },
+                "on": [
+                  { "on": "click", "do": { "scheme": "toggle" } }
+                ],
+                "tool": {
+                  "name": "toggleConcertTheme",
+                  "description": "Toggle between sunlit ivory daytime mode and evening concert hall dark mode."
+                },
+                "style": {
+                  "base": {
+                    "bg": { "style": "surface" },
+                    "color": "ink",
+                    "border": { "width": 1, "color": { "style": "brass" } },
+                    "radius": 4,
+                    "padding": [11, 16, 11, 16],
+                    "minHeight": { "n": 44, "unit": "px" },
+                    "size": 13,
+                    "weight": 600,
+                    "cursor": "pointer"
+                  },
+                  "hover": {
+                    "bg": "brand",
+                    "color": "bg"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "id": "footer",
+    "kind": "column",
+    "name": "Footer",
+    "style": {
+      "base": {
+        "bg": { "style": "velvet" },
+        "padding": [40, 24, 40, 24],
+        "align": "center",
+        "borderTop": { "width": 2, "color": { "style": "brass" } }
+      }
+    },
+    "children": [
+      {
+        "id": "frow",
+        "kind": "row",
+        "name": "Footer Bar",
+        "style": {
+          "base": {
+            "width": "fill",
+            "maxWidth": { "n": 1160, "unit": "px" },
+            "align": "start",
+            "justify": "between",
+            "wrap": true,
+            "gap": 24
+          }
+        },
+        "children": [
+          {
+            "id": "fbrandcol",
+            "kind": "column",
+            "name": "Hall Address",
+            "style": { "base": { "gap": 6, "maxWidth": { "n": 420, "unit": "px" } } },
+            "children": [
+              {
+                "id": "ftitle",
+                "kind": "text",
+                "name": "Footer Brand",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "Harbor Symphony Hall · Boston" }]
+                },
+                "style": {
+                  "base": {
+                    "font": "up:cormorant-garamond",
+                    "size": 24,
+                    "weight": 600,
+                    "color": { "style": "ivory" }
+                  }
+                }
+              },
+              {
+                "id": "faddr",
+                "kind": "text",
+                "name": "Address",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "301 Harborfront Promenade, Boston, MA 02110 · Box Office Daily 10:00 AM–8:00 PM · (617) 555-0190" }]
+                },
+                "style": {
+                  "base": {
+                    "size": 14,
+                    "color": { "style": "champagne" },
+                    "lineHeight": 1.5
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "fnavcol",
+            "kind": "column",
+            "name": "Footer Navigation",
+            "style": { "base": { "gap": 10, "align": "end" }, "phone": { "align": "start" } },
+            "children": [
+              {
+                "id": "fnav",
+                "kind": "menu",
+                "name": "Footer Menu",
+                "props": { "which": "footer" },
+                "style": {
+                  "base": {
+                    "gap": 20,
+                    "size": 14,
+                    "weight": 500,
+                    "color": { "style": "ivory" },
+                    "linkHover": { "color": { "style": "champagne" }, "underline": true }
+                  }
+                }
+              },
+              {
+                "id": "fnote",
+                "kind": "text",
+                "name": "Copyright",
+                "props": {
+                  "level": "p",
+                  "runs": [{ "text": "© 2026 Harbor Symphony Society of Boston. WebMCP Box Office Enabled." }]
+                },
+                "style": {
+                  "base": {
+                    "size": 13,
+                    "color": { "style": "champagne" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "agents": {
+    "tools": true
+  }
+}
