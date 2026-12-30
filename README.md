@@ -6,8 +6,6 @@ See them live: https://culm.dev/examples
 
 All of them use Culm `0.0.1-beta.11` and need Node 22.18 or later.
 
-> `0.0.1-beta.11` is about to be released on npm. `npm install` works from then on.
-
 ## Run one
 
 Each example is on its own; there is nothing to install at the root.
