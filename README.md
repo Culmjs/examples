@@ -103,7 +103,7 @@ Node apps with `@culmjs/surface`: interfaces that are streamed, checked and draw
 
 ## The live copies
 
-The branch `gh-pages` holds the built sites. `node serve/build.mjs <out>` writes them, once each example is installed and built: Culm's addresses start at the root of a domain, so the script moves them under `/examples/<name>/`. The copies run without their servers, so they load no live data and send nothing.
+The branch `gh-pages` holds the built sites. `node serve/build.mjs <out>` writes them, once each example is installed and built: Culm's addresses start at the root of a domain, so the script moves them under `/examples/<name>/`. The copies run without their servers, so they load no live data and send nothing. Each page gets a share picture from `serve/social/`, which `serve/social.mjs` makes.
 
 ## Licence
 

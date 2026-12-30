@@ -10,6 +10,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { extname, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { brotliCompressSync, gzipSync } from 'node:zlib'
+import { share } from './share.mjs'
 
 const { values: opt, positionals: [outArg, ...only] } = parseArgs({ allowPositionals: true, options: {
   from: { type: 'string', default: join(import.meta.dirname, '..') }, base: { type: 'string', default: '/examples' }, origin: { type: 'string', default: 'https://culmjs.github.io' },
@@ -119,6 +120,7 @@ function site(name) {
       : kind == '.css' || kind == '.svg' ? css(text)
       : absolute(kind == '.md' || kind == '.txt' ? text.replace(/(\]\(<?)(\/(?!\/))/g, `$1${base}/`) : text).replace(/(Sitemap: )(https:\/\/[\w-]+\.example)/, `$1${opt.origin}${base}`))
   }
+  share(to, name, opt.origin + base)
   check(name, to, base)
   return walk(to).length
 }
